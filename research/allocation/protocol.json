@@ -1,0 +1,11 @@
+{
+  "name": "Regime-conditioned mean-variance allocation with a fitted one-day ES budget",
+  "universe": ["KO", "XOM", "JPM", "MSFT", "JNJ", "WMT"],
+  "panel_sha256": "926918978e27f3c8b5d661f926718a5234a51bb2051e404ac8e8ce19d5452262",
+  "first_test": "2021-01-04",
+  "last_test": "2025-12-31",
+  "configuration": {"training_returns": 504, "refit_every": 21, "tail_budget": 0.02, "risk_aversion": 8, "risky_fraction": 0.9, "initial_cash": 100000, "commission_bps": 2, "slippage_bps": 3},
+  "primary": "regime_budget minus pooled_budget net annualized Sharpe",
+  "bootstrap": {"seed": 9071, "samples": 3999, "block": 20},
+  "interpretation": "Retrospective, previously examined dates and surviving universe. No final-test parameter search."
+}

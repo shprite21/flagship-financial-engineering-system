@@ -1,0 +1,645 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<feed xml:base="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml" xmlns:d="http://schemas.microsoft.com/ado/2007/08/dataservices" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns="http://www.w3.org/2005/Atom"> 
+<title type="text">DailyTreasuryYieldCurveRateData</title>
+<id>https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml-item?data=daily_treasury_yield_curve</id>
+  <updated>2026-11-27T01:03:22Z</updated>
+  <link rel="self" title="DailyTreasuryYieldCurveRateData" href="DailyTreasuryYieldCurveRateData"/>
+<entry>
+<id>https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml-item?data=daily_treasury_yield_curve&amp;id=118</id>
+<title type="text"></title>
+<updated>2026-11-27T01:03:22Z</updated>
+<author><name /></author>
+<link rel="edit" title="DailyTreasuryYieldCurveRateDatum" href="/resource-center/data-chart-center/interest-rates/pages/xml-item?data=daily_treasury_yield_curve&amp;id=118" />
+<category term="TreasuryDataWarehouseModel.DailyTreasuryYieldCurveRateDatum" scheme="http://schemas.microsoft.com/ado/2007/08/dataservices/scheme" />
+<content type="application/xml">
+<m:properties>
+<d:Id m:type="Edm.Int32">118</d:Id>
+<d:NEW_DATE m:type="Edm.DateTime">2025-12-01T00:00:00</d:NEW_DATE>
+<d:BC_1MONTH m:type="Edm.Double">3.98</d:BC_1MONTH>
+<d:BC_1_5MONTH m:type="Edm.Double">3.93</d:BC_1_5MONTH>
+<d:BC_2MONTH m:type="Edm.Double">3.92</d:BC_2MONTH>
+<d:BC_3MONTH m:type="Edm.Double">3.81</d:BC_3MONTH>
+<d:BC_4MONTH m:type="Edm.Double">3.82</d:BC_4MONTH>
+<d:BC_6MONTH m:type="Edm.Double">3.75</d:BC_6MONTH>
+<d:BC_1YEAR m:type="Edm.Double">3.62</d:BC_1YEAR>
+<d:BC_2YEAR m:type="Edm.Double">3.54</d:BC_2YEAR>
+<d:BC_3YEAR m:type="Edm.Double">3.55</d:BC_3YEAR>
+<d:BC_5YEAR m:type="Edm.Double">3.67</d:BC_5YEAR>
+<d:BC_7YEAR m:type="Edm.Double">3.86</d:BC_7YEAR>
+<d:BC_10YEAR m:type="Edm.Double">4.09</d:BC_10YEAR>
+<d:BC_20YEAR m:type="Edm.Double">4.71</d:BC_20YEAR>
+<d:BC_30YEAR m:type="Edm.Double">4.74</d:BC_30YEAR>
+<d:BC_30YEARDISPLAY m:type="Edm.Double">4.74</d:BC_30YEARDISPLAY>
+</m:properties>
+</content>
+</entry>
+<entry>
+<id>https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml-item?data=daily_treasury_yield_curve&amp;id=119</id>
+<title type="text"></title>
+<updated>2026-11-27T01:03:22Z</updated>
+<author><name /></author>
+<link rel="edit" title="DailyTreasuryYieldCurveRateDatum" href="/resource-center/data-chart-center/interest-rates/pages/xml-item?data=daily_treasury_yield_curve&amp;id=119" />
+<category term="TreasuryDataWarehouseModel.DailyTreasuryYieldCurveRateDatum" scheme="http://schemas.microsoft.com/ado/2007/08/dataservices/scheme" />
+<content type="application/xml">
+<m:properties>
+<d:Id m:type="Edm.Int32">119</d:Id>
+<d:NEW_DATE m:type="Edm.DateTime">2025-12-02T00:00:00</d:NEW_DATE>
+<d:BC_1MONTH m:type="Edm.Double">3.90</d:BC_1MONTH>
+<d:BC_1_5MONTH m:type="Edm.Double">3.85</d:BC_1_5MONTH>
+<d:BC_2MONTH m:type="Edm.Double">3.83</d:BC_2MONTH>
+<d:BC_3MONTH m:type="Edm.Double">3.77</d:BC_3MONTH>
+<d:BC_4MONTH m:type="Edm.Double">3.78</d:BC_4MONTH>
+<d:BC_6MONTH m:type="Edm.Double">3.72</d:BC_6MONTH>
+<d:BC_1YEAR m:type="Edm.Double">3.59</d:BC_1YEAR>
+<d:BC_2YEAR m:type="Edm.Double">3.51</d:BC_2YEAR>
+<d:BC_3YEAR m:type="Edm.Double">3.54</d:BC_3YEAR>
+<d:BC_5YEAR m:type="Edm.Double">3.66</d:BC_5YEAR>
+<d:BC_7YEAR m:type="Edm.Double">3.85</d:BC_7YEAR>
+<d:BC_10YEAR m:type="Edm.Double">4.09</d:BC_10YEAR>
+<d:BC_20YEAR m:type="Edm.Double">4.70</d:BC_20YEAR>
+<d:BC_30YEAR m:type="Edm.Double">4.74</d:BC_30YEAR>
+<d:BC_30YEARDISPLAY m:type="Edm.Double">4.74</d:BC_30YEARDISPLAY>
+</m:properties>
+</content>
+</entry>
+<entry>
+<id>https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml-item?data=daily_treasury_yield_curve&amp;id=120</id>
+<title type="text"></title>
+<updated>2026-11-27T01:03:22Z</updated>
+<author><name /></author>
+<link rel="edit" title="DailyTreasuryYieldCurveRateDatum" href="/resource-center/data-chart-center/interest-rates/pages/xml-item?data=daily_treasury_yield_curve&amp;id=120" />
+<category term="TreasuryDataWarehouseModel.DailyTreasuryYieldCurveRateDatum" scheme="http://schemas.microsoft.com/ado/2007/08/dataservices/scheme" />
+<content type="application/xml">
+<m:properties>
+<d:Id m:type="Edm.Int32">120</d:Id>
+<d:NEW_DATE m:type="Edm.DateTime">2025-12-03T00:00:00</d:NEW_DATE>
+<d:BC_1MONTH m:type="Edm.Double">3.83</d:BC_1MONTH>
+<d:BC_1_5MONTH m:type="Edm.Double">3.80</d:BC_1_5MONTH>
+<d:BC_2MONTH m:type="Edm.Double">3.78</d:BC_2MONTH>
+<d:BC_3MONTH m:type="Edm.Double">3.72</d:BC_3MONTH>
+<d:BC_4MONTH m:type="Edm.Double">3.73</d:BC_4MONTH>
+<d:BC_6MONTH m:type="Edm.Double">3.68</d:BC_6MONTH>
+<d:BC_1YEAR m:type="Edm.Double">3.57</d:BC_1YEAR>
+<d:BC_2YEAR m:type="Edm.Double">3.49</d:BC_2YEAR>
+<d:BC_3YEAR m:type="Edm.Double">3.50</d:BC_3YEAR>
+<d:BC_5YEAR m:type="Edm.Double">3.62</d:BC_5YEAR>
+<d:BC_7YEAR m:type="Edm.Double">3.82</d:BC_7YEAR>
+<d:BC_10YEAR m:type="Edm.Double">4.06</d:BC_10YEAR>
+<d:BC_20YEAR m:type="Edm.Double">4.68</d:BC_20YEAR>
+<d:BC_30YEAR m:type="Edm.Double">4.73</d:BC_30YEAR>
+<d:BC_30YEARDISPLAY m:type="Edm.Double">4.73</d:BC_30YEARDISPLAY>
+</m:properties>
+</content>
+</entry>
+<entry>
+<id>https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml-item?data=daily_treasury_yield_curve&amp;id=121</id>
+<title type="text"></title>
+<updated>2026-11-27T01:03:22Z</updated>
+<author><name /></author>
+<link rel="edit" title="DailyTreasuryYieldCurveRateDatum" href="/resource-center/data-chart-center/interest-rates/pages/xml-item?data=daily_treasury_yield_curve&amp;id=121" />
+<category term="TreasuryDataWarehouseModel.DailyTreasuryYieldCurveRateDatum" scheme="http://schemas.microsoft.com/ado/2007/08/dataservices/scheme" />
+<content type="application/xml">
+<m:properties>
+<d:Id m:type="Edm.Int32">121</d:Id>
+<d:NEW_DATE m:type="Edm.DateTime">2025-12-04T00:00:00</d:NEW_DATE>
+<d:BC_1MONTH m:type="Edm.Double">3.83</d:BC_1MONTH>
+<d:BC_1_5MONTH m:type="Edm.Double">3.78</d:BC_1_5MONTH>
+<d:BC_2MONTH m:type="Edm.Double">3.78</d:BC_2MONTH>
+<d:BC_3MONTH m:type="Edm.Double">3.71</d:BC_3MONTH>
+<d:BC_4MONTH m:type="Edm.Double">3.73</d:BC_4MONTH>
+<d:BC_6MONTH m:type="Edm.Double">3.69</d:BC_6MONTH>
+<d:BC_1YEAR m:type="Edm.Double">3.60</d:BC_1YEAR>
+<d:BC_2YEAR m:type="Edm.Double">3.52</d:BC_2YEAR>
+<d:BC_3YEAR m:type="Edm.Double">3.55</d:BC_3YEAR>
+<d:BC_5YEAR m:type="Edm.Double">3.68</d:BC_5YEAR>
+<d:BC_7YEAR m:type="Edm.Double">3.87</d:BC_7YEAR>
+<d:BC_10YEAR m:type="Edm.Double">4.11</d:BC_10YEAR>
+<d:BC_20YEAR m:type="Edm.Double">4.72</d:BC_20YEAR>
+<d:BC_30YEAR m:type="Edm.Double">4.76</d:BC_30YEAR>
+<d:BC_30YEARDISPLAY m:type="Edm.Double">4.76</d:BC_30YEARDISPLAY>
+</m:properties>
+</content>
+</entry>
+<entry>
+<id>https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml-item?data=daily_treasury_yield_curve&amp;id=122</id>
+<title type="text"></title>
+<updated>2026-11-27T01:03:22Z</updated>
+<author><name /></author>
+<link rel="edit" title="DailyTreasuryYieldCurveRateDatum" href="/resource-center/data-chart-center/interest-rates/pages/xml-item?data=daily_treasury_yield_curve&amp;id=122" />
+<category term="TreasuryDataWarehouseModel.DailyTreasuryYieldCurveRateDatum" scheme="http://schemas.microsoft.com/ado/2007/08/dataservices/scheme" />
+<content type="application/xml">
+<m:properties>
+<d:Id m:type="Edm.Int32">122</d:Id>
+<d:NEW_DATE m:type="Edm.DateTime">2025-12-05T00:00:00</d:NEW_DATE>
+<d:BC_1MONTH m:type="Edm.Double">3.82</d:BC_1MONTH>
+<d:BC_1_5MONTH m:type="Edm.Double">3.78</d:BC_1_5MONTH>
+<d:BC_2MONTH m:type="Edm.Double">3.77</d:BC_2MONTH>
+<d:BC_3MONTH m:type="Edm.Double">3.71</d:BC_3MONTH>
+<d:BC_4MONTH m:type="Edm.Double">3.73</d:BC_4MONTH>
+<d:BC_6MONTH m:type="Edm.Double">3.68</d:BC_6MONTH>
+<d:BC_1YEAR m:type="Edm.Double">3.61</d:BC_1YEAR>
+<d:BC_2YEAR m:type="Edm.Double">3.56</d:BC_2YEAR>
+<d:BC_3YEAR m:type="Edm.Double">3.59</d:BC_3YEAR>
+<d:BC_5YEAR m:type="Edm.Double">3.72</d:BC_5YEAR>
+<d:BC_7YEAR m:type="Edm.Double">3.90</d:BC_7YEAR>
+<d:BC_10YEAR m:type="Edm.Double">4.14</d:BC_10YEAR>
+<d:BC_20YEAR m:type="Edm.Double">4.75</d:BC_20YEAR>
+<d:BC_30YEAR m:type="Edm.Double">4.79</d:BC_30YEAR>
+<d:BC_30YEARDISPLAY m:type="Edm.Double">4.79</d:BC_30YEARDISPLAY>
+</m:properties>
+</content>
+</entry>
+<entry>
+<id>https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml-item?data=daily_treasury_yield_curve&amp;id=123</id>
+<title type="text"></title>
+<updated>2026-11-27T01:03:22Z</updated>
+<author><name /></author>
+<link rel="edit" title="DailyTreasuryYieldCurveRateDatum" href="/resource-center/data-chart-center/interest-rates/pages/xml-item?data=daily_treasury_yield_curve&amp;id=123" />
+<category term="TreasuryDataWarehouseModel.DailyTreasuryYieldCurveRateDatum" scheme="http://schemas.microsoft.com/ado/2007/08/dataservices/scheme" />
+<content type="application/xml">
+<m:properties>
+<d:Id m:type="Edm.Int32">123</d:Id>
+<d:NEW_DATE m:type="Edm.DateTime">2025-12-08T00:00:00</d:NEW_DATE>
+<d:BC_1MONTH m:type="Edm.Double">3.82</d:BC_1MONTH>
+<d:BC_1_5MONTH m:type="Edm.Double">3.79</d:BC_1_5MONTH>
+<d:BC_2MONTH m:type="Edm.Double">3.78</d:BC_2MONTH>
+<d:BC_3MONTH m:type="Edm.Double">3.73</d:BC_3MONTH>
+<d:BC_4MONTH m:type="Edm.Double">3.73</d:BC_4MONTH>
+<d:BC_6MONTH m:type="Edm.Double">3.69</d:BC_6MONTH>
+<d:BC_1YEAR m:type="Edm.Double">3.61</d:BC_1YEAR>
+<d:BC_2YEAR m:type="Edm.Double">3.57</d:BC_2YEAR>
+<d:BC_3YEAR m:type="Edm.Double">3.59</d:BC_3YEAR>
+<d:BC_5YEAR m:type="Edm.Double">3.75</d:BC_5YEAR>
+<d:BC_7YEAR m:type="Edm.Double">3.94</d:BC_7YEAR>
+<d:BC_10YEAR m:type="Edm.Double">4.17</d:BC_10YEAR>
+<d:BC_20YEAR m:type="Edm.Double">4.78</d:BC_20YEAR>
+<d:BC_30YEAR m:type="Edm.Double">4.81</d:BC_30YEAR>
+<d:BC_30YEARDISPLAY m:type="Edm.Double">4.81</d:BC_30YEARDISPLAY>
+</m:properties>
+</content>
+</entry>
+<entry>
+<id>https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml-item?data=daily_treasury_yield_curve&amp;id=124</id>
+<title type="text"></title>
+<updated>2026-11-27T01:03:22Z</updated>
+<author><name /></author>
+<link rel="edit" title="DailyTreasuryYieldCurveRateDatum" href="/resource-center/data-chart-center/interest-rates/pages/xml-item?data=daily_treasury_yield_curve&amp;id=124" />
+<category term="TreasuryDataWarehouseModel.DailyTreasuryYieldCurveRateDatum" scheme="http://schemas.microsoft.com/ado/2007/08/dataservices/scheme" />
+<content type="application/xml">
+<m:properties>
+<d:Id m:type="Edm.Int32">124</d:Id>
+<d:NEW_DATE m:type="Edm.DateTime">2025-12-09T00:00:00</d:NEW_DATE>
+<d:BC_1MONTH m:type="Edm.Double">3.81</d:BC_1MONTH>
+<d:BC_1_5MONTH m:type="Edm.Double">3.80</d:BC_1_5MONTH>
+<d:BC_2MONTH m:type="Edm.Double">3.78</d:BC_2MONTH>
+<d:BC_3MONTH m:type="Edm.Double">3.73</d:BC_3MONTH>
+<d:BC_4MONTH m:type="Edm.Double">3.73</d:BC_4MONTH>
+<d:BC_6MONTH m:type="Edm.Double">3.70</d:BC_6MONTH>
+<d:BC_1YEAR m:type="Edm.Double">3.63</d:BC_1YEAR>
+<d:BC_2YEAR m:type="Edm.Double">3.61</d:BC_2YEAR>
+<d:BC_3YEAR m:type="Edm.Double">3.62</d:BC_3YEAR>
+<d:BC_5YEAR m:type="Edm.Double">3.78</d:BC_5YEAR>
+<d:BC_7YEAR m:type="Edm.Double">3.96</d:BC_7YEAR>
+<d:BC_10YEAR m:type="Edm.Double">4.18</d:BC_10YEAR>
+<d:BC_20YEAR m:type="Edm.Double">4.77</d:BC_20YEAR>
+<d:BC_30YEAR m:type="Edm.Double">4.80</d:BC_30YEAR>
+<d:BC_30YEARDISPLAY m:type="Edm.Double">4.80</d:BC_30YEARDISPLAY>
+</m:properties>
+</content>
+</entry>
+<entry>
+<id>https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml-item?data=daily_treasury_yield_curve&amp;id=125</id>
+<title type="text"></title>
+<updated>2026-11-27T01:03:22Z</updated>
+<author><name /></author>
+<link rel="edit" title="DailyTreasuryYieldCurveRateDatum" href="/resource-center/data-chart-center/interest-rates/pages/xml-item?data=daily_treasury_yield_curve&amp;id=125" />
+<category term="TreasuryDataWarehouseModel.DailyTreasuryYieldCurveRateDatum" scheme="http://schemas.microsoft.com/ado/2007/08/dataservices/scheme" />
+<content type="application/xml">
+<m:properties>
+<d:Id m:type="Edm.Int32">125</d:Id>
+<d:NEW_DATE m:type="Edm.DateTime">2025-12-10T00:00:00</d:NEW_DATE>
+<d:BC_1MONTH m:type="Edm.Double">3.79</d:BC_1MONTH>
+<d:BC_1_5MONTH m:type="Edm.Double">3.78</d:BC_1_5MONTH>
+<d:BC_2MONTH m:type="Edm.Double">3.75</d:BC_2MONTH>
+<d:BC_3MONTH m:type="Edm.Double">3.69</d:BC_3MONTH>
+<d:BC_4MONTH m:type="Edm.Double">3.69</d:BC_4MONTH>
+<d:BC_6MONTH m:type="Edm.Double">3.66</d:BC_6MONTH>
+<d:BC_1YEAR m:type="Edm.Double">3.58</d:BC_1YEAR>
+<d:BC_2YEAR m:type="Edm.Double">3.54</d:BC_2YEAR>
+<d:BC_3YEAR m:type="Edm.Double">3.56</d:BC_3YEAR>
+<d:BC_5YEAR m:type="Edm.Double">3.72</d:BC_5YEAR>
+<d:BC_7YEAR m:type="Edm.Double">3.92</d:BC_7YEAR>
+<d:BC_10YEAR m:type="Edm.Double">4.13</d:BC_10YEAR>
+<d:BC_20YEAR m:type="Edm.Double">4.74</d:BC_20YEAR>
+<d:BC_30YEAR m:type="Edm.Double">4.78</d:BC_30YEAR>
+<d:BC_30YEARDISPLAY m:type="Edm.Double">4.78</d:BC_30YEARDISPLAY>
+</m:properties>
+</content>
+</entry>
+<entry>
+<id>https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml-item?data=daily_treasury_yield_curve&amp;id=126</id>
+<title type="text"></title>
+<updated>2026-11-27T01:03:22Z</updated>
+<author><name /></author>
+<link rel="edit" title="DailyTreasuryYieldCurveRateDatum" href="/resource-center/data-chart-center/interest-rates/pages/xml-item?data=daily_treasury_yield_curve&amp;id=126" />
+<category term="TreasuryDataWarehouseModel.DailyTreasuryYieldCurveRateDatum" scheme="http://schemas.microsoft.com/ado/2007/08/dataservices/scheme" />
+<content type="application/xml">
+<m:properties>
+<d:Id m:type="Edm.Int32">126</d:Id>
+<d:NEW_DATE m:type="Edm.DateTime">2025-12-11T00:00:00</d:NEW_DATE>
+<d:BC_1MONTH m:type="Edm.Double">3.77</d:BC_1MONTH>
+<d:BC_1_5MONTH m:type="Edm.Double">3.77</d:BC_1_5MONTH>
+<d:BC_2MONTH m:type="Edm.Double">3.76</d:BC_2MONTH>
+<d:BC_3MONTH m:type="Edm.Double">3.66</d:BC_3MONTH>
+<d:BC_4MONTH m:type="Edm.Double">3.67</d:BC_4MONTH>
+<d:BC_6MONTH m:type="Edm.Double">3.62</d:BC_6MONTH>
+<d:BC_1YEAR m:type="Edm.Double">3.56</d:BC_1YEAR>
+<d:BC_2YEAR m:type="Edm.Double">3.52</d:BC_2YEAR>
+<d:BC_3YEAR m:type="Edm.Double">3.55</d:BC_3YEAR>
+<d:BC_5YEAR m:type="Edm.Double">3.72</d:BC_5YEAR>
+<d:BC_7YEAR m:type="Edm.Double">3.91</d:BC_7YEAR>
+<d:BC_10YEAR m:type="Edm.Double">4.14</d:BC_10YEAR>
+<d:BC_20YEAR m:type="Edm.Double">4.75</d:BC_20YEAR>
+<d:BC_30YEAR m:type="Edm.Double">4.79</d:BC_30YEAR>
+<d:BC_30YEARDISPLAY m:type="Edm.Double">4.79</d:BC_30YEARDISPLAY>
+</m:properties>
+</content>
+</entry>
+<entry>
+<id>https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml-item?data=daily_treasury_yield_curve&amp;id=127</id>
+<title type="text"></title>
+<updated>2026-11-27T01:03:22Z</updated>
+<author><name /></author>
+<link rel="edit" title="DailyTreasuryYieldCurveRateDatum" href="/resource-center/data-chart-center/interest-rates/pages/xml-item?data=daily_treasury_yield_curve&amp;id=127" />
+<category term="TreasuryDataWarehouseModel.DailyTreasuryYieldCurveRateDatum" scheme="http://schemas.microsoft.com/ado/2007/08/dataservices/scheme" />
+<content type="application/xml">
+<m:properties>
+<d:Id m:type="Edm.Int32">127</d:Id>
+<d:NEW_DATE m:type="Edm.DateTime">2025-12-12T00:00:00</d:NEW_DATE>
+<d:BC_1MONTH m:type="Edm.Double">3.76</d:BC_1MONTH>
+<d:BC_1_5MONTH m:type="Edm.Double">3.75</d:BC_1_5MONTH>
+<d:BC_2MONTH m:type="Edm.Double">3.75</d:BC_2MONTH>
+<d:BC_3MONTH m:type="Edm.Double">3.63</d:BC_3MONTH>
+<d:BC_4MONTH m:type="Edm.Double">3.64</d:BC_4MONTH>
+<d:BC_6MONTH m:type="Edm.Double">3.58</d:BC_6MONTH>
+<d:BC_1YEAR m:type="Edm.Double">3.54</d:BC_1YEAR>
+<d:BC_2YEAR m:type="Edm.Double">3.52</d:BC_2YEAR>
+<d:BC_3YEAR m:type="Edm.Double">3.58</d:BC_3YEAR>
+<d:BC_5YEAR m:type="Edm.Double">3.75</d:BC_5YEAR>
+<d:BC_7YEAR m:type="Edm.Double">3.95</d:BC_7YEAR>
+<d:BC_10YEAR m:type="Edm.Double">4.19</d:BC_10YEAR>
+<d:BC_20YEAR m:type="Edm.Double">4.82</d:BC_20YEAR>
+<d:BC_30YEAR m:type="Edm.Double">4.85</d:BC_30YEAR>
+<d:BC_30YEARDISPLAY m:type="Edm.Double">4.85</d:BC_30YEARDISPLAY>
+</m:properties>
+</content>
+</entry>
+<entry>
+<id>https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml-item?data=daily_treasury_yield_curve&amp;id=128</id>
+<title type="text"></title>
+<updated>2026-11-27T01:03:22Z</updated>
+<author><name /></author>
+<link rel="edit" title="DailyTreasuryYieldCurveRateDatum" href="/resource-center/data-chart-center/interest-rates/pages/xml-item?data=daily_treasury_yield_curve&amp;id=128" />
+<category term="TreasuryDataWarehouseModel.DailyTreasuryYieldCurveRateDatum" scheme="http://schemas.microsoft.com/ado/2007/08/dataservices/scheme" />
+<content type="application/xml">
+<m:properties>
+<d:Id m:type="Edm.Int32">128</d:Id>
+<d:NEW_DATE m:type="Edm.DateTime">2025-12-15T00:00:00</d:NEW_DATE>
+<d:BC_1MONTH m:type="Edm.Double">3.77</d:BC_1MONTH>
+<d:BC_1_5MONTH m:type="Edm.Double">3.76</d:BC_1_5MONTH>
+<d:BC_2MONTH m:type="Edm.Double">3.75</d:BC_2MONTH>
+<d:BC_3MONTH m:type="Edm.Double">3.65</d:BC_3MONTH>
+<d:BC_4MONTH m:type="Edm.Double">3.65</d:BC_4MONTH>
+<d:BC_6MONTH m:type="Edm.Double">3.60</d:BC_6MONTH>
+<d:BC_1YEAR m:type="Edm.Double">3.52</d:BC_1YEAR>
+<d:BC_2YEAR m:type="Edm.Double">3.51</d:BC_2YEAR>
+<d:BC_3YEAR m:type="Edm.Double">3.56</d:BC_3YEAR>
+<d:BC_5YEAR m:type="Edm.Double">3.73</d:BC_5YEAR>
+<d:BC_7YEAR m:type="Edm.Double">3.94</d:BC_7YEAR>
+<d:BC_10YEAR m:type="Edm.Double">4.18</d:BC_10YEAR>
+<d:BC_20YEAR m:type="Edm.Double">4.80</d:BC_20YEAR>
+<d:BC_30YEAR m:type="Edm.Double">4.84</d:BC_30YEAR>
+<d:BC_30YEARDISPLAY m:type="Edm.Double">4.84</d:BC_30YEARDISPLAY>
+</m:properties>
+</content>
+</entry>
+<entry>
+<id>https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml-item?data=daily_treasury_yield_curve&amp;id=129</id>
+<title type="text"></title>
+<updated>2026-11-27T01:03:22Z</updated>
+<author><name /></author>
+<link rel="edit" title="DailyTreasuryYieldCurveRateDatum" href="/resource-center/data-chart-center/interest-rates/pages/xml-item?data=daily_treasury_yield_curve&amp;id=129" />
+<category term="TreasuryDataWarehouseModel.DailyTreasuryYieldCurveRateDatum" scheme="http://schemas.microsoft.com/ado/2007/08/dataservices/scheme" />
+<content type="application/xml">
+<m:properties>
+<d:Id m:type="Edm.Int32">129</d:Id>
+<d:NEW_DATE m:type="Edm.DateTime">2025-12-16T00:00:00</d:NEW_DATE>
+<d:BC_1MONTH m:type="Edm.Double">3.76</d:BC_1MONTH>
+<d:BC_1_5MONTH m:type="Edm.Double">3.77</d:BC_1_5MONTH>
+<d:BC_2MONTH m:type="Edm.Double">3.73</d:BC_2MONTH>
+<d:BC_3MONTH m:type="Edm.Double">3.64</d:BC_3MONTH>
+<d:BC_4MONTH m:type="Edm.Double">3.64</d:BC_4MONTH>
+<d:BC_6MONTH m:type="Edm.Double">3.60</d:BC_6MONTH>
+<d:BC_1YEAR m:type="Edm.Double">3.51</d:BC_1YEAR>
+<d:BC_2YEAR m:type="Edm.Double">3.48</d:BC_2YEAR>
+<d:BC_3YEAR m:type="Edm.Double">3.52</d:BC_3YEAR>
+<d:BC_5YEAR m:type="Edm.Double">3.69</d:BC_5YEAR>
+<d:BC_7YEAR m:type="Edm.Double">3.90</d:BC_7YEAR>
+<d:BC_10YEAR m:type="Edm.Double">4.15</d:BC_10YEAR>
+<d:BC_20YEAR m:type="Edm.Double">4.77</d:BC_20YEAR>
+<d:BC_30YEAR m:type="Edm.Double">4.82</d:BC_30YEAR>
+<d:BC_30YEARDISPLAY m:type="Edm.Double">4.82</d:BC_30YEARDISPLAY>
+</m:properties>
+</content>
+</entry>
+<entry>
+<id>https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml-item?data=daily_treasury_yield_curve&amp;id=130</id>
+<title type="text"></title>
+<updated>2026-11-27T01:03:22Z</updated>
+<author><name /></author>
+<link rel="edit" title="DailyTreasuryYieldCurveRateDatum" href="/resource-center/data-chart-center/interest-rates/pages/xml-item?data=daily_treasury_yield_curve&amp;id=130" />
+<category term="TreasuryDataWarehouseModel.DailyTreasuryYieldCurveRateDatum" scheme="http://schemas.microsoft.com/ado/2007/08/dataservices/scheme" />
+<content type="application/xml">
+<m:properties>
+<d:Id m:type="Edm.Int32">130</d:Id>
+<d:NEW_DATE m:type="Edm.DateTime">2025-12-17T00:00:00</d:NEW_DATE>
+<d:BC_1MONTH m:type="Edm.Double">3.73</d:BC_1MONTH>
+<d:BC_1_5MONTH m:type="Edm.Double">3.74</d:BC_1_5MONTH>
+<d:BC_2MONTH m:type="Edm.Double">3.73</d:BC_2MONTH>
+<d:BC_3MONTH m:type="Edm.Double">3.64</d:BC_3MONTH>
+<d:BC_4MONTH m:type="Edm.Double">3.65</d:BC_4MONTH>
+<d:BC_6MONTH m:type="Edm.Double">3.59</d:BC_6MONTH>
+<d:BC_1YEAR m:type="Edm.Double">3.51</d:BC_1YEAR>
+<d:BC_2YEAR m:type="Edm.Double">3.49</d:BC_2YEAR>
+<d:BC_3YEAR m:type="Edm.Double">3.53</d:BC_3YEAR>
+<d:BC_5YEAR m:type="Edm.Double">3.70</d:BC_5YEAR>
+<d:BC_7YEAR m:type="Edm.Double">3.91</d:BC_7YEAR>
+<d:BC_10YEAR m:type="Edm.Double">4.16</d:BC_10YEAR>
+<d:BC_20YEAR m:type="Edm.Double">4.78</d:BC_20YEAR>
+<d:BC_30YEAR m:type="Edm.Double">4.83</d:BC_30YEAR>
+<d:BC_30YEARDISPLAY m:type="Edm.Double">4.83</d:BC_30YEARDISPLAY>
+</m:properties>
+</content>
+</entry>
+<entry>
+<id>https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml-item?data=daily_treasury_yield_curve&amp;id=131</id>
+<title type="text"></title>
+<updated>2026-11-27T01:03:22Z</updated>
+<author><name /></author>
+<link rel="edit" title="DailyTreasuryYieldCurveRateDatum" href="/resource-center/data-chart-center/interest-rates/pages/xml-item?data=daily_treasury_yield_curve&amp;id=131" />
+<category term="TreasuryDataWarehouseModel.DailyTreasuryYieldCurveRateDatum" scheme="http://schemas.microsoft.com/ado/2007/08/dataservices/scheme" />
+<content type="application/xml">
+<m:properties>
+<d:Id m:type="Edm.Int32">131</d:Id>
+<d:NEW_DATE m:type="Edm.DateTime">2025-12-18T00:00:00</d:NEW_DATE>
+<d:BC_1MONTH m:type="Edm.Double">3.71</d:BC_1MONTH>
+<d:BC_1_5MONTH m:type="Edm.Double">3.71</d:BC_1_5MONTH>
+<d:BC_2MONTH m:type="Edm.Double">3.72</d:BC_2MONTH>
+<d:BC_3MONTH m:type="Edm.Double">3.62</d:BC_3MONTH>
+<d:BC_4MONTH m:type="Edm.Double">3.63</d:BC_4MONTH>
+<d:BC_6MONTH m:type="Edm.Double">3.58</d:BC_6MONTH>
+<d:BC_1YEAR m:type="Edm.Double">3.49</d:BC_1YEAR>
+<d:BC_2YEAR m:type="Edm.Double">3.46</d:BC_2YEAR>
+<d:BC_3YEAR m:type="Edm.Double">3.50</d:BC_3YEAR>
+<d:BC_5YEAR m:type="Edm.Double">3.66</d:BC_5YEAR>
+<d:BC_7YEAR m:type="Edm.Double">3.87</d:BC_7YEAR>
+<d:BC_10YEAR m:type="Edm.Double">4.12</d:BC_10YEAR>
+<d:BC_20YEAR m:type="Edm.Double">4.74</d:BC_20YEAR>
+<d:BC_30YEAR m:type="Edm.Double">4.80</d:BC_30YEAR>
+<d:BC_30YEARDISPLAY m:type="Edm.Double">4.80</d:BC_30YEARDISPLAY>
+</m:properties>
+</content>
+</entry>
+<entry>
+<id>https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml-item?data=daily_treasury_yield_curve&amp;id=132</id>
+<title type="text"></title>
+<updated>2026-11-27T01:03:22Z</updated>
+<author><name /></author>
+<link rel="edit" title="DailyTreasuryYieldCurveRateDatum" href="/resource-center/data-chart-center/interest-rates/pages/xml-item?data=daily_treasury_yield_curve&amp;id=132" />
+<category term="TreasuryDataWarehouseModel.DailyTreasuryYieldCurveRateDatum" scheme="http://schemas.microsoft.com/ado/2007/08/dataservices/scheme" />
+<content type="application/xml">
+<m:properties>
+<d:Id m:type="Edm.Int32">132</d:Id>
+<d:NEW_DATE m:type="Edm.DateTime">2025-12-19T00:00:00</d:NEW_DATE>
+<d:BC_1MONTH m:type="Edm.Double">3.71</d:BC_1MONTH>
+<d:BC_1_5MONTH m:type="Edm.Double">3.71</d:BC_1_5MONTH>
+<d:BC_2MONTH m:type="Edm.Double">3.72</d:BC_2MONTH>
+<d:BC_3MONTH m:type="Edm.Double">3.62</d:BC_3MONTH>
+<d:BC_4MONTH m:type="Edm.Double">3.64</d:BC_4MONTH>
+<d:BC_6MONTH m:type="Edm.Double">3.60</d:BC_6MONTH>
+<d:BC_1YEAR m:type="Edm.Double">3.51</d:BC_1YEAR>
+<d:BC_2YEAR m:type="Edm.Double">3.48</d:BC_2YEAR>
+<d:BC_3YEAR m:type="Edm.Double">3.53</d:BC_3YEAR>
+<d:BC_5YEAR m:type="Edm.Double">3.70</d:BC_5YEAR>
+<d:BC_7YEAR m:type="Edm.Double">3.91</d:BC_7YEAR>
+<d:BC_10YEAR m:type="Edm.Double">4.16</d:BC_10YEAR>
+<d:BC_20YEAR m:type="Edm.Double">4.77</d:BC_20YEAR>
+<d:BC_30YEAR m:type="Edm.Double">4.82</d:BC_30YEAR>
+<d:BC_30YEARDISPLAY m:type="Edm.Double">4.82</d:BC_30YEARDISPLAY>
+</m:properties>
+</content>
+</entry>
+<entry>
+<id>https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml-item?data=daily_treasury_yield_curve&amp;id=133</id>
+<title type="text"></title>
+<updated>2026-11-27T01:03:22Z</updated>
+<author><name /></author>
+<link rel="edit" title="DailyTreasuryYieldCurveRateDatum" href="/resource-center/data-chart-center/interest-rates/pages/xml-item?data=daily_treasury_yield_curve&amp;id=133" />
+<category term="TreasuryDataWarehouseModel.DailyTreasuryYieldCurveRateDatum" scheme="http://schemas.microsoft.com/ado/2007/08/dataservices/scheme" />
+<content type="application/xml">
+<m:properties>
+<d:Id m:type="Edm.Int32">133</d:Id>
+<d:NEW_DATE m:type="Edm.DateTime">2025-12-22T00:00:00</d:NEW_DATE>
+<d:BC_1MONTH m:type="Edm.Double">3.72</d:BC_1MONTH>
+<d:BC_1_5MONTH m:type="Edm.Double">3.71</d:BC_1_5MONTH>
+<d:BC_2MONTH m:type="Edm.Double">3.71</d:BC_2MONTH>
+<d:BC_3MONTH m:type="Edm.Double">3.64</d:BC_3MONTH>
+<d:BC_4MONTH m:type="Edm.Double">3.65</d:BC_4MONTH>
+<d:BC_6MONTH m:type="Edm.Double">3.60</d:BC_6MONTH>
+<d:BC_1YEAR m:type="Edm.Double">3.53</d:BC_1YEAR>
+<d:BC_2YEAR m:type="Edm.Double">3.44</d:BC_2YEAR>
+<d:BC_3YEAR m:type="Edm.Double">3.56</d:BC_3YEAR>
+<d:BC_5YEAR m:type="Edm.Double">3.71</d:BC_5YEAR>
+<d:BC_7YEAR m:type="Edm.Double">3.93</d:BC_7YEAR>
+<d:BC_10YEAR m:type="Edm.Double">4.17</d:BC_10YEAR>
+<d:BC_20YEAR m:type="Edm.Double">4.78</d:BC_20YEAR>
+<d:BC_30YEAR m:type="Edm.Double">4.84</d:BC_30YEAR>
+<d:BC_30YEARDISPLAY m:type="Edm.Double">4.84</d:BC_30YEARDISPLAY>
+</m:properties>
+</content>
+</entry>
+<entry>
+<id>https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml-item?data=daily_treasury_yield_curve&amp;id=134</id>
+<title type="text"></title>
+<updated>2026-11-27T01:03:22Z</updated>
+<author><name /></author>
+<link rel="edit" title="DailyTreasuryYieldCurveRateDatum" href="/resource-center/data-chart-center/interest-rates/pages/xml-item?data=daily_treasury_yield_curve&amp;id=134" />
+<category term="TreasuryDataWarehouseModel.DailyTreasuryYieldCurveRateDatum" scheme="http://schemas.microsoft.com/ado/2007/08/dataservices/scheme" />
+<content type="application/xml">
+<m:properties>
+<d:Id m:type="Edm.Int32">134</d:Id>
+<d:NEW_DATE m:type="Edm.DateTime">2025-12-23T00:00:00</d:NEW_DATE>
+<d:BC_1MONTH m:type="Edm.Double">3.71</d:BC_1MONTH>
+<d:BC_1_5MONTH m:type="Edm.Double">3.72</d:BC_1_5MONTH>
+<d:BC_2MONTH m:type="Edm.Double">3.70</d:BC_2MONTH>
+<d:BC_3MONTH m:type="Edm.Double">3.65</d:BC_3MONTH>
+<d:BC_4MONTH m:type="Edm.Double">3.66</d:BC_4MONTH>
+<d:BC_6MONTH m:type="Edm.Double">3.59</d:BC_6MONTH>
+<d:BC_1YEAR m:type="Edm.Double">3.52</d:BC_1YEAR>
+<d:BC_2YEAR m:type="Edm.Double">3.48</d:BC_2YEAR>
+<d:BC_3YEAR m:type="Edm.Double">3.58</d:BC_3YEAR>
+<d:BC_5YEAR m:type="Edm.Double">3.72</d:BC_5YEAR>
+<d:BC_7YEAR m:type="Edm.Double">3.94</d:BC_7YEAR>
+<d:BC_10YEAR m:type="Edm.Double">4.18</d:BC_10YEAR>
+<d:BC_20YEAR m:type="Edm.Double">4.78</d:BC_20YEAR>
+<d:BC_30YEAR m:type="Edm.Double">4.83</d:BC_30YEAR>
+<d:BC_30YEARDISPLAY m:type="Edm.Double">4.83</d:BC_30YEARDISPLAY>
+</m:properties>
+</content>
+</entry>
+<entry>
+<id>https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml-item?data=daily_treasury_yield_curve&amp;id=135</id>
+<title type="text"></title>
+<updated>2026-11-27T01:03:22Z</updated>
+<author><name /></author>
+<link rel="edit" title="DailyTreasuryYieldCurveRateDatum" href="/resource-center/data-chart-center/interest-rates/pages/xml-item?data=daily_treasury_yield_curve&amp;id=135" />
+<category term="TreasuryDataWarehouseModel.DailyTreasuryYieldCurveRateDatum" scheme="http://schemas.microsoft.com/ado/2007/08/dataservices/scheme" />
+<content type="application/xml">
+<m:properties>
+<d:Id m:type="Edm.Int32">135</d:Id>
+<d:NEW_DATE m:type="Edm.DateTime">2025-12-24T00:00:00</d:NEW_DATE>
+<d:BC_1MONTH m:type="Edm.Double">3.72</d:BC_1MONTH>
+<d:BC_1_5MONTH m:type="Edm.Double">3.73</d:BC_1_5MONTH>
+<d:BC_2MONTH m:type="Edm.Double">3.74</d:BC_2MONTH>
+<d:BC_3MONTH m:type="Edm.Double">3.69</d:BC_3MONTH>
+<d:BC_4MONTH m:type="Edm.Double">3.67</d:BC_4MONTH>
+<d:BC_6MONTH m:type="Edm.Double">3.59</d:BC_6MONTH>
+<d:BC_1YEAR m:type="Edm.Double">3.50</d:BC_1YEAR>
+<d:BC_2YEAR m:type="Edm.Double">3.47</d:BC_2YEAR>
+<d:BC_3YEAR m:type="Edm.Double">3.56</d:BC_3YEAR>
+<d:BC_5YEAR m:type="Edm.Double">3.70</d:BC_5YEAR>
+<d:BC_7YEAR m:type="Edm.Double">3.91</d:BC_7YEAR>
+<d:BC_10YEAR m:type="Edm.Double">4.15</d:BC_10YEAR>
+<d:BC_20YEAR m:type="Edm.Double">4.75</d:BC_20YEAR>
+<d:BC_30YEAR m:type="Edm.Double">4.79</d:BC_30YEAR>
+<d:BC_30YEARDISPLAY m:type="Edm.Double">4.79</d:BC_30YEARDISPLAY>
+</m:properties>
+</content>
+</entry>
+<entry>
+<id>https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml-item?data=daily_treasury_yield_curve&amp;id=136</id>
+<title type="text"></title>
+<updated>2026-11-27T01:03:22Z</updated>
+<author><name /></author>
+<link rel="edit" title="DailyTreasuryYieldCurveRateDatum" href="/resource-center/data-chart-center/interest-rates/pages/xml-item?data=daily_treasury_yield_curve&amp;id=136" />
+<category term="TreasuryDataWarehouseModel.DailyTreasuryYieldCurveRateDatum" scheme="http://schemas.microsoft.com/ado/2007/08/dataservices/scheme" />
+<content type="application/xml">
+<m:properties>
+<d:Id m:type="Edm.Int32">136</d:Id>
+<d:NEW_DATE m:type="Edm.DateTime">2025-12-26T00:00:00</d:NEW_DATE>
+<d:BC_1MONTH m:type="Edm.Double">3.70</d:BC_1MONTH>
+<d:BC_1_5MONTH m:type="Edm.Double">3.69</d:BC_1_5MONTH>
+<d:BC_2MONTH m:type="Edm.Double">3.72</d:BC_2MONTH>
+<d:BC_3MONTH m:type="Edm.Double">3.64</d:BC_3MONTH>
+<d:BC_4MONTH m:type="Edm.Double">3.66</d:BC_4MONTH>
+<d:BC_6MONTH m:type="Edm.Double">3.58</d:BC_6MONTH>
+<d:BC_1YEAR m:type="Edm.Double">3.49</d:BC_1YEAR>
+<d:BC_2YEAR m:type="Edm.Double">3.46</d:BC_2YEAR>
+<d:BC_3YEAR m:type="Edm.Double">3.54</d:BC_3YEAR>
+<d:BC_5YEAR m:type="Edm.Double">3.68</d:BC_5YEAR>
+<d:BC_7YEAR m:type="Edm.Double">3.89</d:BC_7YEAR>
+<d:BC_10YEAR m:type="Edm.Double">4.14</d:BC_10YEAR>
+<d:BC_20YEAR m:type="Edm.Double">4.76</d:BC_20YEAR>
+<d:BC_30YEAR m:type="Edm.Double">4.81</d:BC_30YEAR>
+<d:BC_30YEARDISPLAY m:type="Edm.Double">4.81</d:BC_30YEARDISPLAY>
+</m:properties>
+</content>
+</entry>
+<entry>
+<id>https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml-item?data=daily_treasury_yield_curve&amp;id=137</id>
+<title type="text"></title>
+<updated>2026-11-27T01:03:22Z</updated>
+<author><name /></author>
+<link rel="edit" title="DailyTreasuryYieldCurveRateDatum" href="/resource-center/data-chart-center/interest-rates/pages/xml-item?data=daily_treasury_yield_curve&amp;id=137" />
+<category term="TreasuryDataWarehouseModel.DailyTreasuryYieldCurveRateDatum" scheme="http://schemas.microsoft.com/ado/2007/08/dataservices/scheme" />
+<content type="application/xml">
+<m:properties>
+<d:Id m:type="Edm.Int32">137</d:Id>
+<d:NEW_DATE m:type="Edm.DateTime">2025-12-29T00:00:00</d:NEW_DATE>
+<d:BC_1MONTH m:type="Edm.Double">3.69</d:BC_1MONTH>
+<d:BC_1_5MONTH m:type="Edm.Double">3.70</d:BC_1_5MONTH>
+<d:BC_2MONTH m:type="Edm.Double">3.70</d:BC_2MONTH>
+<d:BC_3MONTH m:type="Edm.Double">3.68</d:BC_3MONTH>
+<d:BC_4MONTH m:type="Edm.Double">3.66</d:BC_4MONTH>
+<d:BC_6MONTH m:type="Edm.Double">3.59</d:BC_6MONTH>
+<d:BC_1YEAR m:type="Edm.Double">3.48</d:BC_1YEAR>
+<d:BC_2YEAR m:type="Edm.Double">3.45</d:BC_2YEAR>
+<d:BC_3YEAR m:type="Edm.Double">3.51</d:BC_3YEAR>
+<d:BC_5YEAR m:type="Edm.Double">3.67</d:BC_5YEAR>
+<d:BC_7YEAR m:type="Edm.Double">3.88</d:BC_7YEAR>
+<d:BC_10YEAR m:type="Edm.Double">4.12</d:BC_10YEAR>
+<d:BC_20YEAR m:type="Edm.Double">4.75</d:BC_20YEAR>
+<d:BC_30YEAR m:type="Edm.Double">4.80</d:BC_30YEAR>
+<d:BC_30YEARDISPLAY m:type="Edm.Double">4.80</d:BC_30YEARDISPLAY>
+</m:properties>
+</content>
+</entry>
+<entry>
+<id>https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml-item?data=daily_treasury_yield_curve&amp;id=138</id>
+<title type="text"></title>
+<updated>2026-11-27T01:03:22Z</updated>
+<author><name /></author>
+<link rel="edit" title="DailyTreasuryYieldCurveRateDatum" href="/resource-center/data-chart-center/interest-rates/pages/xml-item?data=daily_treasury_yield_curve&amp;id=138" />
+<category term="TreasuryDataWarehouseModel.DailyTreasuryYieldCurveRateDatum" scheme="http://schemas.microsoft.com/ado/2007/08/dataservices/scheme" />
+<content type="application/xml">
+<m:properties>
+<d:Id m:type="Edm.Int32">138</d:Id>
+<d:NEW_DATE m:type="Edm.DateTime">2025-12-30T00:00:00</d:NEW_DATE>
+<d:BC_1MONTH m:type="Edm.Double">3.65</d:BC_1MONTH>
+<d:BC_1_5MONTH m:type="Edm.Double">3.71</d:BC_1_5MONTH>
+<d:BC_2MONTH m:type="Edm.Double">3.65</d:BC_2MONTH>
+<d:BC_3MONTH m:type="Edm.Double">3.65</d:BC_3MONTH>
+<d:BC_4MONTH m:type="Edm.Double">3.63</d:BC_4MONTH>
+<d:BC_6MONTH m:type="Edm.Double">3.59</d:BC_6MONTH>
+<d:BC_1YEAR m:type="Edm.Double">3.47</d:BC_1YEAR>
+<d:BC_2YEAR m:type="Edm.Double">3.45</d:BC_2YEAR>
+<d:BC_3YEAR m:type="Edm.Double">3.50</d:BC_3YEAR>
+<d:BC_5YEAR m:type="Edm.Double">3.68</d:BC_5YEAR>
+<d:BC_7YEAR m:type="Edm.Double">3.89</d:BC_7YEAR>
+<d:BC_10YEAR m:type="Edm.Double">4.14</d:BC_10YEAR>
+<d:BC_20YEAR m:type="Edm.Double">4.76</d:BC_20YEAR>
+<d:BC_30YEAR m:type="Edm.Double">4.81</d:BC_30YEAR>
+<d:BC_30YEARDISPLAY m:type="Edm.Double">4.81</d:BC_30YEARDISPLAY>
+</m:properties>
+</content>
+</entry>
+<entry>
+<id>https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml-item?data=daily_treasury_yield_curve&amp;id=139</id>
+<title type="text"></title>
+<updated>2026-11-27T01:03:22Z</updated>
+<author><name /></author>
+<link rel="edit" title="DailyTreasuryYieldCurveRateDatum" href="/resource-center/data-chart-center/interest-rates/pages/xml-item?data=daily_treasury_yield_curve&amp;id=139" />
+<category term="TreasuryDataWarehouseModel.DailyTreasuryYieldCurveRateDatum" scheme="http://schemas.microsoft.com/ado/2007/08/dataservices/scheme" />
+<content type="application/xml">
+<m:properties>
+<d:Id m:type="Edm.Int32">139</d:Id>
+<d:NEW_DATE m:type="Edm.DateTime">2025-12-31T00:00:00</d:NEW_DATE>
+<d:BC_1MONTH m:type="Edm.Double">3.74</d:BC_1MONTH>
+<d:BC_1_5MONTH m:type="Edm.Double">3.75</d:BC_1_5MONTH>
+<d:BC_2MONTH m:type="Edm.Double">3.67</d:BC_2MONTH>
+<d:BC_3MONTH m:type="Edm.Double">3.67</d:BC_3MONTH>
+<d:BC_4MONTH m:type="Edm.Double">3.63</d:BC_4MONTH>
+<d:BC_6MONTH m:type="Edm.Double">3.59</d:BC_6MONTH>
+<d:BC_1YEAR m:type="Edm.Double">3.48</d:BC_1YEAR>
+<d:BC_2YEAR m:type="Edm.Double">3.47</d:BC_2YEAR>
+<d:BC_3YEAR m:type="Edm.Double">3.55</d:BC_3YEAR>
+<d:BC_5YEAR m:type="Edm.Double">3.73</d:BC_5YEAR>
+<d:BC_7YEAR m:type="Edm.Double">3.94</d:BC_7YEAR>
+<d:BC_10YEAR m:type="Edm.Double">4.18</d:BC_10YEAR>
+<d:BC_20YEAR m:type="Edm.Double">4.79</d:BC_20YEAR>
+<d:BC_30YEAR m:type="Edm.Double">4.84</d:BC_30YEAR>
+<d:BC_30YEARDISPLAY m:type="Edm.Double">4.84</d:BC_30YEARDISPLAY>
+</m:properties>
+</content>
+</entry>
+</feed>

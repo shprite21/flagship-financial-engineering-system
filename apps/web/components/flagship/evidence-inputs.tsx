@@ -31,6 +31,14 @@ export function GuidedInputs({value,change,schema,action}:{value:Value;change:(v
     const current=value[key]??property.default;
     if(current===undefined)return null; // Optional controls remain available in the complete JSON contract.
     const update=(next:unknown)=>change({...value,[key]:next});
+    if(key==='published_signals_csv'||key==='grid_csv'){
+      const label=key==='published_signals_csv'?'Optional published factor scores CSV':'Session and decision-time CSV';
+      return <label key={key} className="col-span-full">{label}<Textarea rows={5}
+        value={String(current)} onChange={e=>update(e.target.value)}/></label>;
+    }
+    if(key==='macro_result_id'||(action==='macro-vintages'&&key==='snapshot_id')){
+      return <label key={key}>Saved macro result<ArtifactPicker kind="quant_result" value={String(current)} onChange={update}/></label>;
+    }
     if(key==='index_id')return <label key={key}>Saved semantic index<ArtifactPicker kind="intelligence_index" value={String(current)} onChange={update}/></label>;
     if(key==='text'&&action==='intelligence-import')return <label key={key} className="col-span-full">Report text · or attach a PDF below<Textarea aria-label="Report text" rows={8} value={String(current)} onChange={e=>change({...value,text:e.target.value,pdf_base64:''})}/></label>;
     if(key==='document_ids')return <ReportsPicker key={key} value={Array.isArray(current)?current as string[]:[]} onChange={update}/>;

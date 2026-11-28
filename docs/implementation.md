@@ -19,6 +19,32 @@ The web development proxy forwards `/integrations` to the gateway on `127.0.0.1:
 
 ## Research and data
 
+```mermaid
+flowchart TD
+    UI[React research, account and paper workspaces] --> Gateway[Loopback Node gateway]
+    Gateway --> Node[Bounded TypeScript daily backtester]
+    Gateway --> Engine[Token-authenticated Python service]
+    Gateway --> Adapters[Read-only broker and market data adapters]
+    Engine --> Queue[Bounded research executor]
+    Engine --> Ledger[Private investment ledger and reconciliation]
+    Engine --> Paper[Prospective paper runner]
+    Queue --> Inputs[Frozen price panels, macro vintages and synthetic scenarios]
+    Inputs --> Models[Pricing, curves, stochastic models and econometrics]
+    Inputs --> Research[Factor and regime estimation]
+    Research --> Alloc[Portfolio construction and tail budgeting]
+    Alloc --> Accounts[Cash-constrained next-close simulator]
+    Models --> Store[Immutable local results and replay inputs]
+    Accounts --> Store
+    Ledger --> StorePrivate[Private snapshots and reports]
+    Paper --> PaperDB[Separate paper account store]
+    Store --> UI
+    StorePrivate --> UI
+```
+
+The expanded numerical workbench registers actions in `qresearch/service.py`. The replay command uses the same action contracts, verifies source fingerprints and reconstructs frozen inputs. Macro replay reads captured pages. Factor and allocation comparisons share the pre-existing whole-share account. Descriptive price, rate and process scenarios do not require broker connectivity. [Research report](../research/allocation/README.md) · [Macroeconomic availability and revision dates](macro-research.md) · [Stochastic processes](stochastic-models.md)
+
+Personal portfolio owns the independent private investment ledger under `.data/personal-portfolio/`. Its six terminal sections use the existing authenticated engine bridge and bounded research executor. Statement previews, confirmed events, reconciliations and immutable reports remain local. [Architecture, import flow and research conventions](personal-portfolio.md)
+
 Provider choice is explicit: Yahoo, Massive, imported CSV and seeded synthetic sources are available according to workflow. Provider-specific cache pointers and immutable dataset versions prevent silent substitution. Credentials remain in backend configuration or session memory.
 
 Portfolio engineering hosts strategy research. Allocation replay is a separate dashboard in the Develop menu. Research runs preserve inputs, parameters, code identity and results; later edits create new studies. The Strategy Survival pipeline extends existing engines with independently visible integrity, robustness, statistical and forward-evidence layers. See [methodology and limits](strategy-survival.md).

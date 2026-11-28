@@ -44,13 +44,15 @@ export class EngineBridge {
   }
   async forward(req,res,route){
     if(!/^\/api\/(research|portfolio|evidence|health|paper)(\/|$)/.test(route))throw new Error('Unknown research route.');
-    const url=await this.start();
     const controller=new AbortController();
     const timeout=setTimeout(()=>controller.abort(),route.startsWith('/api/portfolio/analyze')?30*60*1000:180000);
     res.once('close',()=>controller.abort());
     try{
       const chunks=[];let bytes=0;
-      for await(const chunk of req){bytes+=chunk.length;if(bytes>5_000_000)throw new Error('Research request exceeds 5 MB.');chunks.push(chunk);}
+      const tooLarge=()=>{res.writeHead(413,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify({error:'Request exceeds 5 MB. Split the statement by period and upload files up to 3.5 MB.'}));};
+      if(Number(req.headers['content-length'])>5_000_000)return tooLarge();
+      for await(const chunk of req){bytes+=chunk.length;if(bytes>5_000_000)return tooLarge();chunks.push(chunk);}
+      const url=await this.start();
       const response=await fetch(url+route,{method:req.method,headers:{'x-q-engine-token':this.token,...(req.method==='GET'?{}:{'Content-Type':'application/json'})},body:req.method==='GET'?undefined:Buffer.concat(chunks),signal:controller.signal,redirect:'error'});
       const headers={'Content-Type':response.headers.get('content-type')||'application/json','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
       if(response.headers.has('content-disposition'))headers['Content-Disposition']=response.headers.get('content-disposition');

@@ -1,8 +1,17 @@
 # Flagship Financial Engineering System
 
-A financial engineering terminal for testing equity signals, pricing and hedging derivatives, and measuring portfolio risk. Terminal V2 supplies the React workbench, Python research engine, TypeScript backtester, portfolio construction, experiment registry and prospective paper ledger. Four research modules share this infrastructure and retain their own hypotheses, models, accounting conventions and tests.
+A financial engineering terminal for testing signals, valuing derivatives and bonds, and comparing portfolio policies after execution costs. A React workbench connects through a loopback gateway to bounded Python research and TypeScript backtesting services. The experiment registry stores exact model inputs, source fingerprints and results. The prospective paper simulator and private investment ledger use separate accounts. [Architecture and data flows](docs/implementation.md)
+
+## Research capabilities
+
+- **Numerical finance.** European and American valuation, implied-volatility quote surfaces, delta and delta–gamma hedge experiments, seven stochastic processes, and bootstrapped bond curves with rate shocks. [Numerical methods and empirical curve validation](research/allocation/figures/README.md)
+- **Signals and validation.** Momentum, reversal, cointegration, price and published factors, regime and macro exposures, chronological model validation, and purged ridge training. [Research workflow](docs/research-upgrade-report.md)
+- **Portfolio and risk.** Constrained portfolio designs, rolling tail budgets, simulated loss distributions, coverage tests and historical stress windows. [Tail-risk study](docs/tail-dependence.md)
+- **Data and investment accounting.** Frozen dated market panels, macro vintage selection, statement reconciliation and cash-flow-matched comparisons. [Market panel conventions](docs/normalized-market-panel.md) · [Personal comparisons](docs/personal-counterfactual.md)
 
 ## Research results
+
+**Regime-conditioned allocation under a tail-risk budget.** On the same six US equities, seven long-only policies used identical next-close execution and costs across 1,255 out-of-sample sessions. Regime conditioning increased net Sharpe from 0.870 to 0.927 relative to a pooled tail-budget control. The paired 95% interval for the difference was −0.135 to +0.235, and equal weighting earned 1.461. The published wealth and risk ledgers can be checked offline. [Technical research report and reproduction](research/allocation/README.md) · [Repository integration assessment](docs/repository_integration_assessment.md)
 
 | Module | Comparison | Measured finding |
 | --- | --- | --- |
@@ -33,8 +42,13 @@ Open [the local terminal](http://127.0.0.1:5273/). **Research evidence** compare
 
 ## Verify or extend a study
 
+The [upgrade report](docs/research-upgrade-report.md) maps each research area to its implementation, empirical results and limitations. **Research evidence → Open workbench → Advanced** opens the numerical actions, including curve construction, stochastic processes, portfolio design, option books and macro vintages. The [source manifest](docs/upstream_source_manifest.json) identifies the external implementations inspected.
+
+**Manage → Personal portfolio** reconstructs a private Groww account from dated statements, reconciles quantities and cash, and compares actual wealth with a cash-flow-matched benchmark. [Historical import and local operation](docs/personal-portfolio.md) · [Reproducible synthetic covariance study](research/personal-portfolio/README.md)
+
 ```powershell
 python research/validation/verify.py
+python research/allocation/verify.py
 node --test research/execution/paper-receipt.test.mjs
 .\verify-v2.ps1
 ```

@@ -1,0 +1,25 @@
+{
+  "calendar": "Synthetic weekdays with no holidays; every scheduled weekday has a close",
+  "code_sha256_lf": {
+    "reproduce.py": "6b1443914e9da365e0fd273662799c91ef86e77c6280270997842532f8a5edf7",
+    "study.py": "919742a034a675f271f9d5bd0333c8e11af9511cd99fefbdc6d4b545fc085cd4"
+  },
+  "created_utc": "2026-11-18T19:23:30.587690+00:00",
+  "marks": "Synthetic unadjusted closes; no dividends, taxes or fees in fixture",
+  "numpy": "2.5.2",
+  "parameters": {
+    "end": "2025-03-25",
+    "lookback": 60,
+    "start": "2024-03-27"
+  },
+  "python": "3.12.14",
+  "sample": "Close NAV weights from dated units and cash; next outcome always holds decision weights fixed",
+  "schema_version": 1,
+  "seed": 735129,
+  "sha256": {
+    "paired-losses.csv": "a39139c05797f5224c13bf212c39a6f5a5189763f7015a91dbaf4e91f2e9f4c5",
+    "results.json": "f9bb63a8cc09a1fe96958ecca53a919f9d25d8c317ea0d74f6cfd958d7943199",
+    "synthetic-inputs.json": "6c154baac3712b86b12cd3a953ea48cbd4179ff07bf6e1d70e5cc70b4ca9a8c8"
+  },
+  "synthetic": true
+}

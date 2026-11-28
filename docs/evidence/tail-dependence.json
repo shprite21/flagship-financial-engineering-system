@@ -1,0 +1,579 @@
+{
+  "data_source": "Yahoo Finance daily chart adjusted close, privately retained historical research snapshot",
+  "panel_sha256": "926918978e27f3c8b5d661f926718a5234a51bb2051e404ac8e8ce19d5452262",
+  "first_observed_date": "2010-01-04",
+  "last_observed_date": "2025-12-31",
+  "benchmark_type": "Retrospective estimated risk and observed crisis-window returns",
+  "runtime": {
+    "python": "3.12.14",
+    "numpy": "2.5.2",
+    "scipy": "1.18.1",
+    "pandas": "3.0.5",
+    "pydantic": "2.13.5",
+    "threadpoolctl": "3.6.0"
+  },
+  "source_sha256": {
+    "qresearch/tail_dependence.py": "5c39b92d724602a517939f62d19df669da1e31a1a30357dcad8f3e1503783023",
+    "qresearch/risk_simulation.py": "3803b4afd13365b36665b397960f4d932f222d0f92663e8f1396fe5f33a701dd"
+  },
+  "configuration": {
+    "history_id": "",
+    "as_of": "2025-12-31",
+    "formation": 504,
+    "tail_window": 60,
+    "tail_probability": 0.1,
+    "confidence": 0.99,
+    "paths": 20000,
+    "degrees_freedom": 4,
+    "vol_multiplier": 1.5,
+    "correlation_blend": 0.35,
+    "liquidation_bps": 50.0,
+    "seed": 602
+  },
+  "calibration": {
+    "information_through": "2025-12-31",
+    "formation_first_close": "2023-12-27",
+    "formation_returns": 504,
+    "assets": [
+      "KO",
+      "XOM",
+      "JPM",
+      "MSFT",
+      "JNJ",
+      "WMT"
+    ],
+    "latent_correlation": [
+      [
+        0.9999999999999999,
+        0.1324989521729954,
+        0.07632148016915398,
+        -0.08775420028113892,
+        0.45709159224169515,
+        0.2675440188972648
+      ],
+      [
+        0.1324989521729954,
+        1.0,
+        0.2845009764000197,
+        -0.0007069614982512198,
+        0.18752261291482905,
+        0.03745919383314614
+      ],
+      [
+        0.07632148016915398,
+        0.2845009764000197,
+        1.0,
+        0.2969833665102575,
+        0.16374899268536425,
+        0.21171085159461564
+      ],
+      [
+        -0.08775420028113892,
+        -0.0007069614982512199,
+        0.2969833665102575,
+        0.9999999999999999,
+        -0.15116530586128257,
+        0.21162294486905556
+      ],
+      [
+        0.45709159224169515,
+        0.18752261291482905,
+        0.16374899268536425,
+        -0.15116530586128257,
+        1.0,
+        0.1602070756910815
+      ],
+      [
+        0.2675440188972648,
+        0.03745919383314614,
+        0.2117108515946156,
+        0.21162294486905558,
+        0.1602070756910815,
+        0.9999999999999999
+      ]
+    ],
+    "baseline_factor_repair": 1.1102230246251565e-16,
+    "stress_factor_repair": 1.1102230246251565e-16
+  },
+  "results": {
+    "simulations": [
+      {
+        "copula": "Gaussian",
+        "scenario": "Baseline",
+        "var_loss": 0.01649681291876427,
+        "expected_shortfall": 0.02084297096477988,
+        "mean_loss": -0.0008827986386453663,
+        "paths": 20000
+      },
+      {
+        "copula": "Gaussian",
+        "scenario": "Volatility",
+        "var_loss": 0.02490970720506069,
+        "expected_shortfall": 0.031325694833061135,
+        "mean_loss": -0.0009664791516910813,
+        "paths": 20000
+      },
+      {
+        "copula": "Gaussian",
+        "scenario": "Liquidation",
+        "var_loss": 0.02141432885417043,
+        "expected_shortfall": 0.025738756109955987,
+        "mean_loss": 0.0041216153545478645,
+        "paths": 20000
+      },
+      {
+        "copula": "Student-t",
+        "scenario": "Baseline",
+        "var_loss": 0.018495518191410674,
+        "expected_shortfall": 0.02532380972600341,
+        "mean_loss": -0.0008622293047160555,
+        "paths": 20000
+      },
+      {
+        "copula": "Student-t",
+        "scenario": "Volatility",
+        "var_loss": 0.027960835843803017,
+        "expected_shortfall": 0.03790627085045337,
+        "mean_loss": -0.0009357464654989742,
+        "paths": 20000
+      },
+      {
+        "copula": "Student-t",
+        "scenario": "Liquidation",
+        "var_loss": 0.023403040600453572,
+        "expected_shortfall": 0.030197190677373392,
+        "mean_loss": 0.00414208184180753,
+        "paths": 20000
+      },
+      {
+        "copula": "Gaussian",
+        "scenario": "Correlation",
+        "var_loss": 0.023459194401126104,
+        "expected_shortfall": 0.03028291195454259,
+        "mean_loss": -0.0008547971741655776,
+        "paths": 20000
+      },
+      {
+        "copula": "Gaussian",
+        "scenario": "Combined",
+        "var_loss": 0.04003116133683276,
+        "expected_shortfall": 0.05008641322508348,
+        "mean_loss": 0.004080059324400684,
+        "paths": 20000
+      },
+      {
+        "copula": "Student-t",
+        "scenario": "Correlation",
+        "var_loss": 0.02537411154296433,
+        "expected_shortfall": 0.034589028586190014,
+        "mean_loss": -0.000813472379166545,
+        "paths": 20000
+      },
+      {
+        "copula": "Student-t",
+        "scenario": "Combined",
+        "var_loss": 0.04298977725022109,
+        "expected_shortfall": 0.05638369281098639,
+        "mean_loss": 0.0041419115668470735,
+        "paths": 20000
+      }
+    ],
+    "baseline_quantiles": [
+      {
+        "probability": 0.5,
+        "Gaussian": -0.0009526666789869687,
+        "Student-t": -0.0009764911465708348
+      },
+      {
+        "probability": 0.75,
+        "Gaussian": 0.0032377309180474656,
+        "Student-t": 0.0026820193772639223
+      },
+      {
+        "probability": 0.9,
+        "Gaussian": 0.007438172420801316,
+        "Student-t": 0.006787183543609968
+      },
+      {
+        "probability": 0.95,
+        "Gaussian": 0.010221941590980258,
+        "Student-t": 0.009965044408037003
+      },
+      {
+        "probability": 0.975,
+        "Gaussian": 0.01283019970708143,
+        "Student-t": 0.013430555163211682
+      },
+      {
+        "probability": 0.99,
+        "Gaussian": 0.01649681291876427,
+        "Student-t": 0.018495518191410674
+      },
+      {
+        "probability": 0.995,
+        "Gaussian": 0.020052485178268072,
+        "Student-t": 0.023394689334028423
+      }
+    ],
+    "observed_coexceedances": [
+      {
+        "conditioning_asset": "KO",
+        "response_asset": "XOM",
+        "sessions": 504,
+        "conditioning_hits": 57,
+        "simultaneous_hits": 8,
+        "contemporaneous_rate": 0.14035087719298245,
+        "eligible_lagged_hits": 57,
+        "next_session_hits": 7,
+        "next_session_rate": 0.12280701754385964
+      },
+      {
+        "conditioning_asset": "KO",
+        "response_asset": "JPM",
+        "sessions": 504,
+        "conditioning_hits": 57,
+        "simultaneous_hits": 11,
+        "contemporaneous_rate": 0.19298245614035087,
+        "eligible_lagged_hits": 57,
+        "next_session_hits": 6,
+        "next_session_rate": 0.10526315789473684
+      },
+      {
+        "conditioning_asset": "KO",
+        "response_asset": "MSFT",
+        "sessions": 504,
+        "conditioning_hits": 57,
+        "simultaneous_hits": 6,
+        "contemporaneous_rate": 0.10526315789473684,
+        "eligible_lagged_hits": 57,
+        "next_session_hits": 9,
+        "next_session_rate": 0.15789473684210525
+      },
+      {
+        "conditioning_asset": "KO",
+        "response_asset": "JNJ",
+        "sessions": 504,
+        "conditioning_hits": 57,
+        "simultaneous_hits": 18,
+        "contemporaneous_rate": 0.3157894736842105,
+        "eligible_lagged_hits": 57,
+        "next_session_hits": 6,
+        "next_session_rate": 0.10526315789473684
+      },
+      {
+        "conditioning_asset": "KO",
+        "response_asset": "WMT",
+        "sessions": 504,
+        "conditioning_hits": 57,
+        "simultaneous_hits": 13,
+        "contemporaneous_rate": 0.22807017543859648,
+        "eligible_lagged_hits": 57,
+        "next_session_hits": 4,
+        "next_session_rate": 0.07017543859649122
+      },
+      {
+        "conditioning_asset": "XOM",
+        "response_asset": "KO",
+        "sessions": 504,
+        "conditioning_hits": 55,
+        "simultaneous_hits": 8,
+        "contemporaneous_rate": 0.14545454545454545,
+        "eligible_lagged_hits": 55,
+        "next_session_hits": 8,
+        "next_session_rate": 0.14545454545454545
+      },
+      {
+        "conditioning_asset": "XOM",
+        "response_asset": "JPM",
+        "sessions": 504,
+        "conditioning_hits": 55,
+        "simultaneous_hits": 15,
+        "contemporaneous_rate": 0.2727272727272727,
+        "eligible_lagged_hits": 55,
+        "next_session_hits": 10,
+        "next_session_rate": 0.18181818181818182
+      },
+      {
+        "conditioning_asset": "XOM",
+        "response_asset": "MSFT",
+        "sessions": 504,
+        "conditioning_hits": 55,
+        "simultaneous_hits": 13,
+        "contemporaneous_rate": 0.23636363636363636,
+        "eligible_lagged_hits": 55,
+        "next_session_hits": 12,
+        "next_session_rate": 0.21818181818181817
+      },
+      {
+        "conditioning_asset": "XOM",
+        "response_asset": "JNJ",
+        "sessions": 504,
+        "conditioning_hits": 55,
+        "simultaneous_hits": 11,
+        "contemporaneous_rate": 0.2,
+        "eligible_lagged_hits": 55,
+        "next_session_hits": 7,
+        "next_session_rate": 0.12727272727272726
+      },
+      {
+        "conditioning_asset": "XOM",
+        "response_asset": "WMT",
+        "sessions": 504,
+        "conditioning_hits": 55,
+        "simultaneous_hits": 5,
+        "contemporaneous_rate": 0.09090909090909091,
+        "eligible_lagged_hits": 55,
+        "next_session_hits": 6,
+        "next_session_rate": 0.10909090909090909
+      },
+      {
+        "conditioning_asset": "JPM",
+        "response_asset": "KO",
+        "sessions": 504,
+        "conditioning_hits": 66,
+        "simultaneous_hits": 11,
+        "contemporaneous_rate": 0.16666666666666666,
+        "eligible_lagged_hits": 66,
+        "next_session_hits": 12,
+        "next_session_rate": 0.18181818181818182
+      },
+      {
+        "conditioning_asset": "JPM",
+        "response_asset": "XOM",
+        "sessions": 504,
+        "conditioning_hits": 66,
+        "simultaneous_hits": 15,
+        "contemporaneous_rate": 0.22727272727272727,
+        "eligible_lagged_hits": 66,
+        "next_session_hits": 8,
+        "next_session_rate": 0.12121212121212122
+      },
+      {
+        "conditioning_asset": "JPM",
+        "response_asset": "MSFT",
+        "sessions": 504,
+        "conditioning_hits": 66,
+        "simultaneous_hits": 23,
+        "contemporaneous_rate": 0.3484848484848485,
+        "eligible_lagged_hits": 66,
+        "next_session_hits": 11,
+        "next_session_rate": 0.16666666666666666
+      },
+      {
+        "conditioning_asset": "JPM",
+        "response_asset": "JNJ",
+        "sessions": 504,
+        "conditioning_hits": 66,
+        "simultaneous_hits": 10,
+        "contemporaneous_rate": 0.15151515151515152,
+        "eligible_lagged_hits": 66,
+        "next_session_hits": 7,
+        "next_session_rate": 0.10606060606060606
+      },
+      {
+        "conditioning_asset": "JPM",
+        "response_asset": "WMT",
+        "sessions": 504,
+        "conditioning_hits": 66,
+        "simultaneous_hits": 15,
+        "contemporaneous_rate": 0.22727272727272727,
+        "eligible_lagged_hits": 66,
+        "next_session_hits": 14,
+        "next_session_rate": 0.21212121212121213
+      },
+      {
+        "conditioning_asset": "MSFT",
+        "response_asset": "KO",
+        "sessions": 504,
+        "conditioning_hits": 66,
+        "simultaneous_hits": 6,
+        "contemporaneous_rate": 0.09090909090909091,
+        "eligible_lagged_hits": 66,
+        "next_session_hits": 10,
+        "next_session_rate": 0.15151515151515152
+      },
+      {
+        "conditioning_asset": "MSFT",
+        "response_asset": "XOM",
+        "sessions": 504,
+        "conditioning_hits": 66,
+        "simultaneous_hits": 13,
+        "contemporaneous_rate": 0.19696969696969696,
+        "eligible_lagged_hits": 66,
+        "next_session_hits": 10,
+        "next_session_rate": 0.15151515151515152
+      },
+      {
+        "conditioning_asset": "MSFT",
+        "response_asset": "JPM",
+        "sessions": 504,
+        "conditioning_hits": 66,
+        "simultaneous_hits": 23,
+        "contemporaneous_rate": 0.3484848484848485,
+        "eligible_lagged_hits": 66,
+        "next_session_hits": 10,
+        "next_session_rate": 0.15151515151515152
+      },
+      {
+        "conditioning_asset": "MSFT",
+        "response_asset": "JNJ",
+        "sessions": 504,
+        "conditioning_hits": 66,
+        "simultaneous_hits": 4,
+        "contemporaneous_rate": 0.06060606060606061,
+        "eligible_lagged_hits": 66,
+        "next_session_hits": 11,
+        "next_session_rate": 0.16666666666666666
+      },
+      {
+        "conditioning_asset": "MSFT",
+        "response_asset": "WMT",
+        "sessions": 504,
+        "conditioning_hits": 66,
+        "simultaneous_hits": 16,
+        "contemporaneous_rate": 0.24242424242424243,
+        "eligible_lagged_hits": 66,
+        "next_session_hits": 7,
+        "next_session_rate": 0.10606060606060606
+      },
+      {
+        "conditioning_asset": "JNJ",
+        "response_asset": "KO",
+        "sessions": 504,
+        "conditioning_hits": 53,
+        "simultaneous_hits": 18,
+        "contemporaneous_rate": 0.33962264150943394,
+        "eligible_lagged_hits": 53,
+        "next_session_hits": 8,
+        "next_session_rate": 0.1509433962264151
+      },
+      {
+        "conditioning_asset": "JNJ",
+        "response_asset": "XOM",
+        "sessions": 504,
+        "conditioning_hits": 53,
+        "simultaneous_hits": 11,
+        "contemporaneous_rate": 0.20754716981132076,
+        "eligible_lagged_hits": 53,
+        "next_session_hits": 8,
+        "next_session_rate": 0.1509433962264151
+      },
+      {
+        "conditioning_asset": "JNJ",
+        "response_asset": "JPM",
+        "sessions": 504,
+        "conditioning_hits": 53,
+        "simultaneous_hits": 10,
+        "contemporaneous_rate": 0.18867924528301888,
+        "eligible_lagged_hits": 53,
+        "next_session_hits": 4,
+        "next_session_rate": 0.07547169811320754
+      },
+      {
+        "conditioning_asset": "JNJ",
+        "response_asset": "MSFT",
+        "sessions": 504,
+        "conditioning_hits": 53,
+        "simultaneous_hits": 4,
+        "contemporaneous_rate": 0.07547169811320754,
+        "eligible_lagged_hits": 53,
+        "next_session_hits": 6,
+        "next_session_rate": 0.11320754716981132
+      },
+      {
+        "conditioning_asset": "JNJ",
+        "response_asset": "WMT",
+        "sessions": 504,
+        "conditioning_hits": 53,
+        "simultaneous_hits": 7,
+        "contemporaneous_rate": 0.1320754716981132,
+        "eligible_lagged_hits": 53,
+        "next_session_hits": 6,
+        "next_session_rate": 0.11320754716981132
+      },
+      {
+        "conditioning_asset": "WMT",
+        "response_asset": "KO",
+        "sessions": 504,
+        "conditioning_hits": 61,
+        "simultaneous_hits": 13,
+        "contemporaneous_rate": 0.21311475409836064,
+        "eligible_lagged_hits": 61,
+        "next_session_hits": 11,
+        "next_session_rate": 0.18032786885245902
+      },
+      {
+        "conditioning_asset": "WMT",
+        "response_asset": "XOM",
+        "sessions": 504,
+        "conditioning_hits": 61,
+        "simultaneous_hits": 5,
+        "contemporaneous_rate": 0.08196721311475409,
+        "eligible_lagged_hits": 61,
+        "next_session_hits": 10,
+        "next_session_rate": 0.16393442622950818
+      },
+      {
+        "conditioning_asset": "WMT",
+        "response_asset": "JPM",
+        "sessions": 504,
+        "conditioning_hits": 61,
+        "simultaneous_hits": 15,
+        "contemporaneous_rate": 0.2459016393442623,
+        "eligible_lagged_hits": 61,
+        "next_session_hits": 12,
+        "next_session_rate": 0.19672131147540983
+      },
+      {
+        "conditioning_asset": "WMT",
+        "response_asset": "MSFT",
+        "sessions": 504,
+        "conditioning_hits": 61,
+        "simultaneous_hits": 16,
+        "contemporaneous_rate": 0.26229508196721313,
+        "eligible_lagged_hits": 61,
+        "next_session_hits": 9,
+        "next_session_rate": 0.14754098360655737
+      },
+      {
+        "conditioning_asset": "WMT",
+        "response_asset": "JNJ",
+        "sessions": 504,
+        "conditioning_hits": 61,
+        "simultaneous_hits": 7,
+        "contemporaneous_rate": 0.11475409836065574,
+        "eligible_lagged_hits": 61,
+        "next_session_hits": 7,
+        "next_session_rate": 0.11475409836065574
+      }
+    ],
+    "historical_windows": [
+      {
+        "scenario": "Lehman aftermath",
+        "start_close": "2008-09-15",
+        "end_close": "2008-12-31",
+        "status": "Both endpoint closes are required by the as-of date"
+      },
+      {
+        "scenario": "COVID-19 selloff",
+        "start_close": "2020-02-19",
+        "end_close": "2020-03-23",
+        "status": "Observed endpoints",
+        "observations": 24,
+        "portfolio_return": -0.30293549426086086,
+        "max_drawdown": -0.30293549426086086,
+        "worst_observed_return": -0.09394088056961358
+      },
+      {
+        "scenario": "2022 monetary tightening",
+        "start_close": "2022-01-03",
+        "end_close": "2022-12-30",
+        "status": "Observed endpoints",
+        "observations": 251,
+        "portfolio_return": 0.09004903737081582,
+        "max_drawdown": -0.11999866817083227,
+        "worst_observed_return": -0.037925480554081514
+      }
+    ]
+  }
+}

@@ -23,6 +23,7 @@ from apps import research_api
 from paper import api as paper_api
 from research.projects import api as project_api
 from india import api as india_api
+from personal_portfolio import api as personal_api
 from portfolio.custom import PortfolioRequest, MarketDataError, analyze_portfolio
 from evidence.storage import Store, canonical, digest
 from evidence.models import Hypothesis, Strategy, Calendar, Instrument
@@ -62,7 +63,9 @@ research_api.workspace = workspace
 @asynccontextmanager
 async def lifespan(app):
     paper_api.service().start()
+    personal_api.archive().start()
     yield
+    personal_api.archive().stop()
     paper_api.service().stop()
     if research_api._workspace is not None:
         research_api._workspace.executor.shutdown(wait=True, cancel_futures=False)
@@ -72,6 +75,7 @@ app.include_router(research_api.router)
 app.include_router(paper_api.router)
 app.include_router(project_api.router)
 app.include_router(india_api.router)
+app.include_router(personal_api.router)
 
 @app.middleware('http')
 async def local_gateway_only(request: Request, call_next):

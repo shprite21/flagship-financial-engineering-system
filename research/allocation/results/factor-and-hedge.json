@@ -1,0 +1,252 @@
+{
+  "data_sha256": "926918978e27f3c8b5d661f926718a5234a51bb2051e404ac8e8ce19d5452262",
+  "assets": [
+    "KO",
+    "XOM",
+    "JPM",
+    "MSFT",
+    "JNJ",
+    "WMT"
+  ],
+  "config": {
+    "initial_cash": 100000.0,
+    "commission_bps": 2.0,
+    "slippage_bps": 3.0,
+    "annual_borrow_rate": 0.03,
+    "short_collateral": 1.5,
+    "maximum_gross": 1.0,
+    "annualization": 252,
+    "history_id": "",
+    "train_sessions": 126,
+    "refit_every": 21,
+    "horizon": 5,
+    "embargo": 5,
+    "ridge": 0.1,
+    "published_signals_csv": "",
+    "publication_max_age": 180
+  },
+  "first": "2021-01-04",
+  "last": "2025-12-31",
+  "sessions": 1255,
+  "account_results": {
+    "equal": {
+      "metrics": {
+        "net_pnl": 124843.69222030242,
+        "total_return": 1.248436922203024,
+        "sharpe": 1.4606242281176929,
+        "max_drawdown_percent": -11.172013999242736,
+        "annualized_return": 0.17667499541328757,
+        "calmar": 1.5814068566801205,
+        "sortino": 2.1678961373100103,
+        "observations": 1255,
+        "insolvent": false,
+        "commission": 292.3134717118814,
+        "slippage": 438.4633746014011,
+        "borrow": 0.0,
+        "accepted_rebalances": 1255,
+        "rejected_rebalances": 0
+      }
+    },
+    "momentum": {
+      "metrics": {
+        "net_pnl": 90902.29547142558,
+        "total_return": 0.9090229547142556,
+        "sharpe": 0.8726341092662216,
+        "max_drawdown_percent": -21.535921140992375,
+        "annualized_return": 0.1386388140544852,
+        "calmar": 0.6437561372315497,
+        "sortino": 1.2397033619632942,
+        "observations": 1255,
+        "insolvent": false,
+        "commission": 5966.8028385180305,
+        "slippage": 8950.198344226192,
+        "borrow": 0.0,
+        "accepted_rebalances": 1209,
+        "rejected_rebalances": 0
+      }
+    },
+    "ridge": {
+      "metrics": {
+        "net_pnl": 65481.32230741449,
+        "total_return": 0.654813223074145,
+        "sharpe": 0.6774641563818188,
+        "max_drawdown_percent": -27.530389124744392,
+        "annualized_return": 0.10643039657841968,
+        "calmar": 0.38659241646083287,
+        "sortino": 0.9871978141939386,
+        "observations": 1255,
+        "insolvent": false,
+        "commission": 11475.575225186105,
+        "slippage": 17213.357924815875,
+        "borrow": 0.0,
+        "accepted_rebalances": 1231,
+        "rejected_rebalances": 0
+      }
+    }
+  },
+  "decay": [
+    {
+      "factor": "momentum",
+      "horizon": 1,
+      "labels": 1254,
+      "valid_rank_ic": 1254,
+      "mean_ic": 0.017003754143767782,
+      "mean_rank_ic": 0.013169286853497381,
+      "mean_top_minus_bottom": -0.0002946999497362642
+    },
+    {
+      "factor": "reversal",
+      "horizon": 1,
+      "labels": 1254,
+      "valid_rank_ic": 1254,
+      "mean_ic": -0.001675515933385928,
+      "mean_rank_ic": -0.005194805194805193,
+      "mean_top_minus_bottom": 5.77932961701729e-05
+    },
+    {
+      "factor": "low_volatility",
+      "horizon": 1,
+      "labels": 1254,
+      "valid_rank_ic": 1254,
+      "mean_ic": -0.03403580535185533,
+      "mean_rank_ic": -0.03727500569605833,
+      "mean_top_minus_bottom": -0.0010456323551533667
+    },
+    {
+      "factor": "ridge",
+      "horizon": 1,
+      "labels": 1254,
+      "valid_rank_ic": 1254,
+      "mean_ic": -0.018342814214237228,
+      "mean_rank_ic": -0.01795397584871269,
+      "mean_top_minus_bottom": -0.0001490402559550174
+    },
+    {
+      "factor": "momentum",
+      "horizon": 5,
+      "labels": 1250,
+      "valid_rank_ic": 1250,
+      "mean_ic": 0.004245857424678422,
+      "mean_rank_ic": 0.0026514285714285754,
+      "mean_top_minus_bottom": -0.0006297694312550345
+    },
+    {
+      "factor": "reversal",
+      "horizon": 5,
+      "labels": 1250,
+      "valid_rank_ic": 1250,
+      "mean_ic": 0.0013147023878533346,
+      "mean_rank_ic": -0.01078857142857143,
+      "mean_top_minus_bottom": 0.000893829304846949
+    },
+    {
+      "factor": "low_volatility",
+      "horizon": 5,
+      "labels": 1250,
+      "valid_rank_ic": 1250,
+      "mean_ic": -0.04415956349281831,
+      "mean_rank_ic": -0.03931428571428571,
+      "mean_top_minus_bottom": -0.003932903315294555
+    },
+    {
+      "factor": "ridge",
+      "horizon": 5,
+      "labels": 1250,
+      "valid_rank_ic": 1250,
+      "mean_ic": -0.04588251225840031,
+      "mean_rank_ic": -0.03634285714285714,
+      "mean_top_minus_bottom": -0.0020496966962580397
+    },
+    {
+      "factor": "momentum",
+      "horizon": 21,
+      "labels": 1234,
+      "valid_rank_ic": 1234,
+      "mean_ic": 0.0020990236288394274,
+      "mean_rank_ic": 0.00629775410974763,
+      "mean_top_minus_bottom": -0.0017373739366383502
+    },
+    {
+      "factor": "reversal",
+      "horizon": 21,
+      "labels": 1234,
+      "valid_rank_ic": 1234,
+      "mean_ic": 0.029494725027913053,
+      "mean_rank_ic": 0.02824727946283862,
+      "mean_top_minus_bottom": 0.006546460021536222
+    },
+    {
+      "factor": "low_volatility",
+      "horizon": 21,
+      "labels": 1234,
+      "valid_rank_ic": 1234,
+      "mean_ic": -0.10773970817874437,
+      "mean_rank_ic": -0.1033109516091688,
+      "mean_top_minus_bottom": -0.01716089242119065
+    },
+    {
+      "factor": "ridge",
+      "horizon": 21,
+      "labels": 1234,
+      "valid_rank_ic": 1234,
+      "mean_ic": -0.027553909696602336,
+      "mean_rank_ic": -0.008011113683723089,
+      "mean_top_minus_bottom": -0.0004775474137667399
+    }
+  ],
+  "redundancy": [
+    {
+      "first": "momentum",
+      "second": "reversal",
+      "correlation": -0.013864541832669332
+    },
+    {
+      "first": "momentum",
+      "second": "low_volatility",
+      "correlation": -0.03617529880478088
+    },
+    {
+      "first": "reversal",
+      "second": "low_volatility",
+      "correlation": 0.033170176437108706
+    }
+  ],
+  "synthetic_hedge_config": {
+    "seed": 732,
+    "paths": 512,
+    "sessions": 42,
+    "volatility": 0.22,
+    "cost_bps": 5,
+    "option_fee": 0.5
+  },
+  "synthetic_hedges": {
+    "unhedged": {
+      "mean_pnl": -59.10947936095579,
+      "pnl_sd": 4898.705328722386,
+      "mean_cost": 0.0,
+      "delta_rmse": 599.4210596104303,
+      "gamma_rmse": 53.80101817262527,
+      "rejected": 0
+    },
+    "delta": {
+      "mean_pnl": -126.13250150745773,
+      "pnl_sd": 1112.8148726666675,
+      "mean_cost": 148.51285010901142,
+      "delta_rmse": 103.40465489183235,
+      "gamma_rmse": 53.80101817262527,
+      "rejected": 0
+    },
+    "delta_gamma": {
+      "mean_pnl": -198.09962466905546,
+      "pnl_sd": 735.0513636186386,
+      "mean_cost": 242.67265460885227,
+      "delta_rmse": 76.02639462489172,
+      "gamma_rmse": 15.363346110097082,
+      "rejected": 234
+    },
+    "Paired comparison": {
+      "mean_incremental_pnl": -71.96712316159773,
+      "paired_standard_error": 37.108690301141145
+    }
+  }
+}

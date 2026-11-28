@@ -2,8 +2,6 @@
 import warnings
 import numpy as np
 import pandas as pd
-from hmmlearn.hmm import GaussianHMM
-from sklearn.preprocessing import StandardScaler
 from scipy.special import logsumexp
 from pydantic import Field
 
@@ -51,6 +49,15 @@ def features(prices):
 
 
 def regimes(config,history,frame,cancel=lambda:False,progress=lambda *_:None):
+    if cancel():
+        raise InterruptedError()
+    # A host may support NumPy pricing but deny a native scikit-learn library.
+    # Only the HMM calculation needs this dependency.
+    try:
+        from hmmlearn.hmm import GaussianHMM
+        from sklearn.preprocessing import StandardScaler
+    except (ImportError, OSError) as exc:
+        raise ValueError("HMM fitting is unavailable because its native dependency could not be loaded") from exc
     assets=history['assets'];prices=frame[assets].to_numpy(float);dates=frame.date.tolist();n=len(prices)
     if len(assets)<2 or n<config.initial_train+10 or n>2000:
         raise ValueError('HMM research needs 2–12 assets, ten test observations, and at most 2,000 total observations')

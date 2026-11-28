@@ -9,7 +9,7 @@ import tempfile
 import math
 
 from evidence.storage import Store,canonical,digest
-from .service import ACTIONS, PROVENANCE
+from .service import ACTIONS, HISTORY_ACTIONS, PROVENANCE, check_history_use
 from .history import load_history
 
 
@@ -53,15 +53,21 @@ def replay(path):
     schema, compute = ACTIONS[record['action']]
     with tempfile.TemporaryDirectory(prefix='q-replay-') as folder:
         config=schema.model_validate(record['configuration'])
-        if record['action'] in {'multi-asset-risk','efficient-frontier','arima-forecast','basket-walk-forward','hmm-multi-strategy'}:
+        if record['action'] in HISTORY_ACTIONS:
             db=Store(Path(folder)/'store')
             key=db.put('quant_dataset',record['inputs']['history'])
             if key!=config.history_id:raise ValueError('Historical source artifact hash mismatch')
             history,frame=load_history(db,key)
+            check_history_use(record['action'],history)
             saved=record['inputs'].get('allocation_source')
             if saved and digest({'kind':'quant_result','body':saved})!=config.source_result_id:
                 raise ValueError('Allocation source artifact hash mismatch')
             kwargs={'allocation':saved['allocation'] if saved else None} if record['action']=='multi-asset-risk' else {}
+            if record['action']=='macro-allocation':
+                macro_record=record['inputs']['macro_source']
+                if digest({'kind':'quant_result','body':macro_record})!=config.macro_result_id:
+                    raise ValueError('Macro source artifact hash mismatch')
+                kwargs['archive']=macro_record['source']
             actual=compute(config,history,frame,**kwargs)
         elif record['action']=='history-from-lab':
             db=Store(Path(folder)/'store')
@@ -70,6 +76,8 @@ def replay(path):
             actual=compute(config,db=db)
         else:
             kwargs={'folder':folder} if record['action']=='options-benchmark' else {}
+            if record['action']=='macro-vintages':
+                kwargs['frozen_source']=record['source']
             actual = compute(config, **kwargs)
     if record['action']=='options-benchmark':
         for key in ['precision','comparisons']:

@@ -32,6 +32,8 @@ dependencies = [
     "ziglang==0.13.0",
     "optuna==4.5.0",
     "threadpoolctl>=3.6",
+    "lxml>=6",
+    "requests>=2.32",
     "pypdf==6.1.1"
 ]
 
@@ -54,6 +56,7 @@ include = [
     "data*",
     "execution*",
     "portfolio*",
+    "personal_portfolio*",
     "paper*",
     "regime_detection*",
     "research*",

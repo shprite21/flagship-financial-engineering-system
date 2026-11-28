@@ -1,0 +1,60 @@
+{
+  "exclusion_counts": {},
+  "protocol": {
+    "end": "2025-03-25",
+    "horizon": "Next supplied session",
+    "inference": "95% two-sided asymptotic paired Bartlett HAC, five calendar-observation lags, minimum 60 scores",
+    "lookback": 60,
+    "loss": "Squared error versus squared next-session frozen-basket return, daily mean assumed zero",
+    "missing": "Full common trailing window; skip the whole basket for missing marks or unsupported weights",
+    "mode": "Retrospective walk-forward",
+    "sample": "Trailing simple-return covariance, sample mean removed, denominator T−1",
+    "shrinkage": 0.25,
+    "start": "2024-03-27",
+    "target": "Diagonal of the same sample covariance",
+    "universe": "All positive-weight instruments held at each decision close; residual INR cash earns zero",
+    "version": 1
+  },
+  "summary": {
+    "ci95": [
+      -2.9433042063718407e-10,
+      4.761716942976928e-10
+    ],
+    "conclusion": "Inconclusive; the paired interval includes zero",
+    "difference": 9.092063683025436e-11,
+    "hac_lags": 5,
+    "observations": 260,
+    "sample_mean_loss": 1.2410246627214716e-08,
+    "shrinkage_mean_loss": 1.2501167264044971e-08
+  },
+  "synthetic": true,
+  "thematic_example": {
+    "annual_volatility": 0.11914872061048352,
+    "annualization": 252,
+    "as_of": "2025-03-25",
+    "contributions": {
+      "Bond fund": 0.0011380197145656776,
+      "Broad equity fund": 0.04068164257134211,
+      "Direct equity": 0.004204033086056932,
+      "Theme A ETF": 0.03929392446535611,
+      "Theme B ETF": 0.03383110077316269
+    },
+    "disclosures_as_of": "2024-01-02",
+    "duplicated_share_nav": 0.13758206571208015,
+    "duplicated_share_thematic": 0.4460803634294303,
+    "first_mark": "2024-12-31",
+    "investment_nav_weight": 0.9490624823747122,
+    "matched_underlying_nav_weight": {
+      "Bond index": 0.0,
+      "Company E": 0.0,
+      "Industry A": 0.053836460496031364,
+      "Industry B": 0.035890973664020914,
+      "Industry C": 0.04785463155202788,
+      "Industry D": 0.0
+    },
+    "sample_observations": 60,
+    "thematic_share_invested": 0.324977964682944,
+    "thematic_share_nav": 0.3084243938790764,
+    "thematic_share_volatility": 0.6137290007299059
+  }
+}

@@ -1,0 +1,65 @@
+# Flagship Financial Engineering System research upgrade
+
+## Empirical findings
+
+The seven-policy study measured a net Sharpe difference of +0.057 for regime conditioning versus pooled tail budgeting. The paired interval includes zero. Of the seven policies, equal weighting achieved the highest Sharpe on these six surviving US equities. Full historical recomputation took 0.69 seconds for the allocation calculation on the recorded run, excluding acquisition, inference and file I/O. [Report, protocol and reproduction](../research/allocation/README.md)
+
+With the same empirical marginal returns, Student-t dependence raised estimated one-session 99% expected shortfall from 2.08% to 2.53% of basket value. The combined volatility, correlation and liquidation stress estimates were 5.01% and 5.64%. A static equal-dollar entry lost 30.29% from February 19 to March 23, 2020. The private panel begins in 2010, leaving the 2008 stress window uncovered. [Tail dependence and stress evidence](tail-dependence.md)
+
+The Treasury experiment bootstrapped 22 daily curves and repriced 440 constructed par bonds within machine precision. Across 110 held-out published tenor quotes, linear par interpolation had a 3.66 bp RMSE. Independent numerical quadrature reproduced the analytical European put within 2.67 × 10⁻¹⁵. [Pricing validation, dated Treasury input and figures](../research/allocation/figures/README.md)
+
+On the same 1,255 sessions, the equal-weight, momentum and three-feature ridge accounts earned net Sharpes of 1.461, 0.873 and 0.677. The ridge model used rolling 126-session training sets, a five-session forward label starting at the next executable close, and a five-session embargo. It underperformed both controls. Momentum ranks the return from 63 to five sessions ago. Short-term reversal reverses the last five sessions' price change, and low volatility ranks trailing 20-session standard deviations. Each feature is ranked within the observed cross section, ties share ranks, and fitting centers labels within each session. Decay tables cover one-, five- and 21-session labels. These overlapping observations do not constitute independent significance tests. [Computed diagnostics and outcomes](../research/allocation/results/factor-and-hedge.json)
+
+The factor workbench also accepts `published_signals_csv` with `asset,factor,period_end,published_utc_date,value` columns. Supported optional inputs are value, quality, size, liquidity and carry. Use economically consistent scores across the universe and define the preferred direction as a higher score. A timestamped vintage becomes eligible on the day following its UTC publication date. Each rebalance uses the latest eligible economic period and the latest eligible revision to that period. Every selected asset needs coverage for each supplied factor. Stale scores fail the run. The historical comparison above uses price-derived factors. [Source and timing checks](../apps/engine/tests/test_factor_and_book.py)
+
+The local-level Kalman model estimates a process variance and an observation variance from a fixed formation window. For filtered variance $P$, process variance $Q$ and observation variance $R$, the innovation variance is $P+Q+R$ and the gain is $(P+Q)/(P+Q+R)$. The forecast uses the preceding filtered log price. The close then updates the state and its variance. The workbench compares log-price RMSE with a previous-close baseline and retains each row's information cutoff. [Implementation and controlled forecasts](../apps/engine/qresearch/causal_signals.py)
+
+The macro strategy compares a threshold rule with fixed equal-dollar exposure using the same prices, dates and costs. It selects the two latest eligible FRED periods by replaying the captured vintage intervals at each decision. Midnight UTC and the last completed Chicago date form a conservative cutoff. The historical engine freezes shares at the decision close for the next close. The controlled replay fixture includes a late vintage revision and verifies its first eligible target date. Live FRED capture requires a user-authorized API key. [Source, availability and reproducible controls](macro-research.md)
+
+Over 512 paired synthetic GBM paths with 42 sessions each, adding the second put to delta hedging reduced terminal P&L standard deviation from 1,112.81 to 735.05. Average modeled costs rose from 148.51 to 242.67, with 234 rejected hedge baskets across all paths. Mean incremental P&L was −71.97 with paired standard error 37.11. The experiment marks the endowed option liability into opening wealth and settles it at expiry. Reproduce both comparisons with the following command from the checkout root.
+
+```powershell
+.\apps\engine\.venv\Scripts\python.exe research/allocation/compare_factors.py --prices C:/quant/paper/data/processed/adj_close.csv --output outputs/factor-and-hedge.json
+```
+
+## Scope and evidence
+
+| Brief | Implementation and evidence | Boundary |
+|---|---|---|
+| 1–3. Audit and external investigation | Existing architecture, baseline failures, priority matrix, 27 pinned repositories, file-level hashes, licensing and package decisions. [Assessment](repository_integration_assessment.md) | Source inspection and selected independent numerical checks. No wholesale source imports. |
+| 4. Data | Provider-specific immutable histories, explicit FX, split and dividend handling, declared session grids, eligibility flags, FRED vintages and World Bank capture. [Market panel](normalized-market-panel.md) · [Macro](macro-research.md) | Current snapshots cannot restore unknown historical publication times. Input providers must supply rights, security identity, units and revisions. |
+| 5. Mathematical core | Seven stochastic processes, exact and approximate transitions, European/American lattices, PDE/Monte Carlo checks, implied-volatility quote nodes, signed book Greeks, cash-flow bootstrapping, NS/NSS curves and rolling econometrics. [Stochastic derivations](stochastic-models.md) · [Volatility forecasts](volatility-econometrics.md) | Option models assume zero dividends, European quotes and a common underlying for each book. Bond pricing uses regular coupon periods. |
+| 6–7. Alpha and execution | Cross-sectional factors, purged ridge fits, IC decay, funded whole-share portfolios, existing spread and HMM studies, bootstrap, deflated Sharpe and backtest overfitting diagnostics. [Signal and validation pipeline](strategy-survival.md) | Price-factor experiments exclude unavailable historical fundamentals. Same-close signal fills are excluded. Bar data limits queue and impact inference. |
+| 8–9. Construction and risk | CVaR LP, risk parity, mean–variance, HRP, Black–Litterman and robust allocations. Sample, EWMA, Ledoit–Wolf and single-factor covariance choices. VaR coverage and independence tests compare dated forecasts to realized loss. [Allocation report](../research/allocation/README.md) | BL views are inputs. The robust mean radius is a modeling choice. A tail-budget constraint applies to fitted scenarios. |
+| 10. Personal investments | Groww statement ledger and private five-policy comparison with equivalent dates and flows. The most recent eligible 21-return window was saved to the private ledger and replayed against its frozen inputs. [Personal comparison](personal-counterfactual.md) | The newest requested window has reconciliation gaps. The earlier result describes a short, retrospectively selected feasible interval. The published demonstration uses synthetic records. |
+| 11–12. Interface and automation | Existing bounded queue exposes new study forms, result grids, charts and offline replay. Deterministic Python runners produce study artifacts. [Service diagram](implementation.md) | Real-money execution stays disabled. Optional narrative and remote providers require configured services. |
+| 13–16. Original study and engineering | Same-universe comparison isolates regime weights from tail sizing. Content-addressed evidence, offline verification, solver comparisons, perturbation and numerical boundary tests. CI uses the existing setup, locks and repository verification entry point. | No new application runtime dependencies. CVXPY and Clarabel were already installed. A hosted CI run requires an authorized repository push. |
+| 17–20. Documentation and evaluation | Updated project overview, integration assessment, attribution manifest, research report, architecture diagram, reproducibility commands, résumé examples and interview questions. [Application materials](resume-and-interviews.md) | Application authors should use claims they can personally explain and follow their institution's disclosure rules. |
+
+## Artifacts and limitations
+
+### Portfolio design conventions
+
+Let $S$ denote the annualized covariance and $w_0$ the prior portfolio. Minimum variance solves $\min_w w^TSw$. HRP clusters correlation distances by single linkage, recursively assigns inverse cluster-variance budgets, then projects the resulting target onto the constraint set. Black–Litterman starts with equilibrium excess returns $\pi=\delta S w_m$. For view matrix $P$, view returns $q$, prior scale $\tau$ and diagonal view error covariance $\Omega$, the posterior mean is $\pi+\tau S P^T(P\tau S P^T+\Omega)^{-1}(q-P\pi)$. View uncertainties are annual return standard deviations. A linear solve computes the adjustment.
+
+The robust design subtracts $\kappa\sqrt{252/T}\sqrt{w^TSw}$ from the sample annual mean, where $T$ counts daily observations. It penalizes uncertainty in the estimated mean under independent daily returns. Both utility objectives subtract the annualized cost of the proposed trade. The common constraints bound gross exposure, absolute individual weights, optional group gross weights and two-sided traded notional $\sum_i|w_i-w_{0i}|$. The optimizer checks feasibility after solving. Volatility contributions $w_i(Sw)_i/\sqrt{w^TSw}$ sum to total predicted volatility and may be negative for hedges. [Implementation](../apps/engine/qresearch/portfolio_design.py) · [Constraint and risk checks](../apps/engine/tests/test_portfolio_design.py)
+
+For maximum sample Sharpe, use scaled weights $y=s w$ and constrain $\sqrt{y^TSy}\leq 1$. Maximize annual sample excess return on $y$ and recover $w=y/s$ when the optimizer returns a finite positive solution. The box, group, budget, leverage and turnover bounds all scale with $s$. This statistic uses the configured annual cash rate and gross returns. A missing positive solution is reported in the results table.
+
+The new Python calculation modules live in `apps/engine/qresearch`. The service and replay registry bind frozen histories to those functions. The web workbench uses the same schema and result shapes. The personal comparison lives with the private ledger and has separate synthetic tests. Study inputs, derived ledgers and verification scripts live in `research/allocation`. The report and externally inspected file manifest live under `docs`. The archived historical engine check verifies the SHA of the original Git blob when the active HMM source has evolved.
+
+The tests exercise independent convex objectives, pricing benchmarks, cash ledgers, sparse breach sequences, time ordering, cross-series currency conversion and vintage selection. The field-data studies are retrospective. Cross-market fill realism, survivorship-free membership and subscription access require additional data. A prospective evaluation would freeze the universe and all hyperparameters before its first session, collect raw prices and corporate-action announcements as they arrive, and compare the two tail-budget policies over a genuinely new window.
+
+The integrated Edge check submitted 13 research actions and completed a separate synthetic personal statement upload, policy comparison, report save and replay. [Browser cases and reproduction](upgrade-workbench-verification.md)
+
+## Verification record
+
+| Check | Observed result |
+|---|---|
+| Repository verification | 529 Python tests, 67 web tests and 41 gateway tests passed. TypeScript and the production build passed. |
+| Web quant command | All 16 `node --test tests/quant.test.mjs` cases passed from `apps/web`. They are included in the 67 web tests. |
+| Historical replay | Fresh execution reproduced the wealth ledger, dated allocation decisions and VaR forecasts byte for byte. The standalone verifier rechecked summary performance, timing and breaches. |
+| Upstream evidence | 89 pinned files across 27 repositories matched the source manifest. |
+| Earlier verification | Windows Application Control intermittently blocked native engine executables. Running updates during verification also changed the fingerprint between lifecycle stages. The final frozen-source verification passed with the same local setup. |
+
+The GitHub Actions workflow runs the locked installation and the repository verification command. This local checkout has no hosted CI run. Existing research artifacts still carry their original source fingerprints and can require their recorded environment for replay.

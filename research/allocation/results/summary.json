@@ -1,0 +1,477 @@
+{
+  "assets": [
+    "KO",
+    "XOM",
+    "JPM",
+    "MSFT",
+    "JNJ",
+    "WMT"
+  ],
+  "first": "2021-01-04",
+  "last": "2025-12-31",
+  "sessions": 1255,
+  "allocation": {
+    "equal": {
+      "net_pnl": 124843.69222030242,
+      "total_return": 1.248436922203024,
+      "sharpe": 1.4606242281176929,
+      "max_drawdown_percent": -11.172013999242736,
+      "annualized_return": 0.17667499541328757,
+      "calmar": 1.5814068566801205,
+      "sortino": 2.1678961373100103,
+      "observations": 1255,
+      "insolvent": false,
+      "commission": 292.3134717118814,
+      "slippage": 438.4633746014011,
+      "borrow": 0.0,
+      "accepted_rebalances": 1255,
+      "rejected_rebalances": 0
+    },
+    "static_mv": {
+      "net_pnl": 90142.87956309089,
+      "total_return": 0.9014287956309088,
+      "sharpe": 1.1201709312775423,
+      "max_drawdown_percent": -14.582019447542805,
+      "annualized_return": 0.13772784671441785,
+      "calmar": 0.9445046154949832,
+      "sortino": 1.6432469791446462,
+      "observations": 1255,
+      "insolvent": false,
+      "commission": 194.14000679925067,
+      "slippage": 291.20281554910554,
+      "borrow": 0.0,
+      "accepted_rebalances": 1253,
+      "rejected_rebalances": 0
+    },
+    "rolling_mv": {
+      "net_pnl": 64281.512288906146,
+      "total_return": 0.6428151228890615,
+      "sharpe": 0.8966866430348842,
+      "max_drawdown_percent": -17.1227988591656,
+      "annualized_return": 0.104814898847152,
+      "calmar": 0.6121364836978508,
+      "sortino": 1.2821145193400252,
+      "observations": 1255,
+      "insolvent": false,
+      "commission": 372.9393490182472,
+      "slippage": 559.4016489074896,
+      "borrow": 0.0,
+      "accepted_rebalances": 1250,
+      "rejected_rebalances": 0
+    },
+    "risk_parity": {
+      "net_pnl": 105489.58357871833,
+      "total_return": 1.0548958357871832,
+      "sharpe": 1.350516172198349,
+      "max_drawdown_percent": -12.028867391207932,
+      "annualized_return": 0.1555991063458677,
+      "calmar": 1.2935474412129382,
+      "sortino": 1.9874559738626483,
+      "observations": 1255,
+      "insolvent": false,
+      "commission": 276.27592305149074,
+      "slippage": 414.406832739292,
+      "borrow": 0.0,
+      "accepted_rebalances": 1255,
+      "rejected_rebalances": 0
+    },
+    "static_cvar": {
+      "net_pnl": 98031.81561416248,
+      "total_return": 0.9803181561416248,
+      "sharpe": 1.0406789465954276,
+      "max_drawdown_percent": -17.71721551161104,
+      "annualized_return": 0.14705287045901816,
+      "calmar": 0.8299998967820115,
+      "sortino": 1.5116508355655747,
+      "observations": 1255,
+      "insolvent": false,
+      "commission": 154.12577199075824,
+      "slippage": 231.18150058138045,
+      "borrow": 0.0,
+      "accepted_rebalances": 1237,
+      "rejected_rebalances": 0
+    },
+    "pooled_budget": {
+      "net_pnl": 58149.775987745175,
+      "total_return": 0.5814977598774518,
+      "sharpe": 0.8704439895069517,
+      "max_drawdown_percent": -17.13418591001732,
+      "annualized_return": 0.0964083556362394,
+      "calmar": 0.5626666836845472,
+      "sortino": 1.2449544618384036,
+      "observations": 1255,
+      "insolvent": false,
+      "commission": 345.43249739542495,
+      "slippage": 518.1412998047058,
+      "borrow": 0.0,
+      "accepted_rebalances": 1250,
+      "rejected_rebalances": 0
+    },
+    "regime_budget": {
+      "net_pnl": 64654.44795579932,
+      "total_return": 0.6465444795579931,
+      "sharpe": 0.9270103253827033,
+      "max_drawdown_percent": -18.505101215580577,
+      "annualized_return": 0.10531804940509093,
+      "calmar": 0.5691298208972627,
+      "sortino": 1.2971703776964931,
+      "observations": 1255,
+      "insolvent": false,
+      "commission": 521.6938497646648,
+      "slippage": 782.5334228129748,
+      "borrow": 0.0,
+      "accepted_rebalances": 1252,
+      "rejected_rebalances": 0
+    }
+  },
+  "inference": {
+    "difference": 0.05656633587574267,
+    "percentile_95": [
+      -0.13503451371343406,
+      0.23538139270348432
+    ],
+    "seed": 9071,
+    "samples": 3999,
+    "block": 20
+  },
+  "risk": {
+    "historical": {
+      "metrics": {
+        "observations": 1255,
+        "breaches": 41,
+        "rate": 0.03266932270916335,
+        "kupiec_lr": 8.996296335792692,
+        "kupiec_p": 0.0027052730555559546,
+        "exact_iid_p": 0.0035066461238118423,
+        "independence_lr": 1.6575940849991184,
+        "independence_p": 0.19792847898478225,
+        "conditional_coverage_lr": 10.65389042079181,
+        "conditional_coverage_p": 0.004858890251795858,
+        "quantile_loss": 0.0009903837115833622
+      },
+      "transitions": [
+        {
+          "previous": 0,
+          "next": 0,
+          "count": 1175
+        },
+        {
+          "previous": 0,
+          "next": 1,
+          "count": 38
+        },
+        {
+          "previous": 1,
+          "next": 0,
+          "count": 38
+        },
+        {
+          "previous": 1,
+          "next": 1,
+          "count": 3
+        }
+      ]
+    },
+    "gaussian": {
+      "metrics": {
+        "observations": 1255,
+        "breaches": 38,
+        "rate": 0.030278884462151396,
+        "kupiec_lr": 11.89076436987824,
+        "kupiec_p": 0.0005641296612782998,
+        "exact_iid_p": 0.000739766672804399,
+        "independence_lr": 2.2397665449831834,
+        "independence_p": 0.13450128575713458,
+        "conditional_coverage_lr": 14.130530914861424,
+        "conditional_coverage_p": 0.0008542681184401152,
+        "quantile_loss": 0.0010376604766858663
+      },
+      "transitions": [
+        {
+          "previous": 0,
+          "next": 0,
+          "count": 1181
+        },
+        {
+          "previous": 0,
+          "next": 1,
+          "count": 35
+        },
+        {
+          "previous": 1,
+          "next": 0,
+          "count": 35
+        },
+        {
+          "previous": 1,
+          "next": 1,
+          "count": 3
+        }
+      ]
+    },
+    "student": {
+      "metrics": {
+        "observations": 1255,
+        "breaches": 46,
+        "rate": 0.036653386454183264,
+        "kupiec_lr": 5.166646829260287,
+        "kupiec_p": 0.02302461804764602,
+        "exact_iid_p": 0.02760857075086818,
+        "independence_lr": 4.754802731701943,
+        "independence_p": 0.029216641591100694,
+        "conditional_coverage_lr": 9.92144956096223,
+        "conditional_coverage_p": 0.007007846840901119,
+        "quantile_loss": 0.0010192071207047455
+      },
+      "transitions": [
+        {
+          "previous": 0,
+          "next": 0,
+          "count": 1167
+        },
+        {
+          "previous": 0,
+          "next": 1,
+          "count": 41
+        },
+        {
+          "previous": 1,
+          "next": 0,
+          "count": 41
+        },
+        {
+          "previous": 1,
+          "next": 1,
+          "count": 5
+        }
+      ]
+    }
+  },
+  "illustrative_pricing": {
+    "Convergence": {
+      "metrics": {
+        "price": 5.573526022256971,
+        "delta": -0.3631693488243809,
+        "gamma": 0.018762017345846895,
+        "vega": 37.52403469169379,
+        "theta": -1.6578804239346265,
+        "rho": -41.89046090469506,
+        "antithetic_price": 5.575068791073301,
+        "control_price": 5.598006071031955,
+        "antithetic_se": 0.05143976237940666,
+        "control_se": 0.02087900152977681,
+        "pilot_pairs": 1024,
+        "evaluation_pairs": 8192
+      },
+      "refinements": [
+        {
+          "steps": 32,
+          "binomial": 5.511288051176847,
+          "trinomial": 5.542342552835123,
+          "implicit_pde": 5.495722072871235,
+          "american": 6.063653547875754,
+          "american_trinomial": 6.064420861792458,
+          "binomial_error": -0.06223797108012352,
+          "trinomial_error": -0.031183469421847576,
+          "pde_error": -0.07780394938573565
+        },
+        {
+          "steps": 64,
+          "binomial": 5.5423425528351284,
+          "trinomial": 5.557918606818348,
+          "implicit_pde": 5.5469844165011795,
+          "american": 6.077526066883319,
+          "american_trinomial": 6.077022352375598,
+          "binomial_error": -0.031183469421842247,
+          "trinomial_error": -0.015607415438622319,
+          "pde_error": -0.02654160575579123
+        },
+        {
+          "steps": 128,
+          "binomial": 5.557918606818322,
+          "trinomial": 5.565718449897258,
+          "implicit_pde": 5.563272104005959,
+          "american": 6.084087099109533,
+          "american_trinomial": 6.084289721778068,
+          "binomial_error": -0.015607415438648964,
+          "trinomial_error": -0.0078075723597130775,
+          "pde_error": -0.01025391825101174
+        }
+      ]
+    }
+  },
+  "illustrative_curve": {
+    "Curve": {
+      "metrics": {
+        "price": 100.44208495260008,
+        "nominal_ytm": 0.04899238661656686,
+        "parallel_zero_duration": 4.482328832199978,
+        "parallel_zero_convexity": 21.491974416890226,
+        "dv01": 0.045021445334931895,
+        "stressed_price": 96.04613555792658,
+        "max_par_repricing_error": 2.220446049250313e-16
+      },
+      "nodes": [
+        {
+          "years": 0.5,
+          "par_rate": 0.04,
+          "discount": 0.9803921568627451,
+          "forward": 0.03960525459235951,
+          "zero": 0.03960525459235951,
+          "nelson_siegel": 0.03961522722341613,
+          "svensson": 0.03960162063411789,
+          "cash_flow": 2.5
+        },
+        {
+          "years": 1.0,
+          "par_rate": 0.041,
+          "discount": 0.960217501993448,
+          "forward": 0.04158565661888942,
+          "zero": 0.04059545560562446,
+          "nelson_siegel": 0.04059156355436902,
+          "svensson": 0.04060141153364244,
+          "cash_flow": 2.5
+        },
+        {
+          "years": 1.5,
+          "par_rate": 0.042,
+          "discount": 0.9395173331675025,
+          "forward": 0.04358711067959534,
+          "zero": 0.041592673963614754,
+          "nelson_siegel": 0.0415839187483329,
+          "svensson": 0.041595615604203426,
+          "cash_flow": 2.5
+        },
+        {
+          "years": 2.0,
+          "par_rate": 0.043,
+          "discount": 0.9183331078526583,
+          "forward": 0.045612161300670764,
+          "zero": 0.04259754579787876,
+          "nelson_siegel": 0.042590170729142424,
+          "svensson": 0.04259506318758602,
+          "cash_flow": 2.5
+        },
+        {
+          "years": 2.5,
+          "par_rate": 0.044,
+          "discount": 0.8967063383588261,
+          "forward": 0.04766352182893174,
+          "zero": 0.043610741004089355,
+          "nelson_siegel": 0.043608332676693486,
+          "svensson": 0.04360562073347598,
+          "cash_flow": 2.5
+        },
+        {
+          "years": 3.0,
+          "par_rate": 0.045,
+          "discount": 0.8746784891341892,
+          "forward": 0.049744097253557246,
+          "zero": 0.044632967045667334,
+          "nelson_siegel": 0.044636545673342416,
+          "svensson": 0.044629459182535566,
+          "cash_flow": 2.5
+        },
+        {
+          "years": 3.5,
+          "par_rate": 0.046,
+          "discount": 0.8522908765107572,
+          "forward": 0.05185700985135294,
+          "zero": 0.04566497316076528,
+          "nelson_siegel": 0.04567307172487977,
+          "svensson": 0.045666057628668946,
+          "cash_flow": 2.5
+        },
+        {
+          "years": 4.0,
+          "par_rate": 0.047,
+          "discount": 0.8295845711859472,
+          "forward": 0.05400562814503784,
+          "zero": 0.04670755503379935,
+          "nelson_siegel": 0.046716287137629785,
+          "svensson": 0.04671299262587722,
+          "cash_flow": 2.5
+        },
+        {
+          "years": 4.5,
+          "par_rate": 0.048,
+          "discount": 0.8066003037093888,
+          "forward": 0.0561935997547644,
+          "zero": 0.04776156000279547,
+          "nelson_siegel": 0.0477646762341198,
+          "svensson": 0.0477665543837527,
+          "cash_flow": 2.5
+        },
+        {
+          "years": 5.0,
+          "par_rate": 0.049,
+          "discount": 0.783378373225965,
+          "forward": 0.0584248888342388,
+          "zero": 0.0488278928859398,
+          "nelson_siegel": 0.04881682539060885,
+          "svensson": 0.04882222357867397,
+          "cash_flow": 102.5
+        }
+      ],
+      "calibrations": [
+        {
+          "model": "NS",
+          "decay_years": [
+            10.67348112996212
+          ],
+          "beta": [
+            0.14789551939305468,
+            -0.10923834455779623,
+            -0.0687594653248544
+          ],
+          "rmse_bp": 0.07336826372046255
+        },
+        {
+          "model": "NSS",
+          "decay_years": [
+            2.8193375338289552,
+            13.63755901714189
+          ],
+          "beta": [
+            -0.07236547430549355,
+            0.11094432844847507,
+            0.04083901050817554,
+            0.3959553232374614
+          ],
+          "rmse_bp": 0.0435713177951817
+        }
+      ]
+    }
+  },
+  "allocation_seconds": 0.6911459000000377,
+  "data": {
+    "panel_sha256": "926918978e27f3c8b5d661f926718a5234a51bb2051e404ac8e8ce19d5452262",
+    "manifest_sha256": "911646f24dd2b93908f8dc344c9316cf3febaef1244dba40e0b316cccb1dd27c",
+    "provider": "Yahoo Finance chart endpoint",
+    "retrieved_utc": "2026-11-07T13:59:23.116609+00:00",
+    "point_in_time": false
+  },
+  "dependencies": {
+    "numpy": "2.5.2",
+    "scipy": "1.18.1",
+    "pandas": "3.0.5",
+    "threadpoolctl": "3.6.0",
+    "pydantic": "2.13.5"
+  },
+  "input_sha256": {
+    "research/allocation/protocol.json": "51540019666756a6ac3da443ae8a026b4660cd4d40f6fc72b2c740f8fbbc41f2",
+    "research/allocation/run.py": "4d8bf4efdc921c2529e68a9bc2ca47525d4e7234899207a8a1e3271b3055b857",
+    "apps/engine/qresearch/allocation_study.py": "0645831c71dcab6a6b3219234491e98d69b890c28ad302a81b13078257c92a8c",
+    "apps/engine/qresearch/equity_account.py": "3e1c266fe69b7cc14492a688a4de5602fce5f9fa1e52d70004fc19fa8c5d4789",
+    "apps/engine/qresearch/coverage.py": "589285b1dc9d6235960d30a65a6414cfba5e806e8be7398be47c2dd6c1093f5f",
+    "apps/engine/qresearch/risk_simulation.py": "3803b4afd13365b36665b397960f4d932f222d0f92663e8f1396fe5f33a701dd",
+    "apps/engine/qresearch/term_structure.py": "1e5ff2938511c9605ad65b435f11ab8181e4a19bad19ba96ae28cfa1ee292387",
+    "apps/engine/qresearch/option_methods.py": "3eae6dccbc18778cc1044315ece20d9cc7863e766b4e9fa8f99247ed6463491b",
+    "apps/engine/qresearch/options.py": "e22beedc35aaf5e80870b52ad12b38d3f9a5d9c0e6ae892a1908739ef168af9f"
+  },
+  "artifact_sha256": {
+    "wealth.csv": "9ad2534fd9af4f9c22a29b063c695f6ad034fccd49037b2bf69c512cd151467d",
+    "decisions.json": "1ba833de05076ecb4a8aa1797156361c880e8a1f7197609f44c2ee753773ed85",
+    "forecasts.csv": "b81d87f6e35fd5ac7ab1178f68dba9fbcdbbcea1d181085048990f004a1638d1"
+  }
+}

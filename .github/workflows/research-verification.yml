@@ -1,0 +1,30 @@
+name: Research verification
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install locked engine dependencies
+        run: ./setup-flagship.ps1 -Python python
+      - name: Install locked web dependencies
+        working-directory: apps/web
+        run: npm run install:ci
+      - name: Verify retained and current empirical ledgers
+        run: |
+          python research/validation/verify.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python research/allocation/verify.py
+      - name: Run engine, gateway, web tests and production build
+        run: ./verify-v2.ps1

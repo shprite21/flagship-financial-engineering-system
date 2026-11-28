@@ -1,0 +1,24 @@
+# Integrated research workbench verification
+
+A headless Microsoft Edge session submitted jobs through the React workbench, Vite proxy, loopback gateway and Python research queue. For each successful action, the browser opened the saved result returned by the engine, displayed its heading and rendered the expected number of charts. A separate personal-portfolio check imported three synthetic CSV statements through the UI and replayed the resulting report in a fresh Python process.
+
+The run used random loopback ports, new temporary market, paper, personal and research stores, and a fresh browser profile. The test harness removed credential environment variables, disabled the market provider and restricted browser requests to the local application origin. All cited values are synthetic QA measurements.
+
+| Browser workflow | Computed evidence |
+|---|---|
+| Generate synthetic history | Seed 42 produced 300 dated closes across five synthetic assets. The workbench saved the matrix and displayed one chart. |
+| Option convergence | The analytic European call was 8.91603728 per underlying unit. The control-variate Monte Carlo estimate was 8.93818455 with standard error 0.02236186. At 128 steps, binomial, trinomial and implicit-PDE prices were 8.90057377, 8.90830169 and 8.90505488. Three refinements appeared in the saved result. |
+| Regime-conditioned allocation | All seven policies began at 100,000. The common 126-return formation window left 174 wealth observations, including opening wealth. All nine decisions preceded first eligible execution. Equal-weight ending wealth was 96,214.19, the pooled-budget control ended at 94,628.16 and the regime-budget policy ended at 93,667.45. |
+| Private counterfactual | The UI accepted transactions, dated prices/return levels and a closing statement. All five curves began at ₹14,990 on the selected opening date and shared one ₹300 deposit and one ₹300 withdrawal. Across 105 closing observations, synthetic actual P&L was ₹0, passive equal-weight P&L was −₹9.20, mean–variance and pooled tail-budget P&L were both −₹433.94, and regime-conditioned P&L was −₹562.31. The panel displayed five P&L rows, a prominent total portfolio curve and distinct legend colors. All modeled trades had earlier decision dates. |
+| Saved private report | **Save research report** created the private manifest. The standalone `personal_portfolio reproduce` command recalculated its complete result and verified the digest. |
+| Other submitted actions | One-session VaR displayed historical, Gaussian and Student-t sections. Bond bootstrapping displayed the curve, GBM displayed three charts, and the European quote book displayed its expiry slice. Delta/gamma hedging, constrained portfolio design, cross-sectional factor validation and variance forecasting all returned their respective saved result sections. |
+
+The final browser run completed 13 workbench actions without uncaught page errors. It also rendered the Kalman log-price comparison and the copula tail-stress chart. The constrained design included the maximum sample Sharpe calculation. These checks cover terminal interaction and persistence. The numerical tests, historical study and macro provider checks have distinct evidence. [Macro verification](macro-research.md) · [Private counterfactual methods](personal-counterfactual.md)
+
+## Repeat the checks
+
+1. Start the local terminal with a fresh synthetic data root. The existing [browser acceptance harness](../apps/web/scripts/verify-personal-portfolio.mjs) shows how to start separate Vite, gateway and engine processes, scrub credentials and import controlled CSVs. Keep research and personal verification stores separate from real account data.
+2. Open **Advanced research** and select **Generate synthetic multi-asset history**. Set `assets=5`, `observations=300`, `seed=42`. Save the history and select its identifier for **Compare regime-conditioned allocations**. Set `training_returns=126` and keep the other defaults. Inspect the wealth table and decision dates. Run **Compare option pricing methods** with its defaults and inspect the refinement table.
+3. For the personal case, use the acceptance harness's synthetic transactions, levels and valid closing statement. Add a ₹300 deposit on zero-based fixture session 91 and a ₹300 withdrawal on session 107, using distinct references. The offsetting flows preserve the closing account controls. In **Manage → Personal portfolio → Research**, choose the date of the fixture ETF sale, session 80, as the opening session. Use the final fixture close as the as-of date. Compare the curve endpoints, dated flows and P&L; save and replay the manifest from the private report.
+
+For a standalone reproducible private-account example with its own fixed seed and expected measurements, run [the public synthetic demo](../research/personal-portfolio/counterfactual_demo.py).

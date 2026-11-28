@@ -41,3 +41,20 @@ Before applying, rehearse the [representative experiment](representative-experim
 
 The [five-minute walkthrough](v2-demo-guide.md) connects these decisions to visible behavior. The [completion record](v2-finalization.md) separates passing local verification from remaining lint, data and operational limits.
 
+# Research contribution for applications
+
+**Project description.** In the Flagship Financial Engineering System I investigated whether conditioning a portfolio on a predicted volatility regime improves allocation after trading costs. I compared seven policies using identical six-stock histories, daily cash constraints and next-close execution. The experiment distinguished the effect of regime weighting from the decision to hold cash and retained an inconclusive result. [Protocol, results and source](../research/allocation/README.md)
+
+Evidence-based résumé wording, for use when it accurately describes the applicant’s contribution:
+
+- Evaluated seven long-only allocation policies over 1,255 historical US equity sessions with whole shares, next-close fills and modeled costs. Estimated a regime-versus-pooled Sharpe difference of +0.057 with a paired 95% interval of −0.135 to +0.235.
+- Implemented numerical pricing and risk checks using early-exercise lattices, a log-price finite-difference solver, seeded variance reduction and one-day VaR coverage tests. Independently verified minimum-CVaR and mean–variance optimizers against convex reference solutions.
+
+Interview questions grounded in the implementation:
+
+1. Why is a pooled tail-budget control necessary to interpret the effect of a regime estimate?
+2. How can a portfolio satisfy its fitted ES budget and still suffer a deeper realized drawdown?
+3. How does the LP threshold represent VaR, and how do fractional order-statistic weights change ES?
+4. Why estimate the Monte Carlo control coefficient on independent pilot paths and compute standard errors across pairs?
+5. What changes in an American put tree when continuation value falls below immediate exercise?
+6. How can two VaR models have similar breach counts but different transition likelihoods?

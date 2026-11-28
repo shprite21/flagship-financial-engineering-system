@@ -4,7 +4,7 @@ from inspect import signature
 from typing import Literal
 
 import numpy as np
-from pydantic import BaseModel,ConfigDict,Field
+from pydantic import BaseModel,ConfigDict,Field,model_validator
 from scipy.optimize import minimize
 from statsmodels.tsa.stattools import acf,adfuller
 
@@ -84,8 +84,21 @@ class ForecastConfig(BaseModel):
     p: int = Field(1,ge=0,le=4)
     d: int = Field(1,ge=0,le=2)
     q: int = Field(1,ge=0,le=4)
+    seasonal_p: int = Field(0, ge=0, le=1)
+    seasonal_d: int = Field(0, ge=0, le=1)
+    seasonal_q: int = Field(0, ge=0, le=1)
+    seasonal_period: int = Field(0, ge=0, le=24)
     test_observations: int = Field(63,ge=5,le=250)
     refit_every: int = Field(20,ge=1,le=100)
+
+    @model_validator(mode="after")
+    def validate_seasonal_order(self):
+        seasonal = self.seasonal_p or self.seasonal_d or self.seasonal_q
+        if (seasonal and self.seasonal_period < 2) or (not seasonal and self.seasonal_period):
+            raise ValueError("Specify at least one seasonal term and a period of 2–24 observations together")
+        if (self.seasonal_p and self.p >= self.seasonal_period) or (self.seasonal_q and self.q >= self.seasonal_period):
+            raise ValueError("Seasonal and non-seasonal AR or MA lag orders overlap")
+        return self
 
 
 def stationarity(values):
@@ -111,7 +124,12 @@ def forecast(config,history,frame,cancel=lambda:False,progress=lambda *_:None):
     if split<40 or len(series)>2000:raise ValueError('ARIMA needs at least 40 training observations and at most 2,000 total observations')
     training=series[:split]
     diagnostics=stationarity(training)
-    differenced=stationarity(np.diff(training,n=config.d)) if config.d else diagnostics
+    period=config.seasonal_period
+    if period and split < max(3*period,40+config.d+config.seasonal_d*period):
+        raise ValueError("Seasonal forecasting needs three formation cycles and 40 observations after differencing")
+    transformed=np.diff(training,n=config.d)
+    if config.seasonal_d:transformed=transformed[period:]-transformed[:-period]
+    differenced=stationarity(transformed) if config.d or config.seasonal_d else diagnostics
     # Training-only scaling improves optimization of small return series.
     center=float(training.mean());scale=max(float(training.std()),1e-8)
     observed=((training-center)/scale).tolist()
@@ -129,7 +147,8 @@ def forecast(config,history,frame,cancel=lambda:False,progress=lambda *_:None):
         if t%config.refit_every==0:
             with warnings.catch_warnings(record=True) as captured:
                 warnings.simplefilter('always')
-                fit=ARIMA(np.asarray(observed),order=(config.p,config.d,config.q)).fit(method_kwargs={'maxiter':200})
+                fit=ARIMA(np.asarray(observed),order=(config.p,config.d,config.q),
+                          seasonal_order=(config.seasonal_p,config.seasonal_d,config.seasonal_q,period)).fit(method_kwargs={'maxiter':200})
             converged=bool(fit.mle_retvals.get('converged',True))
             fits.append(dict(forecast_date=dates[split+t],fit_last_date=dates[split+t-1],observations=len(observed),
                              converged=converged,warnings=sorted({str(w.message) for w in captured})))
@@ -139,25 +158,30 @@ def forecast(config,history,frame,cancel=lambda:False,progress=lambda *_:None):
         if not np.isfinite(predicted):raise ValueError('ARIMA forecast is non-finite')
         rows.append(dict(date=dates[split+t],information_through=dates[split+t-1],actual=actual,arima=predicted,
                          naive=naive,arima_error=actual-predicted,naive_error=actual-naive))
+        if period:
+            seasonal_naive=float(series[split+t-period])
+            rows[-1].update(seasonal_naive=seasonal_naive,seasonal_naive_error=actual-seasonal_naive)
         # The observation is appended only AFTER its forecast has been recorded.
         standardized=(actual-center)/scale
         observed.append(standardized)
         fit=fit.append([standardized],refit=False)
         progress(t+1,config.test_observations)
     metrics={}
-    for name in ['arima','naive']:
+    model_keys=['arima','naive']+(['seasonal_naive'] if period else [])
+    for name in model_keys:
         errors=np.array([r[name+'_error'] for r in rows])
         metrics[name+'_rmse']=float(np.sqrt(np.mean(errors**2)))
         metrics[name+'_mae']=float(np.mean(np.abs(errors)))
-    return dict(name=('SYNTHETIC · ' if history['synthetic'] else '')+asset+' · ARIMA versus naive',synthetic=history['synthetic'],
+    model_label="SARIMA" if period else "ARIMA"
+    return dict(name=('SYNTHETIC · ' if history['synthetic'] else '')+asset+' · '+model_label+' versus naive',synthetic=history['synthetic'],
         history_id=config.history_id,calibration=dict(asset=asset,target=config.target,train_first=dates[0],train_last=dates[split-1],
             test_first=dates[split],test_last=dates[-1],training_observations=split,test_observations=len(rows),
             training_stationarity=diagnostics,differenced_training_stationarity=differenced),
         results={'Forecast validation':{'metrics':metrics,'forecasts':rows,'fits':fits,
                                        'training_acf':diagnostics['autocorrelation'],
                                        'differenced_training_acf':differenced['autocorrelation']}},
-        charts=[dict(section='Forecast validation',table='forecasts',keys=['actual','arima','naive'],x='date',label='One-observation-ahead forecasts · '+config.target),
-                dict(section='Forecast validation',table='forecasts',keys=['arima_error','naive_error'],x='date',label='Forecast errors on identical dates'),
+        charts=[dict(section='Forecast validation',table='forecasts',keys=['actual',*model_keys],x='date',label='One-observation-ahead forecasts · '+config.target),
+                dict(section='Forecast validation',table='forecasts',keys=[name+'_error' for name in model_keys],x='date',label='Forecast errors on identical dates'),
                 dict(section='Forecast validation',table='training_acf',keys=['acf'],x='lag',label='Training autocorrelation')],
         limitations=['Adapted from project 04. The specified ARIMA order is fixed before testing. Fits use only prior observations; between refits the model state updates after each observation without re-estimating parameters.',
             'ARIMA and the last-observation naive baseline are scored on every identical test date, including the first. RMSE and MAE use price units or fractional simple returns according to target.',
