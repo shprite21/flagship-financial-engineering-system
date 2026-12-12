@@ -46,6 +46,8 @@ These are counts of acceptance criteria. They have unequal effort and dependenci
 
 ## Remaining scope by phase
 
+**Identifier audit follow-up.** Four circulars and five cash files now establish both ex-dates and a one-session discrepancy between the reported and trading identifiers. A separate download matched all nine hashes. The [audit](nse-session-audit.md#identifier-changes-between-the-two-snapshots) leaves the eligibility and completion counts unchanged. Historical bonus availability and integration with executable units remain open.
+
 | Phase | Delivered | Next proof needed |
 |---|---|---|
 | 0 · Audit | [45 areas](engine-capabilities.md), [44 projects](engine-catalogue.md), [ATH public repository review](engine-references.md) | Refresh the dated assessment against the final release. |

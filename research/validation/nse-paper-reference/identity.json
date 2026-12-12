@@ -1,0 +1,126 @@
+{
+  "events": [
+    {
+      "adjustment": "FAOP53548",
+      "bonus_per_post_split_share": 1,
+      "checks": [
+        {
+          "discrepancy": false,
+          "reported_isin": "INE918I01018",
+          "session": "2022-09-12",
+          "trade_isin": "INE918I01018"
+        },
+        {
+          "discrepancy": true,
+          "reported_isin": "INE918I01018",
+          "session": "2022-09-13",
+          "trade_isin": "INE918I01026"
+        },
+        {
+          "discrepancy": false,
+          "reported_isin": "INE918I01026",
+          "session": "2022-09-14",
+          "trade_isin": "INE918I01026"
+        }
+      ],
+      "combined_multiple": 10,
+      "first_new_file_date": "2022-09-14",
+      "listing": "CML53597",
+      "listing_date": "2022-09-08",
+      "split_multiple": 5,
+      "symbol": "BAJAJFINSV",
+      "trade_ex_date": "2022-09-13"
+    },
+    {
+      "adjustment": "FAOP68547",
+      "bonus_per_post_split_share": 4,
+      "checks": [
+        {
+          "discrepancy": false,
+          "reported_isin": "INE296A01024",
+          "session": "2025-06-13",
+          "trade_isin": "INE296A01024"
+        },
+        {
+          "discrepancy": false,
+          "reported_isin": "INE296A01032",
+          "session": "2025-06-16",
+          "trade_isin": "INE296A01032"
+        }
+      ],
+      "combined_multiple": 10,
+      "first_new_file_date": "2025-06-16",
+      "listing": "CML68472",
+      "listing_date": "2025-06-11",
+      "split_multiple": 2,
+      "symbol": "BAJFINANCE",
+      "trade_ex_date": "2025-06-16"
+    }
+  ],
+  "scope": "Historical identity checks only. Publication dates have no intraday precision. No credit or tradability date inferred.",
+  "sources": {
+    "2022-09-12": {
+      "captured_utc": "2026-12-12T14:05:40.389083+00:00",
+      "last_modified": "Mon, 12 Sep 2022 14:40:34 GMT",
+      "sha256": "026ef33d49534b8c32e5705ef05723c68009a49b7c2b709f019b1de7fc0ffe0f",
+      "size": 87602,
+      "url": "https://archives.nseindia.com/content/historical/EQUITIES/2022/SEP/cm12SEP2022bhav.csv.zip"
+    },
+    "2022-09-13": {
+      "captured_utc": "2026-12-12T14:05:40.507741+00:00",
+      "last_modified": "Tue, 13 Sep 2022 12:02:35 GMT",
+      "sha256": "a1273ce4304e06b642423b3bc8351329a7cfac25afa89337a05269fb80e810c4",
+      "size": 86366,
+      "url": "https://archives.nseindia.com/content/historical/EQUITIES/2022/SEP/cm13SEP2022bhav.csv.zip"
+    },
+    "2022-09-14": {
+      "captured_utc": "2026-12-12T14:05:58.507743+00:00",
+      "last_modified": "Wed, 14 Sep 2022 12:02:00 GMT",
+      "sha256": "5ec8914e9588313af12f6a7b036cc77b7e7ef83238a2b2f3f196ccfc252a51dd",
+      "size": 85908,
+      "url": "https://archives.nseindia.com/content/historical/EQUITIES/2022/SEP/cm14SEP2022bhav.csv.zip"
+    },
+    "2025-06-13": {
+      "captured_utc": "2026-12-12T14:05:40.578819+00:00",
+      "last_modified": "Fri, 13 Jun 2025 11:01:02 GMT",
+      "sha256": "381fc9d384cf646bc892367cde51dc33ce3f3865bdcd65376476dd049e71053a",
+      "size": 168603,
+      "url": "https://archives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20250613_F_0000.csv.zip"
+    },
+    "2025-06-16": {
+      "captured_utc": "2026-12-12T14:05:40.600974+00:00",
+      "last_modified": "Mon, 16 Jun 2025 11:02:02 GMT",
+      "sha256": "cea6ea73f3a7c61cf1f5ec6656c9fca54a43451a7acac2afbf164f21a752c66e",
+      "size": 171313,
+      "url": "https://archives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20250616_F_0000.csv.zip"
+    },
+    "CML53597": {
+      "captured_utc": "2026-12-12T14:05:40.387083+00:00",
+      "last_modified": "Thu, 08 Sep 2022 13:00:34 GMT",
+      "sha256": "8e299c3da147bd544ce20df041727054cdff18b1937d16a1801af83801eaa372",
+      "size": 476686,
+      "url": "https://archives.nseindia.com/content/circulars/CML53597.pdf"
+    },
+    "CML68472": {
+      "captured_utc": "2026-12-12T14:05:40.196135+00:00",
+      "last_modified": "Wed, 11 Jun 2025 11:45:38 GMT",
+      "sha256": "0513f355122e2af95a87ed9ccad859d7aca03625c59eaa5cf7795d8da7b7cb56",
+      "size": 170693,
+      "url": "https://archives.nseindia.com/content/circulars/CML68472.pdf"
+    },
+    "FAOP53548": {
+      "captured_utc": "2026-12-12T14:05:40.179433+00:00",
+      "last_modified": "Mon, 05 Sep 2022 15:48:05 GMT",
+      "sha256": "1b815df24b7ab3a31550aa44d389807ed626d889e74548402a492f976bf1b8a2",
+      "size": 102674,
+      "url": "https://archives.nseindia.com/content/circulars/FAOP53548.pdf"
+    },
+    "FAOP68547": {
+      "captured_utc": "2026-12-12T14:05:40.435405+00:00",
+      "last_modified": "Fri, 13 Jun 2025 13:09:08 GMT",
+      "sha256": "decb99ba1de23d800b34ffef3293ce8b951e994f14c6b88c70d80f75e0af1c34",
+      "size": 233259,
+      "url": "https://archives.nseindia.com/content/circulars/FAOP68547.pdf"
+    }
+  }
+}

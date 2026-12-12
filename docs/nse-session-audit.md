@@ -10,6 +10,17 @@ The four NSE Clearing monthly calendars contain 83 consecutive normal rolling se
 
 Two current identifiers differ from the original December 2020 selection. Bajaj Finserv changed from INE918I01018 to INE918I01026 and Bajaj Finance from INE296A01024 to INE296A01032. The archived FYERS CSV and JSON carry December 7 row dates and agree with each of the 66 daily exchange files for these eleven securities. This verifies the mapping inside this window. The intervening instrument histories require separate dated corporate-action records. [Original selection](../research/validation/nse-momentum/protocol.json) · [Public FYERS symbol master](https://public.fyers.in/sym_details/NSE_CM.csv)
 
+### Identifier changes between the two snapshots
+
+The [historical identity audit](../research/validation/nse-paper-reference/identity.json) compares four NSE notices with five archived cash files. Both actions changed the number of shares by a factor of ten. Keep separate fields for the trading identifier and the identifier printed in each report.
+
+| Security | Trade ex-date | Check against the cash files | Corporate action |
+|---|---|---|---|
+| Bajaj Finserv | [September 13, 2022](https://archives.nseindia.com/content/circulars/CML53597.pdf) | September 12 and 13 show the old ISIN. September 14 shows the new ISIN. The listing notice specifies September 13 for trades and September 14 for the formal change. | [Five shares per old share, then one bonus share per new share](https://archives.nseindia.com/content/circulars/FAOP53548.pdf) |
+| Bajaj Finance | [June 16, 2025](https://nsearchives.nseindia.com/content/circulars/CML68472.pdf) | June 13 shows the old ISIN and June 16 the new one. | [Two shares per old share, then four bonus shares per new share](https://nsearchives.nseindia.com/content/circulars/FAOP68547.pdf) |
+
+Run `& ./apps/engine/.venv/Scripts/python.exe research/validation/nse-paper-reference/identity.py` from the checkout with the original private cache. For an independent download append `--capture --store .data/identity-replay` with an empty destination. To replay offline keep the same store and omit `--capture`. Both the original cache and a fresh download reproduced the five EQ observations and two actions on December 12. All nine files matched their pinned SHA-256 hashes and sizes. Each cache retains separate retrieval times and exchange URLs. These observations do not determine when bonus units were credited or became sellable. The audit leaves original identifiers, strategy inputs and account balances unchanged.
+
 ## Session and settlement evidence
 
 Each of the ten cash stocks had an NSE stock futures contract in each of the 66 daily derivatives reports. All ten carried the December 7 FYERS auction-eligibility flag. The daily ETF report identified NIFTYBEES and its Nifty 50 underlying throughout. On December 7 its FYERS master had no auction-eligibility flag and reported no futures. The original dated NSE security-master download timed out. Historical stock eligibility here uses the exchange's published derivatives criterion and observed futures. [NSE closing auction FAQ](https://archives.nseindia.com/web/mediaattachment/2026-11/FAQs_for_CM_and_FO_FOR_CAS_2.0_20261109152618.pdf)
