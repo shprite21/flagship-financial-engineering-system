@@ -82,6 +82,25 @@ The [window builder](../research/validation/nse-paper-reference/identity_windows
 
 For a single-security paper reference use its printed manifest digest as `raw_price_baseline_sha256` and the same identity store as `--nse-source-directory`. The dated format requires the full reference universe to match the manifest. Each official file is checked against its own reported identifier. The reference ISIN must match the final trading identifier in the window. The publisher requires a split and a separate bonus exactly once at the ex-date opening, rejects a combined factor and leaves raw OHLCV unchanged. A listing alone never releases bonus inventory. These windows establish neither trading continuity outside the sampled dates nor sufficient warmup for a strategy.
 
+### Portfolio baselines
+
+Use `--portfolio stocks` for the ten-stock roster or `--portfolio research` to include NIFTYBEES. The portfolio format verifies every selected EQ row, preserves the initial identifier as a stable key, checks successive notice links and compares the complete set of split and bonus actions against the paper reference. For securities without an effective notice the file ISIN remains available and the trading ISIN is null. For changed securities the trading identifier follows the latest applicable reviewed notice. This does not prove that all intervening events were captured.
+
+The three windows are independent. The two transition windows contain three and two sessions respectively. Add `--recent` with the pinned audit directory to use the 66 sessions through December 7 instead. This copies the four verified notices into that local cache and adds a content-addressed manifest. The ten-stock run read 250 fields across the two transitions and 3,300 in the recent window. Adding the ETF gave 275 and 3,630 respectively. These counts overlap.
+
+```powershell
+$py = (Resolve-Path 'apps/engine/.venv/Scripts/python.exe').Path
+$sources = '.data/flagship/reference-inputs/nse-reference-2026-12-07'
+$out = 'outputs/verification/nse-paper-reference'
+foreach ($scope in @('stocks','research')) {
+  & $py research/validation/nse-paper-reference/identity_windows.py --portfolio $scope --output $out
+  & $py research/validation/nse-paper-reference/identity_windows.py --portfolio $scope --recent $sources --output $out
+}
+& $py research/validation/nse-paper-reference/replay.py $sources --audit "$out/audit.json" --portfolio-baseline 5ffba9283db0abe22fc75a43a26c0eefa9be8c44526b3b053a3a11412d9cab2a --output "$out/portfolio-reader-replay.json"
+```
+
+The final command uses the research manifest from the original pinned receipts. The independent press format matched 726 bars and the one-paise negative control failed as intended. The corresponding stock-only manifest is `9bd27b3d670cc32e95d0409cfa3945548644101559329bb4be87f977d612e3c8`. Use the digest from your own run if acquisition timestamps differ. When comparing an archive, supply the complete date window and the matching ending identifiers. An archive carrying a later identifier cannot establish the earlier mapping by itself. The paper publisher still needs the calendar, dividend review and current data checks.
+
 ### Existing 66-session baseline
 
 A paper reference can set `raw_price_baseline_sha256` to the digest in the audit result. Start the FYERS publisher with that reference and `--nse-source-directory` pointing to the original capture directory. Before replacing the feed, it verifies the manifest and every referenced file, then compares all five fields for each selected symbol and date in the pinned window. An existing deployment retains its original feed identity. Changing the pinned baseline requires a reviewed identity change. Coverage after December 7 still depends on later evidence. [Publisher](../apps/engine/scripts/fyers_daily_feed.py)

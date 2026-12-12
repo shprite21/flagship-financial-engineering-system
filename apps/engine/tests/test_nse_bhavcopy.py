@@ -5,7 +5,7 @@ from zipfile import ZipFile
 
 import pytest
 
-from data.nse_bhavcopy import (DATED_FORMAT, FIELDS, cash_report, compare_archive,
+from data.nse_bhavcopy import (DATED_FORMAT, PORTFOLIO_FORMAT, FIELDS, cash_report, compare_archive,
                                compare_pinned_archive, verify_paper_baseline)
 from evidence.storage import atomic_json, digest
 from scripts import fyers_daily_feed as fyers
@@ -63,6 +63,63 @@ def test_rejects_ambiguous_or_invalid_records(rows, reason):
 def test_rejects_file_for_wrong_date():
     with pytest.raises(ValueError, match="member"):
         cash_report(report(day=date(2026, 12, 4)), DAY, IDS)
+
+
+def test_portfolio_baseline_tracks_two_changes_and_an_unchanged_security(tmp_path):
+    from types import SimpleNamespace
+    from copy import deepcopy
+    old, middle, final, stable = [f"INE00000000{i}" for i in range(1,5)]
+    names = {"EXAMPLE.NS":final, "STABLE.NS":stable}
+    days = [f"2026-12-{d:02}" for d in range(7,11)]
+    at = datetime(2026,12,10,14,tzinfo=timezone.utc)
+    sessions, sources, events, bars, actions = {}, {}, [], [], []
+    def save(key, raw):
+        (tmp_path/digest(raw)).write_bytes(raw)
+        sources[key] = dict(sha256=digest(raw),captured_utc=at.isoformat())
+    for day, isin in zip(days,[old,old,middle,final],strict=True):
+        sessions[day] = SimpleNamespace(open=day+"T03:45Z")
+        first = ROW.replace(str(DAY),day).replace(old,isin)
+        second = first.replace(isin,stable).replace("EXAMPLE","STABLE").replace(",400",",401")
+        save(day,report([first,second],date.fromisoformat(day)))
+        bars.extend(SimpleNamespace(session=day,symbol=s,open=10,high=12,low=9,close=11.1,volume=27) for s in names)
+    for previous, current, ex, switch in [(old,middle,days[1],days[2]),(middle,final,days[3],days[3])]:
+        for name in ("listing","adjustment"):
+            save(name+ex,(name+ex).encode())
+        events.append(dict(symbol="EXAMPLE",old_isin=previous,new_isin=current,trade_ex_date=ex,
+                           first_new_file_date=switch,listing_date="2026-12-04",listing="listing"+ex,
+                           adjustment="adjustment"+ex,split_multiple=2,bonus_per_post_split_share=1,combined_multiple=4))
+        actions.extend(fyers.Action(id=k+ex,kind=k,amount=n,symbol="EXAMPLE.NS",effective_at=sessions[ex].open)
+                       for k,n in [("bonus",1),("split",2)])
+    manifest = dict(format=PORTFOLIO_FORMAT, formation={**names,"EXAMPLE.NS":old},
+                    audit=dict(events=events[::-1],sources=sources),legacy_sessions=[],
+                    reports={d:sources[d]["sha256"] for d in days})
+    def check(record, supplied=actions):
+        key = digest(record)
+        atomic_json(tmp_path/key,record)
+        verify_paper_baseline(tmp_path,key,names,sessions,bars,at=at,actions=supplied)
+        return key
+    key = check(manifest)
+    sample = dict(reference=dict(instruments=names,sessions=days),
+                  candles={s:[[int(datetime.fromisoformat(d+"T00:00+05:30").timestamp()),10,12,9,11.1,27]
+                              for d in days] for s in names})
+    result = compare_pinned_archive(tmp_path,key,sample,at)
+    rows = result["identities"]
+    assert result["fields_compared"] == 40 and result["mismatch_count"] == 0
+    assert [rows[d]["EXAMPLE.NS"]["trade_isin"] for d in days] == [None,middle,middle,final]
+    assert {rows[d]["EXAMPLE.NS"]["security_id"] for d in days} == {"NSE:EQ:"+old}
+    assert rows[days[1]]["EXAMPLE.NS"]["discrepancy"] is True
+    assert all(rows[d]["STABLE.NS"]["trade_isin"] is None for d in days)
+    for supplied in [actions[:-1], actions+[actions[0].model_copy(update={"symbol":"STABLE.NS"})]]:
+        with pytest.raises(ValueError,match="exactly once"):
+            check(manifest,supplied)
+    for change,reason in [({"old_isin":old},"chain"),({"new_isin":stable},"chain"),
+                          ({"listing":events[0]["listing"]},"reused"),({"combined_multiple":8},"ratio")]:
+        bad = deepcopy(manifest)
+        bad["audit"]["events"][0].update(change)
+        with pytest.raises(ValueError,match=reason):
+            check(bad)
+    with pytest.raises(ValueError,match="ending identifier"):
+        check(dict(manifest,formation={**manifest["formation"],"STABLE.NS":"INE000000005"}))
 
 
 def test_dated_baseline_across_split_and_lagging_file(tmp_path):

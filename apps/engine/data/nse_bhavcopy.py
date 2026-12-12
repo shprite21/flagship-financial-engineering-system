@@ -90,6 +90,92 @@ def _verified_bytes(directory, checksum):
 
 
 DATED_FORMAT = "nse-cm-dated-eq-v2"
+PORTFOLIO_FORMAT = "nse-cm-portfolio-eq-v3"
+
+
+def _portfolio_ids(directory, manifest, instruments, at, sessions, actions):
+    """Resolve a sequence of changes from the original EQ roster without filling unobserved dates."""
+    if not at or at.utcoffset() is None:
+        raise ValueError("NSE baseline requires an explicit receipt cutoff")
+    formation, reports = manifest["formation"], manifest["reports"]
+    if (not formation or set(formation) != set(instruments) or len(set(formation.values())) != len(instruments)
+            or any(not re.fullmatch(r"IN[A-Z0-9]{9}[0-9]", isin) for isin in formation.values())):
+        raise ValueError("NSE baseline instrument scope differs")
+    first, last = min(reports), max(reports)
+    sources = manifest["audit"]["sources"]
+    if not set(manifest["legacy_sessions"]).issubset(reports):
+        raise ValueError("NSE baseline legacy report scope differs")
+    chains = {symbol:[] for symbol in instruments}
+    owners = {isin:symbol for symbol,isin in formation.items()}
+    used_notices = set()
+    expected_actions = []
+    for event in sorted(manifest["audit"]["events"], key=lambda e:e["trade_ex_date"]):
+        symbol = event["symbol"] + ".NS"
+        chain = chains[symbol]
+        day, switch = event["trade_ex_date"], event["first_new_file_date"]
+        for value in (day, switch, event["listing_date"]):
+            if date.fromisoformat(value).isoformat() != value:
+                raise ValueError("NSE baseline requires ISO event dates")
+        old = chain[-1]["new_isin"] if chain else formation[symbol]
+        new = event["new_isin"]
+        if (event["old_isin"] != old or new in owners or not re.fullmatch(r"IN[A-Z0-9]{9}[0-9]", new)
+                or event["listing_date"] >= day or day > switch or day > last
+                or (chain and chain[-1]["first_new_file_date"] >= day)):
+            raise ValueError("NSE baseline broken or overlapping identifier chain")
+        owners[new] = symbol
+        for name in (event["listing"], event["adjustment"]):
+            receipt = sources[name]
+            if (symbol, receipt["sha256"]) in used_notices:
+                raise ValueError("NSE baseline reused notice for a different action")
+            used_notices.add((symbol, receipt["sha256"]))
+            _verified_bytes(directory, receipt["sha256"])
+            captured = datetime.fromisoformat(receipt["captured_utc"])
+            if captured.utcoffset() is None or captured > at:
+                raise ValueError("NSE baseline notice unavailable at cutoff")
+            if name == event["listing"] and captured.astimezone(ZoneInfo("Asia/Kolkata")).date().isoformat() < event["listing_date"]:
+                raise ValueError("NSE baseline notice predates publication")
+        chain.append(event)
+        split, bonus = event["split_multiple"], event["bonus_per_post_split_share"]
+        if any(type(v) is not int or v <= 0 for v in (split,bonus)) or split*(1+bonus) != event["combined_multiple"]:
+            raise ValueError("NSE baseline adjustment ratio differs")
+        if day >= first:
+            if day not in reports:
+                raise ValueError("NSE baseline missing ex-date report")
+            if actions is not None:
+                opening = datetime.fromisoformat(sessions[day].open)
+                expected_actions.extend([(symbol, "split", split, opening), (symbol, "bonus", bonus, opening)])
+    if actions is not None:
+        actual = []
+        for action in actions:
+            effective = datetime.fromisoformat(action.effective_at)
+            if action.kind in ("split","bonus") and first <= effective.astimezone(ZoneInfo("Asia/Kolkata")).date().isoformat() <= last:
+                actual.append((action.symbol, action.kind, action.amount, effective))
+        if sorted(actual) != sorted(expected_actions):
+            raise ValueError("NSE baseline requires each split and bonus exactly once at its ex-date open")
+    identities = {}
+    for day, checksum in sorted(reports.items()):
+        source = sources[day]
+        captured = datetime.fromisoformat(source["captured_utc"])
+        if (captured.utcoffset() is None or captured > at or source["sha256"] != checksum
+                or captured.astimezone(ZoneInfo("Asia/Kolkata")).date().isoformat() < day):
+            raise ValueError("NSE baseline report unavailable or mismatched at cutoff")
+        identities[day] = {}
+        for symbol, chain in chains.items():
+            reported = formation[symbol]
+            trade, notice = None, None
+            for event in chain:
+                if event["trade_ex_date"] > day:
+                    break
+                notice = sources[event["listing"]]["sha256"]
+                trade = event["new_isin"]
+                if day >= event["first_new_file_date"]:
+                    reported = trade
+            if day == last and (trade or reported) != instruments[symbol]:
+                raise ValueError("NSE baseline ending identifier differs")
+            identities[day][symbol] = dict(session=day, security_id="NSE:EQ:"+formation[symbol],
+                reported_isin=reported, trade_isin=trade, notice_hash=notice, report_hash=checksum,
+                discrepancy=None if trade is None else reported != trade)
+    return identities
 
 
 def _dated_ids(directory, manifest, instruments, at, sessions, actions):
@@ -142,7 +228,7 @@ def _dated_ids(directory, manifest, instruments, at, sessions, actions):
 
 def read_baseline(directory, checksum, instruments, completed, *, at=None, actions=None):
     manifest = json.loads(_verified_bytes(directory, checksum))
-    if not isinstance(manifest, dict) or manifest.get("format") not in ("nse-cm-udiff-final-v1", DATED_FORMAT):
+    if not isinstance(manifest, dict) or manifest.get("format") not in ("nse-cm-udiff-final-v1", DATED_FORMAT, PORTFOLIO_FORMAT):
         raise ValueError("NSE baseline has an unknown format")
     sources = manifest.get("reports")
     if not isinstance(sources, dict) or not 1 <= len(sources) <= 2700:
@@ -153,9 +239,10 @@ def read_baseline(directory, checksum, instruments, completed, *, at=None, actio
     if {day for day in completed if first <= day <= last} != sources.keys():
         raise ValueError("NSE baseline and completed exchange sessions differ")
     identities = {}
-    if manifest["format"] == DATED_FORMAT:
+    if manifest["format"] in (DATED_FORMAT, PORTFOLIO_FORMAT):
         try:
-            identities = _dated_ids(directory, manifest, instruments, at, completed, actions)
+            resolver = _portfolio_ids if manifest["format"] == PORTFOLIO_FORMAT else _dated_ids
+            identities = resolver(directory, manifest, instruments, at, completed, actions)
         except (KeyError, TypeError, AttributeError, IndexError) as exc:
             raise ValueError("NSE baseline has malformed identity evidence") from exc
     expected = {}

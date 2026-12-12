@@ -1,6 +1,6 @@
 """Exercise the publisher price check offline using the independently formatted NSE press reports."""
 import argparse
-from datetime import date
+from datetime import date, datetime, timezone
 import json
 from pathlib import Path
 from types import SimpleNamespace
@@ -10,7 +10,7 @@ from data.nse_bhavcopy import verify_paper_baseline
 from evidence.storage import atomic_json
 
 
-def replay(directory, audit):
+def replay(directory, audit, portfolio_baseline=None):
     receipts = audit["source_receipts"]
     routes = daily_sources(calendar(directory, receipts))
     instruments = {s: identity["isin"] for s, identity in audit["instruments"].items()}
@@ -28,14 +28,15 @@ def replay(directory, audit):
             bars.append(SimpleNamespace(session=str(day), symbol=symbol, open=float(row["OPEN_PRICE"]),
                 high=float(row["HIGH_PRICE"]), low=float(row["LOW_PRICE"]), close=float(row["CLOSE_PRICE"]),
                 volume=int(row["NET_TRDQTY"])))
-    baseline = audit["raw_price_baseline_sha256"]
-    verify_paper_baseline(directory, baseline, instruments, dates, bars)
+    baseline = portfolio_baseline or audit["raw_price_baseline_sha256"]
+    at = datetime.now(timezone.utc)
+    verify_paper_baseline(directory, baseline, instruments, dates, bars, at=at)
     if len(bars) != len(instruments)*len(dates):
         raise ValueError("Incomplete press replay")
     final = bars[-1]
     final.close = round(final.close + .01, 2)
     try:
-        verify_paper_baseline(directory, baseline, instruments, dates, bars)
+        verify_paper_baseline(directory, baseline, instruments, dates, bars, at=at)
     except ValueError as exc:
         expected = f"NSE baseline ClsPric disagrees with FYERS for {final.symbol} on {final.session}"
         if str(exc) != expected:
@@ -53,7 +54,8 @@ if __name__ == "__main__":
     parser.add_argument("directory", type=Path)
     parser.add_argument("--audit", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--portfolio-baseline")
     args = parser.parse_args()
-    result = replay(args.directory, json.loads(args.audit.read_bytes()))
+    result = replay(args.directory, json.loads(args.audit.read_bytes()), args.portfolio_baseline)
     atomic_json(args.output, result)
     print(json.dumps(result))
