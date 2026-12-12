@@ -16,11 +16,15 @@ def value(a):
             sum(p['quantity'] * a['marks'][s] for s, p in a['positions'].items()))
 
 
+def sellable(position):
+    return position.get('quantity', 0) - position.get('locked_bonus', 0)
+
+
 def mark(a):
     a['nav'] = value(a)
     a['peak'] = max(a['peak'], a['nav'])
     a['drawdown'] = a['nav'] / a['peak'] - 1
-    if a['cash'] < -1e-7 or any(p['quantity'] < 0 for p in a['positions'].values()):
+    if a['cash'] < -1e-7 or any(sellable(p) < 0 for p in a['positions'].values()):
         raise ValueError('Paper cash/position invariant failed')
 
 
@@ -51,7 +55,7 @@ def submit(a, intents, cfg, decision_at, data_end, eligible_session, signal_id):
         if notional > cfg.max_order_notional + 1e-8:
             raise ValueError('Order exceeds frozen notional limit')
         if i['side'] == 'SELL':
-            held = draft['positions'].get(i['symbol'], {}).get('quantity', 0)
+            held = sellable(draft['positions'].get(i['symbol'], {}))
             selling = sum(o['remaining'] for o in pending(draft) if o['symbol'] == i['symbol'] and o['side'] == 'SELL')
             if i['quantity'] > held - selling:
                 raise ValueError('Sell quantity exceeds unreserved holdings')
@@ -94,7 +98,7 @@ def target_orders(a, weights, cfg):
             cash -= quantity * unit
             gross_room -= quantity * px
         else:
-            quantity = max(quantity, -cap)
+            quantity = max(quantity, -cap, -sellable(a['positions'].get(symbol, {})))
         if quantity:
             orders.append({'symbol': symbol, 'side': 'BUY' if quantity > 0 else 'SELL', 'quantity': abs(quantity)})
     return sorted(orders, key=lambda o: (o['side'] == 'BUY', o['symbol']))
@@ -112,7 +116,19 @@ def corporate_action(a, action, bar):
         return
     p = a['positions'].get(action.symbol)
     if p:
-        if action.kind == 'split':
+        if action.kind == 'bonus_release':
+            if p.get('bonus_id') == action.bonus_id:
+                p.pop('locked_bonus')
+                p.pop('bonus_id')
+        elif p.get('locked_bonus'):
+            raise ValueError('An overlapping action needs reconciliation of pending bonus units')
+        elif action.kind == 'bonus':
+            if p['quantity']:
+                p['locked_bonus'] = p['quantity'] * int(action.amount)
+                p['bonus_id'] = action.id
+                p['quantity'] += p['locked_bonus']
+                a['marks'][action.symbol] /= action.unit_factor
+        elif action.kind == 'split':
             exact = p['quantity'] * action.amount
             whole = math.floor(exact + 1e-9)
             a['cash'] += (exact - whole) * bar.open
@@ -121,7 +137,7 @@ def corporate_action(a, action, bar):
             a['marks'][action.symbol] /= action.amount
         else:
             a['receivables'].append({'id': action.id, 'amount': p['quantity'] * action.amount, 'pay_at': action.pay_at})
-    if action.kind == 'split':
+    if action.kind in ('split', 'bonus'):
         # A first buy can be outstanding before an account owns any shares.
         for o in pending(a):
             if o['symbol'] == action.symbol:
@@ -182,7 +198,7 @@ def process_bar(a, bar, previous_volume, session, cfg, received_at, mark_close=T
                             cfg.max_order_notional)
             qty = min(qty, math.floor(max(0, risk_room) / price))
         else:
-            qty = min(qty, p['quantity'])
+            qty = min(qty, sellable(p))
         if qty <= 0:
             continue
         fee = qty * price * cfg.commission_bps / 10000

@@ -17,9 +17,11 @@ const base=path.join(root,'outputs/verification');
 await mkdir(base,{recursive:true});
 const output=await mkdtemp(path.join(base,'paper-costs-'));
 const fixture=path.join(output,'fixture');
-execFileSync(python,['-m','pytest','-q','tests/test_paper_trading.py::test_shortfall_replays_partial_buy_sell_and_missing_arrival[True]',
+const bonus=process.argv.includes('--bonus');
+const scenario=bonus?'test_split_and_bonus_keep_unsellable_exposure_until_release[2-4-False]':'test_shortfall_replays_partial_buy_sell_and_missing_arrival[True]';
+execFileSync(python,['-m','pytest','-q','tests/test_paper_trading.py::'+scenario,
   '--basetemp',fixture],{cwd:engineDir,windowsHide:true,stdio:'inherit'});
-const paper=(await readdir(fixture)).find(name=>name.startsWith('test_shortfall_replays_partial'));
+const paper=(await readdir(fixture)).find(name=>name.startsWith(scenario.slice(0,28)));
 assert.ok(paper);
 for(const key of Object.keys(process.env)){
   if(/GROWW|ANGEL|SMARTAPI|IBKR|ALPACA|MASSIVE|TOKEN|API_KEY|API_SECRET|PASSWORD/i.test(key)) delete process.env[key];
@@ -91,6 +93,18 @@ try{
   await page.reload({waitUntil:'commit'});
   await history.getByText(/Report withheld/).waitFor();
   await page.goto(origin+'/?page=Deployments',{waitUntil:'commit'});
+  if(bonus){
+    const holdings=page.getByRole('table').filter({hasText:'Locked bonus'});
+    for(const width of [1440,390]){
+      await page.setViewportSize({width,height:900});
+      await holdings.waitFor();
+      assert.deepEqual((await holdings.locator('tbody tr').first().locator('td').allTextContents()).slice(0,3),['A','474','360']);
+      assert.ok(await holdings.evaluate(el=>el.parentElement.getBoundingClientRect().right<=innerWidth+1));
+      await holdings.screenshot({path:path.join(output,'bonus-'+width+'.png')});
+    }
+    assert.deepEqual(errors,[]);
+    console.log(output);
+  }else{
   const panel=page.getByRole('region',{name:'Simulated transaction costs'});
   const comparison=page.getByRole('region',{name:'Decision and holdings'});
   const evidenceUrl='**/api/paper/deployments/*/evidence';
@@ -194,6 +208,7 @@ try{
   assert.deepEqual(errors,[]);
   await writeFile(path.join(output,'checks.json'),JSON.stringify({fixture:'Artificial prices and quotes',results,...exports},null,2));
   console.log(output);
+  }
 }catch(error){console.error(log,await page?.locator('body').innerText({timeout:2000}).catch(()=>''));throw error;}
 finally{
   await browser?.close();

@@ -14,8 +14,8 @@ def terminal(spec, history, actions, holding):
         raise ValueError('Insufficient causal warmup for strategy')
     closes = [b.close for b in bars]
     for action in actions:
-        if action.symbol == symbol and action.kind == 'split' and utc(action.effective_at) <= utc(bars[-1].end):
-            closes = [c / action.amount if utc(b.end) < utc(action.effective_at) else c for b, c in zip(bars, closes)]
+        if action.symbol == symbol and action.unit_factor != 1 and utc(action.effective_at) <= utc(bars[-1].end):
+            closes = [c / action.unit_factor if utc(b.end) < utc(action.effective_at) else c for b, c in zip(bars, closes)]
     last, window = closes[-1], closes[-lookback:]
     average = sum(window) / len(window)
     kind = p['kind']
@@ -54,7 +54,7 @@ def targets(spec, history, actions, account):
             raise ValueError('Missing portfolio history for a frozen instrument')
         rows = []
         for b in bars:
-            factor = math.prod(a.amount for a in actions if a.symbol == symbol and a.kind == 'split'
+            factor = math.prod(a.unit_factor for a in actions if a.symbol == symbol and a.unit_factor != 1
                                and utc(b.end) < utc(a.effective_at) <= utc(bars[-1].end))
             rows.append({'date': pd.Timestamp(b.end).tz_localize(None),
                          **{k.title(): getattr(b, k) / factor for k in ('open', 'high', 'low', 'close')},

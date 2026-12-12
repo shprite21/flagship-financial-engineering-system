@@ -331,7 +331,8 @@ class PaperService:
                     for b in group:
                         # Initialize valuation only, never historical holdings.
                         a['marks'].setdefault(b.symbol, b.open)
-                        for action in sorted(feed.actions, key=lambda x: (utc(x.effective_at), x.kind != 'split')):
+                        priority = {'bonus_release': 0, 'split': 1, 'dividend': 2, 'bonus': 3}
+                        for action in sorted(feed.actions, key=lambda x: (utc(x.effective_at), priority[x.kind])):
                             if action.symbol == b.symbol and activation < utc(action.effective_at) <= utc(b.start):
                                 ac.corporate_action(a, action, b)
                     # Every fill in this group sees opening marks, never another

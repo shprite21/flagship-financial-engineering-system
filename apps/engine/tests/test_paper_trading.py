@@ -176,6 +176,79 @@ def feed_at(at, last=1):
             'bars':[bar(i).model_dump() for i in range(1,last+1)],'actions':[]}
 
 
+def test_bonus_release_requires_an_observed_matching_grant_and_receipt():
+    data = feed_at(bar(3).received_at,3)
+    grant = dict(symbol='A', id='grant', kind='bonus', amount=4, effective_at=bar(2).start)
+    release = dict(symbol='A', id='release', kind='bonus_release', amount=4, effective_at=bar(3).start,
+                   bonus_id='grant', receipt='fixture-confirmation', received_at=bar(2).received_at)
+    Feed.model_validate(dict(data, actions=[grant,release]))
+    for changes in [dict(amount=1),dict(receipt=' '),dict(bonus_id='unknown'),dict(symbol='B'),
+                    dict(received_at=None),dict(received_at=bar(3).end),dict(received_at=bar(2).start),
+                    dict(effective_at=bar(2).start),dict(effective_at=bar(4).start)]:
+        with pytest.raises(ValueError):
+            Feed.model_validate(dict(data,actions=[grant,{**release,**changes}]))
+    for rows in [[release], [grant,dict(grant,id='extra')], [grant,release,dict(release,id='extra')],
+                 [dict(grant,amount=.5)]]:
+        with pytest.raises(ValueError):
+            Feed.model_validate(dict(data,actions=rows))
+
+
+@pytest.mark.parametrize('split,bonus,release', [(5,1,True),(2,4,True),(2,4,False)])
+def test_split_and_bonus_keep_unsellable_exposure_until_release(tmp_path, split, bonus, release):
+    clock = [bar(1).received_at]
+    data = [feed_at(clock[0])]
+    def restart():
+        return PaperService(tmp_path, lambda cfg:data[0], lambda:clock[0])
+    paper = restart()
+    key = paper.create(config(provider='fixture'))['id']
+    paper.control(key, 'activate')
+    actions = [dict(symbol='A', id='grant', kind='bonus', amount=bonus, effective_at=bar(4).start),
+               dict(symbol='A', id='split', kind='split', amount=split, effective_at=bar(4).start)]
+    def advance(day):
+        clock[0] = bar(day).received_at
+        data[0] = feed_at(clock[0], day)
+        data[0]['actions'] = actions if day >= 4 else []
+        for b in data[0]['bars'][3:]:
+            b.update(open=1.1, low=1, high=1.2, close=1.1)
+        paper.process(key)
+        return paper.get(key)['accounts']['0']
+    advance(2)
+    prior = advance(3)
+    held = prior['positions']['A']['quantity']
+    assert held == 45
+    locked = advance(4)
+    p = locked['positions']['A']
+    assert p['quantity'] == 450 and ac.sellable(p) == held * split
+    assert locked['nav'] == pytest.approx(prior['nav'])
+    assert locked['cash'] == prior['cash'] and p['cost'] == prior['positions']['A']['cost']
+    assert locked['fills'] == prior['fills']
+    if not release:
+        paper = restart()
+        after = advance(5)['positions']['A']
+        assert after['quantity'] == 474 and ac.sellable(after) == 114
+        assert after['locked_bonus'] == p['locked_bonus'] == 360
+        paper.control(key,'pause')
+        assert paper.ledger.export(key)['state']['accounts']['0']['positions']['A']['locked_bonus'] == 360
+        return
+    paper.control(key,'liquidate')
+    assert ac.pending(paper.get(key)['accounts']['0'])[0]['quantity'] == held * split
+    paper = restart()
+    remaining = advance(5)
+    assert remaining['positions']['A']['quantity'] == held*split*bonus
+    assert not ac.target_orders(remaining, {}, config())
+    with pytest.raises(ValueError, match='unreserved holdings'):
+        ac.submit(remaining,[dict(symbol='A',side='SELL',quantity=1)],config(),clock[0],bar(5).end,bar(6).session,'invalid')
+    actions.append(dict(symbol='A', id='release', kind='bonus_release', amount=bonus, bonus_id='grant',
+                        receipt='fixture-credit-confirmation', received_at=bar(5).received_at, effective_at=bar(5).received_at))
+    released = advance(6)
+    assert ac.sellable(released['positions']['A']) == held*split*bonus
+    assert released['cash'] == pytest.approx(remaining['cash']+held*split*1.1)
+    final = advance(7)
+    assert final['positions']['A']['quantity'] == 0
+    assert final['nav'] == pytest.approx(prior['nav'])
+    assert paper.ledger.export(key)['state']['accounts']['0'] == final
+
+
 def test_weight_monitor_waits_for_execution_and_preserves_prior_target(tmp_path, monkeypatch):
     from paper import api
     import paper.service as runner

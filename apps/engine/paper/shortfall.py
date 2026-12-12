@@ -28,7 +28,7 @@ def transaction_costs(record):
                 for bar in feed['bars']:
                     ends[bar['end']][bar['symbol']] = bar
                 feeds[source_id] = (ends, {(q['symbol'], q['at']): q for q in feed.get('opening_quotes', [])},
-                                    {a['id']: a['symbol'] for a in feed['actions'] if a['kind'] == 'split'})
+                                    {a['id']: a['symbol'] for a in feed['actions'] if a['kind'] in ('split','bonus')})
             ends, quotes, splits = feeds[source_id]
             bars = ends[detail['market_at']]
 
