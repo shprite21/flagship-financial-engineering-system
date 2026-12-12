@@ -30,7 +30,15 @@ Projects use one catalogue strategy. New material changes create revisions; old 
 
 The project-reserved final segment is withheld from development calculations. Revealing it consumes that project holdout and is journaled before computation. This cannot establish that the researcher never saw the same public history elsewhere. Labels must distinguish a locally sealed retrospective holdout, pseudo-OOS, walk-forward and prospective observations; genuine unseen historical status remains unknown without independent provenance.
 
-Identical dataset bytes retain the same development/reserved cutoff across recaptures, including after a reveal. Reducing the holdout would expose previously reserved observations; increasing it would relabel development as reserved. Both changes are rejected. Older conflicting captures remain readable but block further trials, validation, reveal, freeze and new forward registration through those records. This guard covers identical datasets in one project; different snapshots/universes and other projects still require an honest prior-exposure assessment. It is not a global embargo on overlapping market history.
+Identical dataset bytes retain the same development/reserved cutoff across recaptures within a project, including after a reveal. Reducing the holdout would expose reserved observations. Increasing it would relabel development history as reserved. Older conflicting captures remain readable and ineligible for new trials, validation, reveal, freeze or forward registration.
+
+### Prior holdout exposure
+
+**Research projects → DATA** shows what was already accessible locally for each reserved interval. The **OOS** stage shows the assessment for the selected trial's dataset before reveal. An inspection of another project's development results establishes that those sessions contributed to a result exposed through FES. A recorded reserved access consumes that interval even if its subsequent computation fails. Neither event establishes which prices a person actually examined.
+
+For an identical market snapshot, the engine intersects the two partitions by row position and counts each reserved session once across all earlier records. For example, two projects can use the same 900 sessions. If one exposes results based on its first 810 sessions, the other project's final 180 contain 90 sessions previously used in an inspected result. The remaining 90 still have unknown external exposure. For differing file hashes, the engine flags intersecting date ranges when market, provider mode, benchmark and symbol set match. That flag records a research question about overlapping observations. Changed universes, other providers, standalone investigations and research outside the local project store still need independent review.
+
+Each access record includes its source project, dataset, event time and overlap. The first reveal saves the assessment for that capture. FES reconstructs older disclosures from the journal up to the reveal. A later edit to the source project leaves the original assessment intact. Recapturing the same data shows the original access and the number of reused sessions. Replications with prior access can proceed with disclosure. Two concurrent reveals of the same panel in one project produce one recorded access and one conflict response. The research paper and ZIP include the assessment. An unrevealed project continues to exclude its final bars from export even if a different project previously disclosed them. [Exposure calculation](../apps/engine/research/projects/exposure.py) · [Lifecycle integration tests](../apps/engine/tests/test_research_projects.py)
 
 The research and paper strategy adapters now share five weighting choices: signal, equal, inverse volatility, risk parity, and minimum variance. They reuse existing allocators before the existing exposure and volatility controls. Covariance methods require long-only signals. Position caps, residual cash and volatility targeting can change exact risk contributions. Minimum variance uses the existing mean-variance optimizer with zero expected returns; its feasible fallback is not a claim of a globally optimal solution. The estimation window is 20–126 bars, within the existing warm-up requirement. Production calendars, calibrated impact, point-in-time constituents, authenticated forward feeds and live orders are not supplied by a project record.
 
@@ -89,6 +97,8 @@ Every change appends a timestamped event. The journal records hypothesis changes
 
 Regime analysis remains diagnostic unless the saved specification explicitly enables conditioning; changing that choice creates a new revision. Historical adjusted daily fractional research, whole-share stress and raw-price prospective paper accounting are different models. Comparisons keep those conventions visible.
 
+The project overview counts a trial as checked for look-ahead only when its saved Survival integrity layer contains a dated comparison of weights with and without future bars. Repeated validations of one trial count once toward trial coverage. **Integrity boundaries** and the exported methodology list each validation, its status, its prefix dates and the measured maximum weight difference. An incomplete validation or an input failure can have zero comparisons. A nonzero difference and a failed integrity layer remain visible.
+
 ## API contracts
 
 All endpoints use `/api/research/projects` through the existing authenticated loopback gateway (`/integrations/engine/api/research/projects` in the web client). Pydantic rejects unknown fields and nonfinite values. Actions with reasons require at least ten characters.
@@ -139,7 +149,7 @@ Replay verifies all file checksums and installed source/dependency identity, rer
 ## Fixed example and verification
 
 ```powershell
-cd C:\quant\terminal-v2\apps\engine
+Set-Location 'C:\quant\financial engineering terminal\apps\engine'
 .\.venv\Scripts\python.exe -m scripts.single_strategy_example
 ```
 

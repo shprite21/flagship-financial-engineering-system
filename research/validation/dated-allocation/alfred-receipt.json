@@ -1,0 +1,21 @@
+{
+  "series": "PAYEMS",
+  "source": "U.S. Bureau of Labor Statistics, Employment Situation, via ALFRED, Federal Reserve Bank of St. Louis",
+  "url": "https://alfred.stlouisfed.org/series/downloaddata?seid=PAYEMS",
+  "units": "Thousands of persons, seasonally adjusted monthly levels",
+  "observation_range": [
+    "2020-04-01",
+    "2020-09-01"
+  ],
+  "vintages": [
+    "2020-08-07",
+    "2020-09-04",
+    "2020-10-02"
+  ],
+  "format": "Observations by Vintage Date, All Observations, Zipped CSV",
+  "provider_created_at": "2026-12-06T13:04:00Z",
+  "archive_sha256": "6d4bad1c4dcb83116a36d1ac0a4c0f7f2a146bb8936e19a89fb6fbbf349e3650",
+  "csv_sha256": "50ae3cfd7db16d8e48c782b33240eda0aa795de3cd8a9b02a73555a9fcbfda25",
+  "csv_member": "vintages_starting_2020-08-07.csv",
+  "role": "Post-study cross-check of BLS releases. ALFRED supplies vintage dates. BLS supplies intraday publication times."
+}

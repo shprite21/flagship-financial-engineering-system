@@ -1,0 +1,77 @@
+Internal ctest changing into directory: /mnt/c/quant/projects/Monte carlo pricing CUDA/build-linux
+UpdateCTestConfiguration  from :/mnt/c/quant/projects/Monte carlo pricing CUDA/build-linux/DartConfiguration.tcl
+Parse Config file:/mnt/c/quant/projects/Monte carlo pricing CUDA/build-linux/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/mnt/c/quant/projects/Monte carlo pricing CUDA/build-linux/DartConfiguration.tcl
+Parse Config file:/mnt/c/quant/projects/Monte carlo pricing CUDA/build-linux/DartConfiguration.tcl
+Test project /mnt/c/quant/projects/Monte carlo pricing CUDA/build-linux
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: pricing_cpu
+
+1: Test command: /mnt/c/quant/projects/Monte\ carlo\ pricing\ CUDA/build-linux/mc_tests
+1: Working Directory: /mnt/c/quant/projects/Monte carlo pricing CUDA/build-linux
+1: Test timeout computed to be: 1500
+1: Negative-rate price=7.52258 reference=7.51306 standard_error=0.0128253
+1: Convergence over 16 seeds, N=4096 to 65536: RMS SE ratio=0.250566, RMSE ratio=0.298946
+1: CPU pricing tests passed
+1/6 Test #1: pricing_cpu ......................   Passed    0.09 sec
+test 2
+    Start 2: pricing_gpu
+
+2: Test command: /mnt/c/quant/projects/Monte\ carlo\ pricing\ CUDA/build-linux/mc_tests "--gpu"
+2: Working Directory: /mnt/c/quant/projects/Monte carlo pricing CUDA/build-linux
+2: Test timeout computed to be: 1500
+2: NVIDIA GeForce RTX 5070 Laptop GPU (compute 12.0, 36 SMs)
+2: Negative-rate price=7.52054 reference=7.51306 standard_error=0.0128519
+2: Convergence over 16 seeds, N=4096 to 65536: RMS SE ratio=0.249142, RMSE ratio=0.201508
+2: GPU pricing tests passed
+2/6 Test #2: pricing_gpu ......................   Passed    3.21 sec
+test 3
+    Start 3: rng_cpu_gpu
+
+3: Test command: /mnt/c/quant/projects/Monte\ carlo\ pricing\ CUDA/build-linux/mc_rng_tests
+3: Working Directory: /mnt/c/quant/projects/Monte carlo pricing CUDA/build-linux
+3: Test timeout computed to be: 1500
+3: CPU mt19937_64: mean=-0.00166892 variance=0.996828 adjacent_correlation=0.00230259 P(|Z|>2)=0.0452843
+3: GPU Philox: mean=0.00270557 variance=0.99756 adjacent_correlation=0.00186833 P(|Z|>2)=0.0452766
+3: GPU Philox alternate seed: mean=-0.000565998 variance=0.999259 adjacent_correlation=-0.000253582 P(|Z|>2)=0.0452118
+3: RNG tests passed (statistical smoke checks, not an exhaustive randomness certification)
+3/6 Test #3: rng_cpu_gpu ......................   Passed    0.22 sec
+test 4
+    Start 4: gpu_unavailable_error
+
+4: Test command: /usr/bin/cmake "-DBENCHMARK=/mnt/c/quant/projects/Monte carlo pricing CUDA/build-linux/mc_benchmark" "-P" "/mnt/c/quant/projects/Monte carlo pricing CUDA/tests/expect_no_gpu.cmake"
+4: Working Directory: /mnt/c/quant/projects/Monte carlo pricing CUDA/build-linux
+4: Environment variables: 
+4:  CUDA_VISIBLE_DEVICES=-1
+4: Test timeout computed to be: 1500
+4/6 Test #4: gpu_unavailable_error ............   Passed    0.09 sec
+test 5
+    Start 5: cli_help
+
+5: Test command: /mnt/c/quant/projects/Monte\ carlo\ pricing\ CUDA/build-linux/mc_benchmark "--help"
+5: Working Directory: /mnt/c/quant/projects/Monte carlo pricing CUDA/build-linux
+5: Test timeout computed to be: 1500
+5: European call Monte Carlo benchmark
+5:   --backend cpu|gpu|both  (default both; no silent CPU fallback)
+5:   --samples 10000,100000,1000000,10000000
+5:   --repeats 5 --seed 42 --csv results.csv
+5:   --spot 100 --strike 100 --rate 0.05 --volatility 0.2 --maturity 1
+5/6 Test #5: cli_help .........................   Passed    0.00 sec
+test 6
+    Start 6: cli_invalid_samples
+
+6: Test command: /mnt/c/quant/projects/Monte\ carlo\ pricing\ CUDA/build-linux/mc_benchmark "--samples" "1" "--backend" "cpu"
+6: Working Directory: /mnt/c/quant/projects/Monte carlo pricing CUDA/build-linux
+6: Test timeout computed to be: 1500
+6: Error: At least two simulations are required.
+6/6 Test #6: cli_invalid_samples ..............   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 6
+
+Total Test time (real) =   3.66 sec

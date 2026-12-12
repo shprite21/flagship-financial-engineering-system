@@ -1,0 +1,4 @@
+{
+  "status": "failed",
+  "reason": "Floating-point comparison at the EVT threshold wrongly rejected 95% forecasts; aggregation lacked an empty-sample guard. Partial forecasts retained; corrected in v2."
+}

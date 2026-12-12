@@ -29,12 +29,19 @@ $previousGatewayPort = $env:Q21_GATEWAY_PORT
 $previousFlagshipData = $env:Q_FLAGSHIP_DATA
 $previousPaperData = $env:Q_PAPER_DATA
 $previousEnginePython = $env:Q_ENGINE_PYTHON
+$previousIndiaData = $env:Q_INDIA_DATA
+$previousGpuPython = $env:Q_GPU_PYTHON
 $env:PATH = (Split-Path -Parent $nodeExecutable) + [IO.Path]::PathSeparator + $env:PATH
 $env:Q21_WEB_PORT = [string]$Port
 $env:Q21_GATEWAY_PORT = [string]$GatewayPort
 # An inherited V1 data override must never redirect this checkout's writes.
 $env:Q_FLAGSHIP_DATA = Join-Path $PSScriptRoot '.data\flagship'
 $env:Q_PAPER_DATA = Join-Path $PSScriptRoot '.data\paper'
+$env:Q_INDIA_DATA = Join-Path $PSScriptRoot '.data\india'
+if (-not $env:Q_GPU_PYTHON) {
+  $gpuPython = Join-Path $env:USERPROFILE 'gpu-training\.venv\Scripts\python.exe'
+  if (Test-Path -LiteralPath $gpuPython -PathType Leaf) { $env:Q_GPU_PYTHON = $gpuPython }
+}
 $env:Q_ENGINE_PYTHON = Join-Path $PSScriptRoot 'apps\engine\.venv\Scripts\python.exe'
 $integrationProcess = $null
 try {
@@ -62,5 +69,7 @@ finally {
   $env:Q_FLAGSHIP_DATA = $previousFlagshipData
   $env:Q_PAPER_DATA = $previousPaperData
   $env:Q_ENGINE_PYTHON = $previousEnginePython
+  $env:Q_INDIA_DATA = $previousIndiaData
+  $env:Q_GPU_PYTHON = $previousGpuPython
   Pop-Location
 }

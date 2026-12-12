@@ -1,5 +1,19 @@
 # Flagship Financial Engineering System architecture
 
+The [engine roadmap](engine-roadmap.md) maps 45 capabilities to their source code, external references and acceptance criteria. The [macro and regime validation report](macro-regime-validation.md) records the two implemented research workflows and their measured results.
+
+The [unified implementation directive](unified-implementation-prompt.md) orders the next releases. The [dated allocation study](dated-allocation.md) documents the implemented membership queries, survivorship laboratory, historical policy comparison and first FYERS publisher contract.
+
+Research evidence includes an NSE session inspector and a 66-session raw-price comparison for the ten-stock momentum cohort and its ETF benchmark. The offline audit can compare a captured FYERS archive or a proposed paper reference with the exchange records. [NSE session audit](nse-session-audit.md)
+
+The [published profitability study](published-profitability.md) links each monthly rank to a dated SEC filing. It uses the existing whole-share account with an explicit monthly decision schedule. The [historical forecast lesson](learning-workstation.md#hidden-markov-forecasts) connects individual HMM probabilities and their outcomes to the archived six-equity study.
+
+Research projects also use the existing SQLite event journal to check for prior holdout access across projects. The project API, terminal, Markdown report and ZIP expose exact reused-session counts and identify potential overlaps on different data versions. The disclosure is fixed at reveal. [Prior holdout exposure](single-strategy-lifecycle.md#prior-holdout-exposure)
+
+Research and simulated paper accounts share `ResearchPipeline.decide` for signal generation, allocation, volatility sizing and final exposure limits. The paper adapter builds the decision history from received bars and effective splits. Its whole-share fill and cash accounting remain separate. [Research sleeves and decision timing](paper-trading.md#research-sleeves-and-decision-timing)
+
+In Deployments, order-level transaction costs are derived from the verified paper-event journal. The report retains the first eligible opening quote when supplied, exposes gaps, and reconciles partial fills and terminal unfilled shares in the account currency. [Paper transaction costs](paper-trading.md#order-level-transaction-costs)
+
 Flagship Financial Engineering System is the single active system. Open Research evidence for the four module workbenches and the retained study results. Historical `q21`, `flagship` and `evidence` identifiers preserve compatibility with stored data, imports and scripts. The earlier standalone projects remain references; new capabilities belong here.
 
 ## Service boundaries
@@ -18,6 +32,8 @@ Flagship Financial Engineering System is the single active system. Open Research
 The web development proxy forwards `/integrations` to the gateway on `127.0.0.1:5274`. The gateway owns Python startup on an ephemeral loopback port with a private token, including its background paper runner. One bounded shared executor admits up to three queued/running Python calculations; a separate bounded Node worker handles terminal daily backtests. Overload is reported rather than silently admitting unlimited work.
 
 ## Research and data
+
+The [India manual trading workspace](india-manual-trading.md) runs in the flagship engine and reads this checkout's immutable datasets and research runs. The [readiness report](india-research-readiness-report.md) records the GPU replay, execution assumptions and outstanding market-data requirements.
 
 ```mermaid
 flowchart TD
@@ -51,7 +67,9 @@ Portfolio engineering hosts strategy research. Allocation replay is a separate d
 
 Research projects adds a versioned single-strategy investigation over those services: thesis/literature, exact dataset, development trials, Survival, a reserved final segment, immutable strategy freeze, existing forward/paper records and a 21-section report. It uses the existing executor and immutable Survival registry. Research and prospective paper share the portfolio weighting adapter. See [lifecycle architecture, API, migration and limits](single-strategy-lifecycle.md).
 
-Research projects is now the default workspace and first navigation item. Its comparison adapter reads the existing immutable project GET response; it does not introduce another API, calculation engine or store. Curve overlays require matching full/development data fingerprints, evaluation dates, engine source and account conventions, with an explicit initial NAV. Failed or incompatible trials retain descriptive columns. Project capture/trial/validation/reveal/freeze/forward guards reject conflicting partitions of identical dataset bytes while preserving old artifacts. See [finalization and verification](v2-finalization.md).
+Learning lab is the default workspace. Its bundled reference comes from the same Python action used for new experiments. The curriculum graph and browser journal link explanations, predictions, job IDs and dated assessment evidence. [Architecture, use and verification](learning-workstation.md)
+
+Research projects reads the existing immutable project GET response. Curve overlays require matching full/development data fingerprints, evaluation dates, engine source and account conventions, with an explicit initial NAV. Failed or incompatible trials retain descriptive columns. Project capture/trial/validation/reveal/freeze/forward guards reject conflicting partitions of identical dataset bytes while preserving old artifacts. See [finalization and verification](v2-finalization.md).
 
 The terminal daily engine, portfolio-weight backtester, strict daily engine, bar lab and event simulations retain distinct accounting conventions. See [operations](flagship.md) and [data behavior](real-market-data.md). Generated synthetic observations are labeled and do not represent exchange sessions or live prices.
 

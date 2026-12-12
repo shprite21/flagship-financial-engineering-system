@@ -4,12 +4,20 @@ A financial engineering terminal for testing signals, valuing derivatives and bo
 
 ## Research capabilities
 
+**Learning lab** opens with a worked European put–call parity experiment. Derive the identity, vary the contract terms, compare pricing methods and test your own expiry ledger. Saved jobs export their calculation source and replay inputs. [Use the lab and inspect verification](docs/learning-workstation.md)
+
 - **Numerical finance.** European and American valuation, implied-volatility quote surfaces, delta and delta–gamma hedge experiments, seven stochastic processes, and bootstrapped bond curves with rate shocks. [Numerical methods and empirical curve validation](research/allocation/figures/README.md)
 - **Signals and validation.** Momentum, reversal, cointegration, price and published factors, regime and macro exposures, chronological model validation, and purged ridge training. [Research workflow](docs/research-upgrade-report.md)
 - **Portfolio and risk.** Constrained portfolio designs, rolling tail budgets, simulated loss distributions, coverage tests and historical stress windows. [Tail-risk study](docs/tail-dependence.md)
 - **Data and investment accounting.** Frozen dated market panels, macro vintage selection, statement reconciliation and cash-flow-matched comparisons. [Market panel conventions](docs/normalized-market-panel.md) · [Personal comparisons](docs/personal-counterfactual.md)
 
 ## Research results
+
+**NSE momentum reference.** A ₹100,000 strategy on ten historically selected equities earned a walk-forward Sharpe of 0.68. Tripling assumed trading costs reduced its development return to −6.97%, triggering the mandate's rejection rule. The trial, reserved-period evaluation and Strategy Survival report replayed from the private project export. [NSE evidence and reproduction](docs/nse-momentum-reference.md)
+
+**Historical Nifty 50 membership.** Inspect GAIL leaving and Tata Consumer Products entering at the March 31, 2021 open. The reconstructed index matched all 50 ISINs in four dated rosters withheld from the calculation. Search for **March 2021 reconstitution** in the experiment index. [Sources, dates and replay](docs/dated-allocation.md#nifty-50-reconstitution-in-march-2021)
+
+**Dated macro allocation.** FES compares static, macro-only, regime-only and combined policies across three 2020 windows that include Exxon's removal from the Dow. All four policies use the same eligible names and trading costs. ALFRED vintages independently reproduce nine payroll estimates. The combined policy lost less than static exposure in all three windows, but its paired 95% interval includes zero. Open **Advanced research → Compare dated Dow energy policies** to inspect each decision. [Results, coverage and replay](docs/dated-allocation.md) · [Unified implementation prompt](docs/unified-implementation-prompt.md)
 
 **Regime-conditioned allocation under a tail-risk budget.** On the same six US equities, seven long-only policies used identical next-close execution and costs across 1,255 out-of-sample sessions. Regime conditioning increased net Sharpe from 0.870 to 0.927 relative to a pooled tail-budget control. The paired 95% interval for the difference was −0.135 to +0.235, and equal weighting earned 1.461. The published wealth and risk ledgers can be checked offline. [Technical research report and reproduction](research/allocation/README.md) · [Repository integration assessment](docs/repository_integration_assessment.md)
 
@@ -57,3 +65,5 @@ The first command independently recomputes the published historical metrics from
 
 Read the [source map](docs/source-map.md) for the migration from the original GitHub projects and the [supplemental labs](research/labs/README.md) for the factor, forecasting, derivatives, stress and company-research tools. Historical migration records use the earlier product name. Compatibility identifiers keep saved artifacts and replay tools readable.
 
+
+See the [workstation guide](docs/workstation-overhaul.md) for configurable shortcuts, interactive price inspection, verified research workflows and screenshots.

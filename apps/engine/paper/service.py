@@ -97,10 +97,55 @@ class PaperService:
 
     def readiness(self, key):
         deployment = self.get(key)
+        ready, _ = self._readiness(deployment)
+        return ready
+
+    @staticmethod
+    def _check_feed_identity(state, feed):
+        if state.get('feed_source', feed.source) != feed.source:
+            raise ValueError('Feed source changed; review a new deployment')
+        if (state.get('calendar_version', feed.calendar_version) != feed.calendar_version
+                or state.get('rules_version', feed.rules_version) != feed.rules_version):
+            raise ValueError('Feed calendar/rules version changed; review a new deployment')
+
+    @staticmethod
+    def _check_bar_receipts(state, bars, provider):
+        checked = state['feed_receipts']
+        available = set()
+        for bar in bars:
+            key = bar.symbol + ':' + bar.end
+            available.add(key)
+            if key in checked and checked[key] != digest(bar.model_dump()):
+                raise ValueError('Previously consumed market data was revised; review before a new deployment')
+        if provider == 'fyers' and checked.keys() - available:
+            raise ValueError('FYERS feed omitted previously consumed market data')
+
+    @staticmethod
+    def _action_history(feed, universe, through):
+        cutoff = utc(through)
+        return digest({a.id: a.model_dump() for a in feed.actions
+                       if a.symbol in universe and utc(a.effective_at) <= cutoff})
+
+    def _check_action_history(self, state, feed, universe):
+        through = state.get('action_history_through')
+        if through and self._action_history(feed, universe, through) != state['action_history_hash']:
+            raise ValueError('FYERS historical corporate actions changed; review the frozen account')
+
+    def _readiness(self, deployment):
         cfg = Deployment.model_validate(deployment['config']['spec'])
         errors = []
+        feed = None
         if deployment['config']['engine'] != self.identity or self.identity != engine_identity():
             errors.append('Frozen engine differs from installed code; create a new deployment')
+        for ref, snapshot in deployment['config']['snapshots'].items():
+            review = snapshot.get('review')
+            if not review or not any(s.adapter == 'research' and s.reference == ref for s in cfg.strategies):
+                continue
+            if not review['eligible'] or review['blocked_gates']:
+                gates = ', '.join(review['blocked_gates']) or 'eligibility unavailable'
+                errors.append(f'Research {ref} failed paper eligibility ({gates}). Review the saved run.')
+            elif (review['decision'] or {}).get('status') != 'paper_candidate':
+                errors.append(f'Research {ref} needs a paper candidate decision. Review the run and save a new draft.')
         for spec in cfg.strategies:
             if spec.adapter.startswith('custom_'):
                 try:
@@ -117,6 +162,9 @@ class PaperService:
             errors.append('This trusted strategy adapter produces targets, not explicit orders')
         try:
             feed = self.feed(cfg)
+            self._check_feed_identity(deployment, feed)
+            self._check_bar_receipts(deployment, feed.bars, cfg.provider)
+            self._check_action_history(deployment, feed, cfg.universe)
             current = utc(self.clock())
             future = [s for s in feed.sessions if utc(s.open) > current]
             if not future:
@@ -142,15 +190,14 @@ class PaperService:
                         raise ValueError('Long-only paper adapter returned a negative target')
         except (ValueError, OSError) as exc:
             errors.append(safe_error(exc))
-        return {'ready': not errors, 'blockers': errors, 'live_order_submission': False}
+        return {'ready': not errors, 'blockers': errors, 'live_order_submission': False}, feed
 
     def control(self, key, action):
         activation_feed = None
         if action in ('activate', 'resume'):
-            ready = self.readiness(key)
+            ready, activation_feed = self._readiness(self.get(key))
             if not ready['ready']:
                 raise ValueError('; '.join(ready['blockers']))
-            activation_feed = self.feed(Deployment.model_validate(self.get(key)['config']['spec']))
         with self.lock, self.ledger.transaction() as db:
             frozen, state = self.ledger.read(db, key)
             status = state['status']
@@ -159,9 +206,26 @@ class PaperService:
             if action in ('pause', 'stop', 'liquidate') and status not in ('active', 'paused'):
                 raise ValueError('Control requires an active or paused deployment')
             at = self.clock()
+            detail = {}
             if action in ('activate', 'resume'):
-                if state.get('calendar_version', activation_feed.calendar_version) != activation_feed.calendar_version or state.get('rules_version', activation_feed.rules_version) != activation_feed.rules_version:
-                    raise ValueError('Calendar or market rules changed; create a new deployment')
+                self._check_feed_identity(state, activation_feed)
+                if utc(at) - utc(activation_feed.generated_at) > timedelta(minutes=5) or utc(activation_feed.actions_complete_through) < utc(at):
+                    raise ValueError('Feed coverage expired during readiness; retry activation')
+                if not any(utc(s.open) > utc(at) for s in activation_feed.sessions):
+                    raise ValueError('Calendar has no future session after readiness')
+                state['feed_source'] = activation_feed.source
+                detail['input_hash'] = self.ledger.save_input(activation_feed.model_dump())
+                universe = set(frozen['spec']['universe'])
+                self._check_bar_receipts(state, activation_feed.bars, activation_feed.provider)
+                self._check_action_history(state, activation_feed, universe)
+                if activation_feed.provider == 'fyers' and action == 'activate':
+                    state['action_history_through'] = at
+                    state['action_history_hash'] = self._action_history(activation_feed, universe, at)
+                for bar in activation_feed.bars:
+                    if bar.symbol in universe:
+                        receipt_key = bar.symbol + ':' + bar.end
+                        receipt = digest(bar.model_dump())
+                        state['feed_receipts'][receipt_key] = receipt
                 state['calendar_version'] = activation_feed.calendar_version
                 state['rules_version'] = activation_feed.rules_version
                 state.update(status='active', active_since=at, exceptions=[])
@@ -177,6 +241,9 @@ class PaperService:
             elif action == 'liquidate':
                 cfg = Deployment.model_validate(frozen['spec'])
                 feed = self.feed(cfg)
+                self._check_feed_identity(state, feed)
+                self._check_action_history(state, feed, cfg.universe)
+                self._check_bar_receipts(state, feed.bars, cfg.provider)
                 at = self.clock()
                 future = [s for s in feed.sessions if utc(s.open) > utc(at)]
                 if not future: raise ValueError('No eligible future session')
@@ -188,7 +255,7 @@ class PaperService:
                 state.update(status='paused', liquidating=True)
             else:
                 raise ValueError('Unknown paper control')
-            self.ledger.append(db, key, f'control:{uuid4().hex}', action, at, state)
+            self.ledger.append(db, key, f'control:{uuid4().hex}', action, at, state, detail)
         return self.get(key)
 
     def cancel_order(self, key, order_id):
@@ -224,12 +291,9 @@ class PaperService:
             if state.get('halt_reason'): state['exceptions'].append(state['halt_reason'])
             state.setdefault('calendar_version', feed.calendar_version)
             state.setdefault('rules_version', feed.rules_version)
-            if state['calendar_version'] != feed.calendar_version or state['rules_version'] != feed.rules_version:
-                raise ValueError('Feed calendar/rules version changed; review a new deployment')
-            for b in bars:
-                receipt_key = b.symbol + ':' + b.end
-                if receipt_key in state['feed_receipts'] and state['feed_receipts'][receipt_key] != digest(b.model_dump()):
-                    raise ValueError('Previously consumed market data was revised; review before a new deployment')
+            self._check_feed_identity(state, feed)
+            self._check_bar_receipts(state, bars, cfg.provider)
+            self._check_action_history(state, feed, cfg.universe)
             activation = utc(state.get('first_active_at', state['active_since']))
             groups = {}
             for b in bars:
@@ -279,6 +343,9 @@ class PaperService:
                     for b in group: a['marks'][b.symbol] = b.close
                     ac.mark(a)
                 state['last_bar'] = end
+                if cfg.provider == 'fyers':
+                    state['action_history_through'] = end
+                    state['action_history_hash'] = self._action_history(feed, cfg.universe, end)
                 for b in group: state['feed_receipts'][b.symbol + ':' + b.end] = digest(b.model_dump())
                 nav = sum(a['nav'] for a in state['accounts'].values())
                 state['nav_history'].append({'date': end, 'value': nav,

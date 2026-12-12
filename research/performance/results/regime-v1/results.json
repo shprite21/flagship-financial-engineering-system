@@ -1,0 +1,766 @@
+{
+  "results": [
+    {
+      "specification": "original",
+      "arm": "hmm",
+      "cost_bps": 0,
+      "sharpe": 0.11604522276862882,
+      "cagr": 0.004655774467823948,
+      "max_drawdown": -0.09765527502017324,
+      "total_return": 0.023402322991867175,
+      "annual_turnover": 25.987856686719763,
+      "annual_execution_cost": 0.0,
+      "annual_borrow_cost": 0.007685876222773537
+    },
+    {
+      "specification": "original",
+      "arm": "static",
+      "cost_bps": 0,
+      "sharpe": -0.17918098520238496,
+      "cagr": -0.008538483864232393,
+      "max_drawdown": -0.11001642343655094,
+      "total_return": -0.04180654589663624,
+      "annual_turnover": 27.012028584583277,
+      "annual_execution_cost": 0.0,
+      "annual_borrow_cost": 0.008401401216405674
+    },
+    {
+      "specification": "original",
+      "arm": "hmm",
+      "cost_bps": 2,
+      "sharpe": 0.012951176573071968,
+      "cagr": -0.0006539530514303449,
+      "max_drawdown": -0.10249282040244723,
+      "total_return": -0.003252554304049249,
+      "annual_turnover": 26.003144852919675,
+      "annual_execution_cost": 0.005200629482828195,
+      "annual_borrow_cost": 0.007680724474508282
+    },
+    {
+      "specification": "original",
+      "arm": "static",
+      "cost_bps": 2,
+      "sharpe": -0.31066623340972804,
+      "cagr": -0.014092916977345604,
+      "max_drawdown": -0.12980014335440648,
+      "total_return": -0.06824391983181421,
+      "annual_turnover": 27.00922918772046,
+      "annual_execution_cost": 0.005401845777580431,
+      "annual_borrow_cost": 0.008399693176203595
+    },
+    {
+      "specification": "original",
+      "arm": "hmm",
+      "cost_bps": 5,
+      "sharpe": -0.1401027861470078,
+      "cagr": -0.00848692312144117,
+      "max_drawdown": -0.11986025712486348,
+      "total_return": -0.04155835569319821,
+      "annual_turnover": 25.993828980876795,
+      "annual_execution_cost": 0.012996917616658304,
+      "annual_borrow_cost": 0.007681723054514418
+    },
+    {
+      "specification": "original",
+      "arm": "static",
+      "cost_bps": 5,
+      "sharpe": -0.5000792670816367,
+      "cagr": -0.022060702324239956,
+      "max_drawdown": -0.15857123698375986,
+      "total_return": -0.10514696489441355,
+      "annual_turnover": 26.959282648496863,
+      "annual_execution_cost": 0.013479640904506696,
+      "annual_borrow_cost": 0.008395701950451823
+    },
+    {
+      "specification": "original",
+      "arm": "hmm",
+      "cost_bps": 10,
+      "sharpe": -0.38795852197293507,
+      "cagr": -0.021093308098799834,
+      "max_drawdown": -0.16070039638011835,
+      "total_return": -0.10072982196467017,
+      "annual_turnover": 25.973100749162057,
+      "annual_execution_cost": 0.025973113022342516,
+      "annual_borrow_cost": 0.007679899039086571
+    },
+    {
+      "specification": "original",
+      "arm": "static",
+      "cost_bps": 10,
+      "sharpe": -0.8154715658859816,
+      "cagr": -0.03520907652337757,
+      "max_drawdown": -0.20663550745636539,
+      "total_return": -0.16348273225899346,
+      "annual_turnover": 26.961838311214482,
+      "annual_execution_cost": 0.026961836754482948,
+      "annual_borrow_cost": 0.008394449580516819
+    },
+    {
+      "specification": "original",
+      "arm": "hmm",
+      "cost_bps": 20,
+      "sharpe": -0.8877519415285515,
+      "cagr": -0.04623323897669107,
+      "max_drawdown": -0.2430690651103976,
+      "total_return": -0.210015066201923,
+      "annual_turnover": 25.974431196864785,
+      "annual_execution_cost": 0.05194891093720674,
+      "annual_borrow_cost": 0.007669570843347934
+    },
+    {
+      "specification": "original",
+      "arm": "static",
+      "cost_bps": 20,
+      "sharpe": -1.4357013649335018,
+      "cagr": -0.06083917758541457,
+      "max_drawdown": -0.2930100922822352,
+      "total_return": -0.2684555648949195,
+      "annual_turnover": 26.941309940501167,
+      "annual_execution_cost": 0.05388261392234995,
+      "annual_borrow_cost": 0.008384688067655882
+    },
+    {
+      "specification": "weekly",
+      "arm": "hmm",
+      "cost_bps": 0,
+      "sharpe": 0.3036789049852218,
+      "cagr": 0.013874046506151982,
+      "max_drawdown": -0.10182005772482272,
+      "total_return": 0.07102917099020223,
+      "annual_turnover": 17.645560870392,
+      "annual_execution_cost": 0.0,
+      "annual_borrow_cost": 0.007870111077192914
+    },
+    {
+      "specification": "weekly",
+      "arm": "static",
+      "cost_bps": 0,
+      "sharpe": -0.1486359952786675,
+      "cagr": -0.0068218525122585305,
+      "max_drawdown": -0.12481685194125536,
+      "total_return": -0.033515792713388226,
+      "annual_turnover": 17.875791300306105,
+      "annual_execution_cost": 0.0,
+      "annual_borrow_cost": 0.008551042416896137
+    },
+    {
+      "specification": "weekly",
+      "arm": "hmm",
+      "cost_bps": 2,
+      "sharpe": 0.22800039117719073,
+      "cagr": 0.010102168433450576,
+      "max_drawdown": -0.10735375004485026,
+      "total_return": 0.05133204961243698,
+      "annual_turnover": 17.629681026047233,
+      "annual_execution_cost": 0.003525936533297141,
+      "annual_borrow_cost": 0.007867371992467464
+    },
+    {
+      "specification": "weekly",
+      "arm": "static",
+      "cost_bps": 2,
+      "sharpe": -0.24227010943471017,
+      "cagr": -0.010592287623336971,
+      "max_drawdown": -0.13263757675433663,
+      "total_return": -0.05165094275739124,
+      "annual_turnover": 17.87494398745864,
+      "annual_execution_cost": 0.0035749886703009604,
+      "annual_borrow_cost": 0.008548414221611367
+    },
+    {
+      "specification": "weekly",
+      "arm": "hmm",
+      "cost_bps": 5,
+      "sharpe": 0.11990156608700221,
+      "cagr": 0.004724225618082167,
+      "max_drawdown": -0.11505689901203764,
+      "total_return": 0.023749628711794424,
+      "annual_turnover": 17.648185015246753,
+      "annual_execution_cost": 0.008824094522195958,
+      "annual_borrow_cost": 0.007863492943474106
+    },
+    {
+      "specification": "weekly",
+      "arm": "static",
+      "cost_bps": 5,
+      "sharpe": -0.374037656064038,
+      "cagr": -0.01587019241977905,
+      "max_drawdown": -0.1447037582894991,
+      "total_return": -0.07657893027743679,
+      "annual_turnover": 17.870942667753276,
+      "annual_execution_cost": 0.00893547051366296,
+      "annual_borrow_cost": 0.008548887158375422
+    },
+    {
+      "specification": "weekly",
+      "arm": "hmm",
+      "cost_bps": 10,
+      "sharpe": -0.05470171911730161,
+      "cagr": -0.003938195567378622,
+      "max_drawdown": -0.12808912213473778,
+      "total_return": -0.01945972707965138,
+      "annual_turnover": 17.635091948148307,
+      "annual_execution_cost": 0.017635099981672016,
+      "annual_borrow_cost": 0.007863010641845735
+    },
+    {
+      "specification": "weekly",
+      "arm": "static",
+      "cost_bps": 10,
+      "sharpe": -0.5973418960298743,
+      "cagr": -0.024857353191995557,
+      "max_drawdown": -0.17359755055082116,
+      "total_return": -0.11781909520480827,
+      "annual_turnover": 17.866062761432147,
+      "annual_execution_cost": 0.01786605952372598,
+      "annual_borrow_cost": 0.00855351814242597
+    },
+    {
+      "specification": "weekly",
+      "arm": "hmm",
+      "cost_bps": 20,
+      "sharpe": -0.39952268491147774,
+      "cagr": -0.021015583669814486,
+      "max_drawdown": -0.17679876993967292,
+      "total_return": -0.10037417570765461,
+      "annual_turnover": 17.643520928228217,
+      "annual_execution_cost": 0.03528707309069183,
+      "annual_borrow_cost": 0.007864714913540034
+    },
+    {
+      "specification": "weekly",
+      "arm": "static",
+      "cost_bps": 20,
+      "sharpe": -1.0268697736348764,
+      "cagr": -0.04213703545779146,
+      "max_drawdown": -0.23068540060353615,
+      "total_return": -0.19297335581786523,
+      "annual_turnover": 17.870031556058862,
+      "annual_execution_cost": 0.03574005039083383,
+      "annual_borrow_cost": 0.008547994323912641
+    },
+    {
+      "specification": "monthly",
+      "arm": "hmm",
+      "cost_bps": 0,
+      "sharpe": 0.6595428748049016,
+      "cagr": 0.033886746902783704,
+      "max_drawdown": -0.06740595372146563,
+      "total_return": 0.18053177034736234,
+      "annual_turnover": 8.062375587332307,
+      "annual_execution_cost": 0.0,
+      "annual_borrow_cost": 0.007709796246410318
+    },
+    {
+      "specification": "monthly",
+      "arm": "static",
+      "cost_bps": 0,
+      "sharpe": 0.5992518220573374,
+      "cagr": 0.025898096713653063,
+      "max_drawdown": -0.06973643313470912,
+      "total_return": 0.13579721271747136,
+      "annual_turnover": 7.641746664439827,
+      "annual_execution_cost": 0.0,
+      "annual_borrow_cost": 0.008196883991736771
+    },
+    {
+      "specification": "monthly",
+      "arm": "hmm",
+      "cost_bps": 2,
+      "sharpe": 0.6336200297081295,
+      "cagr": 0.032537960644546615,
+      "max_drawdown": -0.06787086902737949,
+      "total_return": 0.17288173388889527,
+      "annual_turnover": 8.056949099305077,
+      "annual_execution_cost": 0.001611390038963401,
+      "annual_borrow_cost": 0.007695731213548055
+    },
+    {
+      "specification": "monthly",
+      "arm": "static",
+      "cost_bps": 2,
+      "sharpe": 0.5649789841058795,
+      "cagr": 0.024344356096301922,
+      "max_drawdown": -0.0715676659433715,
+      "total_return": 0.12725620119277425,
+      "annual_turnover": 7.642143993165915,
+      "annual_execution_cost": 0.0015284284126550287,
+      "annual_borrow_cost": 0.008203266749382451
+    },
+    {
+      "specification": "monthly",
+      "arm": "hmm",
+      "cost_bps": 5,
+      "sharpe": 0.592239176621083,
+      "cagr": 0.03029028122213573,
+      "max_drawdown": -0.0686938168337361,
+      "total_return": 0.16022142398490802,
+      "annual_turnover": 8.059755090967785,
+      "annual_execution_cost": 0.004029878911422203,
+      "annual_borrow_cost": 0.007703812786451177
+    },
+    {
+      "specification": "monthly",
+      "arm": "static",
+      "cost_bps": 5,
+      "sharpe": 0.5156752833175932,
+      "cagr": 0.02215872069321212,
+      "max_drawdown": -0.07494984686263428,
+      "total_return": 0.11532859086181291,
+      "annual_turnover": 7.646741094952047,
+      "annual_execution_cost": 0.003823368132782847,
+      "annual_borrow_cost": 0.008199929368240426
+    },
+    {
+      "specification": "monthly",
+      "arm": "hmm",
+      "cost_bps": 10,
+      "sharpe": 0.5091313225138748,
+      "cagr": 0.025821146617916124,
+      "max_drawdown": -0.0709029050987311,
+      "total_return": 0.13537299959721616,
+      "annual_turnover": 8.062550365865311,
+      "annual_execution_cost": 0.008062555914364973,
+      "annual_borrow_cost": 0.007701942224797565
+    },
+    {
+      "specification": "monthly",
+      "arm": "static",
+      "cost_bps": 10,
+      "sharpe": 0.42701040619003516,
+      "cagr": 0.018096137381543365,
+      "max_drawdown": -0.08058904135222977,
+      "total_return": 0.0934260320855742,
+      "annual_turnover": 7.64793221826039,
+      "annual_execution_cost": 0.007647922873612097,
+      "annual_borrow_cost": 0.008203263194384214
+    },
+    {
+      "specification": "monthly",
+      "arm": "hmm",
+      "cost_bps": 20,
+      "sharpe": 0.3635739347535969,
+      "cagr": 0.01803945477638713,
+      "max_drawdown": -0.076229221196502,
+      "total_return": 0.09312289052080125,
+      "annual_turnover": 8.066802193865767,
+      "annual_execution_cost": 0.01613362540125706,
+      "annual_borrow_cost": 0.0077113645814596045
+    },
+    {
+      "specification": "monthly",
+      "arm": "static",
+      "cost_bps": 20,
+      "sharpe": 0.2554321290013806,
+      "cagr": 0.010428196639763465,
+      "max_drawdown": -0.09110734692088296,
+      "total_return": 0.05302308198548222,
+      "annual_turnover": 7.655833015491387,
+      "annual_execution_cost": 0.015311628220121597,
+      "annual_borrow_cost": 0.008210389100750148
+    },
+    {
+      "specification": "smoothed_weekly",
+      "arm": "hmm",
+      "cost_bps": 0,
+      "sharpe": 0.3529285377542127,
+      "cagr": 0.012486284452203122,
+      "max_drawdown": -0.07985538534506231,
+      "total_return": 0.06374814666507267,
+      "annual_turnover": 9.946098138100503,
+      "annual_execution_cost": 0.0,
+      "annual_borrow_cost": 0.006196644712093812
+    },
+    {
+      "specification": "smoothed_weekly",
+      "arm": "static",
+      "cost_bps": 0,
+      "sharpe": -0.09562648082177072,
+      "cagr": -0.0031763368664985414,
+      "max_drawdown": -0.08387627804860853,
+      "total_return": -0.015718984457655405,
+      "annual_turnover": 9.704407570726481,
+      "annual_execution_cost": 0.0,
+      "annual_borrow_cost": 0.006985043385179114
+    },
+    {
+      "specification": "smoothed_weekly",
+      "arm": "hmm",
+      "cost_bps": 2,
+      "sharpe": 0.3086248004122401,
+      "cagr": 0.010821538467897351,
+      "max_drawdown": -0.08053360256689446,
+      "total_return": 0.055066147060111925,
+      "annual_turnover": 9.944644686077796,
+      "annual_execution_cost": 0.001988929172340389,
+      "annual_borrow_cost": 0.006196017249163933
+    },
+    {
+      "specification": "smoothed_weekly",
+      "arm": "static",
+      "cost_bps": 2,
+      "sharpe": -0.16672151587228579,
+      "cagr": -0.005226523633497626,
+      "max_drawdown": -0.09108022444719288,
+      "total_return": -0.025759587404658446,
+      "annual_turnover": 9.69898226102671,
+      "annual_execution_cost": 0.0019397963488398799,
+      "annual_borrow_cost": 0.006984567320960652
+    },
+    {
+      "specification": "smoothed_weekly",
+      "arm": "hmm",
+      "cost_bps": 5,
+      "sharpe": 0.21977042295491545,
+      "cagr": 0.007503169761633455,
+      "max_drawdown": -0.0888299843752901,
+      "total_return": 0.03792911072179628,
+      "annual_turnover": 9.944837018248057,
+      "annual_execution_cost": 0.0049724200291472115,
+      "annual_borrow_cost": 0.006192231209690144
+    },
+    {
+      "specification": "smoothed_weekly",
+      "arm": "static",
+      "cost_bps": 5,
+      "sharpe": -0.2607092433511164,
+      "cagr": -0.00792038054726174,
+      "max_drawdown": -0.10069226020069966,
+      "total_return": -0.03882788947271032,
+      "annual_turnover": 9.69500519218196,
+      "annual_execution_cost": 0.0048475019182594925,
+      "annual_borrow_cost": 0.006983153075074578
+    },
+    {
+      "specification": "smoothed_weekly",
+      "arm": "hmm",
+      "cost_bps": 10,
+      "sharpe": 0.08664980461367898,
+      "cagr": 0.0025341368224929273,
+      "max_drawdown": -0.10232439548089356,
+      "total_return": 0.012684210421963327,
+      "annual_turnover": 9.948929469028677,
+      "annual_execution_cost": 0.00994893547146333,
+      "annual_borrow_cost": 0.006193682547260089
+    },
+    {
+      "specification": "smoothed_weekly",
+      "arm": "static",
+      "cost_bps": 10,
+      "sharpe": -0.42635763002660565,
+      "cagr": -0.012697284017639698,
+      "max_drawdown": -0.11834171212863487,
+      "total_return": -0.06165667040631784,
+      "annual_turnover": 9.706801354339476,
+      "annual_execution_cost": 0.009706798644485459,
+      "annual_borrow_cost": 0.0069857747980805514
+    },
+    {
+      "specification": "smoothed_weekly",
+      "arm": "hmm",
+      "cost_bps": 20,
+      "sharpe": -0.18604720034974317,
+      "cagr": -0.00762286846283089,
+      "max_drawdown": -0.13048459448925054,
+      "total_return": -0.037391535052405556,
+      "annual_turnover": 9.947080218204178,
+      "annual_execution_cost": 0.01989418434638253,
+      "annual_borrow_cost": 0.006185769942571069
+    },
+    {
+      "specification": "smoothed_weekly",
+      "arm": "static",
+      "cost_bps": 20,
+      "sharpe": -0.7655441810810284,
+      "cagr": -0.022469439058391494,
+      "max_drawdown": -0.15355530046906207,
+      "total_return": -0.10700804660128937,
+      "annual_turnover": 9.698812682571715,
+      "annual_execution_cost": 0.019397615600438737,
+      "annual_borrow_cost": 0.006978364779980362
+    },
+    {
+      "specification": "diagonal_weekly",
+      "arm": "hmm",
+      "cost_bps": 0,
+      "sharpe": 0.4959306002884987,
+      "cagr": 0.023401142143853804,
+      "max_drawdown": -0.07923531327686462,
+      "total_return": 0.12209638504847042,
+      "annual_turnover": 17.284494258586143,
+      "annual_execution_cost": 0.0,
+      "annual_borrow_cost": 0.007508507864475244
+    },
+    {
+      "specification": "diagonal_weekly",
+      "arm": "static",
+      "cost_bps": 0,
+      "sharpe": -0.1486359952786675,
+      "cagr": -0.0068218525122585305,
+      "max_drawdown": -0.12481685194125536,
+      "total_return": -0.033515792713388226,
+      "annual_turnover": 17.875791300306105,
+      "annual_execution_cost": 0.0,
+      "annual_borrow_cost": 0.008551042416896137
+    },
+    {
+      "specification": "diagonal_weekly",
+      "arm": "hmm",
+      "cost_bps": 2,
+      "sharpe": 0.42285991171484727,
+      "cagr": 0.019735535621113964,
+      "max_drawdown": -0.08315893011262232,
+      "total_return": 0.1022227361107102,
+      "annual_turnover": 17.270733023791067,
+      "annual_execution_cost": 0.0034541468075069124,
+      "annual_borrow_cost": 0.007509494617681942
+    },
+    {
+      "specification": "diagonal_weekly",
+      "arm": "static",
+      "cost_bps": 2,
+      "sharpe": -0.24227010943471017,
+      "cagr": -0.010592287623336971,
+      "max_drawdown": -0.13263757675433663,
+      "total_return": -0.05165094275739124,
+      "annual_turnover": 17.87494398745864,
+      "annual_execution_cost": 0.0035749886703009604,
+      "annual_borrow_cost": 0.008548414221611367
+    },
+    {
+      "specification": "diagonal_weekly",
+      "arm": "hmm",
+      "cost_bps": 5,
+      "sharpe": 0.32012898448850563,
+      "cagr": 0.014617346356031069,
+      "max_drawdown": -0.08916059187289438,
+      "total_return": 0.0749453104698059,
+      "annual_turnover": 17.264694956777976,
+      "annual_execution_cost": 0.008632348697707466,
+      "annual_borrow_cost": 0.007508514051678364
+    },
+    {
+      "specification": "diagonal_weekly",
+      "arm": "static",
+      "cost_bps": 5,
+      "sharpe": -0.374037656064038,
+      "cagr": -0.01587019241977905,
+      "max_drawdown": -0.1447037582894991,
+      "total_return": -0.07657893027743679,
+      "annual_turnover": 17.870942667753276,
+      "annual_execution_cost": 0.00893547051366296,
+      "annual_borrow_cost": 0.008548887158375422
+    },
+    {
+      "specification": "diagonal_weekly",
+      "arm": "hmm",
+      "cost_bps": 10,
+      "sharpe": 0.1476039624147036,
+      "cagr": 0.006068851578614698,
+      "max_drawdown": -0.10091726147041391,
+      "total_return": 0.030591079808148125,
+      "annual_turnover": 17.28065313495225,
+      "annual_execution_cost": 0.01728065779888421,
+      "annual_borrow_cost": 0.007507651498113058
+    },
+    {
+      "specification": "diagonal_weekly",
+      "arm": "static",
+      "cost_bps": 10,
+      "sharpe": -0.5973418960298743,
+      "cagr": -0.024857353191995557,
+      "max_drawdown": -0.17359755055082116,
+      "total_return": -0.11781909520480827,
+      "annual_turnover": 17.866062761432147,
+      "annual_execution_cost": 0.01786605952372598,
+      "annual_borrow_cost": 0.00855351814242597
+    },
+    {
+      "specification": "diagonal_weekly",
+      "arm": "hmm",
+      "cost_bps": 20,
+      "sharpe": -0.20918905472515803,
+      "cagr": -0.011502113159053029,
+      "max_drawdown": -0.13829132229085728,
+      "total_return": -0.05598604623509329,
+      "annual_turnover": 17.268504547101735,
+      "annual_execution_cost": 0.034537027911255055,
+      "annual_borrow_cost": 0.007503109845568051
+    },
+    {
+      "specification": "diagonal_weekly",
+      "arm": "static",
+      "cost_bps": 20,
+      "sharpe": -1.0268697736348764,
+      "cagr": -0.04213703545779146,
+      "max_drawdown": -0.23068540060353615,
+      "total_return": -0.19297335581786523,
+      "annual_turnover": 17.870031556058862,
+      "annual_execution_cost": 0.03574005039083383,
+      "annual_borrow_cost": 0.008547994323912641
+    }
+  ],
+  "comparisons": [
+    {
+      "specification": "original",
+      "arm": "hmm",
+      "paired_daily_return": {
+        "mean": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "block": 20,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 1255,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      }
+    },
+    {
+      "specification": "original",
+      "arm": "static",
+      "paired_daily_return": {
+        "mean": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "block": 20,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 1255,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      }
+    },
+    {
+      "specification": "weekly",
+      "arm": "hmm",
+      "paired_daily_return": {
+        "mean": 5.214968841850702e-05,
+        "interval": [
+          -8.388838093731538e-05,
+          0.00019318259221014122
+        ],
+        "block": 20,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 1255,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      }
+    },
+    {
+      "specification": "weekly",
+      "arm": "static",
+      "paired_daily_return": {
+        "mean": 2.467372520945745e-05,
+        "interval": [
+          -0.00010236045761027619,
+          0.00014834034508611247
+        ],
+        "block": 20,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 1255,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      }
+    },
+    {
+      "specification": "monthly",
+      "arm": "hmm",
+      "paired_daily_return": {
+        "mean": 0.00015251747276904415,
+        "interval": [
+          -0.00011381753560985685,
+          0.00042313341770552166
+        ],
+        "block": 20,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 1255,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      }
+    },
+    {
+      "specification": "monthly",
+      "arm": "static",
+      "paired_daily_return": {
+        "mean": 0.00017577385782798868,
+        "interval": [
+          -8.469786048157585e-05,
+          0.0004239542496737223
+        ],
+        "block": 20,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 1255,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      }
+    },
+    {
+      "specification": "smoothed_weekly",
+      "arm": "hmm",
+      "paired_daily_return": {
+        "mean": 6.0982038944099295e-05,
+        "interval": [
+          -7.875393484701894e-05,
+          0.00020777529816369417
+        ],
+        "block": 20,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 1255,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      }
+    },
+    {
+      "specification": "smoothed_weekly",
+      "arm": "static",
+      "paired_daily_return": {
+        "mean": 5.499032881267103e-05,
+        "interval": [
+          -7.825845779256482e-05,
+          0.00017943352055856164
+        ],
+        "block": 20,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 1255,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      }
+    },
+    {
+      "specification": "diagonal_weekly",
+      "arm": "hmm",
+      "paired_daily_return": {
+        "mean": 9.094664873609449e-05,
+        "interval": [
+          -8.213406250412072e-05,
+          0.00024413678893459479
+        ],
+        "block": 20,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 1255,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      }
+    },
+    {
+      "specification": "diagonal_weekly",
+      "arm": "static",
+      "paired_daily_return": {
+        "mean": 2.467372520945745e-05,
+        "interval": [
+          -0.00010236045761027619,
+          0.00014834034508611247
+        ],
+        "block": 20,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 1255,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      }
+    }
+  ]
+}

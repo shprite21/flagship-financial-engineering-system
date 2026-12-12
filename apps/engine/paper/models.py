@@ -120,6 +120,22 @@ class Action(Strict):
         return self
 
 
+class OpeningQuote(Strict):
+    symbol: str
+    at: str
+    received_at: str
+    bid: float = Field(gt=0)
+    ask: float = Field(gt=0)
+    source: str = Field(min_length=1)
+
+    @model_validator(mode='after')
+    def valid(self):
+        self.at, self.received_at = (utc(t).isoformat() for t in (self.at, self.received_at))
+        if self.ask < self.bid or utc(self.received_at) < utc(self.at):
+            raise ValueError('Opening quotes need ordered bid/ask prices and receipt times')
+        return self
+
+
 class Feed(Strict):
     schema_version: Literal[1] = 1
     provider: str
@@ -133,6 +149,7 @@ class Feed(Strict):
     actions_complete_through: str
     sessions: list[Session] = Field(min_length=2)
     bars: list[Bar] = Field(default_factory=list, max_length=500000)
+    opening_quotes: list[OpeningQuote] = Field(default_factory=list, max_length=500000)
     actions: list[Action] = Field(default_factory=list)
 
     @model_validator(mode='after')
@@ -156,6 +173,12 @@ class Feed(Strict):
             if self.interval == '1m' and (utc(b.end) - utc(b.start)).total_seconds() != 60:
                 raise ValueError('Intraday bars must be one minute')
             seen.add(key)
+        quoted = set()
+        for quote in self.opening_quotes:
+            key = (quote.symbol, quote.at)
+            if key not in seen or key in quoted or utc(quote.received_at) > utc(self.generated_at):
+                raise ValueError('Opening quote must match one bar start and be received before feed generation')
+            quoted.add(key)
         return self
 
 

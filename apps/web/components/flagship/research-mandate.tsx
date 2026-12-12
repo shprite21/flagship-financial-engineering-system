@@ -29,7 +29,8 @@ export function Mandate({
       ...draft,
       [key]: value,
       ...(key==='data_mode'&&value==='massive'?{period:'2y' as const}:{}),
-      snapshot_run_id: ['data_mode', 'symbols', 'benchmark', 'period'].includes(
+      ...(key==='data_mode'&&value!=='fyers'?{fyers_archive_id:null}:{}),
+      snapshot_run_id: ['data_mode', 'symbols', 'benchmark', 'period', 'fyers_archive_id'].includes(
         key,
       )
         ? null
@@ -119,12 +120,15 @@ export function Mandate({
                 Yahoo · market observations
               </NativeSelectOption>
               <NativeSelectOption value="massive">Massive · US daily · up to 2 years</NativeSelectOption>
+              <NativeSelectOption value="fyers">FYERS · frozen NSE daily archive</NativeSelectOption>
               <NativeSelectOption value="synthetic">Synthetic · selected symbols · seed 42</NativeSelectOption>
               <NativeSelectOption value="demo">
                 Legacy synthetic fixture · workflow demonstration
               </NativeSelectOption>
             </NativeSelect>
           </Field>
+          {draft.data_mode==='fyers'&&<Field label="FYERS archive ID"><Input aria-label="FYERS archive ID" value={draft.fyers_archive_id??''}
+            onChange={e=>patch('fyers_archive_id',e.target.value.trim())}/></Field>}
           {draft.data_mode === 'synthetic' && <p className="text-amber-200 text-xs">SYNTHETIC · artificial prices for selected symbols, seed 42, fixed end 2025-12-31. Weekday labels only; not market evidence.</p>}
           {draft.data_mode === 'demo' && (
             <p className="rounded-md border border-amber-300/25 bg-amber-300/5 p-3 text-sm text-amber-100">

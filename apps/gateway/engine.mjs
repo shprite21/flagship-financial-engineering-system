@@ -20,6 +20,7 @@ export class EngineBridge {
       const env={...process.env,Q_ENGINE_TOKEN:this.token,Q_MARKET_GATEWAY_URL:this.marketGatewayUrl||''};
       // The gateway owns broker credentials; research/custom workers never need them.
       delete env.ALPACA_PAPER_API_KEY;delete env.ALPACA_PAPER_SECRET_KEY;
+      delete env.FYERS_APP_ID;delete env.FYERS_ACCESS_TOKEN;
       const child=spawn(this.python,['-u','serve.py'],{cwd:this.cwd,windowsHide:true,stdio:['pipe','pipe','pipe'],env});
       this.child=child;let buffer='',settled=false;
       const timer=setTimeout(()=>fail('Research engine startup timed out. Check setup-flagship.ps1.'),60000);

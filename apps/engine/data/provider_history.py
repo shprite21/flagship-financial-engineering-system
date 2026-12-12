@@ -11,6 +11,7 @@ import numpy as np
 import pandas as pd
 
 LABELS = {'yahoo': 'Yahoo Finance · adjusted OHLCV',
+          'fyers': 'FYERS V3 · frozen NSE daily candles',
           'massive': 'Massive · split-adjusted OHLCV (cash dividends excluded)',
           'synthetic': 'SYNTHETIC · seeded lognormal scenario v1'}
 PERIOD_DAYS = {'6mo': 183, '1y': 365, '2y': 729, '3y': 1095, '5y': 1826, '10y': 3652}
@@ -21,6 +22,8 @@ def load_provider_ohlcv(symbol, period='2y', source='yahoo', seed=42):
     from portfolio.custom import MarketDataError
     if source not in LABELS or period not in PERIOD_DAYS:
         raise MarketDataError('Choose Yahoo, Massive or Synthetic and a supported period.')
+    if source == 'fyers':
+        raise MarketDataError('Select an immutable FYERS archive in the research mandate')
     if not re.fullmatch(r'[A-Z0-9^][A-Z0-9.^&=_-]{0,39}', symbol):
         raise MarketDataError('Invalid history symbol.')
     if source == 'yahoo':

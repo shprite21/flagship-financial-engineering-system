@@ -40,6 +40,57 @@ def run(payload):
     return normalize_panel(MarketPanelConfig.model_validate(payload))
 
 
+def test_source_terms_and_query_are_unambiguous():
+    def amend_terms(**changes):
+        asset=flat()
+        asset["providers"][0]["terms"].update(changes)
+        return asset
+    def amend_source(**changes):
+        asset=flat()
+        asset["providers"][0].update(changes)
+        return asset
+    two=flat()
+    two["providers"].append(deepcopy(two["providers"][0]))
+    alias=flat("B")
+    alias["providers"][0]["terms"]["instrument_id"]="E"
+    for payload,reason in [
+        (request(amend_terms(asset_kind="fx",fx_base="USD")),"distinct fx_base"),
+        (request(amend_terms(fx_base="EUR")),"Only FX"),
+        (request(amend_terms(asset_kind="index",basis="raw_actions")),"Raw distributions"),
+        (request(amend_source(source_note=" "*20)),"Describe the data source"),
+        (request(amend_source(source_url="https://vendor.invalid/path?token=fixture")),"attribution URL"),
+        (request(two),"distinct name"),
+        (request(flat(),alias),"canonical instrument"),
+        (request(flat(),assets=["E","E"]),"distinct assets"),
+        (request(flat(),fx_rates={"EUR":"FX"}),"required FX"),
+        (dict(request(flat()),calendar_note=" " * 20),"calendar"),
+        (request(flat(),view="as_of_capture"),"as_of_utc"),
+        (request(flat(),view="as_of_capture",as_of_utc="2023-01-01T00:00Z"),"capture cutoff"),
+    ]:
+        with pytest.raises(ValueError,match=reason):
+            run(payload)
+
+
+def test_ordered_grid_bounds_and_provider_capture_clocks():
+    base=request(flat())
+    rows=base["grid_csv"].splitlines()
+    for grid,reason in [
+        ("symbol,date\nA,2020-01-01","Expected CSV"),
+        ("\n".join([rows[0],rows[1]+",extra",*rows[2:]]),"number of fields"),
+        ("\n".join([rows[0],rows[1],rows[1],*rows[3:]]),"must increase"),
+        ("\n".join(rows[:-1]),"40"),
+        (base["grid_csv"].replace(DAYS[0]+",","20240101,",1),"YYYY-MM-DD"),
+        (base["grid_csv"].replace(DAYS[0]+"T16:00Z","bad",1),"ISO timestamp"),
+    ]:
+        with pytest.raises(ValueError,match=reason):
+            run(dict(base,grid_csv=grid))
+    base["instruments"][0]["providers"][0]["capture_at"]="2099-01-01T00:00Z"
+    with pytest.raises(ValueError,match="future"):
+        run(base)
+    with pytest.raises(InterruptedError):
+        normalize_panel(MarketPanelConfig.model_validate(request(flat())),cancel=lambda:True)
+
+
 def test_raw_actions_and_direct_inverse_fx_give_identical_reinvested_wealth():
     prices = [quoted(d,100 if i==0 else 49 if i==1 else 50, split=2 if i==1 else 1,
                      dividend=1 if i==1 else 0) for i,d in enumerate(DAYS)]
@@ -71,6 +122,20 @@ def test_decision_clock_ignores_later_revision_but_vintage_replay_can_include_it
     assert latest["results"]["History"]["observations"][0]["E"] == 999
     assert not latest["source"]["decision_time_eligible"]
     assert not latest["source"]["share_execution_eligible"]
+
+
+def test_membership_and_split_keep_independent_effective_dates():
+    rows = [quoted(d, 100 if i<5 else 50, split=2 if i==5 else 1) for i,d in enumerate(DAYS)]
+    stock = instrument("X","equity","USD",rows,"raw_actions")
+    add = dict(event_id="listed",instrument_id="X",symbol="X",state="member",
+               available_at=DAYS[0]+"T09:00Z",effective_at=DAYS[0]+"T09:00Z",source="fixture register")
+    exit_event = dict(add,event_id="exit",state="delisted",effective_at=DAYS[8]+"T09:00Z",
+                      available_at=DAYS[6]+"T09:00Z")
+    result = run(request(stock,membership_events=[add,exit_event]))
+    ledger = result["results"]["Universe membership"]["observations"]
+    assert ledger[7]["eligible"] and ledger[8]["unvalued_exit"]
+    assert not result["source"]["fixed_membership_eligible"]
+    assert {r["X"] for r in result["results"]["History"]["observations"]} == {100.}
 
 
 def test_full_series_fallback_never_splices_and_retains_rejected_lineage():

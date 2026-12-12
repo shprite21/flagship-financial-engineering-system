@@ -37,6 +37,15 @@ def _instant(raw: str) -> datetime:
     return parsed.astimezone(timezone.utc)
 
 
+def fred_cutoff(decision: datetime) -> str:
+    return (decision.astimezone(ZoneInfo("America/Chicago")).date() - timedelta(days=1)).isoformat()
+
+
+def visible_vintage(vintages, cutoff):
+    """Intervals in a verified archive are inclusive, sorted and disjoint."""
+    return next((item for item in reversed(vintages) if item[0] <= cutoff <= item[1]), None)
+
+
 class MacroConfig(BaseModel):
     model_config = ConfigDict(extra="forbid", validate_default=True)
     provider: Literal["world_bank", "fred"] = "world_bank"
@@ -227,21 +236,15 @@ def macro_vintages(config: MacroConfig, cancel=lambda: False, progress=lambda *_
     decision = _instant(config.decision_utc) if config.decision_utc else captured
     if decision > captured:
         raise ValueError("Decision timestamp is later than the frozen provider snapshot")
-    if config.provider == "fred":
-        last_day = decision.astimezone(ZoneInfo("America/Chicago")).date()-timedelta(days=1)
-    else:
-        last_day = decision.date()
-    cutoff = last_day.isoformat()
+    cutoff = fred_cutoff(decision) if config.provider == "fred" else decision.date().isoformat()
     selected = []
     for period,vintages in sorted(values.items()):
         if period > cutoff or (config.provider == "world_bank" and decision < captured):
             continue
-        for first,last,value in vintages:
-            if first <= cutoff <= last:
-                # The end of this vintage reveals a subsequent revision date.
-                # It belongs in the evidence archive, never in as-of features.
-                selected.append(dict(period=period, value=value, vintage_start=first))
-                break
+        current = visible_vintage(vintages, cutoff)
+        if current is not None:
+            first, _, value = current
+            selected.append(dict(period=period, value=value, vintage_start=first))
     return dict(name=f"{config.provider} · {config.identity()['series']} · macro as-of view", synthetic=False,
                 source=source, decision_utc=decision.isoformat(), availability_cutoff=cutoff,
                 results={"Macro observations":{"metrics":dict(archived_records=count, eligible_periods=len(selected),

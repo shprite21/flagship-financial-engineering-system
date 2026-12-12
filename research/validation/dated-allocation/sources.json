@@ -1,0 +1,16 @@
+{
+  "release_series": "BLS establishment survey, seasonally adjusted change in total nonfarm payroll employment, thousands of jobs",
+  "releases": [
+    {"available_at":"2020-08-07T12:30:00Z","source":"https://www.bls.gov/news.release/archives/empsit_08072020.htm","values":{"2020-05":2725,"2020-06":4791,"2020-07":1763}},
+    {"available_at":"2020-09-04T12:30:00Z","source":"https://www.bls.gov/news.release/archives/empsit_09042020.htm","values":{"2020-06":4781,"2020-07":1734,"2020-08":1371}},
+    {"available_at":"2020-10-02T12:30:00Z","source":"https://www.bls.gov/news.release/archives/empsit_10022020.htm","values":{"2020-07":1761,"2020-08":1489,"2020-09":661}}
+  ],
+  "events": [
+    {"event_id":"snapshot-cvx","instrument_id":"US1667641005","symbol":"CVX","state":"member","effective_at":"2020-07-31T20:00:00Z","available_at":"2020-08-25T04:00:00Z","source":"https://www.americaninvestment.com/wp-content/uploads/2020/08/IG20200731.pdf"},
+    {"event_id":"snapshot-xom","instrument_id":"US30231G1022","symbol":"XOM","state":"member","effective_at":"2020-07-31T20:00:00Z","available_at":"2020-08-25T04:00:00Z","source":"https://www.americaninvestment.com/wp-content/uploads/2020/08/IG20200731.pdf"},
+    {"event_id":"xom-exit","instrument_id":"US30231G1022","symbol":"XOM","state":"removed","effective_at":"2020-08-31T13:30:00Z","available_at":"2020-08-25T04:00:00Z","source":"https://press.spglobal.com/2020-08-24-Salesforce-com-Amgen-and-Honeywell-International-Set-to-Join-Dow-Jones-Industrial-Average"}
+  ],
+  "coverage_note": "July 31 issue, Dow Industrials ranked by yield. We conservatively admit the snapshot and the August 24 deletion announcement after the full announcement day in New York. This bounded sector reconstruction begins August 26. Index removal leaves Exxon publicly traded.",
+  "release_note": "Each release freezes three monthly estimates, including revisions. The September 23 BLS reissue corrected household tables A-8 and A-9. This study uses the establishment survey.",
+  "price_note": "Private Yahoo chart snapshot retrieved November 7, 2026. Vendor close with an action check. Contemporaneous price vintages, executable quotes and liquidity are unavailable."
+}

@@ -40,6 +40,8 @@ class Store:
                 CREATE TABLE IF NOT EXISTS holdouts(family TEXT PRIMARY KEY, strategy TEXT, run TEXT, created TEXT);
                 CREATE TABLE IF NOT EXISTS requests(account TEXT, ts REAL);
                 CREATE INDEX IF NOT EXISTS requests_account ON requests(account, ts);
+                CREATE INDEX IF NOT EXISTS events_by_artifact ON events(artifact, seq);
+                CREATE INDEX IF NOT EXISTS completed_artifacts ON events(json_extract(body,'$.artifact_id')) WHERE action='completed';
                 CREATE TRIGGER IF NOT EXISTS immutable_artifact_update BEFORE UPDATE ON artifacts BEGIN SELECT RAISE(ABORT, 'immutable'); END;
                 CREATE TRIGGER IF NOT EXISTS immutable_artifact_delete BEFORE DELETE ON artifacts BEGIN SELECT RAISE(ABORT, 'immutable'); END;
                 CREATE TRIGGER IF NOT EXISTS immutable_event_update BEFORE UPDATE ON events BEGIN SELECT RAISE(ABORT, 'immutable'); END;

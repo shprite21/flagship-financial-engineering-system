@@ -1,0 +1,172 @@
+{
+  "protocol_sha256": "6d4cc815e879b0ee85ce06066d25c6333c96e38e94a618a55064c69ad99e0e03",
+  "selection_source_sha256": "4a35e856a2b20b9452380283342b847426325a9665c27d2922d4b3a6855edf9d",
+  "original_source": "Yahoo daily NSE chart, later vendor vintage. Original files retained privately.",
+  "manifest_sha256": "156e85143004d497d7a9248e4dd8232456a9d08fc9fdfc48abf5682fda597ce4",
+  "files": {
+    "ADANIPORTS.NS": {
+      "file": "f24744c86295a2a9286fa71fdb810a3199a35b0968891c49eb7c43473241b1d0.json",
+      "params": {
+        "events": "div,splits",
+        "includeAdjustedClose": "true",
+        "interval": "1d",
+        "period1": 1609439400,
+        "period2": 1767205800
+      },
+      "received_at": "2026-12-06T13:19:02.647011+00:00",
+      "sha256": "f24744c86295a2a9286fa71fdb810a3199a35b0968891c49eb7c43473241b1d0",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/ADANIPORTS.NS"
+    },
+    "ASIANPAINT.NS": {
+      "file": "dcfdf554b2e5ec204dbe5ecdbce963b3864e37020564e01c0e4115108f4973c3.json",
+      "params": {
+        "events": "div,splits",
+        "includeAdjustedClose": "true",
+        "interval": "1d",
+        "period1": 1609439400,
+        "period2": 1767205800
+      },
+      "received_at": "2026-12-06T13:19:03.364232+00:00",
+      "sha256": "dcfdf554b2e5ec204dbe5ecdbce963b3864e37020564e01c0e4115108f4973c3",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/ASIANPAINT.NS"
+    },
+    "AXISBANK.NS": {
+      "file": "9f0d4d4f86f78b5c0727ca4839e9e61fedfb37f22c1a825f9ac9190cf5681e91.json",
+      "params": {
+        "events": "div,splits",
+        "includeAdjustedClose": "true",
+        "interval": "1d",
+        "period1": 1609439400,
+        "period2": 1767205800
+      },
+      "received_at": "2026-12-06T13:19:04.194842+00:00",
+      "sha256": "9f0d4d4f86f78b5c0727ca4839e9e61fedfb37f22c1a825f9ac9190cf5681e91",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/AXISBANK.NS"
+    },
+    "BAJAJ-AUTO.NS": {
+      "file": "8c57c16643415911fda576a2ed415171988fded82649365c3c1b521d556a3f32.json",
+      "params": {
+        "events": "div,splits",
+        "includeAdjustedClose": "true",
+        "interval": "1d",
+        "period1": 1609439400,
+        "period2": 1767205800
+      },
+      "received_at": "2026-12-06T13:19:04.891324+00:00",
+      "sha256": "8c57c16643415911fda576a2ed415171988fded82649365c3c1b521d556a3f32",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/BAJAJ-AUTO.NS"
+    },
+    "BAJAJFINSV.NS": {
+      "file": "b0b5e56d20778205481a410c7d8f7e269d70dcf43c8791dfbd7c5efc51f167c2.json",
+      "params": {
+        "events": "div,splits",
+        "includeAdjustedClose": "true",
+        "interval": "1d",
+        "period1": 1609439400,
+        "period2": 1767205800
+      },
+      "received_at": "2026-12-06T13:19:05.593400+00:00",
+      "sha256": "b0b5e56d20778205481a410c7d8f7e269d70dcf43c8791dfbd7c5efc51f167c2",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/BAJAJFINSV.NS"
+    },
+    "BAJFINANCE.NS": {
+      "file": "53d0427d860c41e3843b73a5b8d5dfe4251bd376a9764f931bec2e594685e724.json",
+      "params": {
+        "events": "div,splits",
+        "includeAdjustedClose": "true",
+        "interval": "1d",
+        "period1": 1609439400,
+        "period2": 1767205800
+      },
+      "received_at": "2026-12-06T13:19:06.271217+00:00",
+      "sha256": "53d0427d860c41e3843b73a5b8d5dfe4251bd376a9764f931bec2e594685e724",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/BAJFINANCE.NS"
+    },
+    "BHARTIARTL.NS": {
+      "file": "85249dec4348c2165c5f01e26b2b483b49ab296b70497016e18541f44e05cd76.json",
+      "params": {
+        "events": "div,splits",
+        "includeAdjustedClose": "true",
+        "interval": "1d",
+        "period1": 1609439400,
+        "period2": 1767205800
+      },
+      "received_at": "2026-12-06T13:19:06.931546+00:00",
+      "sha256": "85249dec4348c2165c5f01e26b2b483b49ab296b70497016e18541f44e05cd76",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/BHARTIARTL.NS"
+    },
+    "BPCL.NS": {
+      "file": "4ef7ac27865c6984895d40a75ef30ed5628bb5c5d25ef2e84c446a5a7bd4d5e3.json",
+      "params": {
+        "events": "div,splits",
+        "includeAdjustedClose": "true",
+        "interval": "1d",
+        "period1": 1609439400,
+        "period2": 1767205800
+      },
+      "received_at": "2026-12-06T13:19:07.699794+00:00",
+      "sha256": "4ef7ac27865c6984895d40a75ef30ed5628bb5c5d25ef2e84c446a5a7bd4d5e3",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/BPCL.NS"
+    },
+    "BRITANNIA.NS": {
+      "file": "415752d3f0bd4f4fd6d252ba7a5986789ea1f7a541d9e099c5fd4180f2f998d1.json",
+      "params": {
+        "events": "div,splits",
+        "includeAdjustedClose": "true",
+        "interval": "1d",
+        "period1": 1609439400,
+        "period2": 1767205800
+      },
+      "received_at": "2026-12-06T13:19:08.377544+00:00",
+      "sha256": "415752d3f0bd4f4fd6d252ba7a5986789ea1f7a541d9e099c5fd4180f2f998d1",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/BRITANNIA.NS"
+    },
+    "CIPLA.NS": {
+      "file": "932d157728228b5aa0d3ae18d73ae24b2c14c38297b3661606bd36babdca6aad.json",
+      "params": {
+        "events": "div,splits",
+        "includeAdjustedClose": "true",
+        "interval": "1d",
+        "period1": 1609439400,
+        "period2": 1767205800
+      },
+      "received_at": "2026-12-06T13:19:09.156520+00:00",
+      "sha256": "932d157728228b5aa0d3ae18d73ae24b2c14c38297b3661606bd36babdca6aad",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/CIPLA.NS"
+    },
+    "NIFTYBEES.NS": {
+      "file": "23e4318816db079327bcc9f45d9495507cd92b506561a12737543a68f7347e55.json",
+      "params": {
+        "events": "div,splits",
+        "includeAdjustedClose": "true",
+        "interval": "1d",
+        "period1": 1609439400,
+        "period2": 1767205800
+      },
+      "received_at": "2026-12-06T13:19:09.855252+00:00",
+      "sha256": "23e4318816db079327bcc9f45d9495507cd92b506561a12737543a68f7347e55",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/NIFTYBEES.NS"
+    }
+  },
+  "benchmark_amendment": "Before calculating any strategy returns, the integrity check rejected the 2025-10-24 benchmark row because all OHLCV and adjusted values were missing. Use the published NSE EQ observation for the same symbol and date. Require matching closes to half a paisa and exact volume on both neighboring sessions, unit adjustment factors and an empty ETF action list. Preserve the original null and all source fingerprints.",
+  "exchange_checks": [
+    {
+      "url": "https://archives.nseindia.com/products/content/sec_bhavdata_full_23102025.csv",
+      "file": "sec_bhavdata_full_23102025.csv",
+      "sha256": "9ef875b07bea8fe63cf9e1cdfccc540b1f649b5d951d81d0f263c0ae17577bba",
+      "received_at": "2026-12-06T13:20:32.162422+00:00"
+    },
+    {
+      "url": "https://archives.nseindia.com/products/content/sec_bhavdata_full_24102025.csv",
+      "file": "sec_bhavdata_full_24102025.csv",
+      "sha256": "53122abbca2267cc96681c5c53c0094dadce0937d957b81a46332fbbcab8394f",
+      "received_at": "2026-12-06T13:20:32.162422+00:00"
+    },
+    {
+      "url": "https://archives.nseindia.com/products/content/sec_bhavdata_full_27102025.csv",
+      "file": "sec_bhavdata_full_27102025.csv",
+      "sha256": "cc8283797bb6c3577503b19232bfd4d77f8c0b66c339aa1e109c55eb742b274c",
+      "received_at": "2026-12-06T13:20:32.366071+00:00"
+    }
+  ]
+}

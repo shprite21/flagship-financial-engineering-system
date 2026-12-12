@@ -1,0 +1,15 @@
+[ 20%] Building CXX object CMakeFiles/mc_core.dir/src/pricing.cpp.o
+[ 20%] Building CUDA object CMakeFiles/mc_rng_tests.dir/tests/test_rng.cu.o
+[ 30%] Linking CXX static library libmc_core.a
+[ 30%] Built target mc_core
+[ 40%] Building CUDA object CMakeFiles/mc_gpu.dir/src/pricing_cuda.cu.o
+[ 50%] Linking CUDA executable mc_rng_tests
+[ 50%] Built target mc_rng_tests
+[ 60%] Linking CXX static library libmc_gpu.a
+[ 60%] Built target mc_gpu
+[ 80%] Building CXX object CMakeFiles/mc_benchmark.dir/src/main.cpp.o
+[ 80%] Building CXX object CMakeFiles/mc_tests.dir/tests/test_pricing.cpp.o
+[ 90%] Linking CXX executable mc_tests
+[ 90%] Built target mc_tests
+[100%] Linking CXX executable mc_benchmark
+[100%] Built target mc_benchmark

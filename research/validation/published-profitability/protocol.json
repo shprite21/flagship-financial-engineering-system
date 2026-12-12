@@ -1,0 +1,20 @@
+{
+  "study": "annual-profitability-six-equities-v1",
+  "registered_utc": "2026-12-07T05:20:59.105499Z",
+  "hypothesis": "Within the previously examined six-equity cohort, higher annual net income per dollar of year-end assets predicts higher next-month returns. This is an exploratory test on familiar prices.",
+  "issuers": {"KO": "0000021344", "XOM": "0000034088", "JPM": "0000019617", "MSFT": "0000789019", "JNJ": "0000200406", "WMT": "0000104169"},
+  "groups": {"KO": "consumer", "WMT": "consumer", "XOM": "energy", "JPM": "finance", "MSFT": "technology", "JNJ": "health care"},
+  "group_basis": "Prespecified broad business groupings for descriptive exposures. Only the consumer pair permits a within-group comparison.",
+  "price_sha256": "926918978e27f3c8b5d661f926718a5234a51bb2051e404ac8e8ce19d5452262",
+  "source": "SEC EDGAR company-concept data, us-gaap NetIncomeLoss and Assets in USD",
+  "publication": "Use only dates strictly before the formation date. Join numerator and denominator from the same accession and period end in Form 10-K or 10-K/A. Annual income must span 330 to 400 days. Keep the latest fiscal period available then and its latest unambiguous filing. Keep revisions and accession numbers. Report missing, stale, conflicting or invalid observations.",
+  "maximum_age_days_from_period_end": 550,
+  "formation": "First observed price session of each calendar month, January 2021 through December 2025. No parameter fitting. Rank only issuers with eligible scores and average tied ranks.",
+  "folds": [2021, 2022, 2023, 2024, 2025],
+  "label_horizons": [1, 5, 21],
+  "primary_horizon": 21,
+  "label": "Measure adjusted close-to-close return from the session after formation to the specified number of sessions later. Exclude a label that ends outside its calendar-year fold.",
+  "sizing": "Allocate 90% equally to the top third of eligible issuers, rounded up, including every tie at the boundary. The comparator allocates 90% equally to the identical eligible population. Hold cash if fewer than three issuers are eligible.",
+  "account": "Start each annual fold with USD 100,000 and zero holdings. Rebalance monthly at the next eligible close in whole units using the shared account engine. Deduct 2 bp commission and 3 bp adverse slippage per side. Compare net liquidation-value marks at the last observed close with no forced liquidation. Adjusted closing prices are a historical implementation proxy.",
+  "assessment": "Report every fold, breadth, ties, exclusions, selection turnover, group weights, and rank IC by horizon. Report the full-sample mean of valid monthly rank ICs and each funded strategy's cost-adjusted calendar-year return. A positive exploratory finding requires positive mean primary-horizon IC and strictly positive net excess return in at least four of five folds. A selected six-name sample cannot establish market-wide alpha."
+}

@@ -1,0 +1,28 @@
+{
+  "name": "NSE cash momentum reference, 2021–2025",
+  "hypothesis": "Positive medium-term own-price momentum in a fixed historical NSE cohort earns positive net risk-adjusted returns under long-only inverse-volatility sizing.",
+  "selection": "Take the first ten names in the printed order of the 15 December 2020 Taurus Nifty constituent report. Fix this list before retrieving prices. Index inclusion is the liquidity proxy. Measure volume separately. Do not replace a missing instrument with a survivor.",
+  "selection_source": "https://taurusmutualfund.com/sites/default/files/2020-12/nifty-index-constituent-as-on-15_12_2020.pdf",
+  "selection_as_of": "2020-12-15",
+  "selection_isins_as_of_formation": {
+    "ADANIPORTS.NS": "INE742F01042", "ASIANPAINT.NS": "INE021A01026",
+    "AXISBANK.NS": "INE238A01034", "BAJAJ-AUTO.NS": "INE917I01010",
+    "BAJAJFINSV.NS": "INE918I01018", "BAJFINANCE.NS": "INE296A01024",
+    "BHARTIARTL.NS": "INE397D01024", "BPCL.NS": "INE029A01011",
+    "BRITANNIA.NS": "INE216A01030", "CIPLA.NS": "INE059A01026"
+  },
+  "start": "2021-01-01",
+  "end": "2025-12-31",
+  "preferred_provider": "FYERS",
+  "historical_alternative": "Yahoo chart daily NSE observations with vendor-adjusted OHLC, in a private hashed archive. A dated cohort and later-retrieved prices are only partially time verified. Preserve gaps and stop on mismatched exchange sessions.",
+  "benchmark": "NIFTYBEES.NS",
+  "strategy": "time_series_momentum",
+  "lookback": 63, "sizing": "inverse_volatility", "portfolio_lookback": 63,
+  "initial_capital_inr": 100000, "rebalance": "daily", "long_only": true,
+  "max_asset_weight": 0.2, "max_gross": 1.0, "volatility_target": 0.1,
+  "max_drawdown": 0.15, "commission_bps": 10, "slippage_bps": 5,
+  "cost_note": "Modeled one-way assumptions, not a broker fee schedule. Repeat stress costs in Strategy Survival.",
+  "train_sessions": 252, "test_sessions": 63, "holdout_fraction": 0.2,
+  "evaluation": "Compare with the Nifty ETF on compatible dates. Record the existing research engine's walk-forward Sharpe and maximum drawdown, cost stress and unchanged Strategy Survival gates. Keep the final 20% reserved during development. Require net out-of-sample Sharpe of at least 0.5 and maximum drawdown within 15% for consideration. Do not tune to pass. Require an eligible original mandate and actual external feed before paper activation.",
+  "execution": "Historical research uses the existing lagged weight account. Prospective internal paper requests whole shares at the next eligible open, with available-cash and prior-volume limits. Slippage and fills are modeled."
+}

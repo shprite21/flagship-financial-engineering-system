@@ -1,5 +1,15 @@
 # Historical strategy validation
 
+The [published profitability study](../../docs/published-profitability.md) tested 360 monthly issuer ranks on the same six-company price archive using dated annual filings. The average 21-session rank correlation was −0.140. The portfolio beat its equally funded baseline in two of five years and missed its registered acceptance criteria.
+
+The [next-session downside study](../../docs/macro-regime-validation.md) scores the HMM's probability forecast separately from the allocation returns below. The retained [forecast result](results/regime-forecast-score.json) includes the training-frequency baseline, annual scores, paired interval and exact input identities.
+
+The Learning lab includes four derived forecast rows selected by position in the fit schedule. Rebuild the reference from the repository root with the command below. The output contains model probabilities, transition matrices, scores and source hashes. The adjusted prices stay in the private snapshot. [Historical exercise](../../apps/web/lib/flagship/hmm-forecast-reference.json)
+
+```powershell
+& 'apps/engine/.venv/Scripts/python.exe' research/validation/build_forecast_lesson.py --prices 'C:/quant/paper/data/processed/adj_close.csv' --manifest 'C:/quant/paper/data/manifest.json' --output 'tmp/historical-forecast-reference.json'
+```
+
 The regime allocator lost **0.85% annualized after costs** on six US equities. Its Sharpe exceeded the equal-budget baseline by 0.36, but the paired confidence interval includes zero. The KO/PEP cointegration study found no eligible spread in ten outer windows. These results leave both proposed edges unconfirmed.
 
 ## Out-of-sample results

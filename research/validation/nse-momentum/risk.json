@@ -1,0 +1,87 @@
+{
+  "calibration_end": "2025-01-01",
+  "calibration_returns": 252,
+  "capital_inr": 100000,
+  "confidence": 0.95,
+  "exposures": {
+    "equal_weight_scenario": {
+      "result_id": "de36a5a3a819ea34f7d720ac9a0a79967d932e066a812005650329144df6975d",
+      "scenarios": [
+        {
+          "expected_shortfall_inr": 7799.436982174817,
+          "scenario": "Baseline",
+          "var_loss_inr": 6089.7996803040105
+        },
+        {
+          "expected_shortfall_inr": 15247.07086691071,
+          "scenario": "Volatility shock",
+          "var_loss_inr": 12109.460767258026
+        },
+        {
+          "expected_shortfall_inr": 13396.16030080688,
+          "scenario": "Correlation spike",
+          "var_loss_inr": 10676.308823501044
+        },
+        {
+          "expected_shortfall_inr": 4007.1917112976607,
+          "scenario": "Correlation breakdown",
+          "var_loss_inr": 2976.184183232273
+        }
+      ],
+      "weights": {
+        "ADANIPORTS.NS": 0.1,
+        "ASIANPAINT.NS": 0.1,
+        "AXISBANK.NS": 0.1,
+        "BAJAJ-AUTO.NS": 0.1,
+        "BAJAJFINSV.NS": 0.1,
+        "BAJFINANCE.NS": 0.1,
+        "BHARTIARTL.NS": 0.1,
+        "BPCL.NS": 0.1,
+        "BRITANNIA.NS": 0.1,
+        "CIPLA.NS": 0.1
+      }
+    },
+    "frozen_target": {
+      "result_id": "572bf7c18fbe78db452f3840bb915c5d0abc0782a80f1ed9fe10c46fc895e53b",
+      "scenarios": [
+        {
+          "expected_shortfall_inr": 0.0,
+          "scenario": "Baseline",
+          "var_loss_inr": 0.0
+        },
+        {
+          "expected_shortfall_inr": 0.0,
+          "scenario": "Volatility shock",
+          "var_loss_inr": 0.0
+        },
+        {
+          "expected_shortfall_inr": 0.0,
+          "scenario": "Correlation spike",
+          "var_loss_inr": 0.0
+        },
+        {
+          "expected_shortfall_inr": 0.0,
+          "scenario": "Correlation breakdown",
+          "var_loss_inr": 0.0
+        }
+      ],
+      "weights": {
+        "ADANIPORTS.NS": 0.0,
+        "ASIANPAINT.NS": 0.0,
+        "AXISBANK.NS": 0.0,
+        "BAJAJ-AUTO.NS": 0.0,
+        "BAJAJFINSV.NS": 0.0,
+        "BAJFINANCE.NS": 0.0,
+        "BHARTIARTL.NS": 0.0,
+        "BPCL.NS": 0.0,
+        "BRITANNIA.NS": 0.0,
+        "CIPLA.NS": 0.0
+      }
+    }
+  },
+  "history_id": "34dc09ef506aa2b50bf38a8337b78a8e9cd35e0ff692d60123793e4cc76762b5",
+  "horizon_sessions": 20,
+  "paths": 10000,
+  "seed": 42,
+  "replay": "Both portfolios reproduced exactly in separate clean Python processes."
+}

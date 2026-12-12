@@ -47,10 +47,11 @@ async function main() {
   }
   const stage = name => page.getByRole('navigation', { name: 'Research lifecycle' }).getByRole('button', { name, exact: true }).click();
   try {
-    await page.goto(base, { waitUntil: 'networkidle' });
+    await page.goto(new URL('?page=Research%20projects', base).href, { waitUntil: 'domcontentloaded' });
     await page.getByRole('heading', { name: 'Research projects', exact: true }).waitFor();
     await page.getByLabel('Project title', { exact: true }).fill('SYNTHETIC lifecycle browser acceptance ' + new Date().toISOString());
     project = await action('Create research project', '');
+    await page.getByText('No look-ahead checks recorded.', { exact: true }).waitFor();
     const originalRevision = project.revision_id;
     await stage('SIGNAL');
     await page.getByLabel('Portfolio weighting', { exact: true }).selectOption('equal');
@@ -103,6 +104,10 @@ async function main() {
     assert.equal(validation.result.summary.research_gates_satisfied, true);
     assert.equal(validation.result.layers.find(l => l.id === 10).metrics.dsr, null);
     await refresh();
+    const prefixChecks = validation.result.layers.find(l => l.id === 1).diagnostics.prefix_checks;
+    assert.ok(prefixChecks.length > 0);
+    assert.ok(prefixChecks.every(check => check.max_signal_difference === 0));
+    await page.getByText(`Look-ahead checks recorded for 1/2 retained trials (${prefixChecks.length} prefix comparisons).`, {exact:true}).waitFor();
     await stage('ROBUSTNESS');
     await page.getByText('Complete local lookback surface; no optimum selected', { exact: true }).waitFor();
     await page.screenshot({ path: path.join(output, 'robustness.png'), fullPage: true });
@@ -153,6 +158,46 @@ async function main() {
     const result = { passed: true, project_id: project.id, title: project.spec.thesis.title, trial_id: candidate.id,
       strategy_version_id: frozen.strategy_version_id, trials: project.trials.length, integrity: project.integrity,
       validation: validation.result.summary, errors, output, prospective_observations: 0 };
+    await page.getByRole('button', {name:'New project',exact:true}).click();
+    await page.getByLabel('Project title', {exact:true}).fill('SYNTHETIC prior holdout exposure ' + new Date().toISOString());
+    project = await action('Create research project','');
+    await stage('DATA');
+    await action('Capture dataset snapshot','/'+project.id+'/datasets',202);
+    await stateUntil(state=>state.datasets.length===1);
+    await refresh();
+    const audit=project.datasets[0].exposure;
+    assert.equal(audit.exact_sessions,180);
+    assert.ok(audit.sources.some(row=>row.project_id===result.project_id && row.access==='oos_revealed'));
+    assert.equal(project.oos.length,0);
+    result.reused_panel={project_id:project.id, exact_sessions:audit.exact_sessions, new_oos_results:project.oos.length};
+    const panel=page.getByRole('region',{name:'Prior holdout exposure'});
+    for(const width of [1440,390]){
+      await page.setViewportSize({width,height:900});
+      await panel.getByText(/180 of 180 sessions overlap on identical data/).waitFor();
+      if(!await panel.locator('details').evaluate(el=>el.open))await panel.locator('summary').click();
+      await panel.getByText(new RegExp(result.project_id)).first().waitFor();
+      assert.ok(await panel.evaluate(el=>el.scrollWidth<=el.clientWidth+1 && el.getBoundingClientRect().right<=innerWidth+1));
+      await panel.screenshot({path:path.join(output,`prior-exposure-${width}.png`)});
+    }
+    await page.getByLabel('Open research project',{exact:true}).selectOption(result.project_id);
+    await page.waitForFunction(title=>document.body.textContent.includes(title),result.title);
+    const originalProject=await page.request.get(base+api+'/'+result.project_id);
+    project=await originalProject.json();
+    const originalDataset=project.datasets[0].id;
+    await stage('DATA');
+    await page.getByRole('region',{name:'Prior holdout exposure'}).getByText(/This project recorded access/).waitFor();
+    await action('Capture dataset snapshot','/'+project.id+'/datasets',202);
+    await stateUntil(state=>state.datasets.length===2);
+    await refresh();
+    const original=project.datasets.find(d=>d.id===originalDataset);
+    const copy=project.datasets.find(d=>d.id!==originalDataset);
+    assert.equal(original.exposure.exact_sessions,0);
+    assert.equal(copy.exposure.exact_sessions,180);
+    assert.equal(copy.project_reveal.dataset_id,originalDataset);
+    await page.getByRole('region',{name:'Prior holdout exposure'}).filter({hasText:'180 of 180 sessions'}).waitFor();
+    result.same_project_recapture={original_prior_sessions:original.exposure.exact_sessions,
+      recapture_prior_sessions:copy.exposure.exact_sessions,original_reveal_preserved:true};
+    assert.deepEqual(errors, []);
     fs.writeFileSync(path.join(output, 'summary.json'), JSON.stringify(result, null, 2));
     console.log(JSON.stringify(result, null, 2));
   } catch (error) {

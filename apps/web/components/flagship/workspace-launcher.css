@@ -1,0 +1,15 @@
+.workspace-launcher { padding: clamp(16px,2vw,28px); border: 1px solid #334155; border-radius: 12px; background: linear-gradient(115deg,#152538,#111822 75%); color:#f1f5f9; margin-bottom:16px }
+.workspace-launcher header {display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px}
+.workspace-launcher h1 {font-size:clamp(24px,3vw,36px);line-height:1.2;letter-spacing:-.035em;font-weight:600}
+.workspace-launcher details[open] {width:100%}
+.workspace-launcher summary {cursor:pointer;color:#c7d9ed;padding:6px 0}
+.workspace-launcher fieldset,.workspace-launcher nav {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:8px;margin-top:16px}
+.workspace-launcher legend {padding-bottom:8px}
+.workspace-launcher label,.workspace-launcher nav button {display:flex;align-items:center;gap:10px;min-height:44px}
+.workspace-launcher nav button {justify-content:space-between;text-align:left;background:#1e3145;border:1px solid #425a70;padding:8px 12px;border-radius:6px;color:#edf5ff}
+.workspace-launcher nav button:hover {background:#2c425a}
+.workspace-launcher :focus-visible {outline:2px solid #9bd2ff;outline-offset:2px}
+.history-inspector {margin:0;padding:0 16px 16px}
+.history-inspector label {display:inline-flex;align-items:center;gap:12px;min-height:44px}
+.history-inspector select {border:1px solid #445064;border-radius:5px;padding:5px 8px;background:#121922;color:#edf3fc}
+.history-inspector figcaption {font-variant-numeric:tabular-nums;color:#ccd5e2;line-height:1.6}

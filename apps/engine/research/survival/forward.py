@@ -98,7 +98,9 @@ def monitor(observations, expected, limits):
     paired = [(float(r), e) for r, e in zip(realized, expected_values) if e is not None]
     deviations = []
     for row in observations:
-        target = expected.get(row['signal_id'], {}).get('weights', {})
+        target = expected.get(row['signal_id'], {}).get('weights')
+        if target is None:
+            continue  # No executable target is different from an explicit cash target.
         actual = row.get('weights', {})
         deviations.append(sum(abs(actual.get(symbol, 0)-target.get(symbol, 0)) for symbol in set(target) | set(actual)))
     regime_changes = sum(a.get('regime') is not None and b.get('regime') is not None and a['regime'] != b['regime'] for a, b in zip(observations, observations[1:]))
@@ -123,6 +125,7 @@ def monitor(observations, expected, limits):
             "mean_cost_drift_bps": cost_drift,
             "mean_return_drift": return_drift,
             "matched_expectations": len(paired), "regime_changes": regime_changes,
+            "matched_weight_observations": len(deviations),
             "mean_absolute_weight_deviation": float(np.mean(deviations)) if deviations else None,
             "recorded_fills": sum(len(row.get('fills', [])) for row in observations),
             "recent_return": recent,

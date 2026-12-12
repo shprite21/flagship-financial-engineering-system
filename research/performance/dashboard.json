@@ -1,0 +1,173 @@
+{
+  "schema": 1,
+  "status": "Exploratory research \u00b7 upgrade in progress",
+  "notice": "Historical periods were previously inspected. Synthetic trials do not demonstrate executable market returns. No external execution is active.",
+  "regime": {
+    "baseline": {
+      "specification": "original",
+      "arm": "hmm",
+      "cost_bps": 5,
+      "sharpe": -0.1401027861470078,
+      "cagr": -0.00848692312144117,
+      "max_drawdown": -0.11986025712486348,
+      "total_return": -0.04155835569319821,
+      "annual_turnover": 25.993828980876795,
+      "annual_execution_cost": 0.012996917616658304,
+      "annual_borrow_cost": 0.007681723054514418
+    },
+    "monthly": {
+      "specification": "monthly",
+      "arm": "hmm",
+      "cost_bps": 5,
+      "sharpe": 0.592239176621083,
+      "cagr": 0.03029028122213573,
+      "max_drawdown": -0.0686938168337361,
+      "total_return": 0.16022142398490802,
+      "annual_turnover": 8.059755090967785,
+      "annual_execution_cost": 0.004029878911422203,
+      "annual_borrow_cost": 0.007703812786451177
+    },
+    "monthly_static": {
+      "specification": "monthly",
+      "arm": "static",
+      "cost_bps": 5,
+      "sharpe": 0.5156752833175932,
+      "cagr": 0.02215872069321212,
+      "max_drawdown": -0.07494984686263428,
+      "total_return": 0.11532859086181291,
+      "annual_turnover": 7.646741094952047,
+      "annual_execution_cost": 0.003823368132782847,
+      "annual_borrow_cost": 0.008199929368240426
+    },
+    "interval": [
+      -0.00011381753560985685,
+      0.00042313341770552166
+    ],
+    "classification": "Promising but statistically inconclusive"
+  },
+  "risk": {
+    "baseline_rate": 0.025198938992042442,
+    "candidate_rate": 0.011273209549071617,
+    "baseline_score": -2.5370821828757903,
+    "candidate_score": -3.410550437982642,
+    "paired_interval": [
+      -2.9176400713741666,
+      0.001114479447148686
+    ],
+    "classification": "Promising but statistically inconclusive"
+  },
+  "hedge": {
+    "baseline": {
+      "partition": "unseen_simulation",
+      "scenario": "gbm",
+      "policy": "fixed_threshold",
+      "paths": 256,
+      "delta_rmse": 217.38485474512623,
+      "hedge_cost": 1516.9252011966657,
+      "marked_pnl": -2571.668231405787,
+      "pnl_sd": 1682.7393461815295,
+      "liquidation_pnl": -2587.927426297836,
+      "inventory_mse": 81.92258522727272,
+      "pareto_dominated": true,
+      "paired_delta_difference": 0.0,
+      "paired_standard_error": 0.0
+    },
+    "candidate": {
+      "partition": "unseen_simulation",
+      "scenario": "gbm",
+      "policy": "risk_optimized",
+      "paths": 256,
+      "delta_rmse": 216.78372049949274,
+      "hedge_cost": 1317.4670053625543,
+      "marked_pnl": -2361.7812299431052,
+      "pnl_sd": 1640.6140967870465,
+      "liquidation_pnl": -2378.010602633058,
+      "inventory_mse": 81.8199873959667,
+      "pareto_dominated": false,
+      "paired_delta_difference": -0.6011342456335218,
+      "paired_standard_error": 0.3124495945199327
+    },
+    "classification": "Synthetic cost reduction; risk superiority unconfirmed"
+  },
+  "portfolio": [
+    {
+      "policy": "equal",
+      "sharpe": 1.4762948737640618,
+      "annualized_return": 0.17876351663695722,
+      "realized_volatility": 0.11599380778308206
+    },
+    {
+      "policy": "inverse_volatility",
+      "sharpe": 1.3667055253965565,
+      "annualized_return": 0.15716872886855038,
+      "realized_volatility": 0.11137563499999542
+    },
+    {
+      "policy": "minimum_variance",
+      "sharpe": 0.9371770155776485,
+      "annualized_return": 0.10162428623572173,
+      "realized_volatility": 0.10971365445193786
+    },
+    {
+      "policy": "mean_variance",
+      "sharpe": 1.3159372398135494,
+      "annualized_return": 0.20871225965275464,
+      "realized_volatility": 0.15299121252318634
+    },
+    {
+      "policy": "maximum_diversification",
+      "sharpe": 1.3148647443138317,
+      "annualized_return": 0.15586048933641794,
+      "realized_volatility": 0.11523846415844728
+    },
+    {
+      "policy": "risk_parity",
+      "sharpe": 1.3643719749829668,
+      "annualized_return": 0.15743879046086806,
+      "realized_volatility": 0.11176886242903473
+    },
+    {
+      "policy": "hrp",
+      "sharpe": 1.189503044022727,
+      "annualized_return": 0.13129422651636724,
+      "realized_volatility": 0.10870033688633524
+    },
+    {
+      "policy": "black_litterman",
+      "sharpe": 1.481394923298166,
+      "annualized_return": 0.18297748801080704,
+      "realized_volatility": 0.11817684611083618
+    },
+    {
+      "policy": "cvar",
+      "sharpe": 0.6439823543405021,
+      "annualized_return": 0.0694056837423358,
+      "realized_volatility": 0.11437262696425392
+    },
+    {
+      "policy": "robust",
+      "sharpe": 1.3239886898432254,
+      "annualized_return": 0.19958684121574,
+      "realized_volatility": 0.1454887297565344
+    }
+  ],
+  "sentiment": {
+    "price_only_mae": 214.4967493247387,
+    "extended_mae": 218.15911908643412,
+    "classification": "No demonstrated improvement",
+    "timely_posts": 0,
+    "limitation": "All raw posts were first observed after the historical window."
+  },
+  "spreads": {
+    "classification": "No demonstrated improvement",
+    "note": "Cointegration families stayed in cash; the separately evaluated PCA family had negative net Sharpe. Historical borrow and liquidity eligibility remain unavailable."
+  },
+  "source_hashes": {
+    "regime-v1/results.json": "e92cbb67d4c02a069515416389510a11dae825d1794f81ea55d4ae822ea73da3",
+    "risk-v1/results.json": "42158dc1e7458e9f7ae7fc57c24cb77fcb5bcbcd8db149bceb09bae570f83a99",
+    "hedging-v1/results.json": "14949c469031876a0ad08dc1ed8dd6642282e1cd5f1ccafefa61a71562d11b59",
+    "portfolio-v1/results.json": "6e95c1ac86c1b95728a42f7655f6b83f41f2aa4aab22be1706134a2fa1b54d69",
+    "sentiment-v1/results.json": "9719941cd121c1c9ad9037a3141c0c35a00b4de968e17af9f7fd8335db68a3cd",
+    "spreads-v3/results.json": "38daa3299bd7f42d96a63450398652c0e528496f1a2b536bd2e638441ffe6d9a"
+  }
+}

@@ -1,0 +1,7 @@
+========= COMPUTE-SANITIZER
+NVIDIA GeForce RTX 5070 Laptop GPU (compute 12.0, 36 SMs)
+Negative-rate price=7.52054 reference=7.51306 standard_error=0.0128519
+Convergence over 16 seeds, N=4096 to 65536: RMS SE ratio=0.249142, RMSE ratio=0.201508
+GPU pricing tests passed
+========= LEAK SUMMARY: 0 bytes leaked in 0 allocations
+========= ERROR SUMMARY: 0 errors

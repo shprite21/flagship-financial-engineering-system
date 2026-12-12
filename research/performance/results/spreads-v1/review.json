@@ -1,0 +1,4 @@
+{
+  "status": "rejected",
+  "reason": "Code review found PCA dollar-return factor loadings divided by training scales rather than multiplied. Preserve all v1 trials; rerun corrected code as v2 before interpreting performance."
+}

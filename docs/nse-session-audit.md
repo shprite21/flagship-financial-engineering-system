@@ -1,0 +1,62 @@
+# NSE daily reference audit
+
+Open **Research evidence → NSE session and price audit** to inspect the closing times and clearing schedules for December 7 and the two November trades that settled on the same day. FES acquired the underlying files on December 8, 2026. They support historical checks. Authenticated FYERS prices and prospective decision receipts are still outstanding. [Measured results](../research/validation/nse-paper-reference/result.json)
+
+On December 12, all three dates were checked through the local FES web server at widths of 1,440 and 390 pixels. Each selection showed its recorded time, and reloading restored the December 7 view. [Browser verification](../outputs/verification/nse-paper-reference/browser-http.json)
+
+## Prices and identities
+
+The four NSE Clearing monthly calendars contain 83 consecutive normal rolling settlement numbers from September through December. Final exchange files were available for all 66 scheduled sessions through December 7. For each session the audit joins the ten previously selected stocks and NIFTYBEES by symbol, EQ series, ISIN and exchange token. It checks the five OHLCV fields in the final cash report against the daily press report. Both reports come from NSE. All 3,630 comparisons matched. In 64 of the 726 bars the last traded price differed from the official close. The raw-price check uses the official close. [NSE daily reports](https://www.nseindia.in/all-reports) · [Price comparison code](../apps/engine/data/nse_bhavcopy.py)
+
+Two current identifiers differ from the original December 2020 selection. Bajaj Finserv changed from INE918I01018 to INE918I01026 and Bajaj Finance from INE296A01024 to INE296A01032. The archived FYERS CSV and JSON carry December 7 row dates and agree with each of the 66 daily exchange files for these eleven securities. This verifies the mapping inside this window. The intervening instrument histories require separate dated corporate-action records. [Original selection](../research/validation/nse-momentum/protocol.json) · [Public FYERS symbol master](https://public.fyers.in/sym_details/NSE_CM.csv)
+
+## Session and settlement evidence
+
+Each of the ten cash stocks had an NSE stock futures contract in each of the 66 daily derivatives reports. All ten carried the December 7 FYERS auction-eligibility flag. The daily ETF report identified NIFTYBEES and its Nifty 50 underlying throughout. On December 7 its FYERS master had no auction-eligibility flag and reported no futures. The original dated NSE security-master download timed out. Historical stock eligibility here uses the exchange's published derivatives criterion and observed futures. [NSE closing auction FAQ](https://archives.nseindia.com/web/mediaattachment/2026-11/FAQs_for_CM_and_FO_FOR_CAS_2.0_20261109152618.pdf)
+
+| Trade date | Continuous open IST | Stock auction confirmation ends IST | ETF continuous close IST | T+1 clearing date | Special clearing payout IST |
+| --- | --- | --- | --- | --- | --- |
+| Fri Nov 6 | 09:15 | 15:35 | 15:30 | Nov 9 | 15:30 |
+| Sun Nov 8, Muhurat | 14:20 | 15:35 | 15:30 | Nov 9 | 21:00 |
+| Mon Dec 7 | 09:15 | 15:45 | 15:30 | Dec 8 | No special payout verified |
+
+December 7 was the first live session under the revised closing auction schedule. Prices could still be matching after the 15:40 end of order entry. The two November entries had distinct settlement numbers and payout times. A clearing date alone gives no broker cash-credit timestamp. The paper-reference checker compares the dated settlement schedule and the two specific payout lower bounds. Ordinary intraday credit availability requires additional evidence. [Go-live notice](https://archives.nseindia.com/content/circulars/CMTR77754.pdf) · [Muhurat trading times](https://archives.nseindia.com/content/circulars/CMTR76941.pdf) · [November clearing notice](https://archives.nseindia.com/content/circulars/CMPT77037.pdf) · [December settlement calendar](https://archives.nseindia.com/content/circulars/CMPT77281.pdf)
+
+The exchange press files listed one in-scope corporate action. Asian Paints declared ₹5.75 per share, ex-dividend November 4. Four daily book-closure files listed it and the November 4 cash report marked the event. The October 29 board filing gives November 13 as the earliest payment date. An account can carry the receivable until its payment time is established. The archive gives no coverage assurance beyond December 7. [Issuer filing](https://archives.nseindia.com/corporate/ASIANPAINT_29102026140936_OutcomeofBM29102026signed.pdf)
+
+## Reproduce the audit
+
+From the project root, the following commands verify the private source hashes and run the comparison. The first command also acquires any missing files. Keep the original local archive for exact replay because FYERS rotates its public master. The audit retains URLs, acquisition times, response sizes and SHA-256 digests for 211 source files. The source-only result contains zero forward observations. [Capture](../research/validation/nse-paper-reference/capture.py) · [Audit and paper-reference checks](../research/validation/nse-paper-reference/run.py)
+
+```powershell
+$py = (Resolve-Path 'apps/engine/.venv/Scripts/python.exe').Path
+$sources = '.data/flagship/reference-inputs/nse-reference-2026-12-07'
+$output = 'outputs/verification/nse-paper-reference'
+& $py research/validation/nse-paper-reference/capture.py $sources
+& $py research/validation/nse-paper-reference/run.py $sources --output $output
+```
+
+The generated `history-reference.json` is accepted by the existing FYERS historical capture command. With a configured data-only entitlement, capture the study window and compare its immutable archive ID. The verifier requires the same sessions and instruments, compares every field, saves the individual discrepancies and exits unsuccessfully if any differ. Its report filename includes a content hash. [FYERS archive implementation](../apps/engine/data/fyers_archive.py)
+
+```powershell
+$reference = (Resolve-Path "$output/history-reference.json").Path
+Push-Location apps/engine
+$archiveId = & $py -m scripts.fyers_daily_feed --capture-history --reference $reference
+$captureExit = $LASTEXITCODE
+Pop-Location
+if ($captureExit -eq 0) {
+    & $py research/validation/nse-paper-reference/run.py $sources --output $output --fyers-archive $archiveId
+}
+```
+
+Pass `--paper-reference <path>` to the audit to check a proposed paper file against the elapsed slice. The check covers the selected instruments’ identifiers, all 66 session dates, opening and closing times, clearing dates, the two special payout bounds and the dividend. The current daily feed contract uses one close across its symbols. The ten stocks can share the auction close. The ETF needs its own daily session convention. Readiness also requires current corporate-action coverage, independently established executable units, a qualifying frozen strategy and timely provider observations. [Paper account requirements](paper-trading.md) · [Historical strategy result](nse-momentum-reference.md)
+
+### Enforce the baseline during publication
+
+A paper reference can set `raw_price_baseline_sha256` to the digest in the audit result. Start the FYERS publisher with that reference and `--nse-source-directory` pointing to the original capture directory. Before replacing the feed, it verifies the manifest and every referenced file, then compares all five fields for each selected symbol and date in the pinned window. An existing deployment retains its original feed identity. Changing the pinned baseline requires a reviewed identity change. Coverage after December 7 still depends on later evidence. [Publisher](../apps/engine/scripts/fyers_daily_feed.py)
+
+The December 12 offline replay passed all 3,630 field comparisons using daily NSE press reports as publisher input. Increasing the December 7 NIFTYBEES close by ₹0.01 caused the publisher check to reject that specific instrument, date and field. A separate publication test verified that failed checks preserve the previous feed. The 33 focused tests covered 52 of 52 branch exits in the NSE reader and 76 of 80 in the FYERS publisher. A later price outside the pinned window receives no baseline verification. [Replay result](../outputs/verification/nse-paper-reference/publisher-replay.json) · [Coverage report](../outputs/verification/nse-paper-reference/publisher-coverage.json) · [Replay implementation](../research/validation/nse-paper-reference/replay.py)
+
+```powershell
+& $py research/validation/nse-paper-reference/replay.py $sources --audit "$output/audit.json" --output "$output/publisher-replay.json"
+```

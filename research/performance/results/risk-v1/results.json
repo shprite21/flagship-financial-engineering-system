@@ -1,0 +1,910 @@
+{
+  "protocol": {
+    "schema": 1,
+    "status": "exploratory; historical dates previously inspected",
+    "hypothesis": "Dynamic scaling and heavier tails improve matched joint VaR/ES loss",
+    "assets": [
+      "MSFT",
+      "JPM",
+      "XOM",
+      "JNJ",
+      "PG"
+    ],
+    "dates": [
+      "2020-01-02",
+      "2025-12-31"
+    ],
+    "window": 252,
+    "paths": 10000,
+    "confidences": [
+      0.95,
+      0.99
+    ],
+    "horizon": 1,
+    "seed": 53021,
+    "models": [
+      "gaussian",
+      "historical",
+      "student",
+      "ewma",
+      "filtered_historical",
+      "shrinkage",
+      "garch",
+      "block_bootstrap"
+    ],
+    "student_df": 5,
+    "decay": 0.94,
+    "bootstrap_block": 20,
+    "dataset_sha256": "926918978e27f3c8b5d661f926718a5234a51bb2051e404ac8e8ce19d5452262",
+    "git_commit": "58cf784cba2c7c5acbedafd0c59f59978057fa6d",
+    "source_sha256": {
+      "run_risk.py": "a9ae8bc7ae701f4026cc703b958dd4588b5b054270c63c45e9676971dcb0c428",
+      "tail_forecasts.py": "2eed6b5956fa8bd3419fbe17cbd992b38444265badb4ed532daa3f7c4f159fb5",
+      "research_validation.py": "0f89dd38f5c4aba731d97517d4758829b831e7c876cbb6c5cd009bcd34415053"
+    },
+    "libraries": {
+      "numpy": "2.5.2",
+      "pandas": "3.0.5",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0"
+    },
+    "python": "3.12.14"
+  },
+  "results": [
+    {
+      "model": "gaussian",
+      "confidence": 0.95,
+      "observations": 1508,
+      "breaches": 75,
+      "rate": 0.04973474801061008,
+      "kupiec_lr": 0.0022374530149136262,
+      "kupiec_p": 0.9622727547302039,
+      "exact_iid_p": 1.0,
+      "independence_lr": 6.126329925616687,
+      "independence_p": 0.01331830596931173,
+      "conditional_coverage_lr": 6.128567378631601,
+      "conditional_coverage_p": 0.04668727248178284,
+      "transition_counts": [
+        [
+          1366,
+          66
+        ],
+        [
+          66,
+          9
+        ]
+      ],
+      "inference": "asymptotic; sparse transitions require caution; overlapping horizons require separate dependence treatment",
+      "mean_var": 0.017202687736618844,
+      "mean_es": 0.02166467908561032,
+      "quantile_loss": 0.001415871261334763,
+      "fz0": -3.5790324850992516,
+      "es_calibration": {
+        "mean": -0.005999602860563187,
+        "interval": [
+          -0.01653838909220767,
+          0.0008950117515972674
+        ],
+        "block": 20,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 1508,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      },
+      "paired_fz0_minus_gaussian": {
+        "mean": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "block": 20,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 1508,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      }
+    },
+    {
+      "model": "historical",
+      "confidence": 0.95,
+      "observations": 1508,
+      "breaches": 69,
+      "rate": 0.045755968169761276,
+      "kupiec_lr": 0.5878425732970527,
+      "kupiec_p": 0.4432545969354925,
+      "exact_iid_p": 0.47862422361178447,
+      "independence_lr": 8.25566506135624,
+      "independence_p": 0.0040625021436370284,
+      "conditional_coverage_lr": 8.843507634653292,
+      "conditional_coverage_p": 0.012013144936713268,
+      "transition_counts": [
+        [
+          1378,
+          60
+        ],
+        [
+          60,
+          9
+        ]
+      ],
+      "inference": "asymptotic; sparse transitions require caution; overlapping horizons require separate dependence treatment",
+      "mean_var": 0.016528320547044513,
+      "mean_es": 0.024962506619820257,
+      "quantile_loss": 0.0013859113422423127,
+      "fz0": -3.6667981209378238,
+      "es_calibration": {
+        "mean": -0.002102576944504253,
+        "interval": [
+          -0.013104133518605565,
+          0.00518878315524909
+        ],
+        "block": 20,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 1508,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      },
+      "paired_fz0_minus_gaussian": {
+        "mean": -0.08776563583857183,
+        "interval": [
+          -0.278986953838001,
+          0.0009089085815378063
+        ],
+        "block": 20,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 1508,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      }
+    },
+    {
+      "model": "student",
+      "confidence": 0.95,
+      "observations": 1508,
+      "breaches": 82,
+      "rate": 0.054376657824933686,
+      "kupiec_lr": 0.5920165052314132,
+      "kupiec_p": 0.44164040634798696,
+      "exact_iid_p": 0.44202416810802303,
+      "independence_lr": 4.110774213551053,
+      "independence_p": 0.04261085186315278,
+      "conditional_coverage_lr": 4.702790718782467,
+      "conditional_coverage_p": 0.09523618075945646,
+      "transition_counts": [
+        [
+          1352,
+          73
+        ],
+        [
+          73,
+          9
+        ]
+      ],
+      "inference": "asymptotic; sparse transitions require caution; overlapping horizons require separate dependence treatment",
+      "mean_var": 0.016112978473554716,
+      "mean_es": 0.02354169931915799,
+      "quantile_loss": 0.0014066247209027372,
+      "fz0": -3.6035885499805667,
+      "es_calibration": {
+        "mean": -0.003937651818374996,
+        "interval": [
+          -0.01490663360331796,
+          0.0032942296837783335
+        ],
+        "block": 20,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 1508,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      },
+      "paired_fz0_minus_gaussian": {
+        "mean": -0.024556064881314732,
+        "interval": [
+          -0.0631658315095294,
+          -0.0037734297997832544
+        ],
+        "block": 20,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 1508,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      }
+    },
+    {
+      "model": "ewma",
+      "confidence": 0.95,
+      "observations": 1508,
+      "breaches": 93,
+      "rate": 0.0616710875331565,
+      "kupiec_lr": 4.038465762391752,
+      "kupiec_p": 0.04447423696195778,
+      "exact_iid_p": 0.044206446666100546,
+      "independence_lr": 0.013285689390386324,
+      "independence_p": 0.9082362168428705,
+      "conditional_coverage_lr": 4.051751451782138,
+      "conditional_coverage_p": 0.1318783033598822,
+      "transition_counts": [
+        [
+          1327,
+          87
+        ],
+        [
+          87,
+          6
+        ]
+      ],
+      "inference": "asymptotic; sparse transitions require caution; overlapping horizons require separate dependence treatment",
+      "mean_var": 0.015476550990580382,
+      "mean_es": 0.019518547179288172,
+      "quantile_loss": 0.0012200182595446868,
+      "fz0": -3.8069738443598755,
+      "es_calibration": {
+        "mean": -0.0042286747310838115,
+        "interval": [
+          -0.008543224434160604,
+          -0.001130420898784382
+        ],
+        "block": 20,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 1508,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      },
+      "paired_fz0_minus_gaussian": {
+        "mean": -0.22794135926062356,
+        "interval": [
+          -0.763549273663976,
+          0.03139552836374039
+        ],
+        "block": 20,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 1508,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      }
+    },
+    {
+      "model": "filtered_historical",
+      "confidence": 0.95,
+      "observations": 1508,
+      "breaches": 74,
+      "rate": 0.04907161803713528,
+      "kupiec_lr": 0.027524788546315904,
+      "kupiec_p": 0.8682309547666431,
+      "exact_iid_p": 0.952849386242685,
+      "independence_lr": 1.450553999413728,
+      "independence_p": 0.2284390794251181,
+      "conditional_coverage_lr": 1.4780787879600439,
+      "conditional_coverage_p": 0.4775724542227576,
+      "transition_counts": [
+        [
+          1365,
+          68
+        ],
+        [
+          68,
+          6
+        ]
+      ],
+      "inference": "asymptotic; sparse transitions require caution; overlapping horizons require separate dependence treatment",
+      "mean_var": 0.01632490667087571,
+      "mean_es": 0.023466816363758677,
+      "quantile_loss": 0.001220229176980733,
+      "fz0": -3.8538643516680544,
+      "es_calibration": {
+        "mean": -0.00028462389533422843,
+        "interval": [
+          -0.005572194846238077,
+          0.0035022517627948686
+        ],
+        "block": 20,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 1508,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      },
+      "paired_fz0_minus_gaussian": {
+        "mean": -0.2748318665688028,
+        "interval": [
+          -0.8235656887178745,
+          -0.021530418858674974
+        ],
+        "block": 20,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 1508,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      }
+    },
+    {
+      "model": "shrinkage",
+      "confidence": 0.95,
+      "observations": 1508,
+      "breaches": 77,
+      "rate": 0.05106100795755968,
+      "kupiec_lr": 0.035502239723541607,
+      "kupiec_p": 0.8505471246226364,
+      "exact_iid_p": 0.8132954634482217,
+      "independence_lr": 5.50155571322739,
+      "independence_p": 0.0189995634686406,
+      "conditional_coverage_lr": 5.537057952950931,
+      "conditional_coverage_p": 0.06275424985595539,
+      "transition_counts": [
+        [
+          1362,
+          68
+        ],
+        [
+          68,
+          9
+        ]
+      ],
+      "inference": "asymptotic; sparse transitions require caution; overlapping horizons require separate dependence treatment",
+      "mean_var": 0.016724496411240276,
+      "mean_es": 0.021066914361411768,
+      "quantile_loss": 0.0014140328280878038,
+      "fz0": -3.5651739438410344,
+      "es_calibration": {
+        "mean": -0.006560598919822553,
+        "interval": [
+          -0.017329492814673213,
+          0.0005339416419791359
+        ],
+        "block": 20,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 1508,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      },
+      "paired_fz0_minus_gaussian": {
+        "mean": 0.013858541258217642,
+        "interval": [
+          -0.013912994989908231,
+          0.06579966510749419
+        ],
+        "block": 20,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 1508,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      }
+    },
+    {
+      "model": "garch",
+      "confidence": 0.95,
+      "observations": 1508,
+      "breaches": 77,
+      "rate": 0.05106100795755968,
+      "kupiec_lr": 0.035502239723541607,
+      "kupiec_p": 0.8505471246226364,
+      "exact_iid_p": 0.8132954634482217,
+      "independence_lr": 0.2977219679070231,
+      "independence_p": 0.5853140792304916,
+      "conditional_coverage_lr": 0.3332242076305647,
+      "conditional_coverage_p": 0.846527912607224,
+      "transition_counts": [
+        [
+          1358,
+          72
+        ],
+        [
+          72,
+          5
+        ]
+      ],
+      "inference": "asymptotic; sparse transitions require caution; overlapping horizons require separate dependence treatment",
+      "mean_var": 0.015441939435200357,
+      "mean_es": 0.019454947352133455,
+      "quantile_loss": 0.0011825911969042804,
+      "fz0": -3.842942336646,
+      "es_calibration": {
+        "mean": -0.0035437333054304044,
+        "interval": [
+          -0.008025861332546748,
+          -0.00029439194547372933
+        ],
+        "block": 20,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 1508,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      },
+      "paired_fz0_minus_gaussian": {
+        "mean": -0.2639098515467477,
+        "interval": [
+          -0.7982787799665998,
+          -0.04949384884476609
+        ],
+        "block": 20,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 1508,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      }
+    },
+    {
+      "model": "block_bootstrap",
+      "confidence": 0.95,
+      "observations": 1508,
+      "breaches": 69,
+      "rate": 0.045755968169761276,
+      "kupiec_lr": 0.5878425732970527,
+      "kupiec_p": 0.4432545969354925,
+      "exact_iid_p": 0.47862422361178447,
+      "independence_lr": 8.25566506135624,
+      "independence_p": 0.0040625021436370284,
+      "conditional_coverage_lr": 8.843507634653292,
+      "conditional_coverage_p": 0.012013144936713268,
+      "transition_counts": [
+        [
+          1378,
+          60
+        ],
+        [
+          60,
+          9
+        ]
+      ],
+      "inference": "asymptotic; sparse transitions require caution; overlapping horizons require separate dependence treatment",
+      "mean_var": 0.016508942214119127,
+      "mean_es": 0.02495470017881088,
+      "quantile_loss": 0.0013795500377189922,
+      "fz0": -3.674768309676699,
+      "es_calibration": {
+        "mean": -0.001983157295047209,
+        "interval": [
+          -0.013025573719864812,
+          0.005274226997906082
+        ],
+        "block": 20,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 1508,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      },
+      "paired_fz0_minus_gaussian": {
+        "mean": -0.09573582457744748,
+        "interval": [
+          -0.2984491027488751,
+          -0.004919450302440688
+        ],
+        "block": 20,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 1508,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      }
+    },
+    {
+      "model": "gaussian",
+      "confidence": 0.99,
+      "observations": 1508,
+      "breaches": 38,
+      "rate": 0.025198938992042442,
+      "kupiec_lr": 24.75416973478309,
+      "kupiec_p": 6.512775336656717e-07,
+      "exact_iid_p": 7.028320284953424e-07,
+      "independence_lr": 17.870230723209033,
+      "independence_p": 2.3649167913315305e-05,
+      "conditional_coverage_lr": 42.624400457992124,
+      "conditional_coverage_p": 5.549182951329807e-10,
+      "transition_counts": [
+        [
+          1438,
+          31
+        ],
+        [
+          31,
+          7
+        ]
+      ],
+      "inference": "asymptotic; sparse transitions require caution; overlapping horizons require separate dependence treatment",
+      "mean_var": 0.02433618148290868,
+      "mean_es": 0.028246556182132253,
+      "quantile_loss": 0.0005679802618665592,
+      "fz0": -2.5370821828757903,
+      "es_calibration": {
+        "mean": -0.027898326724001887,
+        "interval": [
+          -0.06810042287944015,
+          -0.002878079302540557
+        ],
+        "block": 20,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 1508,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      },
+      "paired_fz0_minus_gaussian": {
+        "mean": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "block": 20,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 1508,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      }
+    },
+    {
+      "model": "historical",
+      "confidence": 0.99,
+      "observations": 1508,
+      "breaches": 21,
+      "rate": 0.013925729442970823,
+      "kupiec_lr": 2.091935315907733,
+      "kupiec_p": 0.14807838056322964,
+      "exact_iid_p": 0.12055747470312826,
+      "independence_lr": 1.0921600585556348,
+      "independence_p": 0.29599310486309616,
+      "conditional_coverage_lr": 3.184095374463368,
+      "conditional_coverage_p": 0.20350846310357376,
+      "transition_counts": [
+        [
+          1466,
+          20
+        ],
+        [
+          20,
+          1
+        ]
+      ],
+      "inference": "asymptotic; sparse transitions require caution; overlapping horizons require separate dependence treatment",
+      "mean_var": 0.03205320662069459,
+      "mean_es": 0.03789789169211166,
+      "quantile_loss": 0.0005148571631292992,
+      "fz0": -3.0332764759127566,
+      "es_calibration": {
+        "mean": -0.01293468134029649,
+        "interval": [
+          -0.03773645010154652,
+          0.002489442066885324
+        ],
+        "block": 20,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 1508,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      },
+      "paired_fz0_minus_gaussian": {
+        "mean": -0.4961942930369661,
+        "interval": [
+          -2.0230287763917496,
+          0.12444090002500667
+        ],
+        "block": 20,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 1508,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      }
+    },
+    {
+      "model": "student",
+      "confidence": 0.99,
+      "observations": 1508,
+      "breaches": 29,
+      "rate": 0.019230769230769232,
+      "kupiec_lr": 10.217930598937187,
+      "kupiec_p": 0.0013908181747819695,
+      "exact_iid_p": 0.001061965546505569,
+      "independence_lr": 5.64347534919267,
+      "independence_p": 0.017520444335506494,
+      "conditional_coverage_lr": 15.861405948129857,
+      "conditional_coverage_p": 0.00035953358129073363,
+      "transition_counts": [
+        [
+          1452,
+          26
+        ],
+        [
+          26,
+          3
+        ]
+      ],
+      "inference": "asymptotic; sparse transitions require caution; overlapping horizons require separate dependence treatment",
+      "mean_var": 0.027786722101268715,
+      "mean_es": 0.03670406709510404,
+      "quantile_loss": 0.0005355962792971236,
+      "fz0": -2.8751897861443987,
+      "es_calibration": {
+        "mean": -0.016202417554086534,
+        "interval": [
+          -0.05184059777669653,
+          0.0049854231256629316
+        ],
+        "block": 20,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 1508,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      },
+      "paired_fz0_minus_gaussian": {
+        "mean": -0.33810760326860784,
+        "interval": [
+          -1.1040043556500976,
+          0.0681268369634317
+        ],
+        "block": 20,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 1508,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      }
+    },
+    {
+      "model": "ewma",
+      "confidence": 0.99,
+      "observations": 1508,
+      "breaches": 41,
+      "rate": 0.027188328912466843,
+      "kupiec_lr": 30.629270705667807,
+      "kupiec_p": 3.1234587017715025e-08,
+      "exact_iid_p": 2.1608755879354497e-08,
+      "independence_lr": 2.3504391853833226,
+      "independence_p": 0.12524771670524068,
+      "conditional_coverage_lr": 32.97970989105113,
+      "conditional_coverage_p": 6.895201938073771e-08,
+      "transition_counts": [
+        [
+          1428,
+          38
+        ],
+        [
+          38,
+          3
+        ]
+      ],
+      "inference": "asymptotic; sparse transitions require caution; overlapping horizons require separate dependence treatment",
+      "mean_var": 0.02197323845614984,
+      "mean_es": 0.025442075866260797,
+      "quantile_loss": 0.0003970439145893681,
+      "fz0": -3.172529072978665,
+      "es_calibration": {
+        "mean": -0.013609172312154253,
+        "interval": [
+          -0.025335547902438808,
+          -0.004850782194560966
+        ],
+        "block": 20,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 1508,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      },
+      "paired_fz0_minus_gaussian": {
+        "mean": -0.6354468901028748,
+        "interval": [
+          -2.5006617485086857,
+          0.18373520902084253
+        ],
+        "block": 20,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 1508,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      }
+    },
+    {
+      "model": "filtered_historical",
+      "confidence": 0.99,
+      "observations": 1508,
+      "breaches": 17,
+      "rate": 0.011273209549071617,
+      "kupiec_lr": 0.23716568430711504,
+      "kupiec_p": 0.6262607433882532,
+      "exact_iid_p": 0.6029043533788938,
+      "independence_lr": 0.3879278797171253,
+      "independence_p": 0.5333906119398204,
+      "conditional_coverage_lr": 0.6250935640242403,
+      "conditional_coverage_p": 0.7315814032959997,
+      "transition_counts": [
+        [
+          1473,
+          17
+        ],
+        [
+          17,
+          0
+        ]
+      ],
+      "inference": "asymptotic; sparse transitions require caution; overlapping horizons require separate dependence treatment",
+      "mean_var": 0.028140506974709576,
+      "mean_es": 0.03309623618562641,
+      "quantile_loss": 0.00036760243046315646,
+      "fz0": -3.410550437982642,
+      "es_calibration": {
+        "mean": -0.0030108635801674687,
+        "interval": [
+          -0.01098020750168625,
+          0.002845364289953796
+        ],
+        "block": 20,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 1508,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      },
+      "paired_fz0_minus_gaussian": {
+        "mean": -0.8734682551068511,
+        "interval": [
+          -2.9176400713741666,
+          0.001114479447148686
+        ],
+        "block": 20,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 1508,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      }
+    },
+    {
+      "model": "shrinkage",
+      "confidence": 0.99,
+      "observations": 1508,
+      "breaches": 39,
+      "rate": 0.02586206896551724,
+      "kupiec_lr": 26.660314760831795,
+      "kupiec_p": 2.4255246014807464e-07,
+      "exact_iid_p": 1.6547198402699892e-07,
+      "independence_lr": 21.9226982057516,
+      "independence_p": 2.838565381606275e-06,
+      "conditional_coverage_lr": 48.5830129665834,
+      "conditional_coverage_p": 2.8205433385703245e-11,
+      "transition_counts": [
+        [
+          1437,
+          31
+        ],
+        [
+          31,
+          8
+        ]
+      ],
+      "inference": "asymptotic; sparse transitions require caution; overlapping horizons require separate dependence treatment",
+      "mean_var": 0.023658235978024425,
+      "mean_es": 0.02747269536744069,
+      "quantile_loss": 0.0005795207440412532,
+      "fz0": -2.451426744264078,
+      "es_calibration": {
+        "mean": -0.029826235756162844,
+        "interval": [
+          -0.07205189450516127,
+          -0.0036150486268793284
+        ],
+        "block": 20,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 1508,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      },
+      "paired_fz0_minus_gaussian": {
+        "mean": 0.08565543861171278,
+        "interval": [
+          -0.007886823161355897,
+          0.29131974535944183
+        ],
+        "block": 20,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 1508,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      }
+    },
+    {
+      "model": "garch",
+      "confidence": 0.99,
+      "observations": 1508,
+      "breaches": 32,
+      "rate": 0.021220159151193633,
+      "kupiec_lr": 14.50394987471924,
+      "kupiec_p": 0.00013986596967270027,
+      "exact_iid_p": 0.00012487416665492431,
+      "independence_lr": 4.625488008712125,
+      "independence_p": 0.031500299171509545,
+      "conditional_coverage_lr": 19.129437883431365,
+      "conditional_coverage_p": 7.01609309020117e-05,
+      "transition_counts": [
+        [
+          1446,
+          29
+        ],
+        [
+          29,
+          3
+        ]
+      ],
+      "inference": "asymptotic; sparse transitions require caution; overlapping horizons require separate dependence treatment",
+      "mean_var": 0.021825556861460038,
+      "mean_es": 0.025351358760495588,
+      "quantile_loss": 0.0003878296917151333,
+      "fz0": -3.25624328121533,
+      "es_calibration": {
+        "mean": -0.01277846713049598,
+        "interval": [
+          -0.025400777689534786,
+          -0.003206581728768981
+        ],
+        "block": 20,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 1508,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      },
+      "paired_fz0_minus_gaussian": {
+        "mean": -0.7191610983395393,
+        "interval": [
+          -2.5245191485833787,
+          -0.04043772861832941
+        ],
+        "block": 20,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 1508,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      }
+    },
+    {
+      "model": "block_bootstrap",
+      "confidence": 0.99,
+      "observations": 1508,
+      "breaches": 21,
+      "rate": 0.013925729442970823,
+      "kupiec_lr": 2.091935315907733,
+      "kupiec_p": 0.14807838056322964,
+      "exact_iid_p": 0.12055747470312826,
+      "independence_lr": 1.0921600585556348,
+      "independence_p": 0.29599310486309616,
+      "conditional_coverage_lr": 3.184095374463368,
+      "conditional_coverage_p": 0.20350846310357376,
+      "transition_counts": [
+        [
+          1466,
+          20
+        ],
+        [
+          20,
+          1
+        ]
+      ],
+      "inference": "asymptotic; sparse transitions require caution; overlapping horizons require separate dependence treatment",
+      "mean_var": 0.03207625525377033,
+      "mean_es": 0.03788399528883668,
+      "quantile_loss": 0.0005147896715737558,
+      "fz0": -3.037115536528643,
+      "es_calibration": {
+        "mean": -0.012941828588017113,
+        "interval": [
+          -0.03762822292377043,
+          0.002347633888749212
+        ],
+        "block": 20,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 1508,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      },
+      "paired_fz0_minus_gaussian": {
+        "mean": -0.5000333536528523,
+        "interval": [
+          -2.0357799607595166,
+          0.12579515590986504
+        ],
+        "block": 20,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 1508,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      }
+    }
+  ],
+  "limitations": [
+    "Revised prices and surviving universe; no confirmatory historical holdout.",
+    "Fixed hypothetical exposures, not a self-financing executed portfolio.",
+    "Fixed df and decay are registered specifications, not optimally calibrated parameters.",
+    "Bootstrap intervals condition on fitted forecasts; no refitting uncertainty.",
+    "One-day block bootstrap is distributionally equivalent to historical resampling; not an independent model advantage."
+  ]
+}

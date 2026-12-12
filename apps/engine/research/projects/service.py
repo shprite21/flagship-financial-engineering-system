@@ -15,10 +15,11 @@ from research.workspace import (ResearchRequest, clean_json, code_provenance,
                                 make_demo_bundle, pipeline_for, research_metrics, subset_bundle)
 from research.survival.models import SurvivalSubmission
 from research.survival.forward import PaperRegistration
+from .exposure import assess_exposure, consume, exposure_records
 from .models import Specification
 
 
-DATA_KEYS = ('data_mode', 'symbols', 'benchmark', 'period')
+DATA_KEYS = ('data_mode', 'symbols', 'benchmark', 'period', 'fyers_archive_id')
 
 
 def encode_bundle(bundle):
@@ -35,6 +36,21 @@ def decode_bundle(snapshot):
     benchmark = pd.read_csv(io.StringIO(snapshot['benchmark_csv']), index_col=0, parse_dates=[0], float_precision='round_trip')
     return MarketDataBundle({str(s): f.droplevel(0) for s, f in frame.groupby(level=0)},
                             benchmark=benchmark, metadata=snapshot['metadata'])
+
+
+def lookahead_evidence(validations, trial_count):
+    records = []
+    for run in validations:
+        layers = (run['result'] or {}).get('layers', [])
+        integrity = next((layer for layer in layers if layer['id'] == 1), {})
+        records.append({'trial_id': run['trial_id'], 'validation_id': run['id'],
+                        'validation_status': run['status'], 'integrity_status': integrity.get('status'),
+                        'checks': integrity.get('diagnostics', {}).get('prefix_checks', [])})
+    comparisons = sum(len(record['checks']) for record in records)
+    checked_trials = {record['trial_id'] for record in records if record['checks']}
+    label = (f'Look-ahead checks recorded for {len(checked_trials)}/{trial_count} retained trials '
+             f'({comparisons} prefix comparisons).' if comparisons else 'No look-ahead checks recorded.')
+    return {'lookahead': label, 'lookahead_by_validation': records}
 
 
 class ProjectService:
@@ -187,9 +203,17 @@ class ProjectService:
                 research = spec.research
                 if request.prior_run_id:
                     job, archived = self.survival._snapshot(request.prior_run_id)
-                    if any(job['request'][k] != research.model_dump()[k] for k in DATA_KEYS):
+                    if any(job['request'].get(k) != research.model_dump().get(k) for k in DATA_KEYS):
                         raise ValueError('Prior dataset does not match the project mandate')
                     bundle = decode_bundle(archived)
+                elif request.observed_snapshot_id:
+                    archive = self.store.get(request.observed_snapshot_id, 'observed_project_input')
+                    if research.data_mode != 'yahoo' or archive['request'] != {k:v for k,v in research.model_dump().items() if k in DATA_KEYS}:
+                        raise ValueError('Archived observed input differs from the project data mandate')
+                    bundle = decode_bundle(archive['snapshot'])
+                elif research.data_mode == 'fyers':
+                    from data.fyers_archive import load_archive
+                    bundle = load_archive(research.symbols,research.benchmark,research.period,research.fyers_archive_id)
                 else:
                     bundle = make_demo_bundle() if research.data_mode == 'demo' else load_research_bundle(
                         research.symbols, research.benchmark, research.period, source=research.data_mode)
@@ -206,8 +230,9 @@ class ProjectService:
                 snapshot = encode_bundle(bundle)
                 self._assert_partition(project, snapshot['dataset_hash'], cutoff)
                 key = self.store.put('project_dataset', {'project_id': project, 'revision_id': revision,
-                    'created_at': now(), 'request': {k: research.model_dump()[k] for k in DATA_KEYS},
+                    'created_at': now(), 'request': {k:v for k,v in research.model_dump().items() if k in DATA_KEYS},
                     'snapshot': snapshot, 'reason': request.reason, 'prior_run_id': request.prior_run_id,
+                    **({'observed_snapshot_id':request.observed_snapshot_id} if request.observed_snapshot_id else {}),
                     'lineage': {'source': bundle.metadata.get('source', research.data_mode), 'universe': list(bundle.ohlcv),
                         'start': str(prices.index[0]), 'end': str(prices.index[-1]), 'frequency': '1d',
                         'corporate_actions': bundle.metadata.get('adjustment', 'Provider convention; completeness not independently verified'),
@@ -230,7 +255,7 @@ class ProjectService:
                 raise HTTPException(409, 'Use the current hypothesis revision')
             data = self._check_dataset_partition(project, request.dataset_id)
             spec = Specification.model_validate(body['spec'])
-            if any(data['request'][k] != spec.research.model_dump()[k] for k in DATA_KEYS):
+            if any(data['request'].get(k) != spec.research.model_dump().get(k) for k in DATA_KEYS):
                 raise ValueError('Dataset identity differs from the current mandate; capture another snapshot')
             if int(len(decode_bundle(data['snapshot']).close()) * (1 - spec.holdout_fraction)) != data['partition']['development_observations']:
                 raise ValueError('Partition changed; capture a new version, prior reveals remain visible')
@@ -343,8 +368,9 @@ class ProjectService:
                 raise HTTPException(409, 'This dataset holdout has been consumed; inspect the retained result, do not relabel new tuning as unseen')
             if self.ws.pending >= 3:
                 raise HTTPException(429, 'Wait for an available computation slot')
-            self.store.event(project, 'oos_revealed', {'trial_id': trial_id, 'dataset_id': trial['dataset_id'],
-                'dataset_hash': data['snapshot']['dataset_hash'], 'reason': reason, 'label': data['partition']['label']})
+            revision = self.store.get(data['revision_id'], 'project_revision')
+            access = consume(self.store, {**data, 'id': trial['dataset_id'], 'dataset_hash': data['snapshot']['dataset_hash']},
+                             revision['spec']['market'], trial_id, reason)
 
             def evaluate():
                 bundle = decode_bundle(data['snapshot'])
@@ -360,7 +386,8 @@ class ProjectService:
                     'dataset_id': trial['dataset_id'], 'partition': data['partition'], 'provenance': provenance,
                     'metrics': clean_json(research_metrics(series)), 'observations': len(series),
                     'returns': [{'date': str(date), 'return': float(value)} for date, value in series.items()],
-                    'label': data['partition']['label'], 'genuinely_unseen': 'UNKNOWN'}
+                    'label': access['label'], 'genuinely_unseen': access['exposure']['genuinely_unseen'],
+                    'exposure': access['exposure']}
                 return {'oos_id': self.store.put('project_oos', body), 'trial_id': trial_id}
             return self._queue(project, 'oos', {'trial_id': trial_id, 'reason': reason}, evaluate)
 
@@ -482,6 +509,16 @@ class ProjectService:
             select = lambda kind: [r for r in self.store.list(kind) if r.get('project_id') == project]
             trials = [self.trial(project, r['id'], inspect=inspect) for r in select('project_trial')]
             datasets = [{k: v for k, v in r.items() if k != 'snapshot'} | {'dataset_hash': r['snapshot']['dataset_hash']} for r in select('project_dataset')]
+            revisions = select('project_revision')
+            markets = {r['id']: r['spec']['market'] for r in revisions}
+            if datasets:
+                with self.store.db() as connection:
+                    records = exposure_records(connection)
+                local_reveals = {r['fingerprint']: {'dataset_id': r['dataset_id'], 'recorded_at': r['at']}
+                                 for r in records if r['project_id'] == project and r['action'] == 'oos_revealed'}
+                for dataset in datasets:
+                    dataset['exposure'] = assess_exposure(dataset, markets[dataset['revision_id']], records)
+                    dataset['project_reveal'] = local_reveals.get(dataset['dataset_hash'])
             tasks = [{**r, 'status': self.store.events(r['id'])[-1]['action'], 'outcome': self.store.events(r['id'])[-1]['body']} for r in select('project_task')]
             validation = []
             for entry in self.store.events(project):
@@ -495,16 +532,20 @@ class ProjectService:
             events = self.store.events(project)
             validation_ids = {v['id'] for v in validation}
             diagnostic_trials = [t for t in self.store.list('survival_trial') if t['run_id'] in validation_ids]
-            return {'id': project, 'revision_id': revision, 'spec': current['spec'], 'revisions': select('project_revision'),
+            return {'id': project, 'revision_id': revision, 'spec': current['spec'], 'revisions': revisions,
                 'datasets': datasets, 'trials': trials, 'references': select('project_reference'), 'tasks': tasks,
                 'validations': validation, 'oos': select('project_oos'), 'freezes': select('project_freeze'),
                 'forward': select('project_forward'), 'journal': events, 'diagnostic_trials': diagnostic_trials,
                 'integrity': {'trial_count': len(trials), 'failed_trials': sum(t['status'] == 'failed' for t in trials),
                     'survival_parameter_attempts': len(diagnostic_trials),
                     'oos_reveals': sum(e['action'] == 'oos_revealed' for e in events),
-                    'post_oos_revisions': sum(r['post_oos'] for r in select('project_revision')),
-                    'genuinely_unseen_oos': 'UNKNOWN', 'live_execution': 'NOT SUPPORTED',
-                    'data_lineage': 'VERIFIED: content hashes', 'lookahead': 'TESTED: existing Survival prefix checks; not a proof',
+                    'post_oos_revisions': sum(r['post_oos'] for r in revisions),
+                    'post_oos_trials': sum(bool(t.get('post_oos')) for t in trials),
+                    'trials_after_development_inspection': sum(bool(t.get('inspected_prior_trials')) for t in trials),
+                    'genuinely_unseen_oos': ('NO' if datasets and all(d['exposure']['genuinely_unseen'] == 'NO'
+                                            for d in datasets) else 'UNKNOWN'), 'live_execution': 'NOT SUPPORTED',
+                    'data_lineage': 'Dataset content hashes recorded' if datasets else 'No dataset captured',
+                    **lookahead_evidence(validation, len(trials)),
                     'survivorship': 'WARNING: selected universe', 'inference': 'WARNING: recorded trials do not capture external research'}}
 
     def list(self):

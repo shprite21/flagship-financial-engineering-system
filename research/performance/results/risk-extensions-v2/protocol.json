@@ -1,0 +1,51 @@
+{
+  "status": "exploratory",
+  "horizon": 5,
+  "origin_step": 5,
+  "overlap": false,
+  "window": 252,
+  "paths": 10000,
+  "seed": 53021,
+  "evt_window": 1000,
+  "evt_threshold": 0.95,
+  "evt_minimum_exceedances": 50,
+  "confidences": [
+    0.95,
+    0.99
+  ],
+  "convergence_dates": [
+    "2020-01-02",
+    "2022-12-29",
+    "2025-12-31"
+  ],
+  "convergence_paths": [
+    5000,
+    10000,
+    20000
+  ],
+  "convergence_seeds": [
+    53021,
+    53022,
+    53023
+  ],
+  "crises": {
+    "covid_2020": [
+      "2020-02-19",
+      "2020-03-23"
+    ],
+    "inflation_2022": [
+      "2022-01-03",
+      "2022-12-30"
+    ],
+    "tariff_2025": [
+      "2025-04-02",
+      "2025-04-09"
+    ]
+  },
+  "source_hashes": {
+    "run_risk_extensions.py": "0176f68466eeda5c93d6b3ad628f22e273779e3b0f8ddae640cacb203116e113",
+    "risk_diagnostics.py": "defc6ccc04a11358453ce22b0b52442fcf37eb67ee0faad05ce3dc91f1beec45",
+    "tail_forecasts.py": "09bb835ae1fc526d322a18171c2e6caadf1e7bb2dd26febaad1c4843221ebfb2"
+  },
+  "dataset_sha256": "926918978e27f3c8b5d661f926718a5234a51bb2051e404ac8e8ce19d5452262"
+}

@@ -1,19 +1,19 @@
 # India manual trading workflow
 
-This extension is part of Q Terminal v2. Open **India manual trading** in the sidebar.
+This extension is part of Flagship Financial Engineering System. Open **India manual trading** in the sidebar.
 It never sends, modifies or cancels a broker order. All current evidence yields **NO TRADE**.
 
 ## Architecture
 
 `apps/engine/india` owns observed ingestion, causal features, the current Groww cost model,
 purged model comparison, CPU inference, manual ticket checks and an append-only actual-fill journal.
-`india/api.py` is mounted under `/api/research/india`, behind Q's existing private gateway token.
+`india/api.py` is mounted under `/api/research/india`, behind FES's existing private gateway token.
 Downloads and training use the existing bounded research queue. GPU training is a fixed module
 subprocess using `Q_GPU_PYTHON`; credentials are stripped from its environment. The web view uses
 the existing `/integrations/engine` transport, shared navigation and panel styles.
-Q's existing fractional allocation backtester cannot represent this small whole-share, single-position
+FES's existing fractional allocation backtester cannot represent this small whole-share, single-position
 intraday account; this module explicitly uses a separate INR cash replay. Actual fills are separate
-from both retrospective replay and Q's automated paper-account service.
+from both retrospective replay and FES's automated paper-account service.
 
 Stores are under `.data/india/datasets/<sha256>`, `.data/india/runs/<UTC run ID>` and
 `.data/india/manual-journal.sqlite`. Existing research artifacts and paper accounts are untouched.
@@ -22,9 +22,9 @@ transactional ticket reservation. A restart preserves reservations and actual fi
 
 ## Run
 
-From the checkout root, `./start-india-manual.ps1` launches the existing Q app and sets the GPU
+From the checkout root, `./start-flagship.ps1` launches the FES and sets the GPU
 interpreter to the user's existing `gpu-training/.venv` when present. Use another pair of ports
-only if an existing Q session occupies the defaults. Do not store credentials in source or browser storage.
+only if an existing FES session occupies the defaults. Do not store credentials in source or browser storage.
 
 From `apps/engine` using the GPU environment's Python:
 
@@ -36,7 +36,7 @@ python -m india verify --run <printed-run-id>
 ```
 
 `--device cpu` is an explicit diagnostic alternative, never mislabeled GPU training.
-Training needs NumPy, pandas and CUDA-enabled PyTorch. Terminal v2 inference needs only its
+Training needs NumPy, pandas and CUDA-enabled PyTorch. FES inference needs only its
 existing NumPy/pandas environment. Numeric JSON checkpoints avoid pickle and contain training-only
 scalers, features, weights, temperature, seeds and dataset/source identities. `source.zip` archives the
 module, and `checksums.json` protects the run artifacts. Reproduce under the recorded package and

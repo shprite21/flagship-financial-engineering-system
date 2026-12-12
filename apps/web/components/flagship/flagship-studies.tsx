@@ -7,6 +7,8 @@ import { performanceTone } from '@/lib/performance-colors';
 import strategies from '../../../../research/validation/results/summary.json';
 import models from '../../../../research/execution/model-results.json';
 import audit from '../../../../research/execution/paper-store-audit.json';
+import nse from '../../../../research/validation/nse-paper-reference/result.json';
+import PerformanceEvidence from './performance-evidence';
 
 const costs = [
   { label: '0 bp', result: 'zero_bps_reexecuted' },
@@ -25,6 +27,8 @@ function ReturnValue({ value }: { value: number }) {
 
 export default function ResearchEvidence({ navigate }: { navigate: (page: string) => void }) {
   const [cost, setCost] = useState<(typeof costs)[number]['result']>('net');
+  const [nseDate, setNseDate] = useState(nse.last_session);
+  const session = nse.sessions.find(row => row.date === nseDate) ?? nse.sessions[0];
   const hedge = models.derivatives.market_making;
   const paths = hedge.mean_across_paths;
   const risk = models.risk.holdout_one_session;
@@ -45,6 +49,7 @@ export default function ResearchEvidence({ navigate }: { navigate: (page: string
 
   return <div className="flagship-workspace">
     <h1>Research evidence</h1>
+    <PerformanceEvidence/>
     {section(0, <>
       <p>Can a three-state HMM allocate between equity signals more effectively than equal strategy budgets?</p>
       <p>{strategies.input.oos_first} through {strategies.input.oos_last} · {strategies.sessions.toLocaleString('en-US')} historical sessions</p>
@@ -69,6 +74,22 @@ export default function ResearchEvidence({ navigate }: { navigate: (page: string
       Mean marked net P&amp;L moved from <span className={performanceTone('pnl', paths.unhedged.net_pnl)}>{dollars(paths.unhedged.net_pnl)}</span> to <span className={performanceTone('pnl', paths.delta_hedged.net_pnl)}>{dollars(paths.delta_hedged.net_pnl)}</span>.</p>)}
     {section(3, <p>From {risk.first} to {risk.last}, realized one-day losses exceeded 95% VaR on {risk.var_exceedances} of {risk.observations.toLocaleString('en-US')} sessions ({percent(risk.exceedance_rate)}).
       On breach days, losses averaged {dollars(risk.mean_loss_on_var_breaches_usd)} against forecast ES of {dollars(risk.mean_forecast_es_on_var_breaches_usd)} per $100,000.</p>)}
+    <section aria-labelledby="nse-reference-heading" className="flagship-panel space-y-3">
+      <h2 id="nse-reference-heading">NSE session and price audit</h2>
+      <p>From {nse.first_session} through {nse.last_session}, two exchange reports agreed on the open, high, low, close and volume
+        for {nse.exchange_bars} daily bars across ten stocks and their ETF benchmark. The official close differed from the last trade
+        on {nse.official_close_different_from_last} bars. FYERS candle reconciliation is pending.</p>
+      <label className="flex flex-wrap items-center gap-2">Audited session
+        <select className="rounded border bg-background p-2" value={session.date} onChange={e => setNseDate(e.target.value)}>
+          {nse.sessions.map(row => <option key={row.date}>{row.date}</option>)}
+        </select>
+      </label>
+      <p>Regular trading opened at {session.open_ist} IST. Stock auction matching ended at {session.auction_close_ist} IST.
+        The ETF closed continuous trading at {session.etf_close_ist} IST.</p>
+      <p>Clearing settlement {session.number} was scheduled for {session.settlement}
+        {session.scheduled_payout_ist ? `, with a clearing payout at ${session.scheduled_payout_ist} IST.` : '.'}</p>
+      <a className="underline" href={session.scheduled_payout_ist ? nse.sources.CMPT77037 : nse.sources.CMPT77281}>NSE Clearing schedule</a>
+    </section>
     <section className="flagship-panel space-y-3"><h2>Forward execution evidence</h2>
       <p>The {audit.inspected_utc.slice(0, 10)} audit found {paper.demo_registrations} demo registrations, {paper.manual_signals} forward signals and {paper.manual_observations} recorded observations. A verified strategy fill history is still pending.</p>
       <div className="flex flex-wrap items-center gap-4"><button className="button secondary" onClick={() => navigate('Deployments')}>Paper deployments</button>

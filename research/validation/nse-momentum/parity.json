@@ -1,0 +1,20 @@
+{
+  "project_id": "297d1875bcf1c5309c68ba5ddd0b9687c9673cac0055133eee8d9b7ed614cfed",
+  "trial_id": "57b9e9c46d0fbaaf567bfa8b444004eaf336797960c8ca290da75c7c14b05882",
+  "targets_sha256": "40f5029e264526199076cc35d6d48fa61128a6d19981324be180f27d9022a1c4",
+  "ledger_sha256": "0e93d8385d3aaad11c9d18cf52bfdbfaca4f0006335ea9953a1b6f3e5105fd2e",
+  "first_decision": "2021-07-07",
+  "last_decision": "2025-01-01",
+  "decisions": 862,
+  "symbols": 10,
+  "weight_comparisons": 8620,
+  "maximum_absolute_weight_difference": 0.0,
+  "absolute_tolerance": 1e-12,
+  "whole_share_account_comparisons": 1724,
+  "positive_symbol_decisions": 5345,
+  "all_cash_decisions": 19,
+  "buy_intentions": 10168,
+  "sell_intentions": 3387,
+  "assumptions": "Same retrospectively adjusted input units for both adapters. Two independent account snapshots per date. Virtual INR 100,000, no leverage or reuse of sale proceeds. Integer intentions only; no fills.",
+  "prospective_observations": 0
+}

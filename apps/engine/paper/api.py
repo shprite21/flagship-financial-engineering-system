@@ -6,7 +6,7 @@ from urllib.request import Request, urlopen
 from urllib.error import URLError
 from fastapi import APIRouter
 from pydantic import Field
-from .models import Deployment, Strict, Feed, OrderIntent
+from .models import Deployment, Strict, Feed, OrderIntent, utc
 from .service import PaperService
 
 router = APIRouter(prefix='/api/paper', tags=['paper'])
@@ -40,16 +40,36 @@ def freeze(cfg):
     from apps.research_api import workspace
     from research.workspace import ResearchRequest
     snapshots = {}
+    research = {}
     for spec in cfg.strategies:
+        if spec.reference in snapshots and (spec.reference in research) != (spec.adapter == 'research'):
+            raise ValueError('A saved research reference cannot identify a different adapter')
         if spec.adapter == 'research':
-            job = workspace().get(spec.reference)
-            if job['status'] != 'completed': raise ValueError('Research must complete before paper registration')
-            request = ResearchRequest.model_validate(job['request'])
+            if spec.reference not in research:
+                job = workspace().get(spec.reference)
+                if job['status'] != 'completed': raise ValueError('Research must complete before paper registration')
+                research[spec.reference] = ResearchRequest.model_validate(job['request'])
+                result = job['result']
+                snapshots[spec.reference] = {
+                    'request': research[spec.reference].model_dump(),
+                    'source': result.get('provenance', {}),
+                    'snapshot_sha256': job.get('snapshot_sha256'),
+                    'review': {
+                        'eligible': result.get('paper_candidate_eligible') is True,
+                        'blocked_gates': [g['name'] for g in result.get('gates', []) if g['status'] == 'blocked'],
+                        'decision': job.get('decision'),
+                    },
+                }
+            request = research[spec.reference]
             sleeve = spec.research_sleeve or spec.parameters.get('paper_sleeve')
             if sleeve:
                 selected = [s for s in request.sleeves if s.strategy == sleeve]
                 if len(selected) != 1: raise ValueError('Unknown saved research sleeve')
-                request = request.model_copy(update={'sleeves': [selected[0].model_copy(update={'budget': 1.0})]})
+                # The paper account owns a fraction of the total capital. Its
+                # single research signal owns 100 percent of that account.
+                request = ResearchRequest.model_validate({
+                    **request.model_dump(), 'sleeves': [{**selected[0].model_dump(), 'budget': 100.0}],
+                })
                 spec.research_sleeve = sleeve
             if not request.long_only or request.max_gross_exposure > 1:
                 raise ValueError('Paper supports long-only cash strategies')
@@ -61,8 +81,6 @@ def freeze(cfg):
             if cfg.rebalance != request.rebalance:
                 raise ValueError('Schedule must match the saved research mandate')
             spec.parameters = request.model_dump()
-            snapshots[spec.reference] = {'request': spec.parameters, 'source': job.get('result', {}).get('provenance', {}),
-                                         'snapshot_sha256': job.get('snapshot_sha256')}
         elif spec.adapter == 'terminal':
             if cfg.interval != '1d': raise ValueError('Saved terminal strategies use daily bars; use a custom minute adapter for intraday rules')
             p = spec.parameters
@@ -135,7 +153,17 @@ def control(key: str, request: Control):
 
 @router.get('/deployments/{key}/export')
 def export(key: str):
-    return service().ledger.export(key)
+    from .shortfall import transaction_costs
+    record = service().ledger.export(key)
+    monitoring = monitor_record(record)
+    monitoring.pop('evaluated_at', None)
+    return {**record, 'transaction_costs': transaction_costs(record), 'monitoring': monitoring}
+
+
+@router.get('/deployments/{key}/transaction-costs')
+def costs(key: str):
+    from .shortfall import transaction_costs
+    return transaction_costs(service().ledger.export(key))
 
 
 @router.get('/deployments/{key}/events')
@@ -177,28 +205,53 @@ def evidence(key: str):
 
 def evidence_for(paper, key: str):
     """Shared evidence adapter for the API and project-linked paper accounts."""
+    return monitor_record(paper.ledger.export(key))
+
+
+def monitor_record(record):
+    """Compare marked holdings with the decision available before the bar opened."""
     from research.survival.forward import monitor
-    record = paper.ledger.export(key)
     cfg = Deployment.model_validate(record['config']['spec'])
     observations, expected = [], {}
     from .storage import apply_changes
     state = {}
+    latest = None
+    target_only = all(spec.output == 'targets' for spec in cfg.strategies)
+    openings = {}
     for event in record['events']:
         body = event['body']
+        prior = None
+        decision = state.get('last_decision')
+        if (body['kind'] == 'bar_and_decision' and target_only and state['status'] == 'active'
+                and decision and utc(decision) >= utc(state['active_since'])):
+            detail = body['detail']
+            source = detail['input_hash']
+            if source not in openings:
+                openings[source] = {b['end']: b['start'] for b in record['inputs'][source]['bars']
+                                    if b['symbol'] == cfg.universe[0]}
+            opened = openings[source][detail['market_at']]
+            if utc(decision) < utc(opened):
+                # Ledger changes may overwrite the targets at this very close.
+                prior = {k: a['targets'].copy() for k, a in state['accounts'].items()}
         apply_changes(state, body['changes'])
         if body['kind'] != 'bar_and_decision': continue
         nav = sum(a['nav'] for a in state['accounts'].values())
         weights = {s: sum(a['positions'].get(s, {}).get('quantity', 0) * a['marks'].get(s, 0) for a in state['accounts'].values()) / nav for s in cfg.universe} if nav else {}
-        targets = {s: sum(a['targets'].get(s, 0) * a['nav'] for a in state['accounts'].values()) / nav for s in cfg.universe} if nav else {}
         event_id = event['hash']
-        expected[event_id] = {'weights': targets}
+        if prior is not None and nav > 0:
+            targets = {s: sum(prior[k].get(s, 0) * a['nav'] for k, a in state['accounts'].items()) / nav
+                       for s in cfg.universe}
+            expected[event_id] = {'weights': targets}
+            latest = dict(decision_at=decision, opened_at=opened, marked_at=state['last_bar'],
+                          targets=targets, weights=weights, event_hash=event_id)
         observations.append({'observed_at': state['last_bar'], 'nav': nav, 'weights': weights,
                              'cost_bps': 0, 'signal_id': event_id, 'fills': []})
     result = monitor(observations, expected, {'initial_nav': cfg.capital, 'gross': cfg.max_gross, 'net': cfg.max_gross, 'asset': cfg.max_asset_weight})
     # No independent realized-cost or expected-return evidence is inferred from a model.
     result['mean_cost_drift_bps'] = None
     result['recorded_fills'] = sum(len(a['fills']) for a in record['state']['accounts'].values())
-    return {**result, 'id': key, 'source': 'q_automated_simulation', 'broker_verified': False,
+    return {**result, 'id': record['id'], 'source': 'q_automated_simulation', 'broker_verified': False,
+            'latest_weight_comparison': latest,
             'config': record['config'], 'ledger_head': record['events'][-1]['hash'],
             'limitations': ['Modeled fills are not broker evidence', 'Annualized inference is suppressed; review cadence and sample size']}
 

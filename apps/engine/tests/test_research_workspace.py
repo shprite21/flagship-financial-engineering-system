@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import threading
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -31,6 +32,33 @@ from research.workspace import (
 )
 from risk import ExposureConstraint, RiskConfig
 from strategies.base import StrategySignal
+
+
+@pytest.mark.parametrize("winerror,failures,expected_calls", [(5, 1, 2), (32, 5, 5), (13, 1, 1)])
+def test_job_record_replacement_preserves_last_complete_state(tmp_path, monkeypatch, winerror, failures, expected_calls):
+    path = tmp_path / "job.json"
+    research_api.atomic_json(path, {"status": "running"})
+    replace = Path.replace
+    staging = []
+
+    def replace_with_contention(source, target):
+        staging.append(source)
+        if len(staging) <= failures:
+            error = PermissionError("simulated file contention")
+            error.winerror = winerror
+            raise error
+        return replace(source, target)
+
+    monkeypatch.setattr(Path, "replace", replace_with_contention)
+    if failures < expected_calls:
+        research_api.atomic_json(path, {"status": "completed"})
+        assert json.loads(path.read_text()) == {"status": "completed"}
+    else:
+        with pytest.raises(PermissionError):
+            research_api.atomic_json(path, {"status": "completed"})
+        assert json.loads(path.read_text()) == {"status": "running"}
+    assert len(staging) == expected_calls
+    assert list(tmp_path.glob("*.tmp")) == []
 
 
 def request(**changes):

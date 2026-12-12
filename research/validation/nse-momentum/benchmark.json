@@ -1,0 +1,95 @@
+{
+  "machine": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+  "python": "3.12.14",
+  "system": "Windows",
+  "timing": "One untimed warmup then five single-process observations per task. BLAS limited to one thread; concurrent machine load possible.",
+  "sizes": {
+    "ingest_sessions": 1236,
+    "ingest_series": 11,
+    "decision_assets": 10,
+    "decision_bars_per_asset": 253,
+    "paths_per_scenario": 10000,
+    "scenarios": 4,
+    "horizon": 20,
+    "registry_artifacts": 8
+  },
+  "limitations": "Local-file ingest excludes external network. Paper strategy timing uses a research-price fixture. ASGI excludes TCP, gateway and browser.",
+  "measurements": {
+    "frozen_source_ingestion": {
+      "seconds": [
+        0.0715492000017548,
+        0.07314619999669958,
+        0.07104799999797251,
+        0.07239250000566244,
+        0.1264240000018617
+      ],
+      "median_seconds": 0.07239250000566244
+    },
+    "paper_strategy_decision": {
+      "seconds": [
+        0.02523470000596717,
+        0.02523030000156723,
+        0.025234000000637025,
+        0.02533999999286607,
+        0.025187000006553717
+      ],
+      "median_seconds": 0.025234000000637025
+    },
+    "four_scenario_simulation": {
+      "seconds": [
+        0.12766549999651033,
+        0.12764320000133011,
+        0.1265685999969719,
+        0.1257356999994954,
+        0.12415869999676943
+      ],
+      "median_seconds": 0.1265685999969719
+    },
+    "registry_experiment_search": {
+      "seconds": [
+        0.035572499997215346,
+        0.0345484999998007,
+        0.033539100011694245,
+        0.034925800006021746,
+        0.03249709999363404
+      ],
+      "median_seconds": 0.0345484999998007
+    },
+    "asgi_catalog": {
+      "seconds": [
+        0.026058800009195693,
+        0.02422509998723399,
+        0.02382630000647623,
+        0.024126699994667433,
+        0.02452790000825189
+      ],
+      "median_seconds": 0.02422509998723399
+    }
+  },
+  "browser": {
+    "browser": "158.0.8127.108",
+    "method": "First opening at each viewport excluded. Three timed clicks through the isolated ASGI transport, result rendering and two animation frames. Includes Playwright interaction time, excludes provider acquisition.",
+    "rendering": [
+      {
+        "width": 1440,
+        "height": 900,
+        "seconds": [
+          0.12027669999999853,
+          0.12566300000000047,
+          0.13481999999999972
+        ],
+        "median_seconds": 0.12566300000000047
+      },
+      {
+        "width": 390,
+        "height": 900,
+        "seconds": [
+          0.13664389999999912,
+          0.12030089999999836,
+          0.12041719999999986
+        ],
+        "median_seconds": 0.12041719999999986
+      }
+    ]
+  }
+}

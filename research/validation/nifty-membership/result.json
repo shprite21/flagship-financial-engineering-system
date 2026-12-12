@@ -1,0 +1,32 @@
+{
+  "added_isin": "INE192A01025",
+  "code_sha256": "13fbc0cf9659d18b59289e0bb8564f4c6e09cf2e65df01e7f92374cdeaa60090",
+  "evidence_sha256": "a5e06abe4126b926228b9625c5c120ce370598f265f3ff1c0c06ba5800fd557c",
+  "engine_classification": "Insufficient historical coverage",
+  "formation_count": 8,
+  "removed_isin": "INE129A01019",
+  "result_id": "256fc91639671f21b60982c01eb3cb01e4181fa6390893fbfb5fbbce6ec5794e",
+  "roster_checks": [
+    {
+      "date": "2021-03-30",
+      "matching_isins": 50,
+      "roster_sha256": "78698d9e23a84436008052c8c518ed1c3032c69c378393404393a1c9bee91bc3"
+    },
+    {
+      "date": "2021-03-31",
+      "matching_isins": 50,
+      "roster_sha256": "95fb6a9c48690db114d1638321ea57ca66c11cd45ecea320da05684e7afe95be"
+    },
+    {
+      "date": "2021-04-01",
+      "matching_isins": 50,
+      "roster_sha256": "95fb6a9c48690db114d1638321ea57ca66c11cd45ecea320da05684e7afe95be"
+    },
+    {
+      "date": "2021-06-30",
+      "matching_isins": 50,
+      "roster_sha256": "95fb6a9c48690db114d1638321ea57ca66c11cd45ecea320da05684e7afe95be"
+    }
+  ],
+  "source_manifest_sha256": "687093c55927854bec14cea505537601e84ba62ccdb274dc2f14f637396efa20"
+}

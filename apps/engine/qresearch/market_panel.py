@@ -13,6 +13,7 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_vali
 
 from evidence.storage import digest
 from .history import package, validate_history
+from .membership import MembershipBook, MembershipEvent
 
 
 Symbol = Annotated[str, Field(pattern=r"^[A-Za-z0-9.^=_-]{1,30}$")]
@@ -96,6 +97,7 @@ class MarketPanelConfig(PanelInput):
     view: Literal["session_as_of", "as_of_capture"] = "session_as_of"
     as_of_utc: str = Field("", max_length=40, description="Common vintage cutoff required for as_of_capture")
     fallback: Literal["disabled", "complete_series"] = "disabled"
+    membership_events: list[MembershipEvent] = Field(default_factory=list, max_length=2000)
 
 
 def _instant(raw: str) -> datetime:
@@ -330,4 +332,14 @@ def normalize_panel(config: MarketPanelConfig, cancel=lambda: False, progress=la
              closes={s:_time_text(q[i].observed) for s,q in marks.items()},
              available={s:_time_text(q[i].available) for s,q in marks.items()})
         for i,day in enumerate(days)]
+    if config.membership_events:
+        ids = [terms[s].instrument_id for s in assets]
+        if len(days) * len(config.membership_events) > 1_000_000:
+            raise ValueError("Reduce the membership archive or decision calendar for this study")
+        book = MembershipBook(config.membership_events, ids)
+        ledger = [row for cutoff in grid.values() for row in book.ledger(cutoff, cutoff)]
+        source["membership_events"] = [e.model_dump(mode="json") for e in book.events]
+        source["fixed_membership_eligible"] = all(r["eligible"] for r in ledger)
+        result["results"]["Universe membership"] = dict(observations=ledger)
+        result["limitations"].append("Membership describes only the supplied identities and source coverage.")
     return result

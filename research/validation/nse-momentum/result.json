@@ -1,0 +1,252 @@
+{
+  "complete_walk_forward_windows": 11,
+  "cost_stress": [
+    {
+      "average_turnover": 0.1078391381815413,
+      "commission_bps": 10.0,
+      "cost_adjusted_sharpe": 0.6701270886820448,
+      "implementation_shortfall": 0.1598176027850442,
+      "max_drawdown": -0.20532116345452067,
+      "multiplier": 1,
+      "slippage_bps": 5.0,
+      "spread_bps": 0,
+      "total_return": 0.28090423726361435
+    },
+    {
+      "average_turnover": 0.10785703636922908,
+      "commission_bps": 20.0,
+      "cost_adjusted_sharpe": 0.270526973363914,
+      "implementation_shortfall": 0.319688255798395,
+      "max_drawdown": -0.23722538609649324,
+      "multiplier": 2,
+      "slippage_bps": 10.0,
+      "spread_bps": 0,
+      "total_return": 0.09169842944072104
+    },
+    {
+      "average_turnover": 0.10787651063423818,
+      "commission_bps": 30.0,
+      "cost_adjusted_sharpe": -0.12944083127694592,
+      "implementation_shortfall": 0.47961896627982303,
+      "max_drawdown": -0.2815698345785761,
+      "multiplier": 3,
+      "slippage_bps": 15.0,
+      "spread_bps": 0,
+      "total_return": -0.06967590807615587
+    }
+  ],
+  "dataset_sha256": "dad18053ff60c9c66b7cac3e94dc2e63fc75daad5185e26ce566acd5ea4b664b",
+  "decision": {
+    "actor": "local PM",
+    "rationale": "Automated application of the original mandate. Full-history stressed net return -7.0%; borrow rate held constant.",
+    "recorded_at": "2026-12-06T13:24:03.615248+00:00",
+    "status": "rejected"
+  },
+  "development": {
+    "active_return": -0.3337887111001565,
+    "annual_turnover": 28.19851396273775,
+    "annualized_return": 0.06161585230483668,
+    "annualized_volatility": 0.10492530433623481,
+    "benchmark_return": 0.560733379536219,
+    "calmar": 0.30009498908028787,
+    "expected_shortfall_95": -0.015176879848889518,
+    "gross_return": 0.4178294286498512,
+    "hit_rate": 0.5092807424593968,
+    "information_ratio": -0.7689672338345115,
+    "kurtosis": 4.474094426571657,
+    "max_drawdown": -0.20532116345452167,
+    "sharpe": 0.6224166950493141,
+    "skew": -0.42785554015613386,
+    "skew_observations": 862,
+    "sortino": 0.8804425957605824,
+    "total_return": 0.22694466843606254,
+    "tracking_error": 0.09455666091774059
+  },
+  "execution": "Historical research uses the existing lagged weight account. Prospective internal paper requests whole shares at the next eligible open, with available-cash and prior-volume limits. Slippage and fills are modeled.",
+  "holdout": {
+    "annualized_return": 0.11631833180778961,
+    "annualized_volatility": 0.09893264217648258,
+    "calmar": 1.8699750081006616,
+    "hit_rate": 0.4838709677419355,
+    "kurtosis": 0.8107746209578455,
+    "max_drawdown": -0.0622031477981807,
+    "sharpe": 1.1617083715212675,
+    "skew": 0.06983951930867606,
+    "skew_observations": 248,
+    "sortino": 1.7666373224355847,
+    "total_return": 0.11437026722538102
+  },
+  "holdout_benchmark_return": 0.11190180967092056,
+  "mandate_gates": [
+    {
+      "detail": "Frozen yahoo market snapshot; provider coverage limitations apply",
+      "name": "Market observations",
+      "status": "pass"
+    },
+    {
+      "detail": "11 complete chronological test windows; at least 3 required.",
+      "name": "Complete validation windows",
+      "status": "pass"
+    },
+    {
+      "detail": "0.68 versus mandate floor 0.50.",
+      "name": "Out-of-sample Sharpe",
+      "status": "pass"
+    },
+    {
+      "detail": "OOS drawdown -14.3%; limit 15.0%.",
+      "name": "Drawdown budget",
+      "status": "pass"
+    },
+    {
+      "detail": "Checks every target date after volatility scaling; holdings may drift between trades.",
+      "name": "Hard target constraints",
+      "status": "pass"
+    },
+    {
+      "detail": "Full-history stressed net return -7.0%; borrow rate held constant.",
+      "name": "3× trading costs",
+      "status": "blocked"
+    },
+    {
+      "detail": "0 stale-price, return-outlier or adjustment flags.",
+      "name": "Data diagnostics",
+      "status": "pass"
+    },
+    {
+      "detail": "Selected constituents are not a point-in-time historical universe. Review selection/survivorship bias.",
+      "name": "Universe provenance",
+      "status": "review"
+    }
+  ],
+  "observed_sessions": 1236,
+  "original_mandate_eligible": false,
+  "partition": {
+    "development_end": "2025-01-01 00:00:00",
+    "development_observations": 988,
+    "holdout_end": "2025-12-31 00:00:00",
+    "holdout_observations": 248,
+    "holdout_start": "2025-01-02 00:00:00",
+    "label": "Reserved retrospective holdout; external prior exposure unknown"
+  },
+  "project_id": "297d1875bcf1c5309c68ba5ddd0b9687c9673cac0055133eee8d9b7ed614cfed",
+  "prospective_fills": 0,
+  "prospective_observations": 0,
+  "run_id": "20261206T132203Z-4ad86a88",
+  "source_id": "98503784d86e6e73c011982ce1fada0d117c69cb4f439bb9df422874c9d4309e",
+  "study": "NSE cash momentum reference, 2021–2025",
+  "survival_layers": [
+    {
+      "layer": 1,
+      "status": "WARN"
+    },
+    {
+      "layer": 2,
+      "status": "WARN"
+    },
+    {
+      "layer": 3,
+      "status": "WARN"
+    },
+    {
+      "layer": 4,
+      "status": "PASS"
+    },
+    {
+      "layer": 5,
+      "status": "WARN"
+    },
+    {
+      "layer": 6,
+      "status": "WARN"
+    },
+    {
+      "layer": 7,
+      "status": "WARN"
+    },
+    {
+      "layer": 8,
+      "status": "WARN"
+    },
+    {
+      "layer": 9,
+      "status": "WARN"
+    },
+    {
+      "layer": 10,
+      "status": "WARN"
+    },
+    {
+      "layer": 11,
+      "status": "WARN"
+    },
+    {
+      "layer": 12,
+      "status": "WARN"
+    },
+    {
+      "layer": 13,
+      "status": "WARN"
+    },
+    {
+      "layer": 14,
+      "status": "WARN"
+    },
+    {
+      "layer": 15,
+      "status": "N-A"
+    },
+    {
+      "layer": 16,
+      "status": "WARN"
+    },
+    {
+      "layer": 17,
+      "status": "N-A"
+    },
+    {
+      "layer": 18,
+      "status": "N-A"
+    }
+  ],
+  "survival_summary": {
+    "counts": {
+      "FAIL": 0,
+      "N-A": 3,
+      "PASS": 1,
+      "WARN": 14
+    },
+    "hard_failures": [],
+    "interpretation": "Diagnostic coverage and configured gates, not a score or investment approval. WARN requires review; N-A is not evidence of survival.",
+    "live_eligible": false,
+    "research_gates_satisfied": true,
+    "status": "WARN",
+    "unresolved_failure_gates": [],
+    "unresolved_required_layers": []
+  },
+  "symbols": 10,
+  "trial_id": "57b9e9c46d0fbaaf567bfa8b444004eaf336797960c8ca290da75c7c14b05882",
+  "validation_id": "f390e3699dcc86931eeee1c373d44dc8b3f8056ba88b7565fa2597e02f4a996b",
+  "walk_forward": {
+    "annualized_return": 0.06746721225217378,
+    "annualized_volatility": 0.1040583965605406,
+    "calmar": 0.4733638494749938,
+    "hit_rate": 0.5190217391304348,
+    "kurtosis": 4.6316673122473215,
+    "max_drawdown": -0.1425271750831869,
+    "sharpe": 0.6795852012288007,
+    "skew": -0.5646234442913984,
+    "skew_observations": 736,
+    "sortino": 0.9557024592344544,
+    "total_return": 0.21007774120926448
+  },
+  "replay": {
+    "verified": true,
+    "project_id": "297d1875bcf1c5309c68ba5ddd0b9687c9673cac0055133eee8d9b7ed614cfed",
+    "development_trials": 1,
+    "reserved_oos_results": 1,
+    "survival_replays": 1,
+    "prospective_replayed": false,
+    "note": "Forward observations are records, not recreated historical returns."
+  }
+}

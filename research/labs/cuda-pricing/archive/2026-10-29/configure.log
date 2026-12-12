@@ -1,0 +1,8 @@
+CMake Error at /usr/share/cmake-3.28/Modules/CTestTargets.cmake:28 (configure_file):
+  Operation not permitted
+Call Stack (most recent call first):
+  /usr/share/cmake-3.28/Modules/CTest.cmake:264 (include)
+  CMakeLists.txt:26 (include)
+
+
+-- Configuring incomplete, errors occurred!

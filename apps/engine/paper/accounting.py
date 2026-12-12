@@ -119,12 +119,13 @@ def corporate_action(a, action, bar):
             p['cost'] *= whole / exact if exact else 0
             p['quantity'] = whole
             a['marks'][action.symbol] /= action.amount
-            # Cancel working instructions in obsolete share/price units.
-            for o in pending(a):
-                if o['symbol'] == action.symbol:
-                    o.update(status='cancelled', reserve=0)
         else:
             a['receivables'].append({'id': action.id, 'amount': p['quantity'] * action.amount, 'pay_at': action.pay_at})
+    if action.kind == 'split':
+        # A first buy can be outstanding before an account owns any shares.
+        for o in pending(a):
+            if o['symbol'] == action.symbol:
+                o.update(status='cancelled', reserve=0)
     a['actions'].append(action.id)
 
 

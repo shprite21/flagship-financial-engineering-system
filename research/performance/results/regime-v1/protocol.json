@@ -1,0 +1,129 @@
+{
+  "hypothesis": "Reduce turnover without changing raw strategy signals; compare HMM and static arms at every cost",
+  "status": "exploratory fixed ablations, no holdout selection",
+  "specifications": {
+    "original": {},
+    "weekly": {
+      "rebalance_every": 5
+    },
+    "monthly": {
+      "rebalance_every": 21
+    },
+    "smoothed_weekly": {
+      "rebalance_every": 5,
+      "target_smoothing": 0.2,
+      "no_trade_band": 0.05
+    },
+    "diagonal_weekly": {
+      "rebalance_every": 5,
+      "covariance_type": "diag"
+    }
+  },
+  "cost_bps": [
+    0,
+    2,
+    5,
+    10,
+    20
+  ],
+  "annual_borrow_rate": 0.03,
+  "provenance": {
+    "source": "Yahoo Finance chart endpoint",
+    "retrieved_utc": "2026-11-07T13:59:23.116609+00:00",
+    "is_point_in_time": false,
+    "panel_sha256": "926918978e27f3c8b5d661f926718a5234a51bb2051e404ac8e8ce19d5452262",
+    "manifest_sha256": "911646f24dd2b93908f8dc344c9316cf3febaef1244dba40e0b316cccb1dd27c",
+    "symbols": [
+      {
+        "symbol": "JNJ",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/JNJ",
+        "params": {
+          "period1": 1262304000,
+          "period2": 1767225600,
+          "interval": "1d",
+          "events": "div,splits",
+          "includeAdjustedClose": "true"
+        },
+        "sha256": "9e4404c3f4b142220f14b24712c5cc2f917e4e837c39386dd8fefb75f20b28fd"
+      },
+      {
+        "symbol": "JPM",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/JPM",
+        "params": {
+          "period1": 1262304000,
+          "period2": 1767225600,
+          "interval": "1d",
+          "events": "div,splits",
+          "includeAdjustedClose": "true"
+        },
+        "sha256": "7d6a89f4858fdf8c372d152a4d56d9659f9337c010b1f1ccb312e3526863da01"
+      },
+      {
+        "symbol": "KO",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/KO",
+        "params": {
+          "period1": 1262304000,
+          "period2": 1767225600,
+          "interval": "1d",
+          "events": "div,splits",
+          "includeAdjustedClose": "true"
+        },
+        "sha256": "f606ab56e8ade3770dd57c2d972bae3d06b9aed85cc56b79f09ea277f4b72c65"
+      },
+      {
+        "symbol": "MSFT",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/MSFT",
+        "params": {
+          "period1": 1262304000,
+          "period2": 1767225600,
+          "interval": "1d",
+          "events": "div,splits",
+          "includeAdjustedClose": "true"
+        },
+        "sha256": "2e1fda45dc30eb078d5ecfe481a47040026ac398bf64a7f4e32c261e863bf12c"
+      },
+      {
+        "symbol": "PEP",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/PEP",
+        "params": {
+          "period1": 1262304000,
+          "period2": 1767225600,
+          "interval": "1d",
+          "events": "div,splits",
+          "includeAdjustedClose": "true"
+        },
+        "sha256": "7656c0b47cdf160dc9669b067fbae62e6d6c91e04c69a33869471e1943d1ac70"
+      },
+      {
+        "symbol": "WMT",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/WMT",
+        "params": {
+          "period1": 1262304000,
+          "period2": 1767225600,
+          "interval": "1d",
+          "events": "div,splits",
+          "includeAdjustedClose": "true"
+        },
+        "sha256": "1bbc40bc3647262e7f2ea0853da1abaad1c597ad5ed1a7ccaa8c39793ea5f088"
+      },
+      {
+        "symbol": "XOM",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/XOM",
+        "params": {
+          "period1": 1262304000,
+          "period2": 1767225600,
+          "interval": "1d",
+          "events": "div,splits",
+          "includeAdjustedClose": "true"
+        },
+        "sha256": "180caec69c869f28148300d98fda9d2c5ec16c2855a6cac166a93b2ef114ac01"
+      }
+    ],
+    "oos_first": "2021-01-04",
+    "oos_last": "2025-12-31",
+    "formation_first": "2019-01-03",
+    "formation_last": "2020-12-31"
+  },
+  "attempted_specifications": 50,
+  "source_sha256": "ad57313bb0104765c7f16068fa446bd5011677b03a376d03aa898fa26552a843"
+}

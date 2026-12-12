@@ -38,9 +38,13 @@ def performance(equity,annualization=252):
         observations=len(daily),insolvent=bool((equity<=0).any()))
 
 
-def simulate_account(prices,dates,targets,strategies,assets,config,start=0,stop=None,*,liquidate=False,cancel=lambda:False):
+def simulate_account(prices,dates,targets,strategies,assets,config,start=0,stop=None,*,liquidate=False,cancel=lambda:False,decision_mask=None):
     prices=np.asarray(prices,float);targets=np.asarray(targets,float)
     stop=len(prices)-1 if stop is None else stop
+    if decision_mask is not None:
+        decision_mask=np.asarray(decision_mask)
+        if decision_mask.shape!=(len(dates),) or decision_mask.dtype!=np.bool_:
+            raise ValueError('Use one boolean decision indicator per price session')
     if (targets.shape!=(len(prices),len(strategies),len(assets)) or len(dates)!=len(prices)
         or prices.shape!=(len(dates),len(assets)) or not np.isfinite(prices).all() or (prices<=0).any()
         or not np.isfinite(targets).all() or not 0<=start<stop<len(prices)):
@@ -90,6 +94,9 @@ def simulate_account(prices,dates,targets,strategies,assets,config,start=0,stop=
         attribution.append(dict(date=str(dates[i]),**{strategies[s]:float(pnl[s]) for s in range(len(strategies))}))
         if not np.isclose(nav-config.initial_cash,float(cumulative.sum()),atol=1e-6,rtol=1e-10):
             raise ValueError('Account attribution did not reconcile')
+        if decision_mask is not None and not decision_mask[i] and not (liquidate and i==stop-1):
+            pending=None
+            continue
         desired=targets[i]*max(nav,0)/px
         if not np.isfinite(desired).all() or np.max(np.abs(desired))>1e12:raise ValueError('Whole-share sizing exceeds numerical bounds')
         pending=np.trunc(desired).astype(np.int64)

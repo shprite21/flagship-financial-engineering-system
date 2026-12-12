@@ -1,0 +1,104 @@
+{
+  "study": "next-session-downside-v1",
+  "event": "strictly negative equal-weight mean log return",
+  "protocol_sha256": "c8940a2f0bb04ab885138bfdc09d453ad9c1c712224ae580e399d42f933b6220",
+  "panel_sha256": "926918978e27f3c8b5d661f926718a5234a51bb2051e404ac8e8ce19d5452262",
+  "manifest_sha256": "911646f24dd2b93908f8dc344c9316cf3febaef1244dba40e0b316cccb1dd27c",
+  "first": "2021-01-04",
+  "last": "2025-12-31",
+  "chronology_sha256": "96626ed52bd5e9ed87f0b04f9efb9e6f1bfa151b6ee7a672dba9fc14f7541261",
+  "assets": [
+    "KO",
+    "XOM",
+    "JPM",
+    "MSFT",
+    "JNJ",
+    "WMT"
+  ],
+  "synthetic": false,
+  "point_in_time": false,
+  "captured_utc": "2026-11-07T13:59:23.116609+00:00",
+  "formation_first": "2019-01-03",
+  "formation_last": "2020-12-31",
+  "configuration": {
+    "initial_cash": 100000.0,
+    "commission_bps": 2.0,
+    "slippage_bps": 3.0,
+    "annual_borrow_rate": 0.03,
+    "short_collateral": 1.5,
+    "maximum_gross": 1.0,
+    "annualization": 252,
+    "initial_train": 504,
+    "refit_every": 126,
+    "seed": 42,
+    "iterations": 200
+  },
+  "metrics": {
+    "scored_observations": 1255,
+    "hmm_brier": 0.2475055521116226,
+    "baseline_brier": 0.2471355483723516,
+    "baseline_minus_hmm_brier": -0.0003700037392709854
+  },
+  "annual": {
+    "2021": {
+      "n": 252,
+      "hmm_brier": 0.2462441379840409,
+      "baseline_brier": 0.24456103605372706
+    },
+    "2022": {
+      "n": 251,
+      "hmm_brier": 0.2495484943123056,
+      "baseline_brier": 0.2516038872032478
+    },
+    "2023": {
+      "n": 250,
+      "hmm_brier": 0.24974618310784547,
+      "baseline_brier": 0.24947070535191346
+    },
+    "2024": {
+      "n": 252,
+      "hmm_brier": 0.245696071131191,
+      "baseline_brier": 0.2449053791127064
+    },
+    "2025": {
+      "n": 250,
+      "hmm_brier": 0.2463092694147915,
+      "baseline_brier": 0.24515729823746582
+    }
+  },
+  "paired_mean_improvement_95": [
+    -0.00194947162477849,
+    0.0011597383255152487
+  ],
+  "bootstrap": {
+    "block_sessions": 20,
+    "replications": 3999,
+    "seed": 1729
+  },
+  "converged_fits": 10,
+  "fits": 10,
+  "declining_final_likelihood_above_1e_6": [
+    "2021-12-31",
+    "2024-07-08"
+  ],
+  "python": "3.12.14",
+  "dependencies": {
+    "numpy": "2.5.2",
+    "pandas": "3.0.5",
+    "pydantic": "2.13.5",
+    "scipy": "1.18.1",
+    "statsmodels": "0.15.0",
+    "hmmlearn": "0.3.3",
+    "scikit-learn": "1.9.0",
+    "optuna": "4.5.0",
+    "threadpoolctl": "3.6.0",
+    "cvxpy": "1.9.2",
+    "clarabel": "0.11.1"
+  },
+  "regime_source": "c5622c1bc5acb730f8ef7705b793100b2ad8bd496a10f32268f31fb2feb3e66b",
+  "runner_sha256": "dd87c5aa4fd52cd3350bc1f7c5699d02ac1f025884bf75c3ddac735aec6bd974",
+  "limitations": [
+    "Previously examined history and a surviving six-equity universe with retrospectively adjusted closes.",
+    "Paired circular-block intervals condition on this fitted sequence and an approximately stationary loss differential."
+  ]
+}

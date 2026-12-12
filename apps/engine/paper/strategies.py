@@ -46,12 +46,12 @@ def targets(spec, history, actions, account):
         return spec.parameters['weights']
     from research.workspace import ResearchRequest, pipeline_for
     from data.models import MarketDataBundle
-    from strategies.library import StrategyPipeline
-    from portfolio import RegimeConditionedAllocator
-    from risk import ExposureConstraint, VolatilityTargeter
     request = ResearchRequest.model_validate(spec.parameters)
     frames = {}
-    for symbol, bars in history.items():
+    for symbol in request.symbols:
+        bars = history.get(symbol)
+        if not bars:
+            raise ValueError('Missing portfolio history for a frozen instrument')
         rows = []
         for b in bars:
             factor = math.prod(a.amount for a in actions if a.symbol == symbol and a.kind == 'split'
@@ -65,16 +65,4 @@ def targets(spec, history, actions, account):
     if any(not f.index.equals(next(iter(frames.values())).index) for f in frames.values()):
         raise ValueError('Portfolio history must have aligned complete sessions')
     bundle = MarketDataBundle(ohlcv=frames)
-    pipeline = pipeline_for(request)
-    prices = bundle.close()
-    returns = prices.pct_change().fillna(0)
-    regimes = pipeline._detect_regimes(prices, returns) if request.regime_enabled else pd.Series(1, index=prices.index)
-    signals = pipeline.strategy_pipeline.generate(bundle)
-    blended = StrategyPipeline.weighted_blend(signals, pipeline.strategy_budgets)
-    from portfolio.weighting import weight_signals
-    weighted = weight_signals(blended.weights, returns, request.portfolio_method,
-                              pipeline.allocation_config, request.portfolio_lookback)
-    allocated = RegimeConditionedAllocator(pipeline.allocation_config).allocate(weighted, regimes)
-    constrained = ExposureConstraint(pipeline.risk_config).apply(allocated.weights)
-    scaled = VolatilityTargeter(pipeline.risk_config).scale_weights(constrained, returns)
-    return ExposureConstraint(pipeline.risk_config).apply(scaled).iloc[-1].to_dict()
+    return pipeline_for(request).decide(bundle).weights.iloc[-1].to_dict()

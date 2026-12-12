@@ -4,7 +4,8 @@ export type ResearchRequest = {
   portfolio_lookback?: number;
   name: string;
   hypothesis: string;
-  data_mode: 'yahoo' | 'massive' | 'synthetic' | 'demo';
+  data_mode: 'yahoo' | 'massive' | 'fyers' | 'synthetic' | 'demo';
+  fyers_archive_id?: string | null;
   symbols: string[];
   benchmark: string;
   period: '2y' | '5y' | '10y';
@@ -301,13 +302,15 @@ export function validateResearch(request: ResearchRequest): ResearchRequest {
   )
     throw new Error('Record the investment hypothesis in 10–2,000 characters.');
   if (
-    !['yahoo', 'massive', 'synthetic', 'demo'].includes(request.data_mode) ||
+    !['yahoo', 'massive', 'fyers', 'synthetic', 'demo'].includes(request.data_mode) ||
     !['2y', '5y', '10y'].includes(request.period) ||
     !['daily', 'weekly', 'monthly'].includes(request.rebalance)
   )
     throw new Error(
       'Select a valid data source, history and rebalance schedule.',
     );
+  if (request.data_mode==='fyers' && !/^[a-f0-9]{64}$/.test(request.fyers_archive_id||''))
+    throw new Error('Supply the 64-character FYERS historical archive ID.');
   if (
     typeof request.long_only !== 'boolean' ||
     typeof request.regime_enabled !== 'boolean'

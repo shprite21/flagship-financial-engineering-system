@@ -19,13 +19,19 @@ from strategies.library import StrategyPipeline
 
 
 @dataclass
-class ResearchResult:
-    """Outputs from a complete research pipeline run."""
+class PortfolioDecision:
+    """Signal and risk outputs before execution or performance measurement."""
 
     features: dict[str, pd.DataFrame]
     regimes: pd.Series
     signals: dict[str, StrategySignal]
     weights: pd.DataFrame
+
+
+@dataclass
+class ResearchResult(PortfolioDecision):
+    """Outputs from a complete research pipeline run."""
+
     backtest: BacktestResult
     report: PerformanceReport
 
@@ -57,8 +63,8 @@ class ResearchPipeline:
         self.portfolio_method = portfolio_method
         self.portfolio_lookback = portfolio_lookback
 
-    def run(self, bundle: MarketDataBundle) -> ResearchResult:
-        """Run feature engineering, regimes, strategies, allocation, risk, and backtest."""
+    def decide(self, bundle: MarketDataBundle) -> PortfolioDecision:
+        """Calculate the same constrained targets for research and paper accounts."""
 
         features = FeatureEngineer().build(bundle)
         prices = bundle.close()
@@ -77,13 +83,18 @@ class ResearchPipeline:
         targeted = VolatilityTargeter(self.risk_config).scale_weights(constrained, returns)
         # Volatility scaling must never undo the mandate's hard exposure limits.
         targeted = ExposureConstraint(self.risk_config).apply(targeted)
-        backtest = VectorizedBacktester(self.backtest_config).run(prices, targeted)
-        report = PerformanceReport.from_backtest(backtest, regimes)
+        return PortfolioDecision(features, regimes, signals, targeted)
+
+    def run(self, bundle: MarketDataBundle) -> ResearchResult:
+        """Simulate the portfolio decisions and measure performance."""
+        decision = self.decide(bundle)
+        backtest = VectorizedBacktester(self.backtest_config).run(bundle.close(), decision.weights)
+        report = PerformanceReport.from_backtest(backtest, decision.regimes)
         return ResearchResult(
-            features=features,
-            regimes=regimes,
-            signals=signals,
-            weights=targeted,
+            features=decision.features,
+            regimes=decision.regimes,
+            signals=decision.signals,
+            weights=decision.weights,
             backtest=backtest,
             report=report,
         )

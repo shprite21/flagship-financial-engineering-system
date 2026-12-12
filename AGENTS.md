@@ -4,6 +4,8 @@ Flagship Financial Engineering System is the canonical product name. Build futur
 
 Read docs/implementation.md and the relevant methodology documentation before substantial changes. The original docs/q21-product-specification.md is retained locally when available; it is historical planning, not a claim of implemented capabilities.
 
+Use [the master vision](docs/MASTER_VISION.md) for long-term direction and [the learning workstation report](docs/learning-workstation.md) for the current implementation boundary. Prefer one complete concept, from prerequisites and derivation through a runnable experiment, independent checks, application and assessment. Keep model calculations in their authoritative engine, record inputs and source identity for replay, and label theoretical scenarios and measured results. Base learning claims on dated attempts, assistance and independent submissions. Record platform maturity separately. Verify the actual user workflow, numerical edge cases, responsive layout and error recovery before documenting a capability as validated.
+
 - Keep UI, research calculations, account simulation, data, and broker services separate.
 - Keep demo data explicitly labeled and reproducible. Never fabricate connectivity, live prices, AI responses, or backtest results.
 - Use only past bars to generate signals and execute no earlier than the next eligible bar. Account for costs, available cash, and whole-share rounding.

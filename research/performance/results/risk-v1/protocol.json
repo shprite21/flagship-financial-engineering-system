@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "status": "exploratory; historical dates previously inspected",
+  "hypothesis": "Dynamic scaling and heavier tails improve matched joint VaR/ES loss",
+  "assets": [
+    "MSFT",
+    "JPM",
+    "XOM",
+    "JNJ",
+    "PG"
+  ],
+  "dates": [
+    "2020-01-02",
+    "2025-12-31"
+  ],
+  "window": 252,
+  "paths": 10000,
+  "confidences": [
+    0.95,
+    0.99
+  ],
+  "horizon": 1,
+  "seed": 53021,
+  "models": [
+    "gaussian",
+    "historical",
+    "student",
+    "ewma",
+    "filtered_historical",
+    "shrinkage",
+    "garch",
+    "block_bootstrap"
+  ],
+  "student_df": 5,
+  "decay": 0.94,
+  "bootstrap_block": 20,
+  "dataset_sha256": "926918978e27f3c8b5d661f926718a5234a51bb2051e404ac8e8ce19d5452262",
+  "git_commit": "58cf784cba2c7c5acbedafd0c59f59978057fa6d",
+  "source_sha256": {
+    "run_risk.py": "a9ae8bc7ae701f4026cc703b958dd4588b5b054270c63c45e9676971dcb0c428",
+    "tail_forecasts.py": "2eed6b5956fa8bd3419fbe17cbd992b38444265badb4ed532daa3f7c4f159fb5",
+    "research_validation.py": "0f89dd38f5c4aba731d97517d4758829b831e7c876cbb6c5cd009bcd34415053"
+  },
+  "libraries": {
+    "numpy": "2.5.2",
+    "pandas": "3.0.5",
+    "scipy": "1.18.1",
+    "statsmodels": "0.15.0"
+  },
+  "python": "3.12.14"
+}

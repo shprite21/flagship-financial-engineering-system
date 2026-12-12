@@ -1,0 +1,76 @@
+{
+  "candidates": [
+    {
+      "name": "Monthly HMM",
+      "classification": "Awaiting prospective validation",
+      "active": false,
+      "external_execution_allowed": false,
+      "blocker": "Short-capable causal adapter parity and dated borrow metadata not established"
+    },
+    {
+      "name": "Filtered historical tail-risk forecast",
+      "classification": "Promising but statistically inconclusive",
+      "active": false,
+      "external_execution_allowed": false,
+      "mode": "shadow forecasts only",
+      "blocker": "Timestamped forward feed not configured"
+    },
+    {
+      "name": "Monthly equal-weight control",
+      "classification": "Awaiting prospective validation",
+      "active": false,
+      "external_execution_allowed": false,
+      "deployment_id": "7ac5be70c7ef4b73bce843b8d428ed13"
+    }
+  ],
+  "candidate_ids": [
+    "a5c728d710d953d25ea188faa1a2445686717ee67b51338a2fc17db25c623760",
+    "7f15ae64b877ab8a46ac0db507eba75179cc2de17385bfffd18564dfbc427f9d",
+    "eb0b77c16e6708542bae9cca8d70568371512860e5be5f552c9be90232070c88"
+  ],
+  "paper_review": {
+    "schema": 1,
+    "deployment_id": "7ac5be70c7ef4b73bce843b8d428ed13",
+    "event_count": 1,
+    "frozen_config_hash": "354717f354447a17bd0c1cf9a739ccb1ba8dce9ff2ce9a8fdae20bde4d1bf56d",
+    "terminal_event_hash": "6db7a829678d8ca66c24defdc3ce5b63006ca76c72c4371306b93dd525a021ba",
+    "replay_verified": true,
+    "execution_kind": "FES simulated paper accounting; vendor/synthetic provenance is retained in inputs",
+    "broker_confirmed": false,
+    "live_execution": false,
+    "status": "draft",
+    "reviews": [
+      {
+        "trading_sessions": 30,
+        "status": "awaiting observations",
+        "observed_sessions": 0,
+        "missing_sessions": 30,
+        "total_return": null,
+        "max_drawdown": null,
+        "first": null,
+        "last": null
+      },
+      {
+        "trading_sessions": 60,
+        "status": "awaiting observations",
+        "observed_sessions": 0,
+        "missing_sessions": 60,
+        "total_return": null,
+        "max_drawdown": null,
+        "first": null,
+        "last": null
+      },
+      {
+        "trading_sessions": 90,
+        "status": "awaiting observations",
+        "observed_sessions": 0,
+        "missing_sessions": 90,
+        "total_return": null,
+        "max_drawdown": null,
+        "first": null,
+        "last": null
+      }
+    ],
+    "limitation": "Only valuations at declared exchange session closes count. A passed report does not authorize activation or establish independent broker fills."
+  }
+}

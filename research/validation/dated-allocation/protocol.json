@@ -1,0 +1,20 @@
+{
+  "protocol": "dow-energy-payroll-v1",
+  "hypothesis": "During the 2020 reopening, reducing a Dow energy sleeve when the latest published monthly US payroll gain falls below one million jobs or the eligible names have negative five-session price momentum may improve net outcomes relative to constant exposure.",
+  "study_selection": "Retrospective case selected for a documented membership exit and a short interval between distributions. The pandemic episode and published macro releases were known when designing this study.",
+  "universe": "Dow Jones Industrial Average energy sleeve, USD cash and long whole shares. Equal weights within the eligible sleeve. Cash if empty.",
+  "currency": "USD",
+  "instruments": {"CVX": "US1667641005", "XOM": "US30231G1022"},
+  "price_manifest_sha256": "911646f24dd2b93908f8dc344c9316cf3febaef1244dba40e0b316cccb1dd27c",
+  "warmup_start": "2020-08-19",
+  "windows": [["2020-08-26","2020-09-04"],["2020-09-08","2020-09-30"],["2020-10-01","2020-10-30"]],
+  "window_convention": "First decision at first close, final wealth mark at last close. Reset to cash at each window. Include entry costs and mark terminal positions at close.",
+  "calendar": "NYSE regular sessions during the stated interval, Monday through Friday except 2020-09-07. Decision after the 16:00 America/New_York close. Next session close models execution.",
+  "closed_weekdays": ["2020-09-07"],
+  "alpha": {"macro_payroll_threshold_thousands": 1000, "maximum_release_age_days": 45, "regime_lookback_sessions": 5},
+  "sizing": {"normal_exposure": 0.8, "defensive_exposure": 0.4, "method": "equal"},
+  "execution": {"initial_cash":100000, "commission_bps":2, "slippage_bps":3, "cost_multipliers":[1,2]},
+  "risk": {"gross_cap":1.0, "policy":"long-only"},
+  "fallback": "Missing or stale payroll or insufficient trailing prices disable that signal. Joint policy takes defensive exposure when either signal triggers. Record coverage and each decision.",
+  "inference": "Compare net total return, worst drawdown and cumulative traded notional divided by initial NAV per window. Paired mean daily net return differential, stratified circular-block percentile intervals with blocks 2 and 4, 1999 draws, seed 1729. Do not annualize or treat short windows as independent market cycles."
+}

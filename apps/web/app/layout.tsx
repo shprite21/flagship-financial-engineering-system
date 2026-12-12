@@ -3,10 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Flagship Financial Engineering System",
-  description: "Research, build, and backtest systematic strategies in one workspace.",
-  other: {
-    "codex-preview": "development",
-  },
+  description: "Learn financial engineering, test mathematical models and reproduce quantitative research in one workstation.",
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",

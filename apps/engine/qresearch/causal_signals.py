@@ -1,13 +1,14 @@
 """Causal state-space forecasts and a vintage-aligned macro exposure rule."""
-from datetime import datetime, time, timedelta, timezone
-from zoneinfo import ZoneInfo
+from calendar import monthrange
+from collections import Counter
+from datetime import date, datetime, time, timezone
 
 import numpy as np
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 from scipy.optimize import minimize_scalar
 
 from .equity_account import ACCOUNT_LIMITATIONS, AccountConfig, simulate_account
-from .macro import MacroConfig, _instant, _observations
+from .macro import MacroConfig, _day, _instant, _observations, fred_cutoff, visible_vintage
 
 
 class KalmanConfig(BaseModel):
@@ -72,34 +73,54 @@ def kalman_compare(config, history, frame, cancel=lambda:False, progress=lambda 
                 limitations=["Independent Gaussian innovations and a drifting log price level. A bounded profile likelihood estimates both variances on formation closes. Conditional updates begin after scoring each subsequent forecast."])
 
 
-class MacroAllocationConfig(AccountConfig):
-    history_id: str = ""
-    macro_result_id: str = ""
+class MacroPolicy(AccountConfig):
     max_release_age: int = Field(100, ge=7, le=366)
     change_threshold: float = Field(0., ge=-1000, le=1000)
     risk_on: float = Field(.8, gt=0, le=.95)
     defensive: float = Field(.4, ge=0, le=.95)
+    evaluation_start: str = Field("", description="First decision bar in a fixed monthly-release study")
+    evaluation_end: str = Field("", description="Final decision bar, followed by one execution bar")
+
+    @model_validator(mode="after")
+    def check_window(self):
+        if bool(self.evaluation_start) != bool(self.evaluation_end):
+            raise ValueError("Supply both evaluation dates or leave both blank")
+        if self.evaluation_start and _day(self.evaluation_start) > _day(self.evaluation_end):
+            raise ValueError("The final decision date must be on or after the first")
+        if self.defensive > self.risk_on or self.risk_on > self.maximum_gross:
+            raise ValueError("Use defensive exposure ≤ risk-on exposure ≤ maximum gross")
+        return self
+
+
+class MacroAllocationConfig(MacroPolicy):
+    history_id: str = ""
+    macro_result_id: str = ""
+
+
+def _decision_time(label):
+    return datetime.combine(date.fromisoformat(label), time.min, timezone.utc)
+
+
+def _latest_pair(periods, vintages, cutoff):
+    selected = []
+    for period in periods:
+        if period <= cutoff:
+            current = visible_vintage(vintages[period], cutoff)
+            if current is not None:
+                selected.append((period, current[0], current[2]))
+                if len(selected) == 2:
+                    break
+    return selected
 
 
 def macro_targets(dates, vintages, capture_at, max_age):
     """A conservative midnight UTC decision uses only completed Chicago vintage days."""
-    zone = ZoneInfo("America/Chicago")
     periods = sorted(vintages,reverse=True)
     output = []
     for label in dates:
-        decision = datetime.combine(datetime.fromisoformat(label).date(),time.min,timezone.utc)
-        cutoff = (decision.astimezone(zone).date()-timedelta(days=1)).isoformat()
-        selected = []
-        if decision <= capture_at:
-            for period in periods:
-                if period > cutoff:
-                    continue
-                for first,last,value in reversed(vintages[period]):
-                    if first <= cutoff <= last:
-                        selected.append((period,first,value))
-                        break
-                if len(selected)==2:
-                    break
+        decision = _decision_time(label)
+        cutoff = fred_cutoff(decision)
+        selected = _latest_pair(periods, vintages, cutoff) if decision <= capture_at else []
         if (len(selected)!=2 or any(v[2] is None for v in selected)
                 or (datetime.fromisoformat(cutoff)-datetime.fromisoformat(selected[0][1])).days > max_age):
             output.append(dict(date=label,cutoff=cutoff,change=None))
@@ -110,40 +131,99 @@ def macro_targets(dates, vintages, capture_at, max_age):
     return output
 
 
+def monthly_decision(label, periods, vintages, max_age):
+    cutoff = fred_cutoff(_decision_time(label))
+    selected = _latest_pair(periods, vintages, cutoff)
+    row = dict(date=label, cutoff=cutoff, status="insufficient_history", change=None)
+    for name, (period, start, value) in zip(("latest", "preceding"), selected):
+        row.update({name+"_period": period, name+"_vintage": start, name+"_value": value})
+    if len(selected) < 2:
+        return row
+    (latest, _, value), (previous, _, prior) = selected
+    current, preceding, as_of = map(date.fromisoformat, (latest, previous, cutoff))
+    month_end = current.replace(day=monthrange(current.year, current.month)[1])
+    if current.day != 1 or preceding.day != 1:
+        row["status"] = "requires_month_start_labels"
+    elif (current.year-preceding.year)*12 + current.month-preceding.month != 1:
+        row["status"] = "missing_calendar_month"
+    elif value is None or prior is None:
+        row["status"] = "missing_value"
+    elif month_end > as_of:
+        row["status"] = "incomplete_month"
+    else:
+        first = next(start for start, _, v in vintages[latest] if start <= cutoff and v is not None)
+        row["first_numeric_vintage"] = first
+        row["release_age_days"] = (as_of-date.fromisoformat(first)).days
+        row["period_age_days"] = (as_of-month_end).days
+        if max(row["release_age_days"], row["period_age_days"]) > max_age:
+            row["status"] = "stale_observation"
+        else:
+            row.update(status="eligible", change=value-prior)
+    return row
+
+
 def macro_allocation(config, history, frame, cancel=lambda:False, progress=lambda *_:None, *, archive):
-    if config.defensive > config.risk_on or config.risk_on > config.maximum_gross:
-        raise ValueError("Use defensive ≤ risk-on exposure ≤ maximum gross")
     identity = archive["request"]
     if identity["provider"] != "fred":
         raise ValueError("Choose a saved FRED vintage series for a historical macro rule")
     vintage_config = MacroConfig(provider="fred",series=identity["series"],start=identity["start"],end=identity["end"])
     vintages,_ = _observations(vintage_config,archive)
+    return compare_macro_policies(config, history, frame, vintages, _instant(archive["captured_utc"]),
+                                  identity["series"], cancel, progress)
+
+
+def compare_macro_policies(config, history, frame, vintages, capture_at, series_name, cancel, progress):
     assets=history["assets"]
     prices=frame[assets].to_numpy(float)
     dates=frame.date.astype(str).tolist()
-    decisions=macro_targets(dates,vintages,_instant(archive["captured_utc"]),config.max_release_age)
-    valid=[i for i,row in enumerate(decisions[:-1]) if row["change"] is not None]
-    if not valid or valid[-1]-valid[0]+1 < 30 or len(valid)!=valid[-1]-valid[0]+1:
-        raise ValueError("Supply at least 30 contiguous decisions with two recent published observations")
-    first,last=valid[0],valid[-1]
-    chosen=decisions[first:last+1]
+    if config.evaluation_start:
+        if config.evaluation_start not in dates or config.evaluation_end not in dates[:-1]:
+            raise ValueError("Select observed decision dates with one more price bar after the final decision")
+        first, last = dates.index(config.evaluation_start), dates.index(config.evaluation_end)
+        if _decision_time(dates[last]) > capture_at:
+            raise ValueError("The macro archive must cover the final decision timestamp")
+        periods = sorted(vintages, reverse=True)
+        chosen = []
+        for label in dates[first:last+1]:
+            if cancel():
+                raise InterruptedError()
+            chosen.append(monthly_decision(label, periods, vintages, config.max_release_age))
+        convention = "fixed-monthly-v1"
+    else:
+        decisions = macro_targets(dates, vintages, capture_at, config.max_release_age)
+        valid = [i for i,row in enumerate(decisions[:-1]) if row["change"] is not None]
+        if not valid or valid[-1]-valid[0]+1 < 30 or len(valid)!=valid[-1]-valid[0]+1:
+            raise ValueError("Supply at least 30 contiguous decisions with two recent published observations")
+        first, last = valid[0], valid[-1]
+        chosen = decisions[first:last+1]
+        convention = "eligible-interval-v1"
     columns={"constant":np.full(len(chosen),config.risk_on),
-             "macro":np.array([config.defensive if r["change"]>config.change_threshold else config.risk_on for r in chosen])}
+             "macro":np.array([config.defensive if r["change"] is not None and r["change"]>config.change_threshold
+                               else config.risk_on for r in chosen])}
     wealth=[dict(date=d) for d in dates[first:last+2]]
     results={}
     for name,series in columns.items():
         weights=np.zeros((len(dates),1,len(assets)))
         weights[first:last+1,0,:]=series[:,None]/len(assets)
         account=simulate_account(prices,dates,weights,[name],assets,config,start=first,stop=last+1,cancel=cancel)
-        results[name]=dict(metrics=account["metrics"])
+        results[name]=dict(metrics=account["metrics"], trades=account["trades"])
         for row,value in zip(wealth,account["equity"]):
             row[name]=value["equity"]
     for row,allocation in zip(chosen,columns["macro"]):
         row["risky_weight"]=float(allocation)
     progress(1,1)
     results["Macro rule"]=dict(decisions=chosen,wealth=wealth)
+    if config.evaluation_start:
+        counts = Counter(row["status"] for row in chosen)
+        results["Sample coverage"] = dict(metrics=dict(decision_bars=len(chosen), eligible_bars=counts["eligible"],
+            fallback_bars=len(chosen)-counts["eligible"], first_decision=dates[first], last_decision=dates[last],
+            last_execution_bar=dates[last+1]), reasons=[dict(status=k, bars=v) for k,v in sorted(counts.items())])
+    detail = ("The sample contains every requested observed decision bar. Missing, stale or nonconsecutive monthly inputs "
+              "receive the same exposure as the constant policy. Age is measured from both the end of the observation "
+              "month and its first archived numeric vintage." if config.evaluation_start else
+              "The legacy interval spans contiguous eligible decisions. Revision age is measured from the visible vintage.")
     return dict(name=("SYNTHETIC · " if history["synthetic"] else "")+"Macro-conditioned exposure",
-                synthetic=history["synthetic"],currency=history["currency"],series=identity["series"],results=results,
+                synthetic=history["synthetic"],currency=history["currency"],series=series_name,protocol=convention,results=results,
                 charts=[dict(section="Macro rule",table="wealth",keys=["constant","macro"],x="date",
                              label="Net wealth · constant and macro-conditioned exposure")],
-                limitations=ACCOUNT_LIMITATIONS+["A larger latest-minus-previous indicator triggers defensive exposure. Configure the indicator, sign interpretation and threshold before scoring. The two policies share the largest strictly contiguous eligible interval."])
+                limitations=ACCOUNT_LIMITATIONS+[detail, "Macro cutoff uses the last completed Chicago day at 00:00 UTC on the decision date. A change above the threshold triggers defensive exposure. Both policies size at that closing price for the following observed close."])

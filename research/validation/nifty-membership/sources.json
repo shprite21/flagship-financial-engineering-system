@@ -1,0 +1,44 @@
+{
+  "opening": {
+    "url": "https://taurusmutualfund.com/sites/default/files/2020-12/nifty-index-constituent-as-on-15_12_2020.pdf",
+    "sha256": "4a35e856a2b20b9452380283342b847426325a9665c27d2922d4b3a6855edf9d",
+    "file": "4a35e856a2b20b9452380283342b847426325a9665c27d2922d4b3a6855edf9d.pdf",
+    "received_at": "2026-12-07T00:21:57.206605+05:30"
+  },
+  "symbols": {
+    "url": "https://archives.nseindia.com/content/historical/EQUITIES/2020/DEC/cm15DEC2020bhav.csv.zip",
+    "sha256": "ac00380eb489143ded6c011d575a041b9ad33bd6ea93608d7c313f7f128f2102",
+    "file": "ac00380eb489143ded6c011d575a041b9ad33bd6ea93608d7c313f7f128f2102.zip",
+    "received_at": "2026-12-07T00:21:57.872986+05:30"
+  },
+  "replacement": {
+    "url": "https://www.niftyindices.com/Press_Release/ind_prs23022021.pdf",
+    "sha256": "74b5e33ef8c7b140caf6799926a91df424cf309855d6870b31d77c1f2c925360",
+    "file": "74b5e33ef8c7b140caf6799926a91df424cf309855d6870b31d77c1f2c925360.pdf",
+    "received_at": "2026-12-07T00:21:57.764965+05:30"
+  },
+  "check_before": {
+    "url": "https://taurusmutualfund.com/sites/default/files/2021-03/nifty-index-constituent-as-on-30_03_2021.pdf",
+    "sha256": "ae1d744defd8abb2b8dcc247d1b72aee5f6784adc391b0a43c6f148b9a263375",
+    "file": "ae1d744defd8abb2b8dcc247d1b72aee5f6784adc391b0a43c6f148b9a263375.pdf",
+    "received_at": "2026-12-07T00:21:57.224736+05:30"
+  },
+  "check_after": {
+    "url": "https://taurusmutualfund.com/sites/default/files/2021-04/nifty-index-constituent-as-on-31_03_2021.pdf",
+    "sha256": "779fbfd4acba68e42d7fc0517a4346d6f0a87043066a270edc0f20b70b9d07eb",
+    "file": "779fbfd4acba68e42d7fc0517a4346d6f0a87043066a270edc0f20b70b9d07eb.pdf",
+    "received_at": "2026-12-07T00:21:57.273294+05:30"
+  },
+  "after_april": {
+    "url": "https://taurusmutualfund.com/sites/default/files/2021-04/nifty-index-constituent-as-on-01_04_2021.pdf",
+    "sha256": "1c66e27cc72b977bba6198a87ad841ff5ac8a06f884567df6ba421b661ed73e8",
+    "file": "1c66e27cc72b977bba6198a87ad841ff5ac8a06f884567df6ba421b661ed73e8.pdf",
+    "received_at": "2026-12-07T00:21:57.623762+05:30"
+  },
+  "june": {
+    "url": "https://taurusmutualfund.com/sites/default/files/2021-07/nifty-index-constituent-as-on-30_06_2021.pdf",
+    "sha256": "a7b74a46b71d26bd81f99bcb5c7347a8f41c0883ecb538678f38f4fb74cf6463",
+    "file": "a7b74a46b71d26bd81f99bcb5c7347a8f41c0883ecb538678f38f4fb74cf6463.pdf",
+    "received_at": "2026-12-07T00:21:57.614895+05:30"
+  }
+}

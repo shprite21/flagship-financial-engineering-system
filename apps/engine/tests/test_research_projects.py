@@ -19,7 +19,7 @@ from research.projects.models import (DatasetRequest, TrialRequest, Revision, Fo
                                      FreezeRequest, Specification)
 from research.projects.monitoring import compare
 from research.projects.report import export
-from research.projects.service import ProjectService, decode_bundle, encode_bundle
+from research.projects.service import ProjectService, decode_bundle, encode_bundle, lookahead_evidence
 from research.survival.service import SurvivalService
 from research.survival.forward import PaperEvent
 from scripts.single_strategy_example import example_spec, run_example, wait_for
@@ -53,6 +53,9 @@ def capture(service, project):
 
 def test_hypothesis_versions_preserve_original_and_reject_stale_edits(projects):
     original = projects.create(example_spec())
+    assert original['integrity']['data_lineage'] == 'No dataset captured'
+    assert original['integrity']['lookahead'] == 'No look-ahead checks recorded.'
+    assert original['integrity']['lookahead_by_validation'] == []
     spec = example_spec()
     spec.thesis.mechanism = 'A revised economic mechanism with explicit falsification conditions.'
     revised = projects.revise(original['id'], Revision(parent_revision=original['revision_id'], spec=spec, reason='Refine the mechanism before evaluating another candidate.'))
@@ -90,6 +93,23 @@ def test_dataset_roundtrip_preserves_metadata_and_detects_changed_bytes(projects
     assert data['partition']['holdout_observations'] == 180
 
 
+def test_lookahead_evidence_retains_failed_and_incomplete_checks_without_transferring_credit():
+    changed = {'prefix_end': '2021-03-31', 'max_signal_difference': .25}
+    layer = {'id': 1, 'status': 'FAIL', 'diagnostics': {'prefix_checks': [changed]}}
+    def run(key, trial, status, result):
+        return {'id': key, 'trial_id': trial, 'status': status, 'result': result}
+    checks = lookahead_evidence([
+        run('queued', 'B', 'queued', None), run('exception', 'B', 'failed', None),
+        run('bad-input', 'B', 'completed', {'layers': [{'id': 1, 'status': 'FAIL'}]}),
+        run('first', 'A', 'completed', {'layers': [layer]}),
+        run('repeat', 'A', 'completed', {'layers': [layer]})], 2)
+    assert checks['lookahead'] == 'Look-ahead checks recorded for 1/2 retained trials (2 prefix comparisons).'
+    records = checks['lookahead_by_validation']
+    assert [row['checks'] for row in records] == [[], [], [], [changed], [changed]]
+    assert [row['integrity_status'] for row in records] == [None, None, 'FAIL', 'FAIL', 'FAIL']
+    assert [row['validation_status'] for row in records] == ['queued', 'failed', 'completed', 'completed', 'completed']
+
+
 @pytest.mark.parametrize('fraction', [.1, .3])
 @pytest.mark.parametrize('revealed', [False, True])
 def test_recapture_cannot_repartition_reserved_observations(projects, fraction, revealed):
@@ -119,6 +139,93 @@ def test_unchanged_recapture_retains_identical_reserved_boundary(projects):
     assert first['id'] != second['id']
     assert first['dataset_hash'] == second['dataset_hash']
     assert first['partition'] == second['partition']
+
+
+def test_prior_result_access_follows_identical_data_across_projects_and_stays_as_of_reveal(projects):
+    old_spec = example_spec()
+    old_spec.holdout_fraction = .1
+    old_project = projects.create(old_spec)
+    old = capture(projects, old_project['id'])
+    current = projects.create(example_spec())
+    new = capture(projects, current['id'])
+    assert old['dataset_hash'] == new['dataset_hash']
+    assert new['exposure']['exact_sessions'] == 0
+
+    def completed_trial(project, dataset):
+        task = projects.trials(project['id'], TrialRequest(revision_id=project['revision_id'],
+            dataset_id=dataset['id'],reason='Use the frozen research mandate for the exposure check.'))
+        key = task['trial_ids'][0]
+        wait_for(lambda: projects._last(key,'completed') or projects._last(key,'failed'))
+        assert not projects._last(key,'failed')
+        return key
+
+    old_trial = completed_trial(old_project,old)
+    new_trial = completed_trial(current,new)
+    assert projects.get(current['id'])['datasets'][0]['exposure']['exact_sessions'] == 0
+    projects.trial(old_project['id'],old_trial,inspect=True)
+    prospective_audit = projects.get(current['id'])['datasets'][0]['exposure']
+    assert prospective_audit['exact_sessions'] == 90 and prospective_audit['reserved_sessions'] == 180
+    assert prospective_audit['sources'][0]['project_id'] == old_project['id']
+    assert prospective_audit['sources'][0]['access'] == 'results_inspected'
+    with zipfile.ZipFile(io.BytesIO(export(projects,current['id'],packed=True))) as packed:
+        assert not any(name.startswith('datasets/') for name in packed.namelist())
+        summary = json.loads(packed.read('project.json'))
+        assert summary['datasets'][0]['exposure'] == prospective_audit
+        assert b'Previously accessed locally' in packed.read('report.md')
+    task = projects.reveal(current['id'],new_trial,'Evaluate the candidate with earlier local exposure disclosed.')
+    done = wait_for(lambda: projects._last(task['id'],'completed') or projects._last(task['id'],'failed'))
+    outcome = projects.store.get(done['oos_id'],'project_oos')
+    assert outcome['genuinely_unseen'] == 'NO' and '90 of 180' in outcome['label']
+    assert outcome['exposure'] == prospective_audit
+    later = projects.reveal(old_project['id'],old_trial,'Record a later access to check chronology.')
+    wait_for(lambda: projects._last(later['id'],'completed') or projects._last(later['id'],'failed'))
+    assert projects.get(current['id'])['datasets'][0]['exposure'] == prospective_audit
+    revised_spec = example_spec()
+    revised_spec.thesis.notes = 'Recorded after the comparison. The earlier disclosure must keep its original value.'
+    projects.revise(old_project['id'], Revision(parent_revision=old_project['revision_id'], spec=revised_spec,
+                    reason='Document later research without changing original access records.'))
+    recapture = capture(projects,current['id'])
+    state = projects.get(current['id'])
+    original = next(d for d in state['datasets'] if d['id'] == new['id'])
+    assert original['exposure'] == outcome['exposure']
+    assert recapture['id'] != original['id'] and recapture['project_reveal'] == original['project_reveal']
+    assert recapture['project_reveal']['dataset_id'] == original['id']
+    assert recapture['exposure']['exact_sessions'] == 180
+    third = projects.create(example_spec())
+    all_exposed = capture(projects,third['id'])['exposure']
+    assert all_exposed['exact_sessions'] == 180
+    assert sum(source['exact_sessions'] for source in all_exposed['sources']) > 180
+
+
+def test_calendar_overlap_is_a_review_flag_and_same_holdout_is_consumed_atomically(projects):
+    from concurrent.futures import ThreadPoolExecutor
+    from research.projects.exposure import assess_exposure, consume, exposure_records
+    first = projects.create(example_spec())
+    old = capture(projects,first['id'])
+    second = projects.create(example_spec())
+    other = capture(projects,second['id'])
+    def claim(_):
+        try:
+            return consume(projects.store,old,'US','fixture-trial','Simultaneous access in a controlled test')['label']
+        except HTTPException as exc:
+            return exc.status_code
+    with ThreadPoolExecutor(2) as workers:
+        results = list(workers.map(claim,range(2)))
+    assert results.count(409) == 1
+    with projects.store.db() as db:
+        records = exposure_records(db)
+    assert len(records) == 1
+    revised = {**other,'dataset_hash':'different bytes'}
+    review = assess_exposure(revised,'US',records)
+    assert review['label'].startswith('Potential overlap') and review['exact_sessions'] == 0
+    assert review['genuinely_unseen'] == 'UNKNOWN' and review['sources'][0]['exact_sessions'] is None
+    assert not assess_exposure(revised,'IN',records)['sources']
+    unrelated = {**revised,'request':{**other['request'],'benchmark':'OTHER'}}
+    assert not assess_exposure(unrelated,'US',records)['sources']
+    later = {**revised,'partition':{**other['partition'],'holdout_start':'2099-01-01','holdout_end':'2099-02-01'}}
+    assert not assess_exposure(later,'US',records)['sources']
+    disclosed = assess_exposure({**unrelated,'prior_run_id':'earlier-run'},'US',records)
+    assert disclosed['genuinely_unseen'] == 'NO' and disclosed['label'] == 'Prior inspection disclosed'
 
 
 def test_legacy_conflicting_partitions_block_new_trials_without_rewriting_history(projects):
@@ -173,6 +280,13 @@ def test_complete_lifecycle_has_reserved_oos_and_empty_forward_record(completed)
     assert all(summary['checks'].values())
     project = service.get(summary['project_id'])
     trial = project['trials'][0]
+    run = project['validations'][0]
+    integrity_layer = next(layer for layer in run['result']['layers'] if layer['id'] == 1)
+    checks = integrity_layer['diagnostics']['prefix_checks']
+    assert checks and all(check['max_signal_difference'] == 0 for check in checks)
+    assert project['integrity']['lookahead_by_validation'] == [
+        {'trial_id': run['trial_id'], 'validation_id': run['id'], 'validation_status': 'completed',
+         'integrity_status': integrity_layer['status'], 'checks': checks}]
     assert trial['result']['data']['observations'] == 720
     assert trial['result']['data']['end_date'] < project['datasets'][0]['partition']['holdout_start'][:10]
     assert project['oos'][0]['observations'] == 180

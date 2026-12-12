@@ -137,7 +137,8 @@ class ResearchRequest(StrictModel):
     portfolio_lookback: int = Field(63, ge=20, le=126)
     name: str = Field(default="Regime allocation study", min_length=1, max_length=80)
     hypothesis: str = Field(min_length=10, max_length=2000)
-    data_mode: Literal["yahoo", "massive", "synthetic", "demo"] = "yahoo"
+    data_mode: Literal["yahoo", "massive", "fyers", "synthetic", "demo"] = "yahoo"
+    fyers_archive_id: str | None = Field(None,pattern=r"^[a-f0-9]{64}$",exclude_if=lambda value:value is None)
     symbols: list[str] = Field(min_length=1, max_length=30)
     benchmark: str = "SPY"
     period: Literal["2y", "5y", "10y"] = "5y"
@@ -194,6 +195,8 @@ class ResearchRequest(StrictModel):
             raise ValueError("Strategy budgets must total 100%")
         if self.max_net_exposure > self.max_gross_exposure:
             raise ValueError("Net limit cannot exceed the gross limit")
+        if (self.data_mode == "fyers") != bool(self.fyers_archive_id):
+            raise ValueError("Select a frozen archive ID only with the FYERS provider")
         if self.long_only and self.max_net_exposure == 0:
             raise ValueError("A long-only mandate needs a positive net limit")
         if self.train_window < max(s.lookback for s in self.sleeves) + 2:
@@ -397,6 +400,9 @@ def run_research(
     """Compute and archive one immutable research result from a single data snapshot."""
     output_dir.mkdir(parents=True, exist_ok=True)
     progress("Loading and validating OHLCV")
+    if bundle is None and request.data_mode == "fyers":
+        from data.fyers_archive import load_archive
+        bundle = load_archive(request.symbols,request.benchmark,request.period,request.fyers_archive_id)
     bundle = bundle or (
         make_demo_bundle()
         if request.data_mode == "demo"
@@ -577,9 +583,9 @@ def run_research(
     gates = [
         {
             "name": "Market observations",
-            "status": "pass" if request.data_mode in {"yahoo", "massive"} else "blocked",
+            "status": "pass" if request.data_mode in {"yahoo", "massive", "fyers"} else "blocked",
             "detail": f"Frozen {request.data_mode} market snapshot; provider coverage limitations apply"
-            if request.data_mode in {"yahoo", "massive"}
+            if request.data_mode in {"yahoo", "massive", "fyers"}
             else "Synthetic data is for exercising the workflow only.",
         },
         {

@@ -50,6 +50,63 @@ def test_cash_fees_next_open_and_no_same_bar():
     assert ac.reserved(a) == 0
 
 
+def test_split_cancels_unfilled_first_purchase_and_preserves_other_names():
+    cfg=config(universe=["A","B"])
+    a=working_account()
+    a["marks"]["B"]=10
+    ac.submit(a,[dict(symbol=s,side="BUY",quantity=10) for s in cfg.universe],cfg,
+              bar(1).received_at,bar(1).end,bar(2).session,"before-split")
+    assert not a["positions"] and ac.reserved(a)==200
+    split=Action(id="two-for-one",symbol="A",effective_at=bar(2).start,kind="split",amount=2)
+    ac.corporate_action(a,split,bar(2))
+    ac.corporate_action(a,split,bar(2))
+    assert [o["status"] for o in a["orders"]]==["cancelled","pending"]
+    assert ac.reserved(a)==100
+    ac.process_bar(a,bar(2,open=5,high=6,low=5,close=5),1000,session(2),cfg,bar(2).received_at)
+    assert not a["fills"] and a["cash"]==1000
+
+
+@pytest.mark.parametrize("order_change,cfg_change,reason",[
+    ({"symbol":"UNKNOWN"},{},"marked instrument"),
+    ({"type":"limit","limit":10},{},"one-minute"),
+    ({"quantity":11},{"max_order_notional":100},"notional limit"),
+    ({"quantity":100},{},"unreserved cash"),
+    ({"quantity":51},{"max_asset_weight":.5},"exposure limits")])
+def test_rejected_buy_batch_does_not_leave_partial_reservations(order_change,cfg_change,reason):
+    a=working_account()
+    before=deepcopy(a)
+    first=dict(symbol="A",side="BUY",quantity=1)
+    with pytest.raises(ValueError,match=reason):
+        ac.submit(a,[first,{**first,**order_change}],config(**cfg_change),bar(1).received_at,bar(1).end,"2026-09-02","batch")
+    assert a==before
+    with pytest.raises(ValueError,match="targets breach"):
+        ac.target_orders(a,{"A":float("nan")},config())
+
+
+def test_unreached_triggers_and_old_day_order_have_no_fill():
+    cfg=config(interval="1m")
+    for instruction in [dict(type="limit",limit=1),dict(type="stop",stop=1000)]:
+        a=working_account()
+        # One share at the high stop can be fully reserved at submission.
+        order(a,cfg,quantity=1,**instruction)
+        ac.process_bar(a,minute(),1000,session(),cfg,minute().received_at)
+        assert not a["fills"] and a["orders"][0]["status"]=="pending"
+    a=working_account()
+    order(a,cfg,type="stop_limit",limit=12,stop=11)
+    for _ in range(2):
+        ac.process_bar(a,minute(),1000,session(),cfg,minute().received_at)
+    assert not a["fills"]
+    ac.process_bar(a,bar(3),1000,session(3),cfg,bar(3).received_at)
+    assert a["orders"][0]["status"]=="expired" and ac.reserved(a)==0
+    a=working_account()
+    order(a,cfg,quantity=1)
+    ac.process_bar(a,bar(2,open=1500,high=2000,low=1000,close=1100),1000,session(2),cfg,bar(2).received_at)
+    assert not a["fills"] and a["cash"]==1000
+    a["cash"]=-1
+    with pytest.raises(ValueError,match="invariant"):
+        ac.mark(a)
+
+
 def test_gap_does_not_overdraw_and_day_remainder_expires():
     a, cfg = working_account(), config()
     order(a, cfg, quantity=100)
@@ -119,6 +176,152 @@ def feed_at(at, last=1):
             'bars':[bar(i).model_dump() for i in range(1,last+1)],'actions':[]}
 
 
+def test_weight_monitor_waits_for_execution_and_preserves_prior_target(tmp_path, monkeypatch):
+    from paper import api
+    import paper.service as runner
+    clock = [bar(1).received_at]
+    source = [feed_at(clock[0])]
+    service = PaperService(tmp_path, lambda cfg: source[0], lambda: clock[0])
+    monkeypatch.setattr(api, 'service', lambda: service)
+    monkeypatch.setattr(runner, 'targets', lambda spec, history, actions, account:
+                        {'A': .5} if len(history['A']) == 2 else {})
+    key = service.create(config())['id']
+    service.control(key, 'activate')
+
+    def advance(day):
+        clock[0] = bar(day).received_at
+        source[0] = feed_at(clock[0], day)
+        service.process(key)
+        return api.evidence(key)
+
+    first = advance(2)
+    assert first['observations'] == 1 and first['matched_weight_observations'] == 0
+    assert first['mean_absolute_weight_deviation'] is None
+    second = advance(3)
+    row = second['latest_weight_comparison']
+    assert row['targets'] == {'A': .5} and service.get(key)['accounts']['0']['targets'] == {}
+    assert row['decision_at'] == bar(2).received_at < row['opened_at'] == bar(3).start
+    assert row['marked_at'] == bar(3).end
+    # The day-2 order buys floor(500/11) at the next open of 10, marked at 11.
+    error = abs(45 * 11 / (1000 - 450 + 495) - .5)
+    assert second['mean_absolute_weight_deviation'] == pytest.approx(error)
+    third = advance(4)
+    assert third['matched_weight_observations'] == 2
+    assert third['latest_weight_comparison']['targets'] == {'A': 0}
+    assert third['mean_absolute_weight_deviation'] == pytest.approx(error / 2)
+    service.control(key, 'pause')
+    assert advance(5)['matched_weight_observations'] == 2
+    service.control(key, 'resume')
+    assert advance(6)['matched_weight_observations'] == 2
+    assert api.export(key)['monitoring'] == api.export(key)['monitoring']
+
+
+@pytest.mark.parametrize('with_quote',[True,False])
+def test_shortfall_replays_partial_buy_sell_and_missing_arrival(tmp_path,with_quote):
+    from paper.shortfall import transaction_costs
+    clock=[bar(1).received_at]
+    source=[feed_at(clock[0])]
+    service=PaperService(tmp_path,lambda _:source[0],lambda:clock[0])
+    cfg=config(commission_bps=10,slippage_bps=10,participation=.001)
+    key=service.create(cfg)['id']
+    service.control(key,'activate')
+    assert transaction_costs(service.ledger.export(key))['orders']==[]
+    def advance(day):
+        clock[0]=bar(day).received_at
+        source[0]=feed_at(clock[0],day)
+        if with_quote and day>=3:
+            source[0]['opening_quotes']=[dict(symbol='A',at=bar(3).start,received_at=bar(3).received_at,
+                                               bid=10.2,ask=10.4,source='Explicit test fixture')]
+        service.process(key)
+    advance(2)
+    pending=transaction_costs(service.ledger.export(key))['orders'][0]
+    assert pending['total_shortfall'] is None and pending['arrival_at'] is None
+    advance(3)
+    service.control(key,'liquidate')
+    advance(4)
+    report=transaction_costs(service.ledger.export(key))['orders']
+    buy=report[0]
+    assert buy['decision_price']==11 and buy['quantity']==45 and buy['filled_quantity']==10
+    assert buy['status']=='expired' and buy['remaining']==35
+    assert buy['terminal_bar']==bar(3).end and buy['opportunity_cost']==0
+    assert buy['fees']==pytest.approx(.1001) and buy['filled_price_cost']==pytest.approx(-9.9)
+    assert buy['total_shortfall']==pytest.approx(-9.7999)
+    if with_quote:
+        assert buy['decision_to_arrival']==pytest.approx(-7) and buy['arrival_to_fill']==pytest.approx(-2.9)
+        assert buy['arrival_quote']['received_at']==bar(3).received_at
+    else:
+        assert buy['arrival_quote'] is None and buy['decision_to_arrival'] is None and buy['arrival_to_fill'] is None
+    sell=next(r for r in report if r['side']=='SELL')
+    assert sell['filled_quantity']==10 and sell['decision_price']==11
+    assert sell['total_shortfall']==pytest.approx(10.1999)
+    assert sell['arrival_quote'] is None
+    restarted=PaperService(tmp_path,lambda _:source[0],lambda:clock[0])
+    assert transaction_costs(restarted.ledger.export(key))['orders']==report
+    restarted.control(key,'stop')
+
+
+def test_quote_contract_and_opportunity_at_termination(tmp_path):
+    from paper.shortfall import transaction_costs
+    clock=[bar(1).received_at]
+    source=[feed_at(clock[0])]
+    base={'symbol':'A','at':bar(1).start,'received_at':clock[0],'bid':10,'ask':11,'source':'Test fixture'}
+    for changes in [{'ask':9},{'at':bar(1).end},{'received_at':bar(2).end},{'symbol':'B'}]:
+        with pytest.raises(ValueError):
+            Feed.model_validate(dict(source[0],opening_quotes=[dict(base,**changes)]))
+    with pytest.raises(ValueError):
+        Feed.model_validate(dict(source[0],opening_quotes=[base,base]))
+    for split in (False,True):
+        clock[0]=bar(1).received_at
+        source[0]=feed_at(clock[0])
+        service=PaperService(tmp_path/str(split),lambda _:source[0],lambda:clock[0])
+        key=service.create(config(participation=.001))['id']
+        service.control(key,'activate')
+        for day in (2,3):
+            clock[0]=bar(day).received_at
+            source[0]=feed_at(clock[0],day)
+            if day==3:
+                source[0]['bars'][-1]=bar(3,open=13,high=14,low=12,close=14).model_dump()
+                if split:
+                    source[0]['actions']=[dict(id='split',symbol='A',effective_at=bar(3).start,kind='split',amount=2)]
+            service.process(key)
+        row=transaction_costs(service.ledger.export(key))['orders'][0]
+        if split:
+            assert row['status']=='cancelled' and row['split_at_termination'] and row['total_shortfall'] is None
+        else:
+            assert row['opportunity_cost']==105 and row['total_shortfall']==125
+
+
+def test_partial_gtc_order_keeps_first_opening_midpoint_across_fills(tmp_path):
+    from paper.shortfall import price_order,transaction_costs
+    clock=[bar(1).received_at]
+    source=[feed_at(clock[0])]
+    service=PaperService(tmp_path,lambda _:source[0],lambda:clock[0])
+    cfg=config(participation=.001)
+    key=service.create(cfg)['id']
+    service.control(key,'activate')
+    clock[0]=bar(2).received_at
+    source[0]=feed_at(clock[0],2)
+    service.process(key)
+    service.control(key,'pause')
+    with service.ledger.transaction() as db:
+        _,state=service.ledger.read(db,key)
+        ac.submit(state['accounts']['0'],[dict(symbol='A',side='BUY',quantity=15,tif='GTC')],
+                  cfg,clock[0],bar(2).end,bar(3).session,'fixture-gtc')
+        service.ledger.append(db,key,'fixture-gtc','fixture_order',clock[0],state)
+    clock[0]=bar(4).received_at
+    source[0]=feed_at(clock[0],4)
+    source[0]['bars'][-1]=bar(4,open=12).model_dump()
+    source[0]['opening_quotes']=[dict(symbol='A',at=bar(day).start,received_at=bar(day).received_at,
+                                      bid=mid-.1,ask=mid+.1,source='Explicit test fixture') for day,mid in [(3,10.3),(4,12.3)]]
+    service.process(key)
+    row=transaction_costs(service.ledger.export(key))['orders'][-1]
+    assert [f['quantity'] for f in row['fills']]==[10,5]
+    assert row['arrival_at']==bar(3).start and row['total_shortfall']==pytest.approx(-5)
+    assert row['decision_to_arrival']==pytest.approx(-10.5) and row['arrival_to_fill']==pytest.approx(5.5)
+    with pytest.raises(ValueError,match='remaining shares'):
+        price_order(dict(row,remaining=1))
+
+
 def test_forward_runner_restart_dedup_and_immutable_export(tmp_path):
     clock = ['2026-09-01T20:02:00+00:00']
     data = [feed_at(clock[0])]
@@ -140,6 +343,170 @@ def test_forward_runner_restart_dedup_and_immutable_export(tmp_path):
     assert restarted.ledger.export(key)['state']['accounts']['0'] == first
     with pytest.raises(sqlite3.IntegrityError):
         with restarted.ledger.transaction() as db: db.execute('DELETE FROM events')
+
+
+def test_readiness_and_recovery_from_bad_feed_on_tick(tmp_path,monkeypatch):
+    clock=[bar(1).received_at]
+    source=[feed_at(clock[0])]
+    service=PaperService(tmp_path,lambda cfg:source[0],lambda:clock[0])
+    key=service.create(config())["id"]
+    service.process(key)
+    service.tick()
+    for changes,reason in [
+        ({"provider":"incorrect"},"does not match"),
+        ({"bars":[]},"no completed raw bars"),
+        ({"generated_at":bar(1).start},"stale"),
+        ({"bars":[bar(2).model_dump()]},"future receipt"),
+        ({"actions_complete_through":bar(1).start},"coverage is stale"),
+    ]:
+        source[0]={**feed_at(clock[0]),**changes}
+        assert any(reason in msg for msg in service.readiness(key)["blockers"])
+    source[0]=feed_at(clock[0])
+    service.control(key,"activate")
+    with pytest.raises(ValueError,match="transition"):
+        service.control(key,"activate")
+    source[0]["rules_version"]="revised"
+    service.tick()
+    first=service.ledger.export(key)
+    assert any("version changed" in e for e in first["state"]["exceptions"])
+    service.tick()
+    assert len(first["events"])==len(service.ledger.export(key)["events"])
+    source[0]=feed_at(clock[0])
+    service.tick()
+    assert not service.get(key)["exceptions"]
+    service.control(key,"pause")
+    source[0]["rules_version"]="different"
+    with pytest.raises(ValueError,match="changed"):
+        service.control(key,"resume")
+    source[0]=feed_at(clock[0])
+    service.control(key,"resume")
+    monkeypatch.setattr(service,"identity","changed")
+    assert not service.readiness(key)["ready"]
+    with pytest.raises(ValueError,match="Engine source changed"):
+        service.create(config())
+    with pytest.raises(ValueError,match="engine changed"):
+        service.process(key)
+    with pytest.raises(ValueError,match="Unknown paper control"):
+        service.control(key,"unsupported")
+
+
+def test_drawdown_pause_and_liquidation_reconcile_after_restart(tmp_path):
+    clock=[bar(1).received_at]
+    source=[feed_at(clock[0])]
+    def start():
+        return PaperService(tmp_path,lambda cfg:source[0],lambda:clock[0])
+    service=start()
+    key=service.create(config(drawdown_limit=.08))["id"]
+    service.control(key,"activate")
+    for day in (2,3,4):
+        clock[0]=bar(day).received_at
+        source[0]=feed_at(clock[0],day)
+        if day==4:
+            source[0]["bars"][-1]=bar(4,open=5,high=6,low=4,close=5).model_dump()
+        service.process(key)
+        if day==2:
+            working=ac.pending(service.get(key)["accounts"]["0"])
+            assert working
+    stopped=service.get(key)
+    assert stopped["status"]=="paused" and "Drawdown" in stopped["halt_reason"]
+    held=stopped["accounts"]["0"]["positions"]["A"]["quantity"]
+    assert held>0 and not ac.pending(stopped["accounts"]["0"])
+    service.control(key,"liquidate")
+    assert ac.pending(service.get(key)["accounts"]["0"])[0]["quantity"]==held
+    clock[0]=bar(5).received_at
+    source[0]=feed_at(clock[0],5)
+    source[0]["bars"][-2]=bar(4,open=5,high=6,low=4,close=5).model_dump()
+    source[0]["bars"][-1]=bar(5,open=5,high=6,low=4,close=5).model_dump()
+    service=start()
+    service.process(key)
+    result=service.get(key)
+    assert result["status"]=="paused" and not result["liquidating"]
+    a=result["accounts"]["0"]
+    assert not a["positions"]["A"]["quantity"]
+    assert a["nav"]==pytest.approx(a["cash"]+sum(i["amount"] for i in a["unsettled"]))
+    with pytest.raises(ValueError,match="not found"):
+        service.cancel_order(key,"unknown")
+
+
+def test_incomplete_session_and_stale_action_file_recover_without_early_fills(tmp_path):
+    clock=[bar(1).received_at]
+    source=[feed_at(clock[0])]
+    def two_assets(day):
+        feed=feed_at(clock[0],day)
+        feed["bars"] += [dict(b,symbol="B") for b in feed["bars"]]
+        return feed
+    source[0]=two_assets(1)
+    service=PaperService(tmp_path,lambda _:source[0],lambda:clock[0])
+    key=service.create(config(universe=["A","B"]))["id"]
+    with pytest.raises(ValueError,match="active or paused"):
+        service.control(key,"liquidate")
+    service.control(key,"activate")
+    clock[0]=bar(2).received_at
+    source[0]=two_assets(2)
+    source[0]["bars"].pop()
+    service.process(key)
+    assert "Incomplete instrument coverage" in service.get(key)["exceptions"][0]
+    assert service.get(key)["last_bar"] is None
+    source[0]=two_assets(2)
+    source[0]["actions_complete_through"]=bar(2).start
+    service.process(key)
+    assert "actions are incomplete" in service.get(key)["exceptions"][0]
+    source[0]=two_assets(2)
+    source[0]["actions"]=[dict(id="symbolB",symbol="B",kind="dividend",amount=1,effective_at=bar(2).start)]
+    service.process(key)
+    account=service.get(key)["accounts"]["0"]
+    assert not account["fills"] and len(ac.pending(account))==1
+    order_id=ac.pending(account)[0]["id"]
+    service.cancel_order(key,order_id)
+    assert not ac.pending(service.get(key)["accounts"]["0"])
+    source[0]["sessions"]=source[0]["sessions"][:2]
+    with pytest.raises(ValueError,match="future session"):
+        service.control(key,"liquidate")
+    assert not service.readiness(key)["ready"]
+
+
+@pytest.mark.parametrize("schedule",["weekly","monthly"])
+def test_calendar_boundary_is_required_for_scheduled_targets(tmp_path,schedule):
+    clock=[bar(1).received_at]
+    source=[feed_at(clock[0])]
+    service=PaperService(tmp_path,lambda _:source[0],lambda:clock[0])
+    key=service.create(config(rebalance=schedule))["id"]
+    service.control(key,"activate")
+    clock[0]=bar(2).received_at
+    source[0]=feed_at(clock[0],2)
+    service.process(key)
+    assert service.get(key)["last_decision"] is None
+    # Synthetic exchange calendar with a closure through the following month.
+    future=Session(date="2026-10-01",open="2026-10-01T13:30Z",close="2026-10-01T20:00Z",settlement="2026-10-02T13:30Z")
+    clock[0]=bar(3).received_at
+    source[0]=feed_at(clock[0],3)
+    source[0]["sessions"]=source[0]["sessions"][:3]+[future.model_dump()]
+    service.process(key)
+    orders=ac.pending(service.get(key)["accounts"]["0"])
+    assert orders and all(order["eligible_session"]=="2026-10-01" for order in orders)
+
+
+def test_readiness_checks_output_and_isolated_worker_identity(tmp_path,monkeypatch):
+    from paper import worker
+    clock=[bar(1).received_at]
+    source=[feed_at(clock[0])]
+    service=PaperService(tmp_path,lambda _:source[0],lambda:clock[0])
+    def ready(strategy,**changes):
+        key=service.create(config(strategies=[strategy],**changes))["id"]
+        return service.readiness(key)
+    fixed=dict(name="Invalid output",adapter="allocation",reference="fixture",parameters={"weights":{"A":.5}})
+    issue=ready(dict(fixed,output="orders"),mode="combined")["blockers"]
+    assert any("Combined allocation" in msg for msg in issue) and any("produces targets" in msg for msg in issue)
+    assert any("negative" in msg for msg in ready(dict(fixed,parameters={"weights":{"A":-.2}}))["blockers"])
+    # The host image availability response is a fixture. No image or worker code executes.
+    monkeypatch.setattr(worker,"image_for",lambda _:("docker","fixture-image","fixture"))
+    monkeypatch.setattr(worker,"validate_files",lambda _:None)
+    custom=dict(name="Isolated test",adapter="custom_python",reference="fixture",parameters={"worker_image":"old"})
+    assert any("differs" in msg for msg in ready(custom)["blockers"])
+    assert ready(dict(custom,parameters={"worker_image":"fixture-image"}))["ready"]
+    clock[0]="2026-09-01T12:00:00+00:00"
+    source[0]={**feed_at(clock[0]),"bars":[]}
+    assert not ready(fixed)["ready"]
 
 
 def test_missed_decisions_no_backfill_funded_totals_and_pause(tmp_path):
@@ -200,6 +567,85 @@ def test_explicit_calendar_missing_sessions_and_revised_history_block(tmp_path):
     with pytest.raises(ValueError,match='revised'):s.process(key)
 
 
+def test_activation_pins_the_checked_feed_and_warmup_across_restart(tmp_path):
+    clock = [bar(1).received_at]
+    original = feed_at(clock[0])
+    switched = {**original, 'source': 'Different security mapping under the same provider'}
+    calls = []
+    def changing_source(cfg):
+        calls.append(cfg.provider)
+        return original if len(calls) == 1 else switched
+    service = PaperService(tmp_path, changing_source, lambda:clock[0])
+    key = service.create(config())['id']
+    active = service.control(key, 'activate')
+    assert calls == ['fixture']
+    assert active['feed_source'] == original['source']
+    exported = service.ledger.export(key)
+    event = exported['events'][-1]['body']
+    assert exported['inputs'][event['detail']['input_hash']] == Feed.model_validate(original).model_dump()
+    clock[0] = bar(2).received_at
+    envelope = feed_at(clock[0], 2)
+    envelope['source'] = switched['source']
+    restarted = PaperService(tmp_path, lambda _:envelope, lambda:clock[0])
+    with pytest.raises(ValueError, match='source changed'):
+        restarted.process(key)
+    with pytest.raises(ValueError, match='source changed'):
+        restarted.control(key, 'liquidate')
+    assert restarted.ledger.export(key)['events'] == exported['events']
+    restarted.control(key, 'pause')
+    assert not restarted.readiness(key)['ready']
+    with pytest.raises(ValueError, match='source changed'):
+        restarted.control(key, 'resume')
+    envelope['source'] = original['source']
+    envelope['bars'][0]['close'] = 10.5
+    assert not restarted.readiness(key)['ready']
+    with pytest.raises(ValueError, match='revised'):
+        restarted.control(key, 'resume')
+    envelope['bars'][0] = original['bars'][0]
+    assert restarted.control(key, 'resume')['status'] == 'active'
+    snapshot = restarted.ledger.export(key)
+    assert snapshot['inputs'][snapshot['events'][-1]['body']['detail']['input_hash']]['source'] == original['source']
+
+
+def test_fyers_restart_requires_consumed_warmup_and_recovers(tmp_path):
+    clock = [bar(1).received_at]
+    def envelope(day):
+        feed = feed_at(clock[0], day)
+        feed.update(provider='fyers', source='Synthetic FYERS contract fixture', market='IN')
+        for row in feed['bars']:
+            row['symbol'] = 'A.NS'
+        return feed
+    current = [envelope(1)]
+    cfg = config(provider='fyers', market='IN', currency='INR', universe=['A.NS'],
+                 strategies=[{'name':'test', 'adapter':'allocation', 'reference':'fixture',
+                              'parameters':{'weights':{'A.NS':.5}}}])
+    service = PaperService(tmp_path, lambda _:current[0], lambda:clock[0])
+    key = service.create(cfg)['id']
+    service.control(key, 'activate')
+    clock[0] = bar(2).received_at
+    current[0] = envelope(2)
+    current[0]['bars'].pop(0)
+    restarted = PaperService(tmp_path, lambda _:current[0], lambda:clock[0])
+    restarted.tick()
+    assert 'omitted previously consumed' in restarted.get(key)['exceptions'][0]
+    assert restarted.get(key)['last_bar'] is None
+    current[0] = envelope(2)
+    dividend = dict(id='fixture-dividend', symbol='A.NS', kind='dividend', amount=1, effective_at=bar(2).start)
+    current[0]['actions'] = [{**dividend, 'effective_at':bar(1).start}]
+    with pytest.raises(ValueError, match='historical corporate actions changed'):
+        restarted.process(key)
+    current[0]['actions'] = [dividend]
+    restarted.tick()
+    assert restarted.get(key)['last_bar'] == bar(2).end
+    assert len(ac.pending(restarted.get(key)['accounts']['0'])) == 1
+    expected = restarted.ledger.export(key)['events']
+    for altered in ([], [{**dividend, 'amount':2}]):
+        current[0]['actions'] = altered
+        with pytest.raises(ValueError, match='historical corporate actions changed'):
+            restarted.process(key)
+        assert restarted.ledger.export(key)['events'] == expected
+
+
 def test_paused_account_keeps_corporate_actions_through_resume(tmp_path):
     clock=['2026-09-01T20:02:00+00:00'];data=[feed_at(clock[0])]
     s=PaperService(tmp_path,lambda cfg:data[0],lambda:clock[0])
@@ -252,6 +698,9 @@ def test_api_activation_controls_export_and_separate_evidence(tmp_path,monkeypat
     clock[0]='2026-09-02T20:02:00+00:00';data[0]=feed_at(clock[0],2);service.process(key)
     exported=client.get(f'/api/paper/deployments/{key}/export')
     assert exported.status_code==200 and exported.json()['inputs']
+    costs=client.get(f'/api/paper/deployments/{key}/transaction-costs')
+    assert costs.status_code==200 and costs.json()==exported.json()['transaction_costs']
+    assert costs.json()['orders'][0]['status']=='pending'
     evidence=client.get(f'/api/paper/deployments/{key}/evidence').json()
     assert evidence['source']=='q_automated_simulation' and evidence['broker_verified'] is False
     assert evidence['observations']==1
@@ -272,6 +721,7 @@ def test_custom_worker_source_paths_and_pinned_images(monkeypatch):
 
 def test_funded_sleeves_share_instrument_liquidity_cap(tmp_path):
     clock=['2026-09-01T20:02:00+00:00'];data=[feed_at(clock[0])]
+    data[0]['bars'][0]['volume']=100
     strategies=[{'name':s,'adapter':'allocation','reference':s,'parameters':{'weights':{'A':.5}},'budget':.5} for s in ['one','two']]
     service=PaperService(tmp_path,lambda cfg:data[0],lambda:clock[0])
     key=service.create(config(mode='funded',strategies=strategies,participation=.1))['id']

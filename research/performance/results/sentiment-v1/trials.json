@@ -1,0 +1,1202 @@
+[
+  {
+    "horizon": 1,
+    "fold": 1,
+    "model": "zero_return",
+    "train_rows": 2110,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 1,
+    "fold": 1,
+    "model": "historical_mean",
+    "train_rows": 2110,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 1,
+    "fold": 1,
+    "model": "price_only",
+    "train_rows": 2110,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 1,
+    "fold": 1,
+    "model": "sentiment_original",
+    "train_rows": 2110,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 1,
+    "fold": 1,
+    "model": "sentiment_extended",
+    "train_rows": 2110,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 1,
+    "fold": 2,
+    "model": "zero_return",
+    "train_rows": 2446,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 1,
+    "fold": 2,
+    "model": "historical_mean",
+    "train_rows": 2446,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 1,
+    "fold": 2,
+    "model": "price_only",
+    "train_rows": 2446,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 1,
+    "fold": 2,
+    "model": "sentiment_original",
+    "train_rows": 2446,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 1,
+    "fold": 2,
+    "model": "sentiment_extended",
+    "train_rows": 2446,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 1,
+    "fold": 3,
+    "model": "zero_return",
+    "train_rows": 2782,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 1,
+    "fold": 3,
+    "model": "historical_mean",
+    "train_rows": 2782,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 1,
+    "fold": 3,
+    "model": "price_only",
+    "train_rows": 2782,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 1,
+    "fold": 3,
+    "model": "sentiment_original",
+    "train_rows": 2782,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 1,
+    "fold": 3,
+    "model": "sentiment_extended",
+    "train_rows": 2782,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 1,
+    "fold": 4,
+    "model": "zero_return",
+    "train_rows": 3118,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 1,
+    "fold": 4,
+    "model": "historical_mean",
+    "train_rows": 3118,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 1,
+    "fold": 4,
+    "model": "price_only",
+    "train_rows": 3118,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 1,
+    "fold": 4,
+    "model": "sentiment_original",
+    "train_rows": 3118,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 1,
+    "fold": 4,
+    "model": "sentiment_extended",
+    "train_rows": 3118,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 1,
+    "fold": 5,
+    "model": "zero_return",
+    "train_rows": 3454,
+    "test_rows": 58,
+    "status": "completed"
+  },
+  {
+    "horizon": 1,
+    "fold": 5,
+    "model": "historical_mean",
+    "train_rows": 3454,
+    "test_rows": 58,
+    "status": "completed"
+  },
+  {
+    "horizon": 1,
+    "fold": 5,
+    "model": "price_only",
+    "train_rows": 3454,
+    "test_rows": 58,
+    "status": "completed"
+  },
+  {
+    "horizon": 1,
+    "fold": 5,
+    "model": "sentiment_original",
+    "train_rows": 3454,
+    "test_rows": 58,
+    "status": "completed"
+  },
+  {
+    "horizon": 1,
+    "fold": 5,
+    "model": "sentiment_extended",
+    "train_rows": 3454,
+    "test_rows": 58,
+    "status": "completed"
+  },
+  {
+    "horizon": 1,
+    "fold": 6,
+    "model": "zero_return",
+    "train_rows": 3517,
+    "test_rows": 721,
+    "status": "completed"
+  },
+  {
+    "horizon": 1,
+    "fold": 6,
+    "model": "historical_mean",
+    "train_rows": 3517,
+    "test_rows": 721,
+    "status": "completed"
+  },
+  {
+    "horizon": 1,
+    "fold": 6,
+    "model": "price_only",
+    "train_rows": 3517,
+    "test_rows": 721,
+    "status": "completed"
+  },
+  {
+    "horizon": 1,
+    "fold": 6,
+    "model": "sentiment_original",
+    "train_rows": 3517,
+    "test_rows": 721,
+    "status": "completed"
+  },
+  {
+    "horizon": 1,
+    "fold": 6,
+    "model": "sentiment_extended",
+    "train_rows": 3517,
+    "test_rows": 721,
+    "status": "completed"
+  },
+  {
+    "horizon": 2,
+    "fold": 1,
+    "model": "zero_return",
+    "train_rows": 2110,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 2,
+    "fold": 1,
+    "model": "historical_mean",
+    "train_rows": 2110,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 2,
+    "fold": 1,
+    "model": "price_only",
+    "train_rows": 2110,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 2,
+    "fold": 1,
+    "model": "sentiment_original",
+    "train_rows": 2110,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 2,
+    "fold": 1,
+    "model": "sentiment_extended",
+    "train_rows": 2110,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 2,
+    "fold": 2,
+    "model": "zero_return",
+    "train_rows": 2446,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 2,
+    "fold": 2,
+    "model": "historical_mean",
+    "train_rows": 2446,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 2,
+    "fold": 2,
+    "model": "price_only",
+    "train_rows": 2446,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 2,
+    "fold": 2,
+    "model": "sentiment_original",
+    "train_rows": 2446,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 2,
+    "fold": 2,
+    "model": "sentiment_extended",
+    "train_rows": 2446,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 2,
+    "fold": 3,
+    "model": "zero_return",
+    "train_rows": 2782,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 2,
+    "fold": 3,
+    "model": "historical_mean",
+    "train_rows": 2782,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 2,
+    "fold": 3,
+    "model": "price_only",
+    "train_rows": 2782,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 2,
+    "fold": 3,
+    "model": "sentiment_original",
+    "train_rows": 2782,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 2,
+    "fold": 3,
+    "model": "sentiment_extended",
+    "train_rows": 2782,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 2,
+    "fold": 4,
+    "model": "zero_return",
+    "train_rows": 3118,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 2,
+    "fold": 4,
+    "model": "historical_mean",
+    "train_rows": 3118,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 2,
+    "fold": 4,
+    "model": "price_only",
+    "train_rows": 3118,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 2,
+    "fold": 4,
+    "model": "sentiment_original",
+    "train_rows": 3118,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 2,
+    "fold": 4,
+    "model": "sentiment_extended",
+    "train_rows": 3118,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 2,
+    "fold": 5,
+    "model": "zero_return",
+    "train_rows": 3454,
+    "test_rows": 58,
+    "status": "completed"
+  },
+  {
+    "horizon": 2,
+    "fold": 5,
+    "model": "historical_mean",
+    "train_rows": 3454,
+    "test_rows": 58,
+    "status": "completed"
+  },
+  {
+    "horizon": 2,
+    "fold": 5,
+    "model": "price_only",
+    "train_rows": 3454,
+    "test_rows": 58,
+    "status": "completed"
+  },
+  {
+    "horizon": 2,
+    "fold": 5,
+    "model": "sentiment_original",
+    "train_rows": 3454,
+    "test_rows": 58,
+    "status": "completed"
+  },
+  {
+    "horizon": 2,
+    "fold": 5,
+    "model": "sentiment_extended",
+    "train_rows": 3454,
+    "test_rows": 58,
+    "status": "completed"
+  },
+  {
+    "horizon": 2,
+    "fold": 6,
+    "model": "zero_return",
+    "train_rows": 3517,
+    "test_rows": 721,
+    "status": "completed"
+  },
+  {
+    "horizon": 2,
+    "fold": 6,
+    "model": "historical_mean",
+    "train_rows": 3517,
+    "test_rows": 721,
+    "status": "completed"
+  },
+  {
+    "horizon": 2,
+    "fold": 6,
+    "model": "price_only",
+    "train_rows": 3517,
+    "test_rows": 721,
+    "status": "completed"
+  },
+  {
+    "horizon": 2,
+    "fold": 6,
+    "model": "sentiment_original",
+    "train_rows": 3517,
+    "test_rows": 721,
+    "status": "completed"
+  },
+  {
+    "horizon": 2,
+    "fold": 6,
+    "model": "sentiment_extended",
+    "train_rows": 3517,
+    "test_rows": 721,
+    "status": "completed"
+  },
+  {
+    "horizon": 3,
+    "fold": 1,
+    "model": "zero_return",
+    "train_rows": 2110,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 3,
+    "fold": 1,
+    "model": "historical_mean",
+    "train_rows": 2110,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 3,
+    "fold": 1,
+    "model": "price_only",
+    "train_rows": 2110,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 3,
+    "fold": 1,
+    "model": "sentiment_original",
+    "train_rows": 2110,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 3,
+    "fold": 1,
+    "model": "sentiment_extended",
+    "train_rows": 2110,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 3,
+    "fold": 2,
+    "model": "zero_return",
+    "train_rows": 2446,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 3,
+    "fold": 2,
+    "model": "historical_mean",
+    "train_rows": 2446,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 3,
+    "fold": 2,
+    "model": "price_only",
+    "train_rows": 2446,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 3,
+    "fold": 2,
+    "model": "sentiment_original",
+    "train_rows": 2446,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 3,
+    "fold": 2,
+    "model": "sentiment_extended",
+    "train_rows": 2446,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 3,
+    "fold": 3,
+    "model": "zero_return",
+    "train_rows": 2782,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 3,
+    "fold": 3,
+    "model": "historical_mean",
+    "train_rows": 2782,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 3,
+    "fold": 3,
+    "model": "price_only",
+    "train_rows": 2782,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 3,
+    "fold": 3,
+    "model": "sentiment_original",
+    "train_rows": 2782,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 3,
+    "fold": 3,
+    "model": "sentiment_extended",
+    "train_rows": 2782,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 3,
+    "fold": 4,
+    "model": "zero_return",
+    "train_rows": 3118,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 3,
+    "fold": 4,
+    "model": "historical_mean",
+    "train_rows": 3118,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 3,
+    "fold": 4,
+    "model": "price_only",
+    "train_rows": 3118,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 3,
+    "fold": 4,
+    "model": "sentiment_original",
+    "train_rows": 3118,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 3,
+    "fold": 4,
+    "model": "sentiment_extended",
+    "train_rows": 3118,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 3,
+    "fold": 5,
+    "model": "zero_return",
+    "train_rows": 3454,
+    "test_rows": 58,
+    "status": "completed"
+  },
+  {
+    "horizon": 3,
+    "fold": 5,
+    "model": "historical_mean",
+    "train_rows": 3454,
+    "test_rows": 58,
+    "status": "completed"
+  },
+  {
+    "horizon": 3,
+    "fold": 5,
+    "model": "price_only",
+    "train_rows": 3454,
+    "test_rows": 58,
+    "status": "completed"
+  },
+  {
+    "horizon": 3,
+    "fold": 5,
+    "model": "sentiment_original",
+    "train_rows": 3454,
+    "test_rows": 58,
+    "status": "completed"
+  },
+  {
+    "horizon": 3,
+    "fold": 5,
+    "model": "sentiment_extended",
+    "train_rows": 3454,
+    "test_rows": 58,
+    "status": "completed"
+  },
+  {
+    "horizon": 3,
+    "fold": 6,
+    "model": "zero_return",
+    "train_rows": 3517,
+    "test_rows": 721,
+    "status": "completed"
+  },
+  {
+    "horizon": 3,
+    "fold": 6,
+    "model": "historical_mean",
+    "train_rows": 3517,
+    "test_rows": 721,
+    "status": "completed"
+  },
+  {
+    "horizon": 3,
+    "fold": 6,
+    "model": "price_only",
+    "train_rows": 3517,
+    "test_rows": 721,
+    "status": "completed"
+  },
+  {
+    "horizon": 3,
+    "fold": 6,
+    "model": "sentiment_original",
+    "train_rows": 3517,
+    "test_rows": 721,
+    "status": "completed"
+  },
+  {
+    "horizon": 3,
+    "fold": 6,
+    "model": "sentiment_extended",
+    "train_rows": 3517,
+    "test_rows": 721,
+    "status": "completed"
+  },
+  {
+    "horizon": 4,
+    "fold": 1,
+    "model": "zero_return",
+    "train_rows": 2110,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 4,
+    "fold": 1,
+    "model": "historical_mean",
+    "train_rows": 2110,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 4,
+    "fold": 1,
+    "model": "price_only",
+    "train_rows": 2110,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 4,
+    "fold": 1,
+    "model": "sentiment_original",
+    "train_rows": 2110,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 4,
+    "fold": 1,
+    "model": "sentiment_extended",
+    "train_rows": 2110,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 4,
+    "fold": 2,
+    "model": "zero_return",
+    "train_rows": 2446,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 4,
+    "fold": 2,
+    "model": "historical_mean",
+    "train_rows": 2446,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 4,
+    "fold": 2,
+    "model": "price_only",
+    "train_rows": 2446,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 4,
+    "fold": 2,
+    "model": "sentiment_original",
+    "train_rows": 2446,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 4,
+    "fold": 2,
+    "model": "sentiment_extended",
+    "train_rows": 2446,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 4,
+    "fold": 3,
+    "model": "zero_return",
+    "train_rows": 2782,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 4,
+    "fold": 3,
+    "model": "historical_mean",
+    "train_rows": 2782,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 4,
+    "fold": 3,
+    "model": "price_only",
+    "train_rows": 2782,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 4,
+    "fold": 3,
+    "model": "sentiment_original",
+    "train_rows": 2782,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 4,
+    "fold": 3,
+    "model": "sentiment_extended",
+    "train_rows": 2782,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 4,
+    "fold": 4,
+    "model": "zero_return",
+    "train_rows": 3118,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 4,
+    "fold": 4,
+    "model": "historical_mean",
+    "train_rows": 3118,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 4,
+    "fold": 4,
+    "model": "price_only",
+    "train_rows": 3118,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 4,
+    "fold": 4,
+    "model": "sentiment_original",
+    "train_rows": 3118,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 4,
+    "fold": 4,
+    "model": "sentiment_extended",
+    "train_rows": 3118,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 4,
+    "fold": 5,
+    "model": "zero_return",
+    "train_rows": 3454,
+    "test_rows": 58,
+    "status": "completed"
+  },
+  {
+    "horizon": 4,
+    "fold": 5,
+    "model": "historical_mean",
+    "train_rows": 3454,
+    "test_rows": 58,
+    "status": "completed"
+  },
+  {
+    "horizon": 4,
+    "fold": 5,
+    "model": "price_only",
+    "train_rows": 3454,
+    "test_rows": 58,
+    "status": "completed"
+  },
+  {
+    "horizon": 4,
+    "fold": 5,
+    "model": "sentiment_original",
+    "train_rows": 3454,
+    "test_rows": 58,
+    "status": "completed"
+  },
+  {
+    "horizon": 4,
+    "fold": 5,
+    "model": "sentiment_extended",
+    "train_rows": 3454,
+    "test_rows": 58,
+    "status": "completed"
+  },
+  {
+    "horizon": 4,
+    "fold": 6,
+    "model": "zero_return",
+    "train_rows": 3517,
+    "test_rows": 721,
+    "status": "completed"
+  },
+  {
+    "horizon": 4,
+    "fold": 6,
+    "model": "historical_mean",
+    "train_rows": 3517,
+    "test_rows": 721,
+    "status": "completed"
+  },
+  {
+    "horizon": 4,
+    "fold": 6,
+    "model": "price_only",
+    "train_rows": 3517,
+    "test_rows": 721,
+    "status": "completed"
+  },
+  {
+    "horizon": 4,
+    "fold": 6,
+    "model": "sentiment_original",
+    "train_rows": 3517,
+    "test_rows": 721,
+    "status": "completed"
+  },
+  {
+    "horizon": 4,
+    "fold": 6,
+    "model": "sentiment_extended",
+    "train_rows": 3517,
+    "test_rows": 721,
+    "status": "completed"
+  },
+  {
+    "horizon": 5,
+    "fold": 1,
+    "model": "zero_return",
+    "train_rows": 2110,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 5,
+    "fold": 1,
+    "model": "historical_mean",
+    "train_rows": 2110,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 5,
+    "fold": 1,
+    "model": "price_only",
+    "train_rows": 2110,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 5,
+    "fold": 1,
+    "model": "sentiment_original",
+    "train_rows": 2110,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 5,
+    "fold": 1,
+    "model": "sentiment_extended",
+    "train_rows": 2110,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 5,
+    "fold": 2,
+    "model": "zero_return",
+    "train_rows": 2446,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 5,
+    "fold": 2,
+    "model": "historical_mean",
+    "train_rows": 2446,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 5,
+    "fold": 2,
+    "model": "price_only",
+    "train_rows": 2446,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 5,
+    "fold": 2,
+    "model": "sentiment_original",
+    "train_rows": 2446,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 5,
+    "fold": 2,
+    "model": "sentiment_extended",
+    "train_rows": 2446,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 5,
+    "fold": 3,
+    "model": "zero_return",
+    "train_rows": 2782,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 5,
+    "fold": 3,
+    "model": "historical_mean",
+    "train_rows": 2782,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 5,
+    "fold": 3,
+    "model": "price_only",
+    "train_rows": 2782,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 5,
+    "fold": 3,
+    "model": "sentiment_original",
+    "train_rows": 2782,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 5,
+    "fold": 3,
+    "model": "sentiment_extended",
+    "train_rows": 2782,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 5,
+    "fold": 4,
+    "model": "zero_return",
+    "train_rows": 3118,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 5,
+    "fold": 4,
+    "model": "historical_mean",
+    "train_rows": 3118,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 5,
+    "fold": 4,
+    "model": "price_only",
+    "train_rows": 3118,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 5,
+    "fold": 4,
+    "model": "sentiment_original",
+    "train_rows": 3118,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 5,
+    "fold": 4,
+    "model": "sentiment_extended",
+    "train_rows": 3118,
+    "test_rows": 336,
+    "status": "completed"
+  },
+  {
+    "horizon": 5,
+    "fold": 5,
+    "model": "zero_return",
+    "train_rows": 3454,
+    "test_rows": 58,
+    "status": "completed"
+  },
+  {
+    "horizon": 5,
+    "fold": 5,
+    "model": "historical_mean",
+    "train_rows": 3454,
+    "test_rows": 58,
+    "status": "completed"
+  },
+  {
+    "horizon": 5,
+    "fold": 5,
+    "model": "price_only",
+    "train_rows": 3454,
+    "test_rows": 58,
+    "status": "completed"
+  },
+  {
+    "horizon": 5,
+    "fold": 5,
+    "model": "sentiment_original",
+    "train_rows": 3454,
+    "test_rows": 58,
+    "status": "completed"
+  },
+  {
+    "horizon": 5,
+    "fold": 5,
+    "model": "sentiment_extended",
+    "train_rows": 3454,
+    "test_rows": 58,
+    "status": "completed"
+  },
+  {
+    "horizon": 5,
+    "fold": 6,
+    "model": "zero_return",
+    "train_rows": 3517,
+    "test_rows": 721,
+    "status": "completed"
+  },
+  {
+    "horizon": 5,
+    "fold": 6,
+    "model": "historical_mean",
+    "train_rows": 3517,
+    "test_rows": 721,
+    "status": "completed"
+  },
+  {
+    "horizon": 5,
+    "fold": 6,
+    "model": "price_only",
+    "train_rows": 3517,
+    "test_rows": 721,
+    "status": "completed"
+  },
+  {
+    "horizon": 5,
+    "fold": 6,
+    "model": "sentiment_original",
+    "train_rows": 3517,
+    "test_rows": 721,
+    "status": "completed"
+  },
+  {
+    "horizon": 5,
+    "fold": 6,
+    "model": "sentiment_extended",
+    "train_rows": 3517,
+    "test_rows": 721,
+    "status": "completed"
+  }
+]

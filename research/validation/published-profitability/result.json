@@ -1,0 +1,250 @@
+{
+  "history_id": "f019f54c98d42d63fc6a233b1797b3252e77d5db1630609001e3ef10b4aad736",
+  "result_id": "17730b0c69e8e144dca876774430ff0e88423e5a4d18c39ced10522308f95a40",
+  "protocol_sha256": "1b9a73bec971ee15aa46bfb5e42fc8f44f70201ecce494adb1a84110558b747f",
+  "distribution": {
+    "kind": "SEC Company Facts distributed as Parquet by the named mirror",
+    "revision": "10990903244941e14a354db9882057f32968a2a7",
+    "sha256": "a81f9522f88fce812c243d95e84164f9d402985fcf3bdc6b5f1c66edf38a88e3",
+    "mirror": "syncster-data/economic-data",
+    "partitions_checked": 420,
+    "unidentified_rows": 10691
+  },
+  "grade": "Unverified",
+  "n_formations": 60,
+  "eligible_counts": [
+    6
+  ],
+  "metrics": {
+    "assessed_folds": 5,
+    "met_registered_threshold": false,
+    "positive_folds": 2,
+    "primary_rank_ic": -0.13974025974025972,
+    "registered_account_terms": true
+  },
+  "folds": [
+    {
+      "eligible_issuer_months": 72,
+      "equal_commission": 27.455172822205697,
+      "equal_net_return": 0.24457814512051135,
+      "equal_rejections": 0,
+      "equal_slippage": 41.174860744860034,
+      "excess_return": 0.07648675590978571,
+      "formations": 12,
+      "mean_selection_turnover": 0.0,
+      "primary_mean_rank_ic": 0.023376623376623384,
+      "quality_commission": 24.228063489539704,
+      "quality_net_return": 0.32106490103029706,
+      "quality_rejections": 0,
+      "quality_slippage": 36.334228229166584,
+      "scored_primary_labels": 11,
+      "tied_issuers_beyond_first": 0,
+      "unavailable_issuer_months": 0,
+      "year": 2021
+    },
+    {
+      "eligible_issuer_months": 72,
+      "equal_commission": 27.182611690176223,
+      "equal_net_return": 0.052666846535066814,
+      "equal_rejections": 0,
+      "equal_slippage": 40.765928850159185,
+      "excess_return": -0.12867559406596418,
+      "formations": 12,
+      "mean_selection_turnover": 0.04090909090909091,
+      "primary_mean_rank_ic": -0.11688311688311687,
+      "quality_commission": 41.920922506037115,
+      "quality_net_return": -0.07600874753089737,
+      "quality_rejections": 0,
+      "quality_slippage": 62.87327179409633,
+      "scored_primary_labels": 11,
+      "tied_issuers_beyond_first": 0,
+      "unavailable_issuer_months": 0,
+      "year": 2022
+    },
+    {
+      "eligible_issuer_months": 72,
+      "equal_commission": 25.160058418978448,
+      "equal_net_return": 0.11925327274582465,
+      "equal_rejections": 0,
+      "equal_slippage": 37.73211512717345,
+      "excess_return": 0.019532322977444228,
+      "formations": 12,
+      "mean_selection_turnover": 0.04090909090909091,
+      "primary_mean_rank_ic": -0.174025974025974,
+      "quality_commission": 44.06751489171424,
+      "quality_net_return": 0.13878559572326887,
+      "quality_rejections": 0,
+      "quality_slippage": 66.09333357012484,
+      "scored_primary_labels": 11,
+      "tied_issuers_beyond_first": 0,
+      "unavailable_issuer_months": 0,
+      "year": 2023
+    },
+    {
+      "eligible_issuer_months": 72,
+      "equal_commission": 25.694066089766395,
+      "equal_net_return": 0.19254887903754048,
+      "equal_rejections": 0,
+      "equal_slippage": 38.53327221450051,
+      "excess_return": -0.14480983945390768,
+      "formations": 12,
+      "mean_selection_turnover": 0.04090909090909091,
+      "primary_mean_rank_ic": -0.36623376623376624,
+      "quality_commission": 44.37974561148138,
+      "quality_net_return": 0.04773903958363279,
+      "quality_rejections": 0,
+      "quality_slippage": 66.56164067916447,
+      "scored_primary_labels": 11,
+      "tied_issuers_beyond_first": 0,
+      "unavailable_issuer_months": 0,
+      "year": 2024
+    },
+    {
+      "eligible_issuer_months": 72,
+      "equal_commission": 26.75305941563197,
+      "equal_net_return": 0.23814475926005607,
+      "equal_rejections": 0,
+      "equal_slippage": 40.12174542847909,
+      "excess_return": -0.07817432409047909,
+      "formations": 12,
+      "mean_selection_turnover": 0.04090909090909091,
+      "primary_mean_rank_ic": -0.06493506493506493,
+      "quality_commission": 44.80851611514676,
+      "quality_net_return": 0.15997043516957699,
+      "quality_rejections": 0,
+      "quality_slippage": 67.20487440035333,
+      "scored_primary_labels": 11,
+      "tied_issuers_beyond_first": 0,
+      "unavailable_issuer_months": 0,
+      "year": 2025
+    }
+  ],
+  "decay": [
+    {
+      "horizon": 1,
+      "mean_rank_ic": -0.08095238095238094,
+      "scored": 60
+    },
+    {
+      "horizon": 5,
+      "mean_rank_ic": -0.11619047619047615,
+      "scored": 60
+    },
+    {
+      "horizon": 21,
+      "mean_rank_ic": -0.13974025974025972,
+      "scored": 55
+    }
+  ],
+  "source_partitions": [
+    {
+      "url": "https://huggingface.co/datasets/syncster-data/economic-data/resolve/10990903244941e14a354db9882057f32968a2a7/sec/companyfacts/facts/part-00008.parquet",
+      "sha256": "e75197a1cf5ab12cf21c4ed6f7bd006efdc4f9a6e51cb18b9270fdfb399193df",
+      "matched_ciks": [
+        19617
+      ],
+      "checked_utc": "2026-12-07T05:25:13.307731+00:00"
+    },
+    {
+      "url": "https://huggingface.co/datasets/syncster-data/economic-data/resolve/10990903244941e14a354db9882057f32968a2a7/sec/companyfacts/facts/part-00009.parquet",
+      "sha256": "0a66e45be1d63ffbbf65edf0f1026a76b42583d346e1948422a239537429f344",
+      "matched_ciks": [
+        21344
+      ],
+      "checked_utc": "2026-12-07T05:25:14.400487+00:00"
+    },
+    {
+      "url": "https://huggingface.co/datasets/syncster-data/economic-data/resolve/10990903244941e14a354db9882057f32968a2a7/sec/companyfacts/facts/part-00014.parquet",
+      "sha256": "089d8dad44a93ee1bea0a99597f59cb8e48985e35ce1f46b8943167e50c40e96",
+      "matched_ciks": [
+        34088
+      ],
+      "checked_utc": "2026-12-07T05:25:16.603936+00:00"
+    },
+    {
+      "url": "https://huggingface.co/datasets/syncster-data/economic-data/resolve/10990903244941e14a354db9882057f32968a2a7/sec/companyfacts/facts/part-00043.parquet",
+      "sha256": "1f4e703ecbb22b2cd0ebc7b431c85641ea28cd4801ed555913ddbe35734768de",
+      "matched_ciks": [
+        104169
+      ],
+      "checked_utc": "2026-12-07T05:25:29.803395+00:00"
+    },
+    {
+      "url": "https://huggingface.co/datasets/syncster-data/economic-data/resolve/10990903244941e14a354db9882057f32968a2a7/sec/companyfacts/facts/part-00046.parquet",
+      "sha256": "e2d9e0a75154af27bc23f91b925cd71983f73abe291f4f756c9eff8fb8e5b066",
+      "matched_ciks": [
+        200406
+      ],
+      "checked_utc": "2026-12-07T05:25:30.692657+00:00"
+    },
+    {
+      "url": "https://huggingface.co/datasets/syncster-data/economic-data/resolve/10990903244941e14a354db9882057f32968a2a7/sec/companyfacts/facts/part-00081.parquet",
+      "sha256": "54c13bb7f828a9798e146657e82d3c341c350f5ad1d751f7036b3770923ac321",
+      "matched_ciks": [
+        789019
+      ],
+      "checked_utc": "2026-12-07T05:26:47.756202+00:00"
+    },
+    {
+      "url": "https://huggingface.co/datasets/syncster-data/economic-data/resolve/10990903244941e14a354db9882057f32968a2a7/sec/companyfacts/facts/part-00082.parquet",
+      "sha256": "d3694775419be8bff9c6c1a58b07e87f3dfdc90fe7a06701fef0094264af4f2d",
+      "matched_ciks": [
+        789019
+      ],
+      "checked_utc": "2026-12-07T05:26:48.653836+00:00"
+    }
+  ],
+  "provider_facts": {
+    "KO": {
+      "NetIncomeLoss": 51,
+      "Assets": 34
+    },
+    "XOM": {
+      "NetIncomeLoss": 54,
+      "Assets": 50
+    },
+    "JPM": {
+      "NetIncomeLoss": 51,
+      "Assets": 49
+    },
+    "MSFT": {
+      "NetIncomeLoss": 143,
+      "Assets": 34
+    },
+    "JNJ": {
+      "NetIncomeLoss": 130,
+      "Assets": 39
+    },
+    "WMT": {
+      "NetIncomeLoss": 131,
+      "Assets": 48
+    }
+  },
+  "independent_verification": {
+    "issuer_months": 360,
+    "rank_correlations": 175,
+    "daily_account_marks": 2510,
+    "matched_order_legs": 454,
+    "max_nav_difference_usd": 4.8825994e-11,
+    "filings_distribution": "SEC Company Facts distributed as Parquet by the named mirror",
+    "private_prices_in_report": false
+  },
+  "replay": {
+    "verified": true,
+    "action": "published-profitability",
+    "exact": true,
+    "tolerated_fitted_values": 0,
+    "maximum_fitted_absolute_difference": 0.0,
+    "fitted_absolute_tolerance": 1e-10,
+    "fitted_relative_tolerance": 1e-12
+  },
+  "official_filing_check": {
+    "asset": "MSFT",
+    "accession": "0001564590-20-034944",
+    "url": "https://www.sec.gov/Archives/edgar/data/789019/000156459020034944/msft-10k_20200630.htm",
+    "issuer_report": "https://www.microsoft.com/investor/reports/ar20/index.html",
+    "period_end": "2020-06-30",
+    "income_usd": 44281000000,
+    "assets_usd": 301311000000
+  }
+}

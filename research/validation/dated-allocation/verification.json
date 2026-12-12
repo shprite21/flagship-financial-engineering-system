@@ -1,0 +1,181 @@
+{
+  "tool": "7.10.7",
+  "method": "coverage.py measured branch exits in thirteen specified files during the configured Python suite. Child processes are outside the measurements.",
+  "covered": 686,
+  "total": 722,
+  "modules": [
+    {
+      "module": "data/fyers_archive.py",
+      "covered": 31,
+      "total": 32
+    },
+    {
+      "module": "paper/accounting.py",
+      "covered": 78,
+      "total": 78
+    },
+    {
+      "module": "paper/service.py",
+      "covered": 155,
+      "total": 168
+    },
+    {
+      "module": "paper/shortfall.py",
+      "covered": 33,
+      "total": 36
+    },
+    {
+      "module": "qresearch/dated_allocation.py",
+      "covered": 43,
+      "total": 44
+    },
+    {
+      "module": "qresearch/equity_account.py",
+      "covered": 25,
+      "total": 26
+    },
+    {
+      "module": "qresearch/integrity.py",
+      "covered": 8,
+      "total": 8
+    },
+    {
+      "module": "qresearch/market_panel.py",
+      "covered": 123,
+      "total": 134
+    },
+    {
+      "module": "qresearch/membership.py",
+      "covered": 44,
+      "total": 44
+    },
+    {
+      "module": "qresearch/published_profitability.py",
+      "covered": 34,
+      "total": 34
+    },
+    {
+      "module": "qresearch/survivorship.py",
+      "covered": 14,
+      "total": 14
+    },
+    {
+      "module": "research/projects/exposure.py",
+      "covered": 30,
+      "total": 32
+    },
+    {
+      "module": "scripts/fyers_daily_feed.py",
+      "covered": 68,
+      "total": 72
+    }
+  ],
+  "engine": {
+    "passed": 599,
+    "failed": 5,
+    "scope": "Repository-configured tests and evidence_tests. The project configuration excludes the historical standalone Streamlit test_app.py.",
+    "failed_checks": [
+      "tests/test_consolidated_modules.py::test_native_original_invariants_and_hand_calculation",
+      "tests/test_consolidated_modules.py::test_native_reproducibility_zero_cash_and_replay",
+      "tests/test_consolidated_modules.py::test_native_validates_each_row_and_warmups",
+      "tests/test_consolidated_modules.py::test_benchmark_keeps_completed_observations_after_later_failure",
+      "tests/test_qresearch_options.py::test_cpp_reference_values_and_shared_boundary_masks"
+    ],
+    "canonicalization": "SCIPY",
+    "solver": "CLARABEL"
+  },
+  "gateway": {
+    "passed": 41,
+    "failed": 0
+  },
+  "web": {
+    "passed": 69,
+    "failed": 0,
+    "quant_subset": 16
+  },
+  "typescript": "passed",
+  "production_build": "passed",
+  "browser": [
+    "1440 px and 390 px: policy comparisons, recovered failed dataset, saved experiment search, learning exercise, export and replay.",
+    "Selected GAIL and Tata Consumer on either side of the March 31, 2021 open, inspected membership state and source, and checked horizontal page bounds at both widths.",
+    "The browser confirmed 180 of 180 previously exposed sessions in a second project, zero new OOS results, and the original reveal identity after a same-project recapture. The independent ZIP replay reproduced two development trials, one OOS result and one Survival run.",
+    "The filing inspector recovered after incompatible input, showed the expected Microsoft filing date, accession and score at both widths and exported calculation results identical to the independent historical run.",
+    "The project integrity screen reported one of two retained trials checked with three recorded prefixes. The learning workflow restored dated attempts and demonstrated a historical HMM refit boundary."
+  ],
+  "limitations": [
+    "Windows Application Control blocked five native executable tests. The full suite used CVXPY’s supported SciPy canonicalization backend. The default native backend had previously failed to load in two optimizer tests."
+  ],
+  "measured_at": "2026-12-07T19:41:43.330082+05:30",
+  "browser_artifacts": "outputs/verification/macro-regime-fn9pud/",
+  "project_browser_artifacts": "outputs/verification/project-exposure-rgcyzK/",
+  "learning_browser_artifacts": "outputs/verification/learning-De0eMK/",
+  "result_opening": {
+    "browser": "158.0.4370.61",
+    "method": "First opening at each viewport excluded. Three timed clicks through the isolated ASGI transport, result rendering and two animation frames. Includes Playwright interaction time, excludes provider acquisition.",
+    "rendering": [
+      {
+        "width": 1440,
+        "height": 900,
+        "seconds": [
+          0.2899858999999997,
+          0.29047520000000077,
+          0.3106815999999962
+        ],
+        "median_seconds": 0.29047520000000077
+      },
+      {
+        "width": 390,
+        "height": 900,
+        "seconds": [
+          0.28938290000000416,
+          0.2606758000000045,
+          0.26827189999999973
+        ],
+        "median_seconds": 0.26827189999999973
+      }
+    ]
+  },
+  "paper_transaction_costs": {
+    "browser_artifacts": "outputs/verification/paper-costs-B7j1Lq/",
+    "method": "Isolated deterministic paper account through the local terminal, gateway and engine.",
+    "focused_tests_passed": 58,
+    "focused_tests_failed": 0,
+    "focused_shortfall_branch_exits": [
+      36,
+      36
+    ],
+    "focused_scope": "Includes one subsequent GTC multi-day partial-fill regression beyond the 604-test full run.",
+    "timing": {
+      "source": "Deterministic paper account with artificial prices and quotes",
+      "runtime": "3.12.14",
+      "method": "One warmup and five local reads. Each includes SQLite export, hash-chain and input verification, and cost attribution.",
+      "events": 10,
+      "orders": 3,
+      "fills": 2,
+      "milliseconds": [
+        4.458599999907165,
+        4.198900000005779,
+        4.057100000068203,
+        4.117399999927329,
+        4.160400000046138
+      ],
+      "median_ms": 4.160400000046138,
+      "currency": "USD",
+      "broker_verified": false
+    },
+    "observed": [
+      {
+        "width": 1440,
+        "buy_shortfall": -9.7999,
+        "sell_shortfall": 10.1999,
+        "unobserved_sell_quote": true
+      },
+      {
+        "width": 390,
+        "buy_shortfall": -9.7999,
+        "sell_shortfall": 10.1999,
+        "unobserved_sell_quote": true
+      }
+    ]
+  }
+}

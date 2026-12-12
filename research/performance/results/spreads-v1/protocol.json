@@ -1,0 +1,30 @@
+{
+  "families": [
+    "fixed_ko_pep",
+    "dynamic_pairs",
+    "johansen_baskets",
+    "kalman_pairs",
+    "pca_residual"
+  ],
+  "formation": 378,
+  "validation": 126,
+  "test": 126,
+  "entry_grid": [
+    1.5,
+    2.0,
+    2.5
+  ],
+  "status": "exploratory price-only comparison; historical borrow and liquidity unavailable",
+  "production_eligibility": "blocked by absent point-in-time execution metadata",
+  "costs": [
+    0,
+    2,
+    5,
+    10,
+    20
+  ],
+  "borrow_rate": 0.03,
+  "dataset_sha256": "926918978e27f3c8b5d661f926718a5234a51bb2051e404ac8e8ce19d5452262",
+  "selection": "Inner validation net Sharpe, then refit discovery using only full formation data; undefined scores cannot win",
+  "no_claim": "No basket-wide multiplicity correction or executable short universe established"
+}

@@ -12,6 +12,8 @@ The service accepts one source per request and freezes all returned UTF-8 JSON p
 
 ## Query a prior information set
 
+To carry an archive through to a dated whole-share allocation, select **Backtest macro-conditioned exposure** and set both decision dates. The [worked release and revision study](macro-regime-validation.md) includes the fixed-window protocol, fallback counts, independent cash reconciliation and an offline exercise.
+
 Enter a saved macro result ID in `snapshot_id`, keep the original provider, series, country and observation window and set `decision_utc` to an offset-bearing timestamp. Each successful query produces its own immutable result. The decision must precede or equal capture completion.
 
 For FRED, let *D* be the last completed civil date in America/Chicago at the decision instant. A row belongs in the as-of table if its period label is at or before *D* and its inclusive vintage interval contains *D*. This deliberately delays admission until after the vintage day has ended. Intraday release times would require a separately verified release calendar. The table supplies the visible vintage's start and value. Its future revision date stays in the raw archive. Missing observations appear as null. Periods with no eligible vintage are absent.

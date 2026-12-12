@@ -31,6 +31,10 @@ export function GuidedInputs({value,change,schema,action}:{value:Value;change:(v
     const current=value[key]??property.default;
     if(current===undefined)return null; // Optional controls remain available in the complete JSON contract.
     const update=(next:unknown)=>change({...value,[key]:next});
+    if((action==='macro-allocation'||action==='macro-release-example')&&['evaluation_start','evaluation_end'].includes(key)){
+      return <label key={key}>{key==='evaluation_start'?'First decision date':'Last decision date'}
+        <Input type="date" value={String(current)} onChange={e=>update(e.target.value)}/></label>;
+    }
     if(key==='published_signals_csv'||key==='grid_csv'){
       const label=key==='published_signals_csv'?'Optional published factor scores CSV':'Session and decision-time CSV';
       return <label key={key} className="col-span-full">{label}<Textarea rows={5}

@@ -1,4 +1,14 @@
-# India strategy discovery and manual workflow — implementation report
+# FES India strategy discovery and manual workflow
+
+## FES verification · December 5, 2026
+
+Open **India manual trading** from the Flagship Financial Engineering System sidebar after starting `./start-flagship.ps1`. The standard launcher selects this checkout's India store and supports a separate GPU training interpreter. The quant-research runner also defaults to this checkout.
+
+The FES engine replayed the fixed October dataset on the RTX 5070 Laptop GPU. Run `20261205T175006412413Z` reproduced all three trade counts and net P&Ls reported below. The CPU interpreter verified all 49 run artifacts. The December timestamp dates the replay. The last observed trading session in the data is October 15. There was no new forward evaluation.
+
+The 17 India engine tests and 16 web quantitative tests passed in FES, as did TypeScript checking and the application build. The browser check exercised the real dashboard and gateway, service failure and recovery, rejection of tickets, and desktop and mobile widths. Actual broker connectivity and fills remain unverified. Current disposition of this study is **NO TRADE**.
+
+FES stores the verified October run and December replay under `.data/india/runs/` and their shared data under `.data/india/datasets/`. The original October implementation record below retains its historical paths and test results for provenance.
 
 As of **October 17, 2026, Asia/Kolkata**. Decision: **NO TRADE**. No candidate qualifies for
 capital deployment, and no broker order was submitted. This is an implemented research and

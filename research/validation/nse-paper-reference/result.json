@@ -1,0 +1,79 @@
+{
+  "first_session": "2026-09-01",
+  "last_session": "2026-12-07",
+  "observed_sessions": 66,
+  "scheduled_sessions": 83,
+  "exchange_bars": 726,
+  "matching_exchange_fields": 3630,
+  "official_close_different_from_last": 64,
+  "changed_since_formation": {
+    "BAJAJFINSV.NS": {
+      "formation": "INE918I01018",
+      "current": "INE918I01026"
+    },
+    "BAJFINANCE.NS": {
+      "formation": "INE296A01024",
+      "current": "INE296A01032"
+    }
+  },
+  "stock_futures_confirmations": 660,
+  "corporate_actions": [
+    {
+      "symbol": "ASIANPAINT.NS",
+      "ex_date": "2026-11-04",
+      "record_date": "2026-11-04",
+      "purpose": "INTDIV - RS 5.75 PER SH",
+      "exchange_report_dates": [
+        "2026-10-30",
+        "2026-11-02",
+        "2026-11-03",
+        "2026-11-04"
+      ]
+    }
+  ],
+  "history_reference_sha256": "b5ffa98da837861115e218fc47fc87d9436afa15b2ded698ea5a340fedfef4d8",
+  "raw_price_baseline_sha256": "66df1d0ababa091dc975dbaafde5748c44b40bf4dda5cb5feddfc201d7fac528",
+  "sessions": [
+    {
+      "date": "2026-12-07",
+      "settlement": "2026-12-08",
+      "number": 2026230,
+      "source": "CMPT77281",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:45",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null
+    },
+    {
+      "date": "2026-11-08",
+      "settlement": "2026-11-09",
+      "number": 2026211,
+      "source": "CMPT76729",
+      "open_ist": "14:20",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": "21:00"
+    },
+    {
+      "date": "2026-11-06",
+      "settlement": "2026-11-09",
+      "number": 2026210,
+      "source": "CMPT76729",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": "15:30"
+    }
+  ],
+  "source_count": 211,
+  "source_receipts_sha256": "18baa7649fdbf974766098867b4dfd04703d75f454ce2b4ad1e6c2cc335b0fc9",
+  "sources": {
+    "CMPT77037": "https://archives.nseindia.com/content/circulars/CMPT77037.pdf",
+    "CMPT77281": "https://archives.nseindia.com/content/circulars/CMPT77281.pdf",
+    "CMTR76941": "https://archives.nseindia.com/content/circulars/CMTR76941.pdf",
+    "CMTR77754": "https://archives.nseindia.com/content/circulars/CMTR77754.pdf",
+    "cas_faq": "https://archives.nseindia.com/web/mediaattachment/2026-11/FAQs_for_CM_and_FO_FOR_CAS_2.0_20261109152618.pdf",
+    "asian_paints_filing": "https://archives.nseindia.com/corporate/ASIANPAINT_29102026140936_OutcomeofBM29102026signed.pdf"
+  },
+  "price_comparison": "No authenticated FYERS archive supplied"
+}

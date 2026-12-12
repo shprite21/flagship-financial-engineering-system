@@ -17,7 +17,13 @@ test('source choice survives gateway, engine, backtest and portfolio boundaries'
   const market=new MarketDataService({root:path.join(root,'market')});
   market.resolve=async symbol=>({symbol,name:'TEST FIXTURE',market:'US',currency:'USD',exchange:'TEST',type:'EQUITY',sector:'TEST'});
   let generated;
-  market.massive={history:async instrument=>({...generated,instrument,source:'Massive · TEST FIXTURE',synthetic:false}),status:()=>({connected:false})};
+  market.massive={history:async instrument=>{
+    // The real Massive reader clips relative to today. Keep this transport fixture
+    // inside that window even after the seeded generator's fixed end date.
+    const sample=generated.bars.slice(-60);
+    const bars=sample.map((bar,i)=>({...bar,date:new Date(Date.now()-(sample.length-i)*86400000).toISOString().slice(0,10)}));
+    return {...generated,instrument,bars,chartBars:bars,asOf:bars.at(-1).date,source:'Massive · TEST FIXTURE',synthetic:false};
+  },status:()=>({connected:false})};
   const gateway=createGateway({engine,market,codex:{stop(){}}});
   gateway.listen(0,'127.0.0.1');await once(gateway,'listening');
   const base=`http://127.0.0.1:${gateway.address().port}`;

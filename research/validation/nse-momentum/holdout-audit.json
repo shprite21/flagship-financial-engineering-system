@@ -1,0 +1,16 @@
+{
+  "project_id": "297d1875bcf1c5309c68ba5ddd0b9687c9673cac0055133eee8d9b7ed614cfed",
+  "dataset_id": "9af77cee65fe2959f5130fc8b0ab9a502abc6a508b21407914e5f9440a5151e0",
+  "snapshot_sha256": "dad18053ff60c9c66b7cac3e94dc2e63fc75daad5185e26ce566acd5ea4b664b",
+  "first_reveal_utc": "2026-12-06T13:22:31.388996+00:00",
+  "disclosure_origin": "Reconstructed from the local event sequence preceding the original reveal.",
+  "assessment": {
+    "label": "No matching prior project access recorded",
+    "exact_sessions": 0,
+    "reserved_sessions": 248,
+    "previously_inspected": false,
+    "genuinely_unseen": "UNKNOWN",
+    "sources": []
+  },
+  "scope": "Local FES project result inspections and holdout-access records. Prior external exposure is unknown."
+}

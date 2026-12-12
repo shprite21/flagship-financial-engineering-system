@@ -1,0 +1,45 @@
+{
+  "status": "exploratory; no untouched historical holdout",
+  "assets": [
+    "KO",
+    "XOM",
+    "JPM",
+    "MSFT",
+    "JNJ",
+    "WMT"
+  ],
+  "policies": [
+    "equal",
+    "inverse_volatility",
+    "minimum_variance",
+    "mean_variance",
+    "maximum_diversification",
+    "risk_parity",
+    "hrp",
+    "black_litterman",
+    "cvar",
+    "robust"
+  ],
+  "windows": [
+    126,
+    252,
+    504
+  ],
+  "cost_bps": [
+    0,
+    2,
+    5,
+    10,
+    20
+  ],
+  "rebalance_every": 21,
+  "risky_fraction": 0.9,
+  "relative_position_cap": 0.45,
+  "covariance": "ledoit_wolf",
+  "borrow_rate": 0.03,
+  "expected_return": "formation arithmetic mean",
+  "black_litterman_views": "No external views: equal-weight equilibrium prior, risk aversion 4",
+  "turnover_regularization": "Mean-variance/robust/BL use 5bp amortized across 21 sessions; preceding target drift approximation",
+  "trials": 150,
+  "dataset_sha256": "926918978e27f3c8b5d661f926718a5234a51bb2051e404ac8e8ce19d5452262"
+}

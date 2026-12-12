@@ -11,6 +11,7 @@ import math
 from evidence.storage import Store,canonical,digest
 from .service import ACTIONS, HISTORY_ACTIONS, PROVENANCE, check_history_use
 from .history import load_history
+from .integrity import assess
 
 
 def verify_result(actual, expected, action):
@@ -31,7 +32,9 @@ def verify_result(actual, expected, action):
         if canonical(a) == canonical(b): return
         fitted = path[:1] == ('fits',)
         filtered = path[:3] == ('results', 'HMM allocation', 'regimes')
-        if (action == 'hmm-multi-strategy' and (fitted or filtered)
+        scored = path[:2] == ('results', 'Next-session downside forecast') and path[-1] in {
+            'probability', 'hmm_brier', 'baseline_minus_hmm_brier'}
+        if (action == 'hmm-multi-strategy' and (fitted or filtered or scored)
                 and type(a) is float and type(b) is float
                 and math.isfinite(a) and math.isfinite(b)
                 and math.isclose(a, b, abs_tol=1e-10, rel_tol=1e-12)):
@@ -76,14 +79,24 @@ def replay(path):
             actual=compute(config,db=db)
         else:
             kwargs={'folder':folder} if record['action']=='options-benchmark' else {}
+            if record['action']=='mc-pricing-benchmark' and record['native']:
+                kwargs['expected_build']=record['native']['build']
             if record['action']=='macro-vintages':
                 kwargs['frozen_source']=record['source']
             actual = compute(config, **kwargs)
+    if record['action']=='mc-pricing-benchmark':
+        for key in ('native', 'rng', 'results'):
+            if canonical(actual[key]) != canonical(record[key]):
+                raise ValueError('Monte Carlo replay differs in ' + key)
+        return {'verified':True, 'action':record['action'], 'numerical_results_exact':True,
+                'timings_reproduced':False}
     if record['action']=='options-benchmark':
         for key in ['precision','comparisons']:
             if canonical(actual['results']['Pricing benchmark'][key]) != canonical(record['results']['Pricing benchmark'][key]):
                 raise ValueError('Recomputed numerical benchmark differs from saved evidence')
         return {'verified':True, 'action':record['action'], 'timings_reproduced':False}
+    if 'data_integrity' in record:
+        actual['data_integrity'] = assess(record['inputs']['history'] if record['action'] in HISTORY_ACTIONS else actual)
     expected = {key: record[key] for key in actual}
     comparison = verify_result(actual, expected, record['action'])
     return {'verified': True, 'action': record['action'], **comparison}

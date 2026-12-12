@@ -1,0 +1,699 @@
+{
+  "contract": {
+    "spot": 100,
+    "strike": 100,
+    "maturity_years": 1,
+    "rate": 0.05,
+    "volatility": 0.2,
+    "option_type": "call"
+  },
+  "analytical_price": 10.450583572185565,
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71
+  ],
+  "python": "3.12.14",
+  "numpy": "2.5.2",
+  "sha256": {
+    "apps/engine/scripts/mc_pricing_study.py": "a5d5309884c991514cf19ce400a2b2f9801f2eaff6cab04e5fa754e0abd31fa9",
+    "apps/engine/qresearch/options.py": "3b3dd8c4dcf035f8c24f773976ff7d897a7abe086c41e23e57e7257e2b492fb4",
+    "apps/engine/qresearch/option_methods.py": "3eae6dccbc18778cc1044315ece20d9cc7863e766b4e9fa8f99247ed6463491b",
+    "research/labs/cuda-pricing/archive/2026-10-29/benchmark.csv": "3d8d6730da12a2ed7dbbc6d5c362300c60ca72122641f80bc224e43a78d00491",
+    "research/labs/cuda-pricing/source-hashes.json": "515db4858232aa43a9d5ce056cd80d8463ab9f3040774e270f700a6427ab020b",
+    "research/labs/cuda-pricing/archive/2026-10-29/sha256.json": "ab0366fe854bd2d69d34fef659a8b4b1bef3cef4d01fbacfd2ac5b27c7bcb9b5"
+  },
+  "archived_native": [
+    {
+      "payoffs": 10000,
+      "cpu_median_ms": 0.19348300000000002,
+      "gpu_median_ms": 0.607863,
+      "speedup": 0.31830034070177,
+      "plain_gpu_rmse": 0.1100403580716574
+    },
+    {
+      "payoffs": 100000,
+      "cpu_median_ms": 1.964205,
+      "gpu_median_ms": 0.726173,
+      "speedup": 2.704871979542065,
+      "plain_gpu_rmse": 0.038931968592481665
+    },
+    {
+      "payoffs": 1000000,
+      "cpu_median_ms": 19.98154,
+      "gpu_median_ms": 1.2682395,
+      "speedup": 15.755336432905613,
+      "plain_gpu_rmse": 0.017320633411662588
+    },
+    {
+      "payoffs": 10000000,
+      "cpu_median_ms": 197.3686175,
+      "gpu_median_ms": 4.929634500000001,
+      "speedup": 40.037170605650374,
+      "plain_gpu_rmse": 0.0039865813753741175
+    }
+  ],
+  "fes_matched_payoffs": [
+    {
+      "payoffs": 10000,
+      "evaluation_pairs": 3976,
+      "antithetic_rmse": 0.11957573332975414,
+      "control_rmse": 0.02913216077580524
+    },
+    {
+      "payoffs": 100000,
+      "evaluation_pairs": 48976,
+      "antithetic_rmse": 0.03854889656565926,
+      "control_rmse": 0.008043023038888488
+    }
+  ],
+  "fes_trials": [
+    {
+      "payoffs": 10000,
+      "seed": 42,
+      "antithetic_price": 10.460832613953993,
+      "control_price": 10.42432212313462,
+      "antithetic_se": 0.1178775370052623,
+      "control_se": 0.030147724244540087,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 3976
+    },
+    {
+      "payoffs": 10000,
+      "seed": 43,
+      "antithetic_price": 10.385354810628732,
+      "control_price": 10.485052092013007,
+      "antithetic_se": 0.1141411346071426,
+      "control_se": 0.029744314964954176,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 3976
+    },
+    {
+      "payoffs": 10000,
+      "seed": 44,
+      "antithetic_price": 10.491619125495324,
+      "control_price": 10.435902402557893,
+      "antithetic_se": 0.11774732885115106,
+      "control_se": 0.03094238830725449,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 3976
+    },
+    {
+      "payoffs": 10000,
+      "seed": 45,
+      "antithetic_price": 10.473081836454238,
+      "control_price": 10.417108374169278,
+      "antithetic_se": 0.11897222516854411,
+      "control_se": 0.0319920578660502,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 3976
+    },
+    {
+      "payoffs": 10000,
+      "seed": 46,
+      "antithetic_price": 10.413834610890138,
+      "control_price": 10.490282252446583,
+      "antithetic_se": 0.11391444696435592,
+      "control_se": 0.029677201924272888,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 3976
+    },
+    {
+      "payoffs": 10000,
+      "seed": 47,
+      "antithetic_price": 10.574182491101979,
+      "control_price": 10.466415055865678,
+      "antithetic_se": 0.11792761829262383,
+      "control_se": 0.033807653023644614,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 3976
+    },
+    {
+      "payoffs": 10000,
+      "seed": 48,
+      "antithetic_price": 10.529629912271805,
+      "control_price": 10.46893268107144,
+      "antithetic_se": 0.11704913561727023,
+      "control_se": 0.03171650400444984,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 3976
+    },
+    {
+      "payoffs": 10000,
+      "seed": 49,
+      "antithetic_price": 10.662048588585069,
+      "control_price": 10.444255566402264,
+      "antithetic_se": 0.11974297710796376,
+      "control_se": 0.03161256761229668,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 3976
+    },
+    {
+      "payoffs": 10000,
+      "seed": 50,
+      "antithetic_price": 10.442709174030364,
+      "control_price": 10.487573567432246,
+      "antithetic_se": 0.11436995470656834,
+      "control_se": 0.02878105826106661,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 3976
+    },
+    {
+      "payoffs": 10000,
+      "seed": 51,
+      "antithetic_price": 10.2749719477535,
+      "control_price": 10.469785396518443,
+      "antithetic_se": 0.1129833804440528,
+      "control_se": 0.0304580914705787,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 3976
+    },
+    {
+      "payoffs": 10000,
+      "seed": 52,
+      "antithetic_price": 10.484449927416753,
+      "control_price": 10.482596809768372,
+      "antithetic_se": 0.11512659202331099,
+      "control_se": 0.029527169554575548,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 3976
+    },
+    {
+      "payoffs": 10000,
+      "seed": 53,
+      "antithetic_price": 10.487128842375794,
+      "control_price": 10.447620526103075,
+      "antithetic_se": 0.11716412537300866,
+      "control_se": 0.03076943860357599,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 3976
+    },
+    {
+      "payoffs": 10000,
+      "seed": 54,
+      "antithetic_price": 10.442131925057069,
+      "control_price": 10.420391732701768,
+      "antithetic_se": 0.11804540652559932,
+      "control_se": 0.03188824822481914,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 3976
+    },
+    {
+      "payoffs": 10000,
+      "seed": 55,
+      "antithetic_price": 10.707358426577814,
+      "control_price": 10.46161764859935,
+      "antithetic_se": 0.1192142075658732,
+      "control_se": 0.03081225485294951,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 3976
+    },
+    {
+      "payoffs": 10000,
+      "seed": 56,
+      "antithetic_price": 10.459042637995925,
+      "control_price": 10.43450669972957,
+      "antithetic_se": 0.11701595324447715,
+      "control_se": 0.029649911779890483,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 3976
+    },
+    {
+      "payoffs": 10000,
+      "seed": 57,
+      "antithetic_price": 10.175418482933463,
+      "control_price": 10.42307561987204,
+      "antithetic_se": 0.11363196305412249,
+      "control_se": 0.030864315815035657,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 3976
+    },
+    {
+      "payoffs": 10000,
+      "seed": 58,
+      "antithetic_price": 10.38770860149833,
+      "control_price": 10.398651039258787,
+      "antithetic_se": 0.11817099731243953,
+      "control_se": 0.030708147139795153,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 3976
+    },
+    {
+      "payoffs": 10000,
+      "seed": 59,
+      "antithetic_price": 10.414815810150863,
+      "control_price": 10.463724550319794,
+      "antithetic_se": 0.11543476643185624,
+      "control_se": 0.030362738732813043,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 3976
+    },
+    {
+      "payoffs": 10000,
+      "seed": 60,
+      "antithetic_price": 10.323820750338685,
+      "control_price": 10.425629232224187,
+      "antithetic_se": 0.11617559236062043,
+      "control_se": 0.031657659951427455,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 3976
+    },
+    {
+      "payoffs": 10000,
+      "seed": 61,
+      "antithetic_price": 10.318622617304134,
+      "control_price": 10.38817467715833,
+      "antithetic_se": 0.11847614070816634,
+      "control_se": 0.033248992872994605,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 3976
+    },
+    {
+      "payoffs": 10000,
+      "seed": 62,
+      "antithetic_price": 10.366988168573917,
+      "control_price": 10.462393977558692,
+      "antithetic_se": 0.11473543596592584,
+      "control_se": 0.02963307395400139,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 3976
+    },
+    {
+      "payoffs": 10000,
+      "seed": 63,
+      "antithetic_price": 10.353799239614654,
+      "control_price": 10.44600504481769,
+      "antithetic_se": 0.11556283712779955,
+      "control_se": 0.0312549964522319,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 3976
+    },
+    {
+      "payoffs": 10000,
+      "seed": 64,
+      "antithetic_price": 10.424707528884158,
+      "control_price": 10.417378281009581,
+      "antithetic_se": 0.11728052591426881,
+      "control_se": 0.030304558434648028,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 3976
+    },
+    {
+      "payoffs": 10000,
+      "seed": 65,
+      "antithetic_price": 10.348614789033938,
+      "control_price": 10.47403992741665,
+      "antithetic_se": 0.11398141370451777,
+      "control_se": 0.030432100161882743,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 3976
+    },
+    {
+      "payoffs": 10000,
+      "seed": 66,
+      "antithetic_price": 10.56245974332159,
+      "control_price": 10.477542185081775,
+      "antithetic_se": 0.11688327348791264,
+      "control_se": 0.030522411136959603,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 3976
+    },
+    {
+      "payoffs": 10000,
+      "seed": 67,
+      "antithetic_price": 10.338105399818295,
+      "control_price": 10.48931143568423,
+      "antithetic_se": 0.11330229523504778,
+      "control_se": 0.029213588552773537,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 3976
+    },
+    {
+      "payoffs": 10000,
+      "seed": 68,
+      "antithetic_price": 10.580783460151867,
+      "control_price": 10.448815756904885,
+      "antithetic_se": 0.11835900351142271,
+      "control_se": 0.030797762455622418,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 3976
+    },
+    {
+      "payoffs": 10000,
+      "seed": 69,
+      "antithetic_price": 10.349587071514279,
+      "control_price": 10.408974699354784,
+      "antithetic_se": 0.1170638222269487,
+      "control_se": 0.031209332335012163,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 3976
+    },
+    {
+      "payoffs": 10000,
+      "seed": 70,
+      "antithetic_price": 10.31815170058343,
+      "control_price": 10.455955133794234,
+      "antithetic_se": 0.11447867502700455,
+      "control_se": 0.030114786743654292,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 3976
+    },
+    {
+      "payoffs": 10000,
+      "seed": 71,
+      "antithetic_price": 10.241691485924314,
+      "control_price": 10.495681448427105,
+      "antithetic_se": 0.11130377432401703,
+      "control_se": 0.028751221532684113,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 3976
+    },
+    {
+      "payoffs": 100000,
+      "seed": 42,
+      "antithetic_price": 10.47263394481424,
+      "control_price": 10.44205652939999,
+      "antithetic_se": 0.03342529591764182,
+      "control_se": 0.008898160345660164,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 48976
+    },
+    {
+      "payoffs": 100000,
+      "seed": 43,
+      "antithetic_price": 10.456087853934081,
+      "control_price": 10.46701699655199,
+      "antithetic_se": 0.03304460150209212,
+      "control_se": 0.008749359010872884,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 48976
+    },
+    {
+      "payoffs": 100000,
+      "seed": 44,
+      "antithetic_price": 10.491327763835972,
+      "control_price": 10.456804617455548,
+      "antithetic_se": 0.03331840252556141,
+      "control_se": 0.00882011150986827,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 48976
+    },
+    {
+      "payoffs": 100000,
+      "seed": 45,
+      "antithetic_price": 10.463034254895263,
+      "control_price": 10.458078145048198,
+      "antithetic_se": 0.0332071549909196,
+      "control_se": 0.00883679925126057,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 48976
+    },
+    {
+      "payoffs": 100000,
+      "seed": 46,
+      "antithetic_price": 10.420217073770319,
+      "control_price": 10.451993280407157,
+      "antithetic_se": 0.03308609461303312,
+      "control_se": 0.00874299051242502,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 48976
+    },
+    {
+      "payoffs": 100000,
+      "seed": 47,
+      "antithetic_price": 10.418561083315645,
+      "control_price": 10.459353765818664,
+      "antithetic_se": 0.033002048873023174,
+      "control_se": 0.008926441233129507,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 48976
+    },
+    {
+      "payoffs": 100000,
+      "seed": 48,
+      "antithetic_price": 10.535630595931405,
+      "control_price": 10.463173240564723,
+      "antithetic_se": 0.033401126391299184,
+      "control_se": 0.00878678443838761,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 48976
+    },
+    {
+      "payoffs": 100000,
+      "seed": 49,
+      "antithetic_price": 10.405960145696396,
+      "control_price": 10.453352612767095,
+      "antithetic_se": 0.03299582351555779,
+      "control_se": 0.008718242906202068,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 48976
+    },
+    {
+      "payoffs": 100000,
+      "seed": 50,
+      "antithetic_price": 10.486936032844575,
+      "control_price": 10.459821580444608,
+      "antithetic_se": 0.03328928182507195,
+      "control_se": 0.008920639920225659,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 48976
+    },
+    {
+      "payoffs": 100000,
+      "seed": 51,
+      "antithetic_price": 10.401278507499443,
+      "control_price": 10.459568147878253,
+      "antithetic_se": 0.03286957555182856,
+      "control_se": 0.008676009469333208,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 48976
+    },
+    {
+      "payoffs": 100000,
+      "seed": 52,
+      "antithetic_price": 10.396462489624446,
+      "control_price": 10.439420685584157,
+      "antithetic_se": 0.03311929236019893,
+      "control_se": 0.008716537437602217,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 48976
+    },
+    {
+      "payoffs": 100000,
+      "seed": 53,
+      "antithetic_price": 10.42299420053695,
+      "control_price": 10.450969473251158,
+      "antithetic_se": 0.03309619500330121,
+      "control_se": 0.008885939942912082,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 48976
+    },
+    {
+      "payoffs": 100000,
+      "seed": 54,
+      "antithetic_price": 10.48127226534646,
+      "control_price": 10.446874500772683,
+      "antithetic_se": 0.033406775316799475,
+      "control_se": 0.008838855494013637,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 48976
+    },
+    {
+      "payoffs": 100000,
+      "seed": 55,
+      "antithetic_price": 10.488649580723491,
+      "control_price": 10.448969335227034,
+      "antithetic_se": 0.03336931414817365,
+      "control_se": 0.008754730649649458,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 48976
+    },
+    {
+      "payoffs": 100000,
+      "seed": 56,
+      "antithetic_price": 10.435215075314025,
+      "control_price": 10.451724628652258,
+      "antithetic_se": 0.03312996021852221,
+      "control_se": 0.00876174209998321,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 48976
+    },
+    {
+      "payoffs": 100000,
+      "seed": 57,
+      "antithetic_price": 10.428450523496567,
+      "control_price": 10.464865343707958,
+      "antithetic_se": 0.03289762758405246,
+      "control_se": 0.008616422811909137,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 48976
+    },
+    {
+      "payoffs": 100000,
+      "seed": 58,
+      "antithetic_price": 10.482314815547305,
+      "control_price": 10.441958660447217,
+      "antithetic_se": 0.03348302714336959,
+      "control_se": 0.008854946975155986,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 48976
+    },
+    {
+      "payoffs": 100000,
+      "seed": 59,
+      "antithetic_price": 10.384563876316019,
+      "control_price": 10.447623838757622,
+      "antithetic_se": 0.03297168982192018,
+      "control_se": 0.008666277940928988,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 48976
+    },
+    {
+      "payoffs": 100000,
+      "seed": 60,
+      "antithetic_price": 10.41426156895852,
+      "control_price": 10.466938872684633,
+      "antithetic_se": 0.032860479053143266,
+      "control_se": 0.008711083791181828,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 48976
+    },
+    {
+      "payoffs": 100000,
+      "seed": 61,
+      "antithetic_price": 10.438297852388718,
+      "control_price": 10.43917325985039,
+      "antithetic_se": 0.03331340204865894,
+      "control_se": 0.008765586195081885,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 48976
+    },
+    {
+      "payoffs": 100000,
+      "seed": 62,
+      "antithetic_price": 10.394143029775485,
+      "control_price": 10.446833617544787,
+      "antithetic_se": 0.0330900053736992,
+      "control_se": 0.008934124842427093,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 48976
+    },
+    {
+      "payoffs": 100000,
+      "seed": 63,
+      "antithetic_price": 10.408503474282881,
+      "control_price": 10.450039398909366,
+      "antithetic_se": 0.033045632811617535,
+      "control_se": 0.00892071616256003,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 48976
+    },
+    {
+      "payoffs": 100000,
+      "seed": 64,
+      "antithetic_price": 10.438849787590552,
+      "control_price": 10.440038391251093,
+      "antithetic_se": 0.03333127580080236,
+      "control_se": 0.008844835074299957,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 48976
+    },
+    {
+      "payoffs": 100000,
+      "seed": 65,
+      "antithetic_price": 10.437098155424833,
+      "control_price": 10.45384800057138,
+      "antithetic_se": 0.03309148344842609,
+      "control_se": 0.008725203007243127,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 48976
+    },
+    {
+      "payoffs": 100000,
+      "seed": 66,
+      "antithetic_price": 10.502251401137269,
+      "control_price": 10.459992125414868,
+      "antithetic_se": 0.03333910814295418,
+      "control_se": 0.008766053004371483,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 48976
+    },
+    {
+      "payoffs": 100000,
+      "seed": 67,
+      "antithetic_price": 10.409919513429807,
+      "control_price": 10.448586223887943,
+      "antithetic_se": 0.03307261575069297,
+      "control_se": 0.008718308536218466,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 48976
+    },
+    {
+      "payoffs": 100000,
+      "seed": 68,
+      "antithetic_price": 10.496360804396197,
+      "control_price": 10.448458048653933,
+      "antithetic_se": 0.03343792239697356,
+      "control_se": 0.008965539793390466,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 48976
+    },
+    {
+      "payoffs": 100000,
+      "seed": 69,
+      "antithetic_price": 10.462703332258355,
+      "control_price": 10.455135660627992,
+      "antithetic_se": 0.03320888848382923,
+      "control_se": 0.008789431353394384,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 48976
+    },
+    {
+      "payoffs": 100000,
+      "seed": 70,
+      "antithetic_price": 10.455991716341183,
+      "control_price": 10.450342372269251,
+      "antithetic_se": 0.03322328462184227,
+      "control_se": 0.00871018685194033,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 48976
+    },
+    {
+      "payoffs": 100000,
+      "seed": 71,
+      "antithetic_price": 10.493140875443585,
+      "control_price": 10.453851260735581,
+      "antithetic_se": 0.033300330721751245,
+      "control_se": 0.008682996541801897,
+      "pilot_pairs": 1024,
+      "evaluation_pairs": 48976
+    }
+  ]
+}

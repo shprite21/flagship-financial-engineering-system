@@ -26,6 +26,7 @@ from india import api as india_api
 from personal_portfolio import api as personal_api
 from portfolio.custom import PortfolioRequest, MarketDataError, analyze_portfolio
 from evidence.storage import Store, canonical, digest
+from evidence.experiment_index import ExperimentPlan, search as search_experiments
 from evidence.models import Hypothesis, Strategy, Calendar, Instrument
 from evidence.bar_lab import BarConfig, compare_periods
 from evidence.market_making import MMConfig, run_mm, MM_LIMITATIONS
@@ -168,7 +169,7 @@ def submit(label, function, *, request=None):
                 db.event(key, 'cancelled', {})
             except Exception as exc:
                 status = 'cancelled' if isinstance(exc, ProviderError) and exc.kind == 'cancelled' else 'failed'
-                db.event(key, status, {'reason': str(exc)[:800] if isinstance(exc,(ValueError,ProviderError)) else 'Computation failed; no completed result.'})
+                db.event(key, status, {'failure_type':type(exc).__name__, 'reason': str(exc)[:800] if isinstance(exc,(ValueError,ProviderError)) else 'Computation failed; no completed result.'})
             finally:
                 with ws.lock: ws.pending -= 1
         ws.executor.submit(work)
@@ -207,6 +208,13 @@ def list_artifacts(kind: str, offset: int = 0, limit: int = 50):
         count = db.execute('SELECT COUNT(*) FROM artifacts WHERE kind=?', (kind,)).fetchone()[0]
         rows = db.execute("SELECT id, created, COALESCE(json_extract(body,'$.name'),json_extract(body,'$.label'),?) FROM artifacts WHERE kind=? ORDER BY created DESC,id LIMIT ? OFFSET ?",(kind,kind,limit,offset)).fetchall()
     return {'total': count, 'items': [{'id': r[0], 'created':r[1], 'name':r[2]} for r in rows]}
+
+
+@app.get('/api/evidence/experiments')
+def experiments(q: str = '', status: str = '', finding: str = '', offset: int = 0, limit: int = 25):
+    if len(q)>300 or offset<0 or not 1<=limit<=100:
+        raise HTTPException(422, 'Invalid experiment search')
+    return search_experiments(store(), q, status, finding, offset, limit)
 
 @app.get('/api/evidence/artifacts/{kind}/{key}')
 def get_artifact(kind: str, key: str):
@@ -274,6 +282,7 @@ def export_shared_legacy_reports():
 class Command(BaseModel):
     model_config=ConfigDict(extra='forbid')
     payload: dict = Field(default_factory=dict)
+    plan: ExperimentPlan | None = None
 
 @app.post('/api/evidence/actions/{action}')
 def action(action: str, command: Command):
@@ -286,7 +295,15 @@ def action(action: str, command: Command):
         return submit(action, lambda c,t: run_module(db,action,config,c,t), request=freeze_request(db,action,config))
     if action in ACTIONS:
         config = ACTIONS[action][0].model_validate(p)
-        return submit(action, lambda c,t: run_quant(db,action,config,c,t))
+        values = config.model_dump(mode='json')
+        request = {'action':action,'configuration_sha256':digest(values)}
+        if action == 'mc-pricing-benchmark':
+            request['configuration'] = values
+        if command.plan:
+            if command.plan.parent_result_id:
+                db.get(command.plan.parent_result_id, 'quant_result')
+            request['plan'] = command.plan.model_dump(exclude_defaults=True)
+        return submit(action, lambda c,t: run_quant(db,action,config,c,t), request=request)
     if action == 'regime-suite':
         if p.get('acknowledge') is not True: raise ValueError('Acknowledge the synthetic full-library scenario')
         def run_suite(cancel, progress):

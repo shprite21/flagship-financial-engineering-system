@@ -77,14 +77,16 @@ def curve_study(c, cancel=lambda: False, progress=lambda *_: None):
     ytm = brentq(yield_residual, -.99*c.frequency, upper)
     ns, ns_fit = fit_curve(times,zero,[2.])
     svensson, nss_fit = fit_curve(times,zero,[1.,7.])
+    par_values = dfs + par / c.frequency * np.cumsum(dfs)
     rows = [dict(years=float(t), par_rate=float(y), discount=float(d), forward=float(f), zero=float(z),
-                 nelson_siegel=float(a), svensson=float(b), cash_flow=float(cf))
-            for t,y,d,f,z,a,b,cf in zip(times,par,dfs,forward,zero,ns,svensson,flows)]
+                 nelson_siegel=float(a), svensson=float(b), cash_flow=float(cf),
+                 par_value=float(par_value), discounted_cash_flow=float(cf*d))
+            for t,y,d,f,z,a,b,cf,par_value in zip(times,par,dfs,forward,zero,ns,svensson,flows,par_values)]
     parallel = float(pv @ times / price)
     metrics = dict(price=price, nominal_ytm=ytm, parallel_zero_duration=parallel,
                    parallel_zero_convexity=float(pv @ (times**2)/price), dv01=parallel*price*.0001,
                    stressed_price=float(pv @ np.exp(-times*c.shock_bp/10000)),
-                   max_par_repricing_error=float(np.abs(dfs+par/c.frequency*np.cumsum(dfs)-1).max()))
+                   max_par_repricing_error=float(np.abs(par_values-1).max()))
     progress(1,1)
     return dict(name="Coupon curve and bond sensitivity", synthetic=True, source_note=c.quote_source,
                 results={"Curve": {"metrics":metrics, "nodes":rows, "calibrations":[dict(model="NS",**ns_fit),dict(model="NSS",**nss_fit)]}},

@@ -8,10 +8,12 @@ import json
 import logging
 import re
 import threading
+import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Literal
+from uuid import uuid4
 
 import pandas as pd
 from fastapi import APIRouter, HTTPException
@@ -48,9 +50,20 @@ def now() -> str:
 
 
 def atomic_json(path: Path, value: dict) -> None:
-    temporary = path.with_suffix(".tmp")
-    temporary.write_text(json.dumps(value, indent=2, allow_nan=False), encoding="utf-8")
-    temporary.replace(path)
+    temporary = path.with_name(f"{path.name}.{uuid4().hex}.tmp")
+    try:
+        temporary.write_text(json.dumps(value, indent=2, allow_nan=False), encoding="utf-8")
+        for attempt in range(5):
+            try:
+                temporary.replace(path)
+                return
+            except PermissionError as exc:
+                # A Windows reader can briefly deny replacement while polling the job.
+                if getattr(exc, "winerror", None) not in (5, 32, 33) or attempt == 4:
+                    raise
+                time.sleep(0.01 * 2**attempt)
+    finally:
+        temporary.unlink(missing_ok=True)
 
 
 class Decision(StrictModel):
@@ -161,8 +174,8 @@ class ResearchWorkspace:
                     raise ValueError("Snapshot source must be a completed experiment")
                 previous = parent["request"]
                 if any(
-                    previous[key] != request.model_dump()[key]
-                    for key in ("data_mode", "symbols", "benchmark", "period")
+                    previous.get(key) != request.model_dump().get(key)
+                    for key in ("data_mode", "symbols", "benchmark", "period", "fyers_archive_id")
                 ):
                     raise ValueError(
                         "Archived data needs the same universe, source, history and benchmark. Clear snapshot reuse to change market inputs."

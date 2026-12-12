@@ -69,6 +69,13 @@ class Reason(Strict):
 
 class DatasetRequest(Reason):
     prior_run_id: str | None = Field(None, pattern=r'^\d{8}T\d{6}Z-[a-f0-9]{8}$')
+    observed_snapshot_id: str | None = Field(None, pattern=r'^[a-f0-9]{64}$', exclude_if=lambda v: v is None)
+
+    @model_validator(mode='after')
+    def one_source(self):
+        if self.prior_run_id and self.observed_snapshot_id:
+            raise ValueError('Choose one original experiment or one observed input archive')
+        return self
 
 
 class TrialRequest(Reason):

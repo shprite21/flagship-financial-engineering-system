@@ -1,0 +1,850 @@
+{
+  "multiday": [
+    {
+      "model": "block_bootstrap",
+      "confidence": 0.95,
+      "observations": 301,
+      "breaches": 16,
+      "rate": 0.053156146179401995,
+      "kupiec_lr": 0.061903040612122595,
+      "kupiec_p": 0.80351300281564,
+      "exact_iid_p": 0.790578100697622,
+      "independence_lr": 0.026806311166595265,
+      "independence_p": 0.8699465888262357,
+      "conditional_coverage_lr": 0.08870935177871786,
+      "conditional_coverage_p": 0.9566146091599941,
+      "transition_counts": [
+        [
+          269,
+          15
+        ],
+        [
+          15,
+          1
+        ]
+      ],
+      "inference": "asymptotic; sparse transitions require caution; overlapping horizons require separate dependence treatment",
+      "fz0": -2.728609313371167,
+      "es_identification": {
+        "mean": -0.011129580017369325,
+        "interval": [
+          -0.04193721568206948,
+          0.008803057262824975
+        ],
+        "block": 4,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 301,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      },
+      "caveat": "Five-session non-overlapping outcomes; 99% tail contains few events, so power is low"
+    },
+    {
+      "model": "block_bootstrap",
+      "confidence": 0.99,
+      "observations": 301,
+      "breaches": 8,
+      "rate": 0.026578073089700997,
+      "kupiec_lr": 5.744053958016963,
+      "kupiec_p": 0.016544563651554465,
+      "exact_iid_p": 0.011686847312556767,
+      "independence_lr": 1.683231337292355,
+      "independence_p": 0.19449563655781027,
+      "conditional_coverage_lr": 7.427285295309318,
+      "conditional_coverage_p": 0.02438852247659575,
+      "transition_counts": [
+        [
+          285,
+          7
+        ],
+        [
+          7,
+          1
+        ]
+      ],
+      "inference": "asymptotic; sparse transitions require caution; overlapping horizons require separate dependence treatment",
+      "fz0": -1.6008402625491842,
+      "es_identification": {
+        "mean": -0.045754623633030886,
+        "interval": [
+          -0.11511123815764777,
+          -0.00015451435081028899
+        ],
+        "block": 4,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 301,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      },
+      "caveat": "Five-session non-overlapping outcomes; 99% tail contains few events, so power is low"
+    },
+    {
+      "model": "ewma",
+      "confidence": 0.95,
+      "observations": 301,
+      "breaches": 19,
+      "rate": 0.06312292358803986,
+      "kupiec_lr": 1.011134268227778,
+      "kupiec_p": 0.3146312567396249,
+      "exact_iid_p": 0.28856403384017787,
+      "independence_lr": 2.5713564334051853,
+      "independence_p": 0.10881439161291305,
+      "conditional_coverage_lr": 3.5824907016329632,
+      "conditional_coverage_p": 0.16675237509884921,
+      "transition_counts": [
+        [
+          262,
+          19
+        ],
+        [
+          19,
+          0
+        ]
+      ],
+      "inference": "asymptotic; sparse transitions require caution; overlapping horizons require separate dependence treatment",
+      "fz0": -2.9668395269607712,
+      "es_identification": {
+        "mean": -0.009611779503672875,
+        "interval": [
+          -0.024428436934073525,
+          0.000816183177721943
+        ],
+        "block": 4,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 301,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      },
+      "caveat": "Five-session non-overlapping outcomes; 99% tail contains few events, so power is low"
+    },
+    {
+      "model": "ewma",
+      "confidence": 0.99,
+      "observations": 301,
+      "breaches": 8,
+      "rate": 0.026578073089700997,
+      "kupiec_lr": 5.744053958016963,
+      "kupiec_p": 0.016544563651554465,
+      "exact_iid_p": 0.011686847312556767,
+      "independence_lr": 0.43841101993255904,
+      "independence_p": 0.5078903870706324,
+      "conditional_coverage_lr": 6.182464977949522,
+      "conditional_coverage_p": 0.045445908292689956,
+      "transition_counts": [
+        [
+          284,
+          8
+        ],
+        [
+          8,
+          0
+        ]
+      ],
+      "inference": "asymptotic; sparse transitions require caution; overlapping horizons require separate dependence treatment",
+      "fz0": -2.182058984215219,
+      "es_identification": {
+        "mean": -0.032252241377622504,
+        "interval": [
+          -0.09418471033524199,
+          0.0015867838725049982
+        ],
+        "block": 4,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 301,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      },
+      "caveat": "Five-session non-overlapping outcomes; 99% tail contains few events, so power is low"
+    },
+    {
+      "model": "filtered_historical",
+      "confidence": 0.95,
+      "observations": 301,
+      "breaches": 16,
+      "rate": 0.053156146179401995,
+      "kupiec_lr": 0.061903040612122595,
+      "kupiec_p": 0.80351300281564,
+      "exact_iid_p": 0.790578100697622,
+      "independence_lr": 0.026806311166595265,
+      "independence_p": 0.8699465888262357,
+      "conditional_coverage_lr": 0.08870935177871786,
+      "conditional_coverage_p": 0.9566146091599941,
+      "transition_counts": [
+        [
+          269,
+          15
+        ],
+        [
+          15,
+          1
+        ]
+      ],
+      "inference": "asymptotic; sparse transitions require caution; overlapping horizons require separate dependence treatment",
+      "fz0": -3.0459702193454024,
+      "es_identification": {
+        "mean": -0.002894467095776491,
+        "interval": [
+          -0.017265794424911784,
+          0.0066788178490011655
+        ],
+        "block": 4,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 301,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      },
+      "caveat": "Five-session non-overlapping outcomes; 99% tail contains few events, so power is low"
+    },
+    {
+      "model": "filtered_historical",
+      "confidence": 0.99,
+      "observations": 301,
+      "breaches": 3,
+      "rate": 0.009966777408637873,
+      "kupiec_lr": 3.3595021960763916e-05,
+      "kupiec_p": 0.9953753902074388,
+      "exact_iid_p": 1.0,
+      "independence_lr": 0.060607091258312096,
+      "independence_p": 0.8055389683437459,
+      "conditional_coverage_lr": 0.06064068628027286,
+      "conditional_coverage_p": 0.9701347077670713,
+      "transition_counts": [
+        [
+          294,
+          3
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "inference": "asymptotic; sparse transitions require caution; overlapping horizons require separate dependence treatment",
+      "fz0": -2.390572700924771,
+      "es_identification": {
+        "mean": -0.02063526259731851,
+        "interval": [
+          -0.07668135271660423,
+          0.009854233916707577
+        ],
+        "block": 4,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 301,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      },
+      "caveat": "Five-session non-overlapping outcomes; 99% tail contains few events, so power is low"
+    },
+    {
+      "model": "garch",
+      "confidence": 0.95,
+      "observations": 301,
+      "breaches": 18,
+      "rate": 0.059800664451827246,
+      "kupiec_lr": 0.5743144428085429,
+      "kupiec_p": 0.44854954716526796,
+      "exact_iid_p": 0.42575517397713464,
+      "independence_lr": 2.299435236783495,
+      "independence_p": 0.12942104908033622,
+      "conditional_coverage_lr": 2.873749679592038,
+      "conditional_coverage_p": 0.2376693540834177,
+      "transition_counts": [
+        [
+          264,
+          18
+        ],
+        [
+          18,
+          0
+        ]
+      ],
+      "inference": "asymptotic; sparse transitions require caution; overlapping horizons require separate dependence treatment",
+      "fz0": -2.927057771775373,
+      "es_identification": {
+        "mean": -0.009701645173206978,
+        "interval": [
+          -0.026363716390087544,
+          0.0017376486530590093
+        ],
+        "block": 4,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 301,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      },
+      "caveat": "Five-session non-overlapping outcomes; 99% tail contains few events, so power is low"
+    },
+    {
+      "model": "garch",
+      "confidence": 0.99,
+      "observations": 301,
+      "breaches": 7,
+      "rate": 0.023255813953488372,
+      "kupiec_lr": 3.889245988788076,
+      "kupiec_p": 0.04859623647508192,
+      "exact_iid_p": 0.033252472571594006,
+      "independence_lr": 0.3345028146734137,
+      "independence_p": 0.563019620177637,
+      "conditional_coverage_lr": 4.22374880346149,
+      "conditional_coverage_p": 0.12101093062389601,
+      "transition_counts": [
+        [
+          286,
+          7
+        ],
+        [
+          7,
+          0
+        ]
+      ],
+      "inference": "asymptotic; sparse transitions require caution; overlapping horizons require separate dependence treatment",
+      "fz0": -2.1051954528108445,
+      "es_identification": {
+        "mean": -0.035589747972328646,
+        "interval": [
+          -0.10005970461926646,
+          0.0014615010396137231
+        ],
+        "block": 4,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 301,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      },
+      "caveat": "Five-session non-overlapping outcomes; 99% tail contains few events, so power is low"
+    },
+    {
+      "model": "gaussian",
+      "confidence": 0.95,
+      "observations": 301,
+      "breaches": 16,
+      "rate": 0.053156146179401995,
+      "kupiec_lr": 0.061903040612122595,
+      "kupiec_p": 0.80351300281564,
+      "exact_iid_p": 0.790578100697622,
+      "independence_lr": 0.026806311166595265,
+      "independence_p": 0.8699465888262357,
+      "conditional_coverage_lr": 0.08870935177871786,
+      "conditional_coverage_p": 0.9566146091599941,
+      "transition_counts": [
+        [
+          269,
+          15
+        ],
+        [
+          15,
+          1
+        ]
+      ],
+      "inference": "asymptotic; sparse transitions require caution; overlapping horizons require separate dependence treatment",
+      "fz0": -2.688084002188341,
+      "es_identification": {
+        "mean": -0.016233060006925665,
+        "interval": [
+          -0.0453547544308028,
+          0.0023601907707786925
+        ],
+        "block": 4,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 301,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      },
+      "caveat": "Five-session non-overlapping outcomes; 99% tail contains few events, so power is low"
+    },
+    {
+      "model": "gaussian",
+      "confidence": 0.99,
+      "observations": 301,
+      "breaches": 9,
+      "rate": 0.029900332225913623,
+      "kupiec_lr": 7.8563430241358105,
+      "kupiec_p": 0.005064271971793319,
+      "exact_iid_p": 0.003681425814883842,
+      "independence_lr": 1.286190421826717,
+      "independence_p": 0.2567511961194804,
+      "conditional_coverage_lr": 9.142533445962528,
+      "conditional_coverage_p": 0.010344847358616962,
+      "transition_counts": [
+        [
+          283,
+          8
+        ],
+        [
+          8,
+          1
+        ]
+      ],
+      "inference": "asymptotic; sparse transitions require caution; overlapping horizons require separate dependence treatment",
+      "fz0": -1.4585855293452354,
+      "es_identification": {
+        "mean": -0.06990070767395097,
+        "interval": [
+          -0.17839323174294827,
+          -0.0032089441534504204
+        ],
+        "block": 4,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 301,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      },
+      "caveat": "Five-session non-overlapping outcomes; 99% tail contains few events, so power is low"
+    },
+    {
+      "model": "historical",
+      "confidence": 0.95,
+      "observations": 301,
+      "breaches": 16,
+      "rate": 0.053156146179401995,
+      "kupiec_lr": 0.061903040612122595,
+      "kupiec_p": 0.80351300281564,
+      "exact_iid_p": 0.790578100697622,
+      "independence_lr": 0.026806311166595265,
+      "independence_p": 0.8699465888262357,
+      "conditional_coverage_lr": 0.08870935177871786,
+      "conditional_coverage_p": 0.9566146091599941,
+      "transition_counts": [
+        [
+          269,
+          15
+        ],
+        [
+          15,
+          1
+        ]
+      ],
+      "inference": "asymptotic; sparse transitions require caution; overlapping horizons require separate dependence treatment",
+      "fz0": -2.748106020122308,
+      "es_identification": {
+        "mean": -0.01227071865365676,
+        "interval": [
+          -0.039633890103743054,
+          0.00541300677264422
+        ],
+        "block": 4,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 301,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      },
+      "caveat": "Five-session non-overlapping outcomes; 99% tail contains few events, so power is low"
+    },
+    {
+      "model": "historical",
+      "confidence": 0.99,
+      "observations": 301,
+      "breaches": 9,
+      "rate": 0.029900332225913623,
+      "kupiec_lr": 7.8563430241358105,
+      "kupiec_p": 0.005064271971793319,
+      "exact_iid_p": 0.003681425814883842,
+      "independence_lr": 1.286190421826717,
+      "independence_p": 0.2567511961194804,
+      "conditional_coverage_lr": 9.142533445962528,
+      "conditional_coverage_p": 0.010344847358616962,
+      "transition_counts": [
+        [
+          283,
+          8
+        ],
+        [
+          8,
+          1
+        ]
+      ],
+      "inference": "asymptotic; sparse transitions require caution; overlapping horizons require separate dependence treatment",
+      "fz0": -1.8275721613463392,
+      "es_identification": {
+        "mean": -0.0524334055323199,
+        "interval": [
+          -0.139449103338991,
+          0.0015868359556897138
+        ],
+        "block": 4,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 301,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      },
+      "caveat": "Five-session non-overlapping outcomes; 99% tail contains few events, so power is low"
+    },
+    {
+      "model": "shrinkage",
+      "confidence": 0.95,
+      "observations": 301,
+      "breaches": 18,
+      "rate": 0.059800664451827246,
+      "kupiec_lr": 0.5743144428085429,
+      "kupiec_p": 0.44854954716526796,
+      "exact_iid_p": 0.42575517397713464,
+      "independence_lr": 0.006857375525129328,
+      "independence_p": 0.9340031964819671,
+      "conditional_coverage_lr": 0.5811718183336723,
+      "conditional_coverage_p": 0.7478252815055637,
+      "transition_counts": [
+        [
+          265,
+          17
+        ],
+        [
+          17,
+          1
+        ]
+      ],
+      "inference": "asymptotic; sparse transitions require caution; overlapping horizons require separate dependence treatment",
+      "fz0": -2.66848231961497,
+      "es_identification": {
+        "mean": -0.017330334647597378,
+        "interval": [
+          -0.04711557390588855,
+          0.0016086675011439662
+        ],
+        "block": 4,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 301,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      },
+      "caveat": "Five-session non-overlapping outcomes; 99% tail contains few events, so power is low"
+    },
+    {
+      "model": "shrinkage",
+      "confidence": 0.99,
+      "observations": 301,
+      "breaches": 10,
+      "rate": 0.03322259136212625,
+      "kupiec_lr": 10.19816316136604,
+      "kupiec_p": 0.0014058061188320643,
+      "exact_iid_p": 0.0010488910238421196,
+      "independence_lr": 0.9596193662249846,
+      "independence_p": 0.327282796826022,
+      "conditional_coverage_lr": 11.157782527591024,
+      "conditional_coverage_p": 0.0037767506184237065,
+      "transition_counts": [
+        [
+          281,
+          9
+        ],
+        [
+          9,
+          1
+        ]
+      ],
+      "inference": "asymptotic; sparse transitions require caution; overlapping horizons require separate dependence treatment",
+      "fz0": -1.3315820589124652,
+      "es_identification": {
+        "mean": -0.07477273059841875,
+        "interval": [
+          -0.18889436814764726,
+          -0.005125526019100659
+        ],
+        "block": 4,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 301,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      },
+      "caveat": "Five-session non-overlapping outcomes; 99% tail contains few events, so power is low"
+    },
+    {
+      "model": "student",
+      "confidence": 0.95,
+      "observations": 301,
+      "breaches": 17,
+      "rate": 0.05647840531561462,
+      "kupiec_lr": 0.255730107617552,
+      "kupiec_p": 0.6130689221436166,
+      "exact_iid_p": 0.5953486555535487,
+      "independence_lr": 0.0015510748322071777,
+      "independence_p": 0.9685844853985228,
+      "conditional_coverage_lr": 0.25728118244975917,
+      "conditional_coverage_p": 0.8792899332792895,
+      "transition_counts": [
+        [
+          267,
+          16
+        ],
+        [
+          16,
+          1
+        ]
+      ],
+      "inference": "asymptotic; sparse transitions require caution; overlapping horizons require separate dependence treatment",
+      "fz0": -2.6995402833924382,
+      "es_identification": {
+        "mean": -0.0150113976536806,
+        "interval": [
+          -0.044208061534577535,
+          0.003716873686222919
+        ],
+        "block": 4,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 301,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      },
+      "caveat": "Five-session non-overlapping outcomes; 99% tail contains few events, so power is low"
+    },
+    {
+      "model": "student",
+      "confidence": 0.99,
+      "observations": 301,
+      "breaches": 9,
+      "rate": 0.029900332225913623,
+      "kupiec_lr": 7.8563430241358105,
+      "kupiec_p": 0.005064271971793319,
+      "exact_iid_p": 0.003681425814883842,
+      "independence_lr": 1.286190421826717,
+      "independence_p": 0.2567511961194804,
+      "conditional_coverage_lr": 9.142533445962528,
+      "conditional_coverage_p": 0.010344847358616962,
+      "transition_counts": [
+        [
+          283,
+          8
+        ],
+        [
+          8,
+          1
+        ]
+      ],
+      "inference": "asymptotic; sparse transitions require caution; overlapping horizons require separate dependence treatment",
+      "fz0": -1.6082623639419433,
+      "es_identification": {
+        "mean": -0.06345140673109795,
+        "interval": [
+          -0.1691541593848493,
+          0.0009902747502410119
+        ],
+        "block": 4,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 301,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      },
+      "caveat": "Five-session non-overlapping outcomes; 99% tail contains few events, so power is low"
+    }
+  ],
+  "evt": [
+    {
+      "confidence": 0.95,
+      "matched_dates": 1508,
+      "failed_fits": 0,
+      "fz0": -3.516385533804558,
+      "gaussian_fz0": -3.4574387228676056,
+      "paired_fz0": {
+        "mean": -0.0589468109369526,
+        "interval": [
+          -0.1831584176522733,
+          0.014278449273236026
+        ],
+        "block": 20,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 1508,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      },
+      "observations": 1508,
+      "breaches": 63,
+      "rate": 0.04177718832891247,
+      "kupiec_lr": 2.268279871845607,
+      "kupiec_p": 0.13204639054275968,
+      "exact_iid_p": 0.15586437087569044,
+      "independence_lr": 17.201188966795826,
+      "independence_p": 3.3622585635754786e-05,
+      "conditional_coverage_lr": 19.469468838641433,
+      "conditional_coverage_p": 5.919139275358894e-05,
+      "transition_counts": [
+        [
+          1392,
+          52
+        ],
+        [
+          52,
+          11
+        ]
+      ],
+      "inference": "asymptotic; sparse transitions require caution; overlapping horizons require separate dependence treatment"
+    },
+    {
+      "confidence": 0.99,
+      "matched_dates": 1508,
+      "failed_fits": 0,
+      "fz0": -2.7782198389277393,
+      "gaussian_fz0": -2.274665123915147,
+      "paired_fz0": {
+        "mean": -0.5035547150125922,
+        "interval": [
+          -1.7864583199930433,
+          0.22743872542177682
+        ],
+        "block": 20,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 1508,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      },
+      "observations": 1508,
+      "breaches": 14,
+      "rate": 0.009283819628647215,
+      "kupiec_lr": 0.08004417634023753,
+      "kupiec_p": 0.7772375533288782,
+      "exact_iid_p": 0.8970729988009771,
+      "independence_lr": 14.375227590174234,
+      "independence_p": 0.00014975960629175342,
+      "conditional_coverage_lr": 14.455271766514471,
+      "conditional_coverage_p": 0.0007262357413403152,
+      "transition_counts": [
+        [
+          1482,
+          11
+        ],
+        [
+          11,
+          3
+        ]
+      ],
+      "inference": "asymptotic; sparse transitions require caution; overlapping horizons require separate dependence treatment"
+    }
+  ],
+  "stress": {
+    "baseline": {
+      "var": 0.018679380742562354,
+      "es": 0.02151139914415243,
+      "marginal_var": [
+        0.018705654822514874,
+        0.02564115494733668,
+        0.0220985625381198,
+        0.011679551729304065,
+        0.015271979675536371
+      ],
+      "marginal_es": [
+        0.021518560999849994,
+        0.02957362553628889,
+        0.02542500765083608,
+        0.013614914276022572,
+        0.017424887257764643
+      ],
+      "component_var": [
+        0.003741130964502975,
+        0.005128230989467336,
+        0.00441971250762396,
+        0.002335910345860813,
+        0.0030543959351072743
+      ],
+      "component_es": [
+        0.004303712199969999,
+        0.005914725107257778,
+        0.005085001530167216,
+        0.0027229828552045145,
+        0.003484977451552929
+      ],
+      "gross": 1.0,
+      "net": 1.0,
+      "weight_hhi": 0.20000000000000004,
+      "scope": "Analytical one-day simple-return Gaussian Euler decomposition; not the lognormal MC forecast"
+    },
+    "double_volatility": {
+      "var": 0.038121441187993745,
+      "es": 0.043785477991173896,
+      "marginal_var": [
+        0.03801650813348593,
+        0.05263791840316846,
+        0.044934906720603976,
+        0.02496598927363598,
+        0.03005188340907441
+      ],
+      "marginal_es": [
+        0.04364232048815617,
+        0.06050285958107288,
+        0.05158779694603653,
+        0.028836714367072993,
+        0.03435769857353096
+      ],
+      "component_var": [
+        0.007603301626697186,
+        0.010527583680633694,
+        0.008986981344120796,
+        0.004993197854727197,
+        0.006010376681814883
+      ],
+      "component_es": [
+        0.008728464097631233,
+        0.012100571916214577,
+        0.010317559389207307,
+        0.005767342873414599,
+        0.006871539714706192
+      ],
+      "gross": 1.0,
+      "net": 1.0,
+      "weight_hhi": 0.20000000000000004,
+      "scope": "Analytical one-day simple-return Gaussian Euler decomposition; not the lognormal MC forecast"
+    },
+    "correlation_90pct": {
+      "var": 0.03039506557350392,
+      "es": 0.03493364358185898,
+      "marginal_var": [
+        0.03350337663686411,
+        0.03354231496627045,
+        0.032174413875033434,
+        0.025781654881992216,
+        0.026973567507359412
+      ],
+      "marginal_es": [
+        0.038471785858615264,
+        0.038625704236415544,
+        0.03696855303581192,
+        0.029771193514708798,
+        0.030830981263743347
+      ],
+      "component_var": [
+        0.006700675327372823,
+        0.00670846299325409,
+        0.006434882775006687,
+        0.005156330976398444,
+        0.005394713501471883
+      ],
+      "component_es": [
+        0.007694357171723053,
+        0.007725140847283109,
+        0.007393710607162384,
+        0.00595423870294176,
+        0.00616619625274867
+      ],
+      "gross": 1.0,
+      "net": 1.0,
+      "weight_hhi": 0.20000000000000004,
+      "scope": "Analytical one-day simple-return Gaussian Euler decomposition; not the lognormal MC forecast"
+    }
+  },
+  "crises": {
+    "covid_2020": {
+      "observations": 24,
+      "equal_weight_daily_reset_return": -0.3290932309254292,
+      "largest_daily_loss": 0.09888232699619408,
+      "scope": "Historical scenario, not a prospective forecast"
+    },
+    "inflation_2022": {
+      "observations": 251,
+      "equal_weight_daily_reset_return": 0.059471375987767416,
+      "largest_daily_loss": 0.03196011391462279,
+      "scope": "Historical scenario, not a prospective forecast"
+    },
+    "tariff_2025": {
+      "observations": 6,
+      "equal_weight_daily_reset_return": -0.03643623519351746,
+      "largest_daily_loss": 0.05473013983194186,
+      "scope": "Historical scenario, not a prospective forecast"
+    }
+  },
+  "liquidity_stress": {
+    "status": "blocked by unavailable reliable historical spread/depth inputs",
+    "synthetic_substitution": false
+  },
+  "evt_short_window": {
+    "available": false,
+    "reason": "Insufficient tail observations",
+    "exceedances": 13,
+    "required": 50
+  }
+}

@@ -1,0 +1,9 @@
+Black-Scholes call: 10.450584
+GPU: NVIDIA GeForce RTX 5070 Laptop GPU (compute 12.0, 36 SMs)
+Trials: 30; seed: 42; FP64; warm-up excluded
+N             CPU median ms   GPU total ms    GPU kernel ms   Speedup
+10000         0.193483        0.607863        0.066368        0.318300x
+100000        1.964205        0.726173        0.167584        2.704872x
+1000000       19.981540       1.268239        0.662944        15.755336x
+10000000      197.368617      4.929635        4.094272        40.037171x
+Raw measurements saved to results/linux/benchmark.csv

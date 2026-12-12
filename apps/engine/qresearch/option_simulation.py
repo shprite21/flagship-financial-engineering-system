@@ -5,6 +5,7 @@ Positions/cash are owned by option_account, never by pricing or the UI.
 """
 from math import ceil, exp, floor, sqrt, trunc
 from types import SimpleNamespace
+from typing import Literal
 
 import numpy as np
 from pydantic import Field, model_validator
@@ -32,12 +33,42 @@ class SimulationConfig(PricingConfig):
     hedge_threshold_shares: float = Field(15, ge=0, le=100_000)
     hedge_cost_bps: float = Field(.5, ge=0, le=100)
     hedge_slippage_bps: float = Field(1, ge=0, le=100)
+    hedge_policy: Literal['fixed_threshold','none','frequency','adaptive','cost_band','risk_optimized'] = 'fixed_threshold'
+    hedge_every: int = Field(10, ge=1, le=1000)
+    hedge_risk_aversion: float = Field(.01, gt=0, le=100)
 
     @model_validator(mode='after')
     def before_expiry(self):
         if self.steps/(252*self.steps_per_day) >= self.maturity_years:
             raise ValueError('Simulation must end before expiry; shorten steps or extend maturity. Terminal positions are marked, not settled.')
         return self
+
+
+def hedge_decision(config, step, delta, gamma, contracts, spot, remaining):
+    """Causal policy decision; the returned stock adjustment fills next event.
+
+    risk_optimized minimizes lambda*(delta_after*S*sigma*sqrt(dt))^2
+    + abs(stock_adjustment)*S*one_way_cost. Its L1 solution trades to the
+    boundary, not to zero. Inventory constraints remain owned by Account.
+    """
+    if config.hedge_policy == 'none':
+        return None
+    if config.hedge_policy == 'frequency':
+        return trunc(-delta) if step % config.hedge_every == 0 else None
+    threshold = config.hedge_threshold_shares
+    if config.hedge_policy == 'adaptive':
+        gamma_exposure = abs(contracts)*config.multiplier*abs(gamma)*spot
+        threshold /= max(1., sqrt(gamma_exposure))
+        threshold *= sqrt(max(remaining/config.maturity_years, .01))
+        threshold /= max(config.volatility/.22, .1)
+    if config.hedge_policy in {'cost_band','risk_optimized'}:
+        cost = (config.hedge_cost_bps+config.hedge_slippage_bps)/10000
+        risk_scale = (spot*config.volatility)**2/(252*config.steps_per_day)
+        threshold = max(threshold, spot*cost/(2*config.hedge_risk_aversion*max(risk_scale,1e-16)))
+    if abs(delta) <= threshold:
+        return None
+    target_residual = np.sign(delta)*threshold if config.hedge_policy == 'risk_optimized' else 0.
+    return trunc(target_residual-delta)
 
 
 def simulate(config: SimulationConfig, cancel=lambda: False, progress=lambda *_: None, *, spots=None):
@@ -91,7 +122,12 @@ def simulate(config: SimulationConfig, cancel=lambda: False, progress=lambda *_:
                 if fill['accepted']:
                     option_cash += fill['cash_flow']; fees_option += fee
         net_delta = account.shares + account.contracts*config.multiplier*v['delta']
-        hedge_target = trunc(-account.contracts*config.multiplier*v['delta']) if abs(net_delta)>config.hedge_threshold_shares else None
+        if config.hedge_policy == 'fixed_threshold':
+            hedge_target = trunc(-account.contracts*config.multiplier*v['delta']) if abs(net_delta)>config.hedge_threshold_shares else None
+        else:
+            adjustment = hedge_decision(config, step, net_delta, v['gamma'], account.contracts,
+                                        spot, config.maturity_years-step*dt)
+            hedge_target = account.shares+adjustment if adjustment is not None else None
         # Same inventory skew and spread penalty as source; posted now for the
         # next event. Keep the quote attached to its exact observation.
         ratio = account.contracts/config.max_contracts
@@ -123,6 +159,13 @@ def simulate(config: SimulationConfig, cancel=lambda: False, progress=lambda *_:
         collateral_breach_observations=sum(r['free_cash']<0 for r in rows),
         option_pnl=option_cash+last['contracts']*config.multiplier*last['fair_value'],
         hedge_pnl=hedge_cash+last['shares']*last['spot'])
+    stock_close_cost = abs(last['shares'])*last['spot']*(config.hedge_cost_bps+config.hedge_slippage_bps)/10000
+    option_close_cost = abs(last['contracts'])*config.option_fee_per_contract
+    option_close_cost += abs(last['contracts'])*config.multiplier*max(config.min_spread,last['fair_value']*config.spread_bps/10000)/2
+    # Symmetric hypothetical external spread; dealer's inventory-skewed quote is
+    # not an available external liquidation quote. No executable fill is claimed.
+    metrics['liquidation_adjusted_pnl'] = metrics['net_pnl']-stock_close_cost-option_close_cost
+    metrics['hypothetical_closeout_cost'] = stock_close_cost+option_close_cost
     return dict(name='SYNTHETIC options market making', synthetic=True,
         results={'Options simulation': {'metrics': metrics, 'equity': rows, 'trades': trades,
                                        'configuration': config.model_dump()}},
