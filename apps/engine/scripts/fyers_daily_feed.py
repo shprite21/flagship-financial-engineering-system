@@ -160,7 +160,8 @@ def build_feed(reference, client, previous, clock, cancel=lambda:False, *, nse_s
             refresh_bars(symbol, days[-1:], closed, previous_bars, client, clock, cancel)
         bars.extend(previous_bars[symbol,day] for day in closed)
     if baseline:
-        verify_paper_baseline(nse_source_directory, baseline, reference.instruments, closed, bars)
+        verify_paper_baseline(nse_source_directory, baseline, reference.instruments, closed, bars,
+                              at=started, actions=reference.actions)
     generated = clock()
     if utc(reference.actions_complete_through) < generated or any(started < utc(s.close) <= generated for s in sessions):
         raise ValueError("Session or action coverage changed during capture. Retry.")

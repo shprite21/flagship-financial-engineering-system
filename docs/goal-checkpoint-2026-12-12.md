@@ -63,6 +63,8 @@ The 30-day source objective has bounded historical evidence. The 90-day comparat
 
 ## Verification on December 12
 
+The [dated NSE baseline](nse-session-audit.md#enforce-the-baseline-during-publication) reads both cash-file formats across the two identifier changes. It extracted 25 official fields. The publisher and archive comparison passed a simulated transition, including rejection of double adjustments. The existing 66-session replay still matched 3,630 fields and rejected a one-paise change. The local evidence registry held zero FYERS history archives. The two new windows therefore have no provider comparison.
+
 The [identifier lookup](nse-session-audit.md#identifier-changes-between-the-two-snapshots) now covers five observed sessions for two securities. Six reference tests passed, including receipt boundaries, data conflicts and unsupported dates. The terminal displayed all three evidence settings at 1440 and 390 pixels. The 16 quant tests, TypeScript and production build passed again. The remaining gap is continuous dated coverage and integration with the provider and execution workflows.
 
 The follow-up credit reconciliation run passed 91 focused Python tests, including the earlier 89. One simulated entitlement of 360 units was released in two increments of 100 and 260 across a restart. In a separate funded test, crediting 17 units to one sleeve left 28 locked there and all 45 locked in the other sleeve. The publisher rejected backdating across a missed open and the prior publication. Edge repeated the locked inventory checks at both widths. No external receipt was authenticated.

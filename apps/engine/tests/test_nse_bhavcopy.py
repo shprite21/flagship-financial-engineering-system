@@ -5,7 +5,8 @@ from zipfile import ZipFile
 
 import pytest
 
-from data.nse_bhavcopy import FIELDS, cash_report, compare_archive, verify_paper_baseline
+from data.nse_bhavcopy import (DATED_FORMAT, FIELDS, cash_report, compare_archive,
+                               compare_pinned_archive, verify_paper_baseline)
 from evidence.storage import atomic_json, digest
 from scripts import fyers_daily_feed as fyers
 
@@ -62,6 +63,85 @@ def test_rejects_ambiguous_or_invalid_records(rows, reason):
 def test_rejects_file_for_wrong_date():
     with pytest.raises(ValueError, match="member"):
         cash_report(report(day=date(2026, 12, 4)), DAY, IDS)
+
+
+def test_dated_baseline_across_split_and_lagging_file(tmp_path):
+    old, new = "INE000000002", IDS["EXAMPLE.NS"]
+    days = ["2026-12-04","2026-12-07","2026-12-08"]
+    at = datetime(2026,12,8,13,tzinfo=timezone.utc)
+    sources, checks, candles = {}, [], []
+    def save(name, raw, captured):
+        (tmp_path / digest(raw)).write_bytes(raw)
+        sources[name] = dict(sha256=digest(raw), captured_utc=captured)
+    for name in ("listing","adjustment"):
+        save(name, name.encode(), "2026-12-03T11:00Z")
+    for i, day in enumerate(days):
+        isin = new if i==2 else old
+        trade = new if i else old
+        checks.append(dict(session=day, reported_isin=isin, trade_isin=trade, discrepancy=isin!=trade))
+        factor = 1 if i else 10
+        stream = BytesIO()
+        with ZipFile(stream,"w") as archive:
+            archive.writestr(f"cm{day[-2:]}DEC2026bhav.csv",
+                "SYMBOL,SERIES,OPEN,HIGH,LOW,CLOSE,LAST,TOTTRDQTY,TIMESTAMP,ISIN\n"
+                f"EXAMPLE,EQ,{10*factor},{12*factor},{9*factor},{11*factor},10,27,{day[-2:]}-DEC-2026,{isin}\n")
+        save(day,stream.getvalue(),day+"T12:00Z")
+        stamp = int(datetime.fromisoformat(day+"T00:00:00+05:30").timestamp())
+        candles.append([stamp,10*factor,12*factor,9*factor,11*factor,27])
+    event = dict(symbol="EXAMPLE", listing="listing", adjustment="adjustment", listing_date="2026-12-03",
+                 trade_ex_date=days[1], first_new_file_date=days[2], checks=checks, split_multiple=5,
+                 bonus_per_post_split_share=1, combined_multiple=10)
+    manifest = dict(format=DATED_FORMAT, reports={d:sources[d]["sha256"] for d in days},
+                    legacy_sessions=days, formation={"EXAMPLE.NS":old}, audit=dict(events=[event],sources=sources),
+                    changes={"EXAMPLE.NS":dict(formation=old,current=new)})
+    key = digest(manifest)
+    atomic_json(tmp_path / key, manifest)
+    sample = dict(reference=dict(instruments=IDS, sessions=days), candles={"EXAMPLE.NS":candles})
+    with pytest.raises(ValueError, match="unavailable"):
+        compare_pinned_archive(tmp_path,key,sample,datetime(2026,12,8,11,tzinfo=timezone.utc))
+    result = compare_pinned_archive(tmp_path,key,sample,at)
+    assert result["fields_compared"] == 15 and not result["mismatches"]
+    lag = result["identities"][days[1]]["EXAMPLE.NS"]
+    assert (lag["trade_isin"], lag["reported_isin"], lag["discrepancy"]) == (new,old,True)
+    wider = dict(reference=dict(instruments={**IDS, "OTHER.NS":"INE000000003"},sessions=[*days,"2026-12-09"]),
+                 candles={"EXAMPLE.NS":[*candles, [stamp+86400,10,12,9,11,27]],"OTHER.NS":[[0]*6]*4})
+    subset = compare_pinned_archive(tmp_path,key,wider,at,symbols=["EXAMPLE.NS"])
+    assert subset["unchecked_sessions"] == 1 and subset["unchecked_symbols"] == ["OTHER.NS"]
+    with pytest.raises(ValueError,match="scope differs"):
+        compare_pinned_archive(tmp_path,key,wider,at)
+    with pytest.raises(ValueError,match="ending trade"):
+        compare_pinned_archive(tmp_path,key,dict(sample,reference=dict(instruments={"EXAMPLE.NS":old},sessions=days)),at)
+    with pytest.raises(ValueError,match="receipt cutoff"):
+        compare_pinned_archive(tmp_path,key,sample,at.replace(tzinfo=None))
+    for change, reason in [(dict(legacy_sessions=["2026-12-09"]), "legacy report"),
+                           (dict(audit={}), "malformed"), (dict(reports={"20261207":"bad"}),"ISO session")]:
+        bad = {**manifest, **change}
+        atomic_json(tmp_path/digest(bad),bad)
+        with pytest.raises(ValueError,match=reason):
+            compare_pinned_archive(tmp_path,digest(bad),sample,at)
+    candles[0][4] = 11
+    assert compare_pinned_archive(tmp_path,key,sample,at)["mismatch_count"] == 1
+    candles[0][4] = 110
+    class Client:
+        def candles(self,*args):
+            return candles
+    actions = [dict(id=k, symbol="EXAMPLE.NS", kind=k, amount=n, effective_at=days[1]+"T03:45Z")
+               for k,n in [("split",5),("bonus",1)]]
+    def publish(events):
+        ref = fyers.Reference(instruments=IDS, price_basis="raw", raw_price_source="Fixture", actions_source="Fixture",
+            calendar_source="Fixture", settlement_source="Fixture", calendar_version="fixture", rules_version="fixture",
+            raw_price_baseline_sha256=key, actions_complete_through="2026-12-10T12:00Z", actions=events,
+            sessions=[dict(date=d, open=d+"T03:45Z", close=d+"T10:15Z", settlement="2026-12-11T12:00Z")
+                      for d in [*days,"2026-12-09"]])
+        return fyers.build_feed(ref, Client(), None, lambda:at, nse_source_directory=tmp_path)
+    assert [b.close for b in publish(actions).bars] == [110,11,11]
+    for wrong in [[],actions[:1],[dict(actions[0],amount=10)],actions+[dict(actions[0],id="again")],
+                  [actions[0],dict(actions[1],effective_at=days[2]+"T03:45Z")]]:
+        with pytest.raises(ValueError, match="exactly once"):
+            publish(wrong)
+    (tmp_path / digest(b"listing")).write_bytes(b"changed")
+    with pytest.raises(ValueError, match="checksum mismatch"):
+        publish(actions)
 
 
 def test_incomplete_or_unreadable_baseline(tmp_path):

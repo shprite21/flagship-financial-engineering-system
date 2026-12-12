@@ -72,6 +72,18 @@ Pass `--paper-reference <path>` to the audit to check a proposed paper file agai
 
 ### Enforce the baseline during publication
 
+For the two historical ISIN transitions, generate one dated baseline per security from the verified circulars and reports. This command needs the identity cache described above. It makes no network requests.
+
+```powershell
+& ./apps/engine/.venv/Scripts/python.exe research/validation/nse-paper-reference/identity_windows.py --output outputs/verification
+```
+
+The [window builder](../research/validation/nse-paper-reference/identity_windows.py) prints the SHA-256 of each manifest stored under `.data/nse-identity`. Add `--archive-id <id>` to check a stored FYERS history covering the relevant sessions. Each included transition requires the entire window. The report retains mismatches, both ISINs, the stable formation key, hashes and counts of unchecked sessions and unrelated symbols. A mismatch produces a nonzero exit after saving the report. Without an archive, the two windows contain 15 and 10 raw NSE fields respectively and no provider comparison.
+
+For a single-security paper reference use its printed manifest digest as `raw_price_baseline_sha256` and the same identity store as `--nse-source-directory`. The dated format requires the full reference universe to match the manifest. Each official file is checked against its own reported identifier. The reference ISIN must match the final trading identifier in the window. The publisher requires a split and a separate bonus exactly once at the ex-date opening, rejects a combined factor and leaves raw OHLCV unchanged. A listing alone never releases bonus inventory. These windows establish neither trading continuity outside the sampled dates nor sufficient warmup for a strategy.
+
+### Existing 66-session baseline
+
 A paper reference can set `raw_price_baseline_sha256` to the digest in the audit result. Start the FYERS publisher with that reference and `--nse-source-directory` pointing to the original capture directory. Before replacing the feed, it verifies the manifest and every referenced file, then compares all five fields for each selected symbol and date in the pinned window. An existing deployment retains its original feed identity. Changing the pinned baseline requires a reviewed identity change. Coverage after December 7 still depends on later evidence. [Publisher](../apps/engine/scripts/fyers_daily_feed.py)
 
 The December 12 offline replay passed all 3,630 field comparisons using daily NSE press reports as publisher input. Increasing the December 7 NIFTYBEES close by ₹0.01 caused the publisher check to reject that specific instrument, date and field. A separate publication test verified that failed checks preserve the previous feed. The 33 focused tests covered 52 of 52 branch exits in the NSE reader and 76 of 80 in the FYERS publisher. A later price outside the pinned window receives no baseline verification. [Replay result](../outputs/verification/nse-paper-reference/publisher-replay.json) · [Coverage report](../outputs/verification/nse-paper-reference/publisher-coverage.json) · [Replay implementation](../research/validation/nse-paper-reference/replay.py)
