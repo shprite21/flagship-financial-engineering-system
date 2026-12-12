@@ -176,6 +176,36 @@ def test_restart_rejects_first_receipt_rewrites():
             fyers.build_feed(fyers.Reference(**{**ref,**changed}),FixtureClient(),first,lambda:NOW)
 
 
+def test_bonus_credit_cannot_rewrite_a_published_feed_or_missed_open(tmp_path):
+    ref = reference()
+    grant = dict(id='grant', symbol='ABC.NS', kind='bonus', amount=1, effective_at='2020-10-05T03:45Z')
+    release = dict(id='credit', symbol='ABC.NS', kind='bonus_release', amount=1, bonus_id='grant',
+                   account_ref='a'*32+':0', receipt='fixture-1', received_at='2020-10-05T11:00Z',
+                   credited_units=17, effective_at='2020-10-06T03:45Z')
+    path = tmp_path / 'reference.json'
+    target = tmp_path / 'fyers-IN-1d.json'
+    def publish(at, actions):
+        path.write_text(json.dumps(dict(ref, actions=actions)))
+        fyers.publish(path, tmp_path, FixtureClient(), clock=lambda:at)
+    publish(NOW-timedelta(days=1), [grant])
+    original = target.read_bytes()
+    with pytest.raises(ValueError, match='backdate'):
+        publish(NOW, [grant, release])
+    assert target.read_bytes() == original
+    publish(NOW, [grant])
+    original = target.read_bytes()
+    with pytest.raises(ValueError, match='backdate'):
+        publish(NOW+timedelta(minutes=1), [grant, dict(release, effective_at=NOW.isoformat())])
+    assert target.read_bytes() == original
+    release['effective_at'] = '2020-10-06T12:01Z'
+    publish(NOW+timedelta(minutes=1), [grant, release])
+    publish(NOW+timedelta(minutes=2), [grant, release])
+    original = target.read_bytes()
+    with pytest.raises(ValueError, match='withdrawn or revised'):
+        publish(NOW+timedelta(minutes=3), [grant, dict(release, credited_units=18)])
+    assert target.read_bytes() == original
+
+
 def test_restart_preserves_previously_announced_next_session(tmp_path):
     ref = reference()
     path = tmp_path / "reference.json"

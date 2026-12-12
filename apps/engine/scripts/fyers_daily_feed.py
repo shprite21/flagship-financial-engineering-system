@@ -164,6 +164,13 @@ def build_feed(reference, client, previous, clock, cancel=lambda:False, *, nse_s
     generated = clock()
     if utc(reference.actions_complete_through) < generated or any(started < utc(s.close) <= generated for s in sessions):
         raise ValueError("Session or action coverage changed during capture. Retry.")
+    # A release first published after an opening cannot make inventory sellable at that opening.
+    known = {a.id for a in previous.actions} if previous else set()
+    last_open = max(utc(s.open) for s in sessions if utc(s.open) <= generated)
+    cutoff = max(last_open, utc(previous.generated_at)) if previous else last_open
+    for action in reference.actions:
+        if action.kind == 'bonus_release' and action.id not in known and utc(action.effective_at) <= cutoff:
+            raise ValueError("New bonus credit would backdate availability. Preserve receipt time and use a later release.")
     return Feed(provider="fyers", market="IN", interval="1d", price_basis="raw",source=identity,
                 generated_at=generated.isoformat(),calendar_version=reference.calendar_version,
                 rules_version=reference.rules_version, actions_complete_through=reference.actions_complete_through,

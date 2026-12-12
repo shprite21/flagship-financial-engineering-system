@@ -180,9 +180,12 @@ def test_bonus_release_requires_an_observed_matching_grant_and_receipt():
     data = feed_at(bar(3).received_at,3)
     grant = dict(symbol='A', id='grant', kind='bonus', amount=4, effective_at=bar(2).start)
     release = dict(symbol='A', id='release', kind='bonus_release', amount=4, effective_at=bar(3).start,
-                   bonus_id='grant', receipt='fixture-confirmation', received_at=bar(2).received_at)
+                   bonus_id='grant', receipt='fixture-confirmation', received_at=bar(2).received_at,
+                   account_ref='a'*32+':0', credited_units=20)
     Feed.model_validate(dict(data, actions=[grant,release]))
     for changes in [dict(amount=1),dict(receipt=' '),dict(bonus_id='unknown'),dict(symbol='B'),
+                    dict(credited_units=0),dict(credited_units=1.5),dict(credited_units=True),dict(credited_units=None),
+                    dict(account_ref=None),dict(account_ref='bad'),dict(account_ref='a'*32+':01'),
                     dict(received_at=None),dict(received_at=bar(3).end),dict(received_at=bar(2).start),
                     dict(effective_at=bar(2).start),dict(effective_at=bar(4).start)]:
         with pytest.raises(ValueError):
@@ -207,6 +210,7 @@ def test_split_and_bonus_keep_unsellable_exposure_until_release(tmp_path, split,
     def advance(day):
         clock[0] = bar(day).received_at
         data[0] = feed_at(clock[0], day)
+        data[0]['sessions'].extend([session(8).model_dump(),session(9).model_dump()])
         data[0]['actions'] = actions if day >= 4 else []
         for b in data[0]['bars'][3:]:
             b.update(open=1.1, low=1, high=1.2, close=1.1)
@@ -238,15 +242,76 @@ def test_split_and_bonus_keep_unsellable_exposure_until_release(tmp_path, split,
     assert not ac.target_orders(remaining, {}, config())
     with pytest.raises(ValueError, match='unreserved holdings'):
         ac.submit(remaining,[dict(symbol='A',side='SELL',quantity=1)],config(),clock[0],bar(5).end,bar(6).session,'invalid')
-    actions.append(dict(symbol='A', id='release', kind='bonus_release', amount=bonus, bonus_id='grant',
-                        receipt='fixture-credit-confirmation', received_at=bar(5).received_at, effective_at=bar(5).received_at))
+    total = held*split*bonus
+    credit = dict(symbol='A', id='release', kind='bonus_release', amount=bonus, bonus_id='grant',
+                  account_ref=key+':0', credited_units=total, receipt='fixture-credit-confirmation',
+                  received_at=bar(5).received_at, effective_at=bar(5).received_at)
+    actions.append(dict(credit, id='other', receipt='foreign-credit', account_ref='b'*32+':0'))
+    actions.append(dict(credit, received_at=bar(5).start, effective_at=bar(5).start))
+    with pytest.raises(ValueError, match='historical corporate actions changed'):
+        advance(6)
+    actions[-1] = dict(credit, account_ref=key+':1')
+    with pytest.raises(ValueError, match='Unknown paper account'):
+        advance(6)
+    actions[-1] = dict(credit, credited_units=total+1)
+    with pytest.raises(ValueError, match='exceeds'):
+        advance(6)
+    assert paper.get(key)['accounts']['0'] == remaining
+    first = 100 if bonus == 4 else total
+    actions[-1] = dict(credit, credited_units=first)
     released = advance(6)
-    assert ac.sellable(released['positions']['A']) == held*split*bonus
+    assert ac.sellable(released['positions']['A']) == first
+    assert 'other' not in released['actions']
+    assert ac.pending(released)[0]['quantity'] == first
     assert released['cash'] == pytest.approx(remaining['cash']+held*split*1.1)
-    final = advance(7)
+    if first < total:
+        paper = restart()
+        actions.append(dict(credit, id='second', receipt='second-credit', credited_units=total-first+1,
+                            received_at=bar(6).received_at, effective_at=bar(6).received_at))
+        with pytest.raises(ValueError, match='exceeds'):
+            advance(7)
+        assert paper.get(key)['accounts']['0'] == released
+        actions[-1]['credited_units'] -= 1
+        second = advance(7)
+        assert second['positions']['A']['quantity'] == total-first
+        assert ac.pending(second)[0]['quantity'] == total-first
+        final = advance(8)
+    else:
+        final = advance(7)
     assert final['positions']['A']['quantity'] == 0
     assert final['nav'] == pytest.approx(prior['nav'])
-    assert paper.ledger.export(key)['state']['accounts']['0'] == final
+    exported = paper.ledger.export(key)
+    assert exported['state']['accounts']['0'] == final
+    assert {act['receipt'] for src in exported['inputs'].values() for act in src.get('actions', [])
+            if act['kind'] == 'bonus_release'} == ({'fixture-credit-confirmation','second-credit'}
+                                                  if first < total else {'fixture-credit-confirmation'})
+
+
+def test_credit_isolated_to_one_funded_sleeve(tmp_path):
+    clock = [bar(1).received_at]
+    data = [feed_at(clock[0])]
+    paper = PaperService(tmp_path, lambda cfg:data[0], lambda:clock[0])
+    strategies = [dict(name=name, adapter='allocation', reference=name, budget=.5, parameters={'weights':{'A':.5}})
+                  for name in ('left','right')]
+    key = paper.create(config(mode='funded', strategies=strategies, capital=2000))['id']
+    paper.control(key,'activate')
+    for day in range(2,6):
+        clock[0] = bar(day).received_at
+        data[0] = feed_at(clock[0],day)
+        if day >= 4:
+            data[0]['actions'].append(dict(id='grant', symbol='A', kind='bonus', amount=1, effective_at=bar(4).start))
+            for b in data[0]['bars'][3:]:
+                b.update(open=5.5, high=6, low=5, close=5.5)
+        if day == 5:
+            data[0]['actions'].append(dict(id='credit', symbol='A', kind='bonus_release', amount=1, bonus_id='grant',
+                                          received_at=bar(4).received_at, effective_at=bar(5).start,
+                                          account_ref=key+':1', credited_units=17, receipt='right-credit'))
+        paper.process(key)
+    left,right = (paper.get(key)['accounts'][i] for i in ('0','1'))
+    assert left['nav'] == right['nav']
+    assert left['positions']['A']['locked_bonus'] == 45
+    assert right['positions']['A']['locked_bonus'] == 28
+    assert 'credit' in right['actions'] and 'credit' not in left['actions']
 
 
 def test_weight_monitor_waits_for_execution_and_preserves_prior_target(tmp_path, monkeypatch):

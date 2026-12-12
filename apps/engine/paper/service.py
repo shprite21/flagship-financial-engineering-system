@@ -84,7 +84,7 @@ class PaperService:
     def list(self):
         return [{**r, **self.summary({k: v for k, v in r.items() if k not in ('id', 'config')})} for r in self.ledger.rows()]
 
-    def feed(self, cfg):
+    def feed(self, cfg, key):
         feed = Feed.model_validate(self.feed_loader(cfg))
         if (feed.provider, feed.market, feed.interval) != (cfg.provider, cfg.market, cfg.interval):
             raise ValueError('Feed does not match the frozen provider, market and interval')
@@ -93,7 +93,12 @@ class PaperService:
             raise ValueError('Feed heartbeat is stale or future-dated')
         if any(utc(b.received_at) > current for b in feed.bars):
             raise ValueError('Feed includes future receipt timestamps')
-        return feed
+        # A shared publisher can supply multiple deployments. Archive only our receipts.
+        actions = [a for a in feed.actions if not a.account_ref or a.account_ref.startswith(key + ':')]
+        count = len(cfg.strategies) if cfg.mode == 'funded' else 1
+        if any(a.account_ref and int(a.account_ref.split(':')[1]) >= count for a in actions):
+            raise ValueError('Unknown paper account for bonus credit')
+        return feed.model_copy(update={'actions': actions})
 
     def readiness(self, key):
         deployment = self.get(key)
@@ -129,7 +134,7 @@ class PaperService:
     def _check_action_history(self, state, feed, universe):
         through = state.get('action_history_through')
         if through and self._action_history(feed, universe, through) != state['action_history_hash']:
-            raise ValueError('FYERS historical corporate actions changed; review the frozen account')
+            raise ValueError('Feed historical corporate actions changed; review the frozen account')
 
     def _readiness(self, deployment):
         cfg = Deployment.model_validate(deployment['config']['spec'])
@@ -161,7 +166,7 @@ class PaperService:
         if any(s.output == 'orders' and not s.adapter.startswith('custom_') for s in cfg.strategies):
             errors.append('This trusted strategy adapter produces targets, not explicit orders')
         try:
-            feed = self.feed(cfg)
+            feed = self.feed(cfg, deployment['id'])
             self._check_feed_identity(deployment, feed)
             self._check_bar_receipts(deployment, feed.bars, cfg.provider)
             self._check_action_history(deployment, feed, cfg.universe)
@@ -218,7 +223,7 @@ class PaperService:
                 universe = set(frozen['spec']['universe'])
                 self._check_bar_receipts(state, activation_feed.bars, activation_feed.provider)
                 self._check_action_history(state, activation_feed, universe)
-                if activation_feed.provider == 'fyers' and action == 'activate':
+                if action == 'activate':
                     state['action_history_through'] = at
                     state['action_history_hash'] = self._action_history(activation_feed, universe, at)
                 for bar in activation_feed.bars:
@@ -240,7 +245,7 @@ class PaperService:
                 for a in state['accounts'].values(): ac.cancel(a)
             elif action == 'liquidate':
                 cfg = Deployment.model_validate(frozen['spec'])
-                feed = self.feed(cfg)
+                feed = self.feed(cfg, key)
                 self._check_feed_identity(state, feed)
                 self._check_action_history(state, feed, cfg.universe)
                 self._check_bar_receipts(state, feed.bars, cfg.provider)
@@ -278,7 +283,7 @@ class PaperService:
         cfg = Deployment.model_validate(deployment['config']['spec'])
         if deployment['config']['engine'] != self.identity or self.identity != engine_identity():
             raise ValueError('Frozen engine changed; processing blocked')
-        feed = self.feed(cfg)
+        feed = self.feed(cfg, key)
         at = self.clock()
         sessions = {s.date: s for s in feed.sessions}
         bars = sorted([b for b in feed.bars if b.symbol in cfg.universe], key=lambda b: (utc(b.end), b.symbol))
@@ -327,14 +332,14 @@ class PaperService:
                     previous = [x for x in bars if x.symbol == b.symbol and utc(x.end) <= utc(b.start) and utc(x.received_at) < utc(b.start)]
                     prior_volumes[b.symbol] = previous[-1].volume if previous else 0
                 remaining_capacity = {s: math.floor(v * cfg.participation) for s, v in prior_volumes.items()}
-                for a in state['accounts'].values():
+                for account_index, a in state['accounts'].items():
                     for b in group:
                         # Initialize valuation only, never historical holdings.
                         a['marks'].setdefault(b.symbol, b.open)
                         priority = {'bonus_release': 0, 'split': 1, 'dividend': 2, 'bonus': 3}
                         for action in sorted(feed.actions, key=lambda x: (utc(x.effective_at), priority[x.kind])):
                             if action.symbol == b.symbol and activation < utc(action.effective_at) <= utc(b.start):
-                                ac.corporate_action(a, action, b)
+                                ac.corporate_action(a, action, b, f'{key}:{account_index}')
                     # Every fill in this group sees opening marks, never another
                     # instrument's later close from the same bar.
                     for b in group: a['marks'][b.symbol] = b.open
@@ -344,9 +349,8 @@ class PaperService:
                     for b in group: a['marks'][b.symbol] = b.close
                     ac.mark(a)
                 state['last_bar'] = end
-                if cfg.provider == 'fyers':
-                    state['action_history_through'] = end
-                    state['action_history_hash'] = self._action_history(feed, cfg.universe, end)
+                state['action_history_through'] = end
+                state['action_history_hash'] = self._action_history(feed, cfg.universe, end)
                 for b in group: state['feed_receipts'][b.symbol + ':' + b.end] = digest(b.model_dump())
                 nav = sum(a['nav'] for a in state['accounts'].values())
                 state['nav_history'].append({'date': end, 'value': nav,
@@ -383,7 +387,7 @@ class PaperService:
                         history = {s: [b for b in bars if b.symbol == s and utc(b.end) <= utc(end) and utc(b.received_at) <= utc(at)] for s in cfg.universe}
                         for h in history.values():
                             for b in h: state['feed_receipts'][b.symbol + ':' + b.end] = digest(b.model_dump())
-                        known_actions = [a for a in feed.actions if utc(a.effective_at) <= utc(end)]
+                        known_actions = [a for a in feed.actions if not a.account_ref and utc(a.effective_at) <= utc(end)]
                         signal_id = f'signal:{end}'
                         before_signal = json.loads(canonical(state))
                         try:

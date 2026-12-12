@@ -112,6 +112,8 @@ class Action(Strict):
     bonus_id: str | None = Field(None, min_length=1, exclude_if=lambda x: x is None)
     receipt: str | None = Field(None, pattern=r'^[A-Za-z0-9_-]{1,128}$', exclude_if=lambda x: x is None)
     received_at: str | None = Field(None, exclude_if=lambda x: x is None)
+    account_ref: str | None = Field(None, pattern=r'^[a-f0-9]{32}:(0|[1-9][0-9]*)$', exclude_if=lambda x: x is None)
+    credited_units: int | None = Field(None, strict=True, gt=0, exclude_if=lambda x: x is None)
 
     @property
     def unit_factor(self):
@@ -126,12 +128,14 @@ class Action(Strict):
             if not self.id.strip() or not self.amount.is_integer() or self.pay_at:
                 raise ValueError('Bonus events require an ID and whole additional units per share')
         if self.kind == 'bonus_release':
+            if not self.account_ref or self.credited_units is None:
+                raise ValueError('Release requires a paper account and a confirmed quantity')
             if not self.bonus_id or not self.receipt or not self.received_at:
                 raise ValueError('Release requires a bonus ID and credit evidence reference')
             if utc(self.received_at) > utc(self.effective_at):
                 raise ValueError('Release cannot precede receipt of credit evidence')
             self.received_at = utc(self.received_at).isoformat()
-        elif self.bonus_id is not None or self.receipt is not None or self.received_at is not None:
+        elif any(x is not None for x in (self.bonus_id, self.receipt, self.received_at, self.account_ref, self.credited_units)):
             raise ValueError('Only bonus releases accept credit evidence')
         if self.pay_at and utc(self.pay_at) < utc(self.effective_at):
             raise ValueError('Dividend payment cannot precede entitlement')
@@ -182,15 +186,17 @@ class Feed(Strict):
         grants = {a.id:a for a in self.actions if a.kind == 'bonus'}
         if len({(a.symbol,a.effective_at) for a in grants.values()}) != len(grants):
             raise ValueError('Duplicate bonus entitlement')
-        released = set()
+        receipts = set()
         for action in self.actions:
             if action.kind != 'bonus_release':
                 continue
             grant = grants.get(action.bonus_id)
-            if (not grant or grant.id in released or action.amount != grant.amount or utc(action.effective_at) > utc(self.generated_at)
+            if (not grant or action.amount != grant.amount or utc(action.effective_at) > utc(self.generated_at)
                     or action.symbol != grant.symbol or utc(action.received_at) <= utc(grant.effective_at)):
                 raise ValueError('Release requires one matching earlier bonus')
-            released.add(grant.id)
+            if action.receipt in receipts:
+                raise ValueError('Duplicate bonus credit receipt')
+            receipts.add(action.receipt)
         ordered = sorted(self.sessions, key=lambda s: utc(s.open))
         if any(utc(a.close) >= utc(b.open) for a, b in zip(ordered, ordered[1:])):
             raise ValueError('Overlapping exchange sessions')

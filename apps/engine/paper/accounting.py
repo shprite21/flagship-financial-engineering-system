@@ -111,16 +111,21 @@ def settle(a, at):
         a[field] = [x for x in a[field] if x not in due]
 
 
-def corporate_action(a, action, bar):
+def corporate_action(a, action, bar, account_ref=None):
     if action.id in a['actions']:
         return
     p = a['positions'].get(action.symbol)
-    if p:
-        if action.kind == 'bonus_release':
-            if p.get('bonus_id') == action.bonus_id:
-                p.pop('locked_bonus')
-                p.pop('bonus_id')
-        elif p.get('locked_bonus'):
+    if action.kind == 'bonus_release':
+        if action.account_ref != account_ref:
+            return
+        if not p or p.get('bonus_id') != action.bonus_id or action.credited_units > p.get('locked_bonus', 0):
+            raise ValueError('Bonus credit exceeds or lacks a matching locked entitlement')
+        p['locked_bonus'] -= action.credited_units
+        if not p['locked_bonus']:
+            p.pop('locked_bonus')
+            p.pop('bonus_id')
+    elif p:
+        if p.get('locked_bonus'):
             raise ValueError('An overlapping action needs reconciliation of pending bonus units')
         elif action.kind == 'bonus':
             if p['quantity']:
