@@ -14,6 +14,10 @@ The dashboard shows actual holdings separately from intended targets, cash reser
 
 ## Research sleeves and decision timing
 
+In **Deployments → Decision and holdings**, select **Compare positions** to read the verified ledger. The displayed decision predates the comparison bar’s open. The table compares its targets with actual weights at the closing mark. A positive gap means overweight in percentage points. Select **Refresh comparison** to read later events. The separate holdings table can show a newly calculated target for a future session. [Desktop and mobile evidence](goal-checkpoint-2026-12-12.md)
+
+Strategy Survival checks a single unsplit research mandate against its archived source and dataset fingerprints, capital, costs, schedule and risk limits. Changed accounts, including portfolios with tighter risk limits, remain available for separate monitoring. A legacy ledger without a matching fingerprint cannot establish that exact attribution.
+
 Open a completed run in **Portfolio engineering** and select **Prepare prospective paper setup**. In **Deployments**, choose **Funded sleeves** to give each signal its own cash and holdings. For example, a saved 65% and 35% research mix becomes capital fractions of 0.65 and 0.35. Each account applies its own signal to 100% of that account’s budget, subject to the frozen allocation and risk rules. Returning an intact split to combined or standalone mode restores the original research mix. Combining signals before risk scaling can produce different weights from funding them separately.
 
 The server reads each saved experiment once per registration and retains the full request, data fingerprint, provenance, blocked gates and candidate decision. Direct research drafts can be inspected after a failed gate. Activation requires eligibility and a saved paper candidate decision. If the review changes, prepare a new draft. The project workflow keeps its separate strategy version, validation and source checks.

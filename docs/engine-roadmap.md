@@ -1,5 +1,7 @@
 # Flagship Financial Engineering System · engineering plan
 
+See the [December 12 progress review](goal-checkpoint-2026-12-12.md) for the engineering scorecard, deployment evidence and open dependencies. The [remaining-work prompt](remaining-work-prompt.md) continues the full specification from that checkpoint.
+
 The audit began on 5 December 2026 using local main at `58cf784cba2c7c5acbedafd0c59f59978057fa6d` and the existing uncommitted learning and workstation work. The first implementation and its validation were completed on 6 December.
 
 | Research package | Contents |

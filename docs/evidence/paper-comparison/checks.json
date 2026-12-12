@@ -1,0 +1,178 @@
+{
+  "fixture": "Artificial prices and quotes",
+  "results": [
+    {
+      "width": 1440,
+      "buy_shortfall": -9.7999,
+      "sell_shortfall": 10.1999,
+      "unobserved_sell_quote": true,
+      "sleeve_budget_recovery": true
+    },
+    {
+      "width": 390,
+      "buy_shortfall": -9.7999,
+      "sell_shortfall": 10.1999,
+      "unobserved_sell_quote": true,
+      "sleeve_budget_recovery": true
+    }
+  ],
+  "id": "2e489e7fbe2d48c1beb9ded1b960c29c",
+  "source": "q_simulated",
+  "broker_verified": false,
+  "costs": {
+    "currency": "USD",
+    "source": "q_simulated",
+    "ledger_head": "7d618c268b58f7a2f7b07a85b39204ad8efc37eb4ea762e29c6e35c31ee23288",
+    "orders": [
+      {
+        "sleeve": "0",
+        "order_id": "signal:2026-09-02T20:00:00+00:00:0:0",
+        "symbol": "A",
+        "side": "BUY",
+        "quantity": 45,
+        "decision_at": "2026-09-02T20:01:00+00:00",
+        "decision_bar": "2026-09-02T20:00:00+00:00",
+        "decision_price": 11,
+        "status": "expired",
+        "arrival_at": "2026-09-03T13:30:00+00:00",
+        "arrival_quote": {
+          "ask": 10.4,
+          "at": "2026-09-03T13:30:00+00:00",
+          "bid": 10.2,
+          "received_at": "2026-09-03T20:01:00+00:00",
+          "source": "Explicit test fixture",
+          "symbol": "A"
+        },
+        "arrival_input": "8cda68a0c38027648ee8c0acc953b8928e78977a43e804666043007662df9027",
+        "terminal_mark": 11,
+        "terminal_bar": "2026-09-03T20:00:00+00:00",
+        "split_at_termination": false,
+        "fills": [
+          {
+            "broker_verified": false,
+            "decision_at": "2026-09-02T20:01:00+00:00",
+            "fee": 0.10009999999999998,
+            "market_at": "2026-09-03T13:30:00+00:00",
+            "order_id": "signal:2026-09-02T20:00:00+00:00:0:0",
+            "price": 10.009999999999998,
+            "quantity": 10,
+            "realized_pnl": null,
+            "received_at": "2026-09-03T20:01:00+00:00",
+            "side": "BUY",
+            "source": "q_simulated",
+            "symbol": "A"
+          }
+        ],
+        "remaining": 35,
+        "filled_quantity": 10,
+        "filled_price_cost": -9.90000000000002,
+        "fees": 0.10009999999999998,
+        "decision_to_arrival": -7,
+        "arrival_to_fill": -2.90000000000002,
+        "opportunity_cost": 0,
+        "total_shortfall": -9.79990000000002
+      },
+      {
+        "sleeve": "0",
+        "order_id": "signal:2026-09-03T20:00:00+00:00:0:0",
+        "symbol": "A",
+        "side": "BUY",
+        "quantity": 35,
+        "decision_at": "2026-09-03T20:01:00+00:00",
+        "decision_bar": "2026-09-03T20:00:00+00:00",
+        "decision_price": 11,
+        "status": "cancelled",
+        "arrival_at": null,
+        "arrival_quote": null,
+        "arrival_input": null,
+        "terminal_mark": 11,
+        "terminal_bar": "2026-09-03T20:00:00+00:00",
+        "split_at_termination": false,
+        "fills": [],
+        "remaining": 35,
+        "filled_quantity": 0,
+        "filled_price_cost": 0,
+        "fees": 0,
+        "decision_to_arrival": null,
+        "arrival_to_fill": null,
+        "opportunity_cost": 0,
+        "total_shortfall": 0
+      },
+      {
+        "sleeve": "0",
+        "order_id": "liquidation:2026-09-03T20:01:00+00:00:0:0",
+        "symbol": "A",
+        "side": "SELL",
+        "quantity": 10,
+        "decision_at": "2026-09-03T20:01:00+00:00",
+        "decision_bar": "2026-09-03T20:00:00+00:00",
+        "decision_price": 11,
+        "status": "filled",
+        "arrival_at": "2026-09-04T13:30:00+00:00",
+        "arrival_quote": null,
+        "arrival_input": "1b2251280bb905045c670dc7de862f5e14a94cc591f54bb85c0247ea7059ad9b",
+        "terminal_mark": 11,
+        "terminal_bar": "2026-09-04T20:00:00+00:00",
+        "split_at_termination": false,
+        "fills": [
+          {
+            "broker_verified": false,
+            "decision_at": "2026-09-03T20:01:00+00:00",
+            "fee": 0.0999,
+            "market_at": "2026-09-04T13:30:00+00:00",
+            "order_id": "liquidation:2026-09-03T20:01:00+00:00:0:0",
+            "price": 9.99,
+            "quantity": 10,
+            "realized_pnl": -0.39999999999997726,
+            "received_at": "2026-09-04T20:01:00+00:00",
+            "side": "SELL",
+            "source": "q_simulated",
+            "symbol": "A"
+          }
+        ],
+        "remaining": 0,
+        "filled_quantity": 10,
+        "filled_price_cost": 10.1,
+        "fees": 0.0999,
+        "decision_to_arrival": null,
+        "arrival_to_fill": null,
+        "opportunity_cost": 0,
+        "total_shortfall": 10.1999
+      }
+    ]
+  },
+  "comparison": {
+    "decision_at": "2026-09-02T20:01:00+00:00",
+    "opened_at": "2026-09-03T13:30:00+00:00",
+    "marked_at": "2026-09-03T20:00:00+00:00",
+    "targets": {
+      "A": 0.5
+    },
+    "weights": {
+      "A": 0.10893247266116782
+    },
+    "event_hash": "0923b3862d711c83d34757ecbdd46edad7ff5ffc7785d78fb541bbed51f39fe2"
+  },
+  "matched": 1,
+  "marks": 3,
+  "mean_gap": 0.3910675273388322,
+  "historical_draft": {
+    "id": "a48405252052451eb0b326a589143afe",
+    "source": "20261212T090016Z-e1c1a65f",
+    "sha256": "d1616257f88d932a743fc7e3c4333844c0c83d2c6926966971f3e7483656b65b",
+    "initial_inr": [
+      65000,
+      35000
+    ],
+    "review": {
+      "blocked_gates": [
+        "Drawdown budget"
+      ],
+      "decision": null,
+      "eligible": false
+    },
+    "status": "draft",
+    "reloaded": true,
+    "activation_attempted": false
+  }
+}

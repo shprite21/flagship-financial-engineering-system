@@ -20,6 +20,28 @@ def check_id(key):
         raise HTTPException(404, 'Survival artifact unavailable')
 
 
+def verify_automated_mandate(paper, experiment_id, request, dataset_hash, provenance):
+    """Only attribute a simulated ledger to the matching, unsplit research run."""
+    from paper.models import Deployment
+    config = paper['config']
+    cfg = Deployment.model_validate(config['spec'])
+    source = config.get('snapshots', {}).get(experiment_id, {})
+    first = cfg.strategies[0]
+    if (cfg.mode == 'funded' or len(cfg.strategies) != 1 or first.adapter != 'research'
+            or first.reference != experiment_id or first.research_sleeve or first.output != 'targets'
+            or first.parameters != request.model_dump() or source.get('request') != request.model_dump()):
+        raise HTTPException(422, 'Automated evidence must use this exact saved research mandate')
+    if (source.get('snapshot_sha256') != dataset_hash or not provenance.get('source_sha256')
+            or source.get('source', {}).get('source_sha256') != provenance['source_sha256']):
+        raise HTTPException(422, 'Research dataset or source fingerprint differs or is unavailable')
+    if (sorted(cfg.universe) != sorted(request.symbols) or cfg.interval != '1d'
+            or cfg.rebalance != request.rebalance or cfg.capital != request.initial_capital
+            or cfg.commission_bps != request.commission_bps or cfg.slippage_bps != request.slippage_bps
+            or cfg.max_gross != request.max_gross_exposure or cfg.max_asset_weight != request.max_asset_weight
+            or cfg.drawdown_limit != request.drawdown_limit):
+        raise HTTPException(422, 'Paper capital, costs, schedule or risk limits differ from the research mandate')
+
+
 class SurvivalService:
     def __init__(self, workspace):
         self.workspace = workspace
@@ -91,9 +113,8 @@ class SurvivalService:
             if submission.automated_record_id:
                 from paper.api import evidence as automated_evidence
                 paper = automated_evidence(submission.automated_record_id)
-                specs = paper['config']['spec']['strategies']
-                if len(specs) != 1 or specs[0]['adapter'] != 'research' or specs[0]['reference'] != submission.experiment_id or specs[0]['parameters'] != request.model_dump():
-                    raise HTTPException(422, 'Automated evidence must use this exact saved research mandate')
+                verify_automated_mandate(paper, submission.experiment_id, request,
+                                          snapshot['dataset_hash'], job['result']['provenance'])
                 paper.pop('evaluated_at', None)
             # Snapshot executing code as well as the original experiment's code.
             # A new validation uses current code; it does not rewrite old results.

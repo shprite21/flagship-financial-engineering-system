@@ -72,10 +72,24 @@ try{
   await page.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():route.abort());
   await page.goto(origin+'/?page=Deployments',{waitUntil:'commit'});
   const panel=page.getByRole('region',{name:'Simulated transaction costs'});
+  const comparison=page.getByRole('region',{name:'Decision and holdings'});
+  const evidenceUrl='**/api/paper/deployments/*/evidence';
+  await page.route(evidenceUrl,route=>route.fulfill({status:503,json:{detail:'Offline test interruption'}}),{times:1});
+  await comparison.getByRole('button',{name:'Compare positions'}).click();
+  await comparison.getByText('Offline test interruption').waitFor();
+  await comparison.getByRole('button',{name:'Compare positions'}).click();
+  await comparison.getByText(/1 of 3 marks matched a prior target/).waitFor();
+  assert.equal(await comparison.getByRole('alert').count(),0);
   await panel.getByRole('button',{name:'Inspect order costs'}).click();
   const results=[];
   for(const width of [1440,390]){
     await page.setViewportSize({width,height:900});
+    await comparison.getByText('2026-09-02 20:01:00',{exact:true}).waitFor();
+    await comparison.getByText('2026-09-03 13:30:00',{exact:true}).waitFor();
+    await comparison.getByText('2026-09-03 20:00:00',{exact:true}).waitFor();
+    assert.deepEqual(await comparison.locator('tbody td').allTextContents(),['50.00%','10.89%','-39.11']);
+    assert.ok(await comparison.evaluate(el=>el.scrollWidth<=el.clientWidth+1&&el.getBoundingClientRect().right<=innerWidth+1));
+    await comparison.screenshot({path:path.join(output,'comparison-'+width+'.png')});
     const source = page.getByText('Market data source', {exact:true}).locator('..');
     assert.match(await source.innerText(), /explicit deterministic test fixture/);
     assert.ok(await source.evaluate(el => el.getBoundingClientRect().right <= innerWidth + 1));
@@ -96,11 +110,19 @@ try{
     const response=await fetch('/integrations/engine/api/paper/deployments/'+key+'/export');
     if(!response.ok)throw new Error('Paper export failed');
     const data=await response.json();
-    return {id:data.id,source:data.source,broker_verified:data.broker_verified,costs:data.transaction_costs};
+    return {id:data.id,source:data.source,broker_verified:data.broker_verified,costs:data.transaction_costs,
+      comparison:data.monitoring.latest_weight_comparison,matched:data.monitoring.matched_weight_observations,
+      marks:data.monitoring.observations,mean_gap:data.monitoring.mean_absolute_weight_deviation};
   },key);
   assert.equal(exports.broker_verified,false);
   assert.equal(exports.costs.orders[0].filled_quantity,10);
   assert.ok(Math.abs(exports.costs.orders[0].total_shortfall+9.7999)<1e-10);
+  assert.equal(exports.matched,1);
+  assert.equal(exports.marks,3);
+  assert.ok(Math.abs(exports.mean_gap-(.5-110/1009.7999))<1e-10);
+  await page.reload({waitUntil:'commit'});
+  await comparison.getByRole('button',{name:'Compare positions'}).click();
+  await comparison.getByText('39.11 pp',{exact:true}).waitFor();
   if(archived){
     await page.goto(origin+'/?page=Portfolio%20engineering',{waitUntil:'commit'});
     await page.getByRole('button',{name:'Prepare prospective paper setup'}).click();
@@ -117,7 +139,8 @@ try{
       assert.match(await form.innerText(),/65,000\.00/);
       assert.match(await form.innerText(),/35,000\.00/);
       assert.ok(await form.evaluate(el=>el.scrollWidth<=el.clientWidth+1&&el.getBoundingClientRect().right<=innerWidth+1));
-      await form.screenshot({path:path.join(output,'sleeves-'+result.width+'.png')});
+      await first.evaluate(el=>el.scrollIntoView({block:'center'}));
+      await first.locator('../..').locator('..').screenshot({path:path.join(output,'sleeves-'+result.width+'.png')});
       await first.fill('0.61');
       assert.ok(await save.isDisabled());
       await second.fill('0.39');
@@ -140,6 +163,8 @@ try{
     await page.reload({waitUntil:'commit'});
     await page.getByRole('combobox',{name:/^Paper account/}).selectOption(draft.id);
     await page.getByRole('heading',{name:'time_series_momentum'}).waitFor();
+    await comparison.getByRole('button',{name:'Compare positions'}).click();
+    await comparison.getByText(/No eligible comparison yet/).waitFor();
     await page.getByRole('button',{name:'Check readiness'}).click();
     await page.getByText(/failed paper eligibility|needs a paper candidate decision/).waitFor();
     exports.historical_draft={id:draft.id,source:archived.run_id,sha256:archived.snapshot_sha256,

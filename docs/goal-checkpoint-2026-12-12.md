@@ -1,0 +1,66 @@
+# FES progress review · 12 December 2026
+
+**The historical macro milestone is complete for its registered sample. The first provider-backed paper deployment is still open.** The terminal can now show which decision was eligible before a simulated fill and reconcile the resulting positions. No eligible candidate or authenticated prospective feed was demonstrated. The default paper store had zero deployments at this review.
+
+[Remaining-work prompt](remaining-work-prompt.md) · [Full 33-section specification](unified-implementation-prompt.md) · [Roadmap](engine-roadmap.md)
+
+## How much is complete?
+
+| Measure | Supported by the evidence | Remaining |
+|---|---|---|
+| [Section 28 engineering targets](unified-implementation-prompt.md#28-testing-and-quantitative-acceptance-criteria) | **8 of 18** meet the stated target in the tested scope (44%) | **9 partial, 1 unmet** (56% open) |
+| [Section 29 first deployment](unified-implementation-prompt.md#29-mandatory-end-to-end-acceptance-workflow) | **10 of 25** steps demonstrated on historical observations (40%) | **15 open** (60%). No actual prospective observations or fills |
+| [90-day historical comparison](dated-allocation.md) | **24 of 24** policy, window and cost combinations retained | Broader generalization and prospective confirmation |
+
+These are counts of acceptance criteria. They have unequal effort and dependencies, so they cannot determine the percentage of engineering hours left. Partial work receives no completion credit. A valid negative research finding counts as an evaluated hypothesis. It cannot authorize deployment.
+
+### Engineering scorecard
+
+| # | Target | Status | Evidence and boundary |
+|---|---|---|---|
+| 1 | Four configurable components | Partial | [Shared decisions](../apps/engine/research/pipeline.py), allocation, execution and risk exist. Independent versions and controlled substitutions across all model families remain open. |
+| 2 | Data identity and integrity | Partial | [Dated events and grades](dated-allocation.md) cover selected workflows. Historical security changes, delistings and per-run grading remain incomplete. |
+| 3 | Temporal correctness | Met | [Timing tests](../apps/engine/tests/test_market_panel.py) and [dated decisions](../apps/engine/tests/test_dated_allocation.py) passed their publication, revision, future-perturbation and execution checks. This covers the designated fixtures. |
+| 4 | Three universe methods | Met | [Survivorship lab](dated-allocation.md) compares eligible, final-survivor and final-index portfolios on shared draws for 2,000 synthetic securities. |
+| 5 | Seeded replay | Met | [Seed and replay checks](../apps/engine/tests/test_dated_allocation.py) and [risk replay](../research/validation/nse-momentum/risk.json) establish reproducibility on the reference cases. |
+| 6 | Vectorized and event-driven paths | Met | [Research pipeline](../apps/engine/research/pipeline.py) and [event ledger](../apps/engine/paper/service.py) execute under separate fill conventions. |
+| 7 | Compatible decision parity | Met | [Archived comparison](../research/validation/nse-momentum/parity.json) matched 8,620 weights and 1,724 order projections. The current [sleeve test](../apps/engine/tests/test_paper_research_sleeves.py) checks activation through next-open fills. Actual forward parity remains open. |
+| 8 | Gross and net results | Partial | [Research results](../apps/engine/research/workspace.py) and [paper costs](paper-trading.md) exist. Coverage and independent reconciliation across applicable engines remain open. |
+| 9 | 10,000 risk paths | Met | [Two exposures](../research/validation/nse-momentum/risk.json), 20-session horizon, independent tail ordering and replay. The calibration is a fixed ten-name sample. |
+| 10 | Five robustness methods | Met | [Survival](../apps/engine/research/survival/methods.py) includes chronological splits, rolling tests, parameter sensitivity, cost stress, execution stress and block bootstrap. The [reference assessment](../research/validation/nse-momentum/result.json) retained warnings and unavailable layers. |
+| 11 | Five complete strategies | Partial | Multiple studies exist. Five comparable strategy packages with independently reproduced full lifecycles are unverified. |
+| 12 | One actual prospective strategy | Unmet | [NSE reference](nse-momentum-reference.md) failed its mandate. The publisher has fixture evidence only. |
+| 13 | Critical branch coverage | Partial | [Earlier measurement](../research/validation/dated-allocation/verification.json) covered 686 of 722 exits in 13 files. Changed modules require new measurements on the release revision. |
+| 14 | All core API schemas | Partial | Typed requests and authorization tests cover important routes. A complete endpoint inventory with negative contract tests remains open. |
+| 15 | Lineage for every run | Partial | [Projects](single-strategy-lifecycle.md) retain frozen trials and prior holdout exposure. Coverage across registries and legacy results remains unproven. |
+| 16 | Integrated frontend | Partial | [Learning](learning-workstation.md), research and [deployment checks](evidence/paper-comparison/checks.json) work. Unified integrity, order reconciliation and operational monitoring remain open. |
+| 17 | Full methodology and operations documentation | Partial | [Architecture and methods](implementation.md) exist. Cross-engine coverage, troubleshooting and the final phase reports remain incomplete. |
+| 18 | Real-money orders disabled | Met | The [paper service](../apps/engine/paper/service.py) simulates locally. The [Alpaca gateway](../apps/gateway/alpaca-paper.mjs) permits read-only requests. Gateway tests passed. |
+
+## Evidence that changes the next decision
+
+- **Historical macro.** Two Dow energy securities, 44 decisions, three disjoint 2020 windows, four policies and ordinary and doubled costs. The combined rule gained an estimated 9.56 bp per day relative to static allocation at ordinary costs. The paired 95% interval of −7.50 to +27.72 bp crosses zero. Keep the [result](dated-allocation.md) as inconclusive. The [1,255-session HMM](macro-regime-validation.md) and [six-company profitability study](published-profitability.md) also failed to establish their intended advantages.
+- **Point-in-time coverage.** Four [Nifty roster checks](../research/validation/nifty-membership/result.json) matched all 50 ISINs each. The [NSE audit](nse-session-audit.md) matched 3,630 fields in 726 bars across 66 sessions through December 7. Both reports came from NSE. Two ISINs changed since formation. Coverage between snapshots and independently observed FYERS receipts remain open.
+- **First deployment.** [Steps 3–12](nse-momentum-reference.md#operational-acceptance) used the documented historical alternative. The ten-stock reference returned +11.44% against +11.19% on the reserved segment, but returned −6.97% at triple costs on development. The rejection stands. Steps 1–2 require entitled authentication. Steps 13–16 need a qualifying version and a prospective publisher. Steps 17–25 require real receipts, decisions, accounting, restart, comparison and combined export. Historical archives and fixture accounts cannot close those steps.
+- **This checkpoint.** In Deployments, choose **Compare positions**. An artificial 50% target produced 10 held shares after a partial fill. Their closing weight was 10.89%, a gap of −39.11 percentage points. Only one of three marks had an eligible prior target. The inspector recovered from an interrupted request and a reload. A separate historical draft restored ₹65,000 and ₹35,000, then failed readiness on an 18.0% drawdown against a 15% limit. [Desktop](evidence/paper-comparison/comparison-1440.png) · [Phone](evidence/paper-comparison/comparison-390.png) · [Sleeves](evidence/paper-comparison/sleeves-390.png) · [Recorded checks](evidence/paper-comparison/checks.json)
+
+## Remaining scope by phase
+
+| Phase | Delivered | Next proof needed |
+|---|---|---|
+| 0 · Audit | [45 areas](engine-capabilities.md), [44 projects](engine-catalogue.md), [ATH public repository review](engine-references.md) | Refresh the dated assessment against the final release. |
+| 1–2 · Data and paper | FYERS archive and publisher contracts, simulator, cost and restart tests | Authenticated observations and an eligible candidate through all 25 steps. |
+| 3–5 · Integrity, models and validation | Dated membership, vintages, shared decisions, replay, held-out study | Complete identifier and action histories, comparable model versions and five reproducible strategies. |
+| 6–7 · Portfolios and broker paper | Separate funded accounts, weight comparison, read-only broker connection | Aggregate limits and attribution, durable broker-paper lifecycle, receipt reconciliation and recovery. |
+| 8–9 · Macro and terminal | Historical comparator, forecast scoring, research and learning views | Mixed-frequency release forecasts, broader dated coverage and connected operational screens. |
+| 10–11 · Finance and learning | Pricing, curve, risk and forecast experiments, dated practice | Independent convergence and counterexamples, instrument lifecycle accounting, actual submissions and delayed reassessment. |
+| 12 · Optional agents | Architectural comparison | Defer until deterministic workflows pass. Keep privileges bounded. |
+| 13 · Independent validation | Focused tests, multiple replay and benchmark records | Clean full-suite results, fresh coverage, operational and security review, reproducibility handoff. |
+
+The 30-day source objective has bounded historical evidence. The 90-day comparator ran on the documented sample. Six-month [personal reconciliation](personal-portfolio.md) and learning evidence remain open. The twelve-month clean replication, counterexamples and independent valuation work also remain open. No mastery or personal portfolio accuracy is inferred from software tests.
+
+## Verification on December 12
+
+The checkpoint ran 187 focused Python tests with zero failures or skips, 72 web tests including all 16 quant tests, all 41 gateway tests, TypeScript checking and the production build. Browser verification used isolated local stores at 1440 and 390 pixels. The engine issued a FastAPI test-client deprecation warning. The earlier full engine report recorded 641 of 649 passing, with five native checks and three statsmodels-dependent checks failing under Windows application controls. This checkpoint did not rerun the entire Python suite. Local reports are retained in `outputs/verification/goal-review.xml` and `outputs/verification/nse-paper-reference/engine-junit.xml`.
+
+The current shell exposed neither FYERS credential variable nor either Alpaca paper credential variable. No broker call, provider login or account activation was used to establish operational acceptance. The new fingerprint check protects attribution to a historical experiment. Older paper records without an independently matching source and dataset remain inspectable as separate ledgers.

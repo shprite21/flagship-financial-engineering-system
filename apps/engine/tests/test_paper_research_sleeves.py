@@ -32,7 +32,7 @@ def deployment(request, mode='funded'):
     return Deployment(name=request.name, mode=mode, strategies=strategies, universe=['B', 'A'],
         capital=request.initial_capital, market='US', currency='USD', provider='fixture',
         max_asset_weight=request.max_asset_weight, commission_bps=request.commission_bps,
-        slippage_bps=request.slippage_bps, rebalance=request.rebalance)
+        slippage_bps=request.slippage_bps, rebalance=request.rebalance, drawdown_limit=request.drawdown_limit)
 
 
 def fixture_prices():
@@ -61,7 +61,8 @@ def test_freeze_through_next_open_and_ledger(tmp_path, monkeypatch, mode):
     request = mandate()
     job = dict(status='completed', request=request.model_dump(), snapshot_sha256='a'*64,
                decision={'status': 'paper_candidate'},
-               result={'provenance': {'source': 'artificial offline fixture'}, 'paper_candidate_eligible': True})
+               result={'provenance': {'source': 'artificial offline fixture', 'source_sha256': 'b'*64},
+                       'paper_candidate_eligible': True})
     read = Mock(return_value=job)
     monkeypatch.setattr(research_api, 'workspace', lambda: SimpleNamespace(get=read))
     frames, bars, sessions = fixture_prices()
@@ -117,6 +118,29 @@ def test_freeze_through_next_open_and_ledger(tmp_path, monkeypatch, mode):
     record = api.export(key)
     assert record['config'] == draft['config']
     assert not record['broker_verified']
+    from research.survival.service import verify_automated_mandate
+    from fastapi import HTTPException
+    from copy import deepcopy
+    def check(evidence):
+        verify_automated_mandate(evidence, 'fixture', request, 'a'*64, job['result']['provenance'])
+    if mode == 'funded':
+        with pytest.raises(HTTPException):
+            check(record['monitoring'])
+    else:
+        check(record['monitoring'])
+        for changes in [dict(mode='funded'), dict(capital=90000), dict(slippage_bps=0),
+                        dict(commission_bps=0), dict(max_asset_weight=.5), dict(drawdown_limit=.4),
+                        dict(rebalance='weekly'), dict(max_gross=.8)]:
+            altered = deepcopy(record['monitoring'])
+            altered['config']['spec'].update(changes)
+            with pytest.raises(HTTPException) as rejected:
+                check(altered)
+            assert rejected.value.status_code == 422
+        for changes in [dict(snapshot_sha256='c'*64), dict(source={})]:
+            altered = deepcopy(record['monitoring'])
+            altered['config']['snapshots']['fixture'].update(changes)
+            with pytest.raises(HTTPException):
+                check(altered)
     final = api.get(key)
     comparison = record['monitoring']['latest_weight_comparison']
     assert record['monitoring']['matched_weight_observations'] == 1

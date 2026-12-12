@@ -5,6 +5,7 @@ import {performanceTone} from '@/lib/performance-colors';
 import {PerformancePlot} from './flagship/performance-plot';
 import AlpacaPaperConnection from './alpaca-paper-connection';
 import {PaperTransactionCosts} from './paper-transaction-costs';
+import {PaperDecisionComparison} from './paper-decision-comparison';
 
 
 const amount=(v:number,currency:string)=>new Intl.NumberFormat(undefined,{style:'currency',currency,maximumFractionDigits:2}).format(v);
@@ -40,6 +41,7 @@ export default function PaperTrading(){
     {!rows.length?<p className="py-10 text-center text-muted-foreground">No paper deployments yet. Start with a saved strategy or portfolio.</p>:<><label>Paper account<select className="ml-3 rounded border p-2" value={current?.id||''} onChange={e=>{setSelected(e.target.value);setBlockers([]);}}>{rows.map(r=><option key={r.id} value={r.id}>{r.config.spec.name} · {r.config.spec.currency} · {r.status}</option>)}</select></label>
       {current&&<><div className="flex flex-wrap gap-2"><button className="button secondary" disabled={busy} onClick={()=>void action(async()=>{const r=await paperApi<{ready:boolean;blockers:string[]}>(`/deployments/${current.id}/readiness`);setBlockers(r.ready?['Ready for paper activation.']:r.blockers);})}>Check readiness</button>{current.status==='draft'&&<button className="button primary" disabled={busy} onClick={()=>control('activate')}>Activate paper</button>}{current.status==='active'&&<button className="button secondary" disabled={busy} onClick={()=>control('pause')}>Pause & cancel pending</button>}{current.status==='paused'&&<button className="button secondary" disabled={busy} onClick={()=>control('resume')}>Resume</button>}{['active','paused'].includes(current.status)&&<><button className="button secondary" disabled={busy} onClick={()=>control('liquidate')}>Queue simulated liquidation</button><button className="button secondary" disabled={busy} onClick={()=>control('stop')}>Stop & archive holdings</button></>}<button className="button secondary" disabled={busy} onClick={exportLedger}>Export verified ledger</button></div>
       {[...blockers,...current.exceptions].map((x,i)=><p className="text-sm text-amber-300" key={i}>{x}</p>)}
+      <PaperDecisionComparison key={'comparison-'+current.id} id={current.id}/>
       <PaperTransactionCosts key={current.id} id={current.id}/>
       {current.feed_source && <p className="break-all text-sm"><strong>Market data source</strong> {current.feed_source}</p>}
       <div className="grid gap-3 sm:grid-cols-4"><div>NAV<strong className="block">{amount(current.nav,current.config.spec.currency)}</strong></div><div>P&L<strong className={`block ${performanceTone('pnl',current.pnl)}`}>{amount(current.pnl,current.config.spec.currency)}</strong></div><div>Settled cash<strong className="block">{amount(current.cash,current.config.spec.currency)}</strong></div><div>Reserved cash<strong className="block">{amount(current.reserved,current.config.spec.currency)}</strong></div></div>

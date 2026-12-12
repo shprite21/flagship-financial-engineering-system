@@ -457,6 +457,7 @@ class ProjectService:
                     drawdown_limit=min(mandate['drawdown_limit'], frozen['kill']['max_drawdown']),
                     strategies=[{'name': mandate['name'], 'adapter': 'research', 'reference': trial['run_id'], 'parameters': mandate}])
                 record = paper.create(cfg, {trial['run_id']: {'request': mandate, 'strategy_version_id': request.strategy_version_id,
+                                                            'snapshot_sha256': frozen['dataset_hash'],
                                                             'source': frozen['provenance']}})
             key = self.store.put('project_forward', {'project_id': project, 'strategy_version_id': request.strategy_version_id,
                 'record_id': record['id'], 'mode': request.mode, 'created_at': now(), 'reason': request.reason})
