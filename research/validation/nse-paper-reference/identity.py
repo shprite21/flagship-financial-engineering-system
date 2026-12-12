@@ -1,7 +1,7 @@
 """Cross-check the two changes between the formation roster and the later NSE audit."""
 import csv
 import argparse
-from datetime import date
+from datetime import date, timedelta
 import json
 from io import BytesIO, StringIO
 from pathlib import Path
@@ -12,6 +12,9 @@ from capture import PdfReader, capture, exchange, stored_bytes
 
 HERE = Path(__file__).resolve().parent
 STORE = HERE.parents[2] / ".data" / "nse-identity"
+ISSUERS = {symbol: ("https://cms-assets.bajajfinserv.in/is/content/bajajfinance/" + path + "?fmt=pdf&scl=1",)
+           for symbol, path in (("BAJAJFINSV", "bfs-q3-2022-23-financialspdf"),
+                                ("BAJFINANCE", "q1-bfs-press-release-2025-26pdf"))}
 SOURCES = {name: exchange(f"content/circulars/{name}.pdf") for name in
            ("CML53597", "FAOP53548", "CML68472", "FAOP68547")}
 for day in ("12", "13", "14"):
@@ -32,14 +35,48 @@ def observed(raw, day, symbol):
     return match["ISIN"]
 
 
-def verify_receipts(receipts, pinned):
+def verify_receipts(receipts, pinned, sources=SOURCES):
     """Acquisition metadata can change. Exchange bytes and source allowlist cannot."""
-    if set(receipts) != set(SOURCES) or set(pinned) != set(SOURCES):
+    if set(receipts) != set(sources) or set(pinned) != set(sources):
         raise ValueError("Identity source inventory differs")
     for key, row in receipts.items():
-        if (row["url"] not in SOURCES[key] or pinned[key]["url"] not in SOURCES[key]
+        if (row["url"] not in sources[key] or pinned[key]["url"] not in sources[key]
                 or any(row[field] != pinned[key][field] for field in ("size", "sha256"))):
             raise ValueError(f"Identity source differs for {key}")
+
+
+def bonus_evidence(store, receipts):
+    pages = {}
+    for symbol in ISSUERS:
+        raw = stored_bytes(store, symbol, receipts[symbol], ISSUERS)
+        pages[symbol] = [" ".join(p.extract_text().split()) for p in PdfReader(BytesIO(raw)).pages]
+    notes = pages["BAJAJFINSV"][1]
+    if ("30 January 2023" not in notes or "On 15 September 2022, the Allotment Committee allotted 796,407,730" not in notes
+            or "National Stock Exchange of India Limited w.e.f. 22 September 2022" not in notes):
+        raise ValueError("Finserv allotment or listing evidence missing")
+    if ("25 July 2025" not in pages["BAJFINANCE"][3] or
+            "BFL issued 4 fully paid bonus equity shares for every 1 fully paid equity share on 17 June 2025" not in pages["BAJFINANCE"][1]):
+        raise ValueError("Finance issue evidence missing")
+    return {
+        "BAJAJFINSV": dict(disclosure="2023-01-30", allotment="2022-09-15", listing="2022-09-22"),
+        "BAJFINANCE": dict(disclosure="2025-07-25", issuance="2025-06-17", listing=None),
+    }
+
+
+def as_of_bonus(event, cutoff):
+    """Date-only reports become eligible the following day. Never infer account availability."""
+    visible = date.fromisoformat(event["disclosure"]) < cutoff
+    return dict(facts=event.copy() if visible else {}, account_credit=None, sellable_from=None)
+
+
+def disclosure_views(events, reports):
+    views = {}
+    for event in events:
+        report = reports[event["symbol"]]
+        published = date.fromisoformat(report["disclosure"])
+        days = [date.fromisoformat(event["trade_ex_date"]), published, published + timedelta(days=1)]
+        views[event["symbol"]] = [dict(cutoff=str(day), **as_of_bonus(report, day)) for day in days]
+    return views
 
 
 def audit(receipts, store=STORE):
@@ -80,13 +117,28 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--capture", action="store_true")
     parser.add_argument("--store", type=Path, default=STORE)
+    parser.add_argument("--export-views", type=Path)
     args = parser.parse_args()
     if args.capture:
         capture(args.store, SOURCES, "receipts.json")
+        capture(args.store, ISSUERS, "issuers.json")
     pinned = json.loads((HERE / "identity.json").read_bytes())
     receipts = json.loads((args.store / "receipts.json").read_bytes())
     verify_receipts(receipts, pinned["sources"])
     result = audit(receipts, args.store)
     if {**pinned, "sources": receipts} != result:
         raise ValueError("Identity audit differs from published record")
+    issuer = json.loads((HERE / "bonus.json").read_bytes())
+    acquired = json.loads((args.store / "issuers.json").read_bytes())
+    verify_receipts(acquired, issuer["sources"], ISSUERS)
+    if bonus_evidence(args.store, acquired) != issuer["events"]:
+        raise ValueError("Bonus audit differs from published record")
+    views = disclosure_views(result["events"], issuer["events"])
+    if args.export_views:
+        with args.export_views.open("x", encoding="utf-8", newline="\n") as output:
+            json.dump(views, output, indent=2, sort_keys=True)
+            output.write("\n")
+    elif views != json.loads((HERE / "disclosure-views.json").read_bytes()):
+        raise ValueError("Published disclosure views differ from the audit")
+    print("Verified two retrospective bonus disclosures. Account credit is unverified.")
     print("Verified two changes against four circulars and five dated EQ files.")

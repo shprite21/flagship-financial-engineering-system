@@ -1,0 +1,50 @@
+{
+  "BAJAJFINSV": [
+    {
+      "account_credit": null,
+      "cutoff": "2022-09-13",
+      "facts": {},
+      "sellable_from": null
+    },
+    {
+      "account_credit": null,
+      "cutoff": "2023-01-30",
+      "facts": {},
+      "sellable_from": null
+    },
+    {
+      "account_credit": null,
+      "cutoff": "2023-01-31",
+      "facts": {
+        "allotment": "2022-09-15",
+        "disclosure": "2023-01-30",
+        "listing": "2022-09-22"
+      },
+      "sellable_from": null
+    }
+  ],
+  "BAJFINANCE": [
+    {
+      "account_credit": null,
+      "cutoff": "2025-06-16",
+      "facts": {},
+      "sellable_from": null
+    },
+    {
+      "account_credit": null,
+      "cutoff": "2025-07-25",
+      "facts": {},
+      "sellable_from": null
+    },
+    {
+      "account_credit": null,
+      "cutoff": "2025-07-26",
+      "facts": {
+        "disclosure": "2025-07-25",
+        "issuance": "2025-06-17",
+        "listing": null
+      },
+      "sellable_from": null
+    }
+  ]
+}

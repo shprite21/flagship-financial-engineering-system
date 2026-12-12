@@ -1,11 +1,26 @@
 import json
 from copy import deepcopy
+from datetime import date, timedelta
 from io import BytesIO
 from zipfile import ZipFile
 
 import pytest
 
-from identity import HERE, SOURCES, observed, verify_receipts
+from identity import HERE, SOURCES, as_of_bonus, observed, verify_receipts
+
+
+def test_later_disclosure_does_not_backdate_bonus_availability():
+    reports = json.loads((HERE / "bonus.json").read_bytes())["events"]
+    for row in json.loads((HERE / "identity.json").read_bytes())["events"]:
+        event = reports[row["symbol"]]
+        published = date.fromisoformat(event["disclosure"])
+        for day in (date.fromisoformat(row["trade_ex_date"]), published):
+            assert as_of_bonus(event, day)["facts"] == {}
+        later = as_of_bonus(event, published + timedelta(days=1))
+        assert later["facts"] == event
+        assert later["sellable_from"] is None and later["account_credit"] is None
+    assert reports["BAJAJFINSV"]["allotment"] < reports["BAJAJFINSV"]["listing"]
+    assert reports["BAJFINANCE"]["listing"] is None
 
 
 def test_reacquisition_requires_exact_exchange_content():

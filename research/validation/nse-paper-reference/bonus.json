@@ -1,0 +1,30 @@
+{
+  "events": {
+    "BAJAJFINSV": {
+      "allotment": "2022-09-15",
+      "disclosure": "2023-01-30",
+      "listing": "2022-09-22"
+    },
+    "BAJFINANCE": {
+      "disclosure": "2025-07-25",
+      "issuance": "2025-06-17",
+      "listing": null
+    }
+  },
+  "sources": {
+    "BAJAJFINSV": {
+      "captured_utc": "2026-12-12T14:09:14.760046+00:00",
+      "last_modified": "Thu, 20 Mar 2025 17:27:25 GMT",
+      "sha256": "5b5c3fc51f7f6b751e26bd79cb8c5405dd3201052215926cf8180e4c2d71b919",
+      "size": 355717,
+      "url": "https://cms-assets.bajajfinserv.in/is/content/bajajfinance/bfs-q3-2022-23-financialspdf?fmt=pdf&scl=1"
+    },
+    "BAJFINANCE": {
+      "captured_utc": "2026-12-12T14:09:14.579029+00:00",
+      "last_modified": "Fri, 25 Jul 2025 07:07:13 GMT",
+      "sha256": "985b08d590fd6446905adfc5b40973f9b056914da3d6b268b99834ac072cd2ce",
+      "size": 1470598,
+      "url": "https://cms-assets.bajajfinserv.in/is/content/bajajfinance/q1-bfs-press-release-2025-26pdf?fmt=pdf&scl=1"
+    }
+  }
+}

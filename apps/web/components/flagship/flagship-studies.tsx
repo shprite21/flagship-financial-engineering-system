@@ -8,7 +8,50 @@ import strategies from '../../../../research/validation/results/summary.json';
 import models from '../../../../research/execution/model-results.json';
 import audit from '../../../../research/execution/paper-store-audit.json';
 import nse from '../../../../research/validation/nse-paper-reference/result.json';
+import identities from '../../../../research/validation/nse-paper-reference/identity.json';
+import bonus from '../../../../research/validation/nse-paper-reference/bonus.json';
+import views from '../../../../research/validation/nse-paper-reference/disclosure-views.json';
 import PerformanceEvidence from './performance-evidence';
+
+function IdentityAudit(){
+  const [index,setIndex]=useState(0);
+  const [cutoff,setCutoff]=useState(0);
+  const event=identities.events[index];
+  const symbol=event.symbol as keyof typeof views;
+  const snapshot=views[symbol][cutoff];
+  const facts: {disclosure?:string; allotment?:string; issuance?:string; listing?:string|null}=snapshot.facts;
+  const listing=identities.sources[event.listing as keyof typeof identities.sources];
+  return <section aria-label="NSE identifier history" className="space-y-3 border-t pt-3">
+    <h3>When did the identifier change?</h3>
+    <label className="flex flex-wrap items-center gap-2">Security
+      <select className="rounded border bg-background p-2" value={index} onChange={e=>{setIndex(Number(e.target.value));setCutoff(0);}}>
+        {identities.events.map((r,i)=><option key={r.symbol} value={i}>{r.symbol}</option>)}
+      </select>
+    </label>
+    <p>Trade ex-date {event.trade_ex_date} · {event.split_multiple} for 1 split · {event.bonus_per_post_split_share} bonus per post-split share.</p>
+    <div className="grid gap-2 md:grid-cols-3">{event.checks.map(r=>
+      <div key={r.session} className="min-w-0 rounded border p-2 text-sm">
+        <strong>{r.session}</strong>
+        <p>Trade ISIN <code>{r.trade_isin}</code></p>
+        <p>File ISIN <code>{r.reported_isin}</code></p>
+        {r.discrepancy&&<p className="text-amber-300">The cash file still used the previous ISIN.</p>}
+      </div>)}</div>
+    <h3>What could the later company report confirm?</h3>
+    <label className="flex flex-wrap items-center gap-2">Disclosure cutoff
+      <select className="rounded border bg-background p-2" value={cutoff} onChange={e=>setCutoff(Number(e.target.value))}>
+        {views[symbol].map((v,i)=><option key={v.cutoff} value={i}>{v.cutoff}</option>)}
+      </select>
+    </label>
+    <div aria-live="polite">
+      {'disclosure' in facts ? <p>Report dated {facts.disclosure}. {'allotment' in facts ? 'Allotment '+facts.allotment : 'Issuance '+facts.issuance}.
+        {' '}Listing {facts.listing??'unconfirmed in this report'}.</p>
+        : <p>Report withheld. A date-only disclosure becomes eligible the following day.</p>}
+      <p>Account credit and sale availability remain unverified.</p>
+    </div>
+    <div className="flex flex-wrap gap-3"><a className="underline" href={listing.url}>NSE listing notice</a>
+      {'disclosure' in facts&&<a className="underline" href={bonus.sources[symbol].url}>Company report</a>}</div>
+  </section>;
+}
 
 const costs = [
   { label: '0 bp', result: 'zero_bps_reexecuted' },
@@ -89,6 +132,7 @@ export default function ResearchEvidence({ navigate }: { navigate: (page: string
       <p>Clearing settlement {session.number} was scheduled for {session.settlement}
         {session.scheduled_payout_ist ? `, with a clearing payout at ${session.scheduled_payout_ist} IST.` : '.'}</p>
       <a className="underline" href={session.scheduled_payout_ist ? nse.sources.CMPT77037 : nse.sources.CMPT77281}>NSE Clearing schedule</a>
+      <IdentityAudit/>
     </section>
     <section className="flagship-panel space-y-3"><h2>Forward execution evidence</h2>
       <p>The {audit.inspected_utc.slice(0, 10)} audit found {paper.demo_registrations} demo registrations, {paper.manual_signals} forward signals and {paper.manual_observations} recorded observations. A verified strategy fill history is still pending.</p>

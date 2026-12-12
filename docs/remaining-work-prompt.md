@@ -10,6 +10,8 @@ Read `AGENTS.md`, [implementation](implementation.md), [master vision](MASTER_VI
 
 ## First deliverable — eligible evidence from source to decision
 
+The NSE inspector now compares five dated cash files and shows the retrospective bonus disclosures at six cutoffs. Use the existing [bonus evidence](../research/validation/nse-paper-reference/bonus.json). The 2022 listing date is known, while the 2025 listing date and both account credit dates remain unverified. Keep the historical display separate from the sellable inventory calculation.
+
 The [identifier audit](nse-session-audit.md#identifier-changes-between-the-two-snapshots) now establishes both ex-dates. Carry the separate reported and trading ISINs into the as-of instrument service. Test the September 13 discrepancy, prevent double adjustment and establish actual bonus credit and tradability dates before changing executable units.
 
 1. **Establish coverage before evaluating a strategy.** Extend the [NSE audit](nse-session-audit.md) beyond its last verified session. Use authoritative exchange calendars, clearing and settlement, persistent instrument IDs, symbol and ISIN history, effective and first-known times, raw and adjusted units, dividends, splits, suspensions, exits and unvalued proceeds. Resolve the two changed ISIN histories with dated evidence. Cover the full causal warmup and next eligible session. Check provider OHLCV against archived official closes, retain disagreements and surface gaps and integrity grades in the terminal. Prevent retrospective corrections from entering earlier decisions. A missing value, stale heartbeat, missing event, revision or failed comparison must never silently become a price or a passed check.

@@ -70,6 +70,26 @@ try{
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():route.abort());
+  await page.goto(origin+'/?page=Research%20evidence',{waitUntil:'commit'});
+  const history=page.getByRole('region',{name:'NSE identifier history'});
+  for(const width of [1440,390]){
+    await page.setViewportSize({width,height:900});
+    for(const [i,expected] of ['Listing 2022-09-22','Listing unconfirmed in this report'].entries()){
+      await history.getByRole('combobox',{name:'Security'}).selectOption(String(i));
+      const cutoff=history.getByRole('combobox',{name:'Disclosure cutoff'});
+      assert.equal(await cutoff.inputValue(),'0');
+      assert.equal(await history.getByText(/cash file still used/).count(),i===0?1:0);
+      await cutoff.selectOption('1');
+      await history.getByText(/Report withheld/).waitFor();
+      assert.equal(await history.getByRole('link',{name:'Company report'}).count(),0);
+      await cutoff.selectOption('2');
+      await history.getByText(expected,{exact:false}).waitFor();
+      assert.ok(await history.evaluate(el=>el.scrollWidth<=el.clientWidth+1&&el.getBoundingClientRect().right<=innerWidth+1));
+      await history.screenshot({path:path.join(output,'identity-'+width+'-'+i+'.png')});
+    }
+  }
+  await page.reload({waitUntil:'commit'});
+  await history.getByText(/Report withheld/).waitFor();
   await page.goto(origin+'/?page=Deployments',{waitUntil:'commit'});
   const panel=page.getByRole('region',{name:'Simulated transaction costs'});
   const comparison=page.getByRole('region',{name:'Decision and holdings'});

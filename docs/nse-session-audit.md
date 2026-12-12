@@ -12,6 +12,10 @@ Two current identifiers differ from the original December 2020 selection. Bajaj 
 
 ### Identifier changes between the two snapshots
 
+In **Research evidence → NSE session and price audit**, choose a security and change **Disclosure cutoff**. The cash-file comparison is a fixed historical record. The cutoff applies to the later company report only. The original ex-date and report date both withhold the report. The next day reveals the retrospective facts. Python generates the [six views](../research/validation/nse-paper-reference/disclosure-views.json) and checks them during offline replay. The [browser check](../apps/web/scripts/verify-paper-costs.mjs) exercised both symbols at widths of 1440 and 390 pixels, including reset on reload.
+
+The [bonus audit](../research/validation/nse-paper-reference/bonus.json) separately checks two later company disclosures. [Bajaj Finserv’s January 30, 2023 results, page 2](https://cms-assets.bajajfinserv.in/is/content/bajajfinance/bfs-q3-2022-23-financialspdf?fmt=pdf&scl=1) confirm September 15, 2022 allotment and September 22 listing. The [July 25, 2025 group release, page 2](https://cms-assets.bajajfinserv.in/is/content/bajajfinance/q1-bfs-press-release-2025-26pdf?fmt=pdf&scl=1) confirms June 17 issuance for Bajaj Finance. That release does not establish listing. The as-of check withholds these observations through the date of each report and leaves both account credit and sale availability unknown. Running with `--capture` adds the two issuer documents to older nine-file caches.
+
 The [historical identity audit](../research/validation/nse-paper-reference/identity.json) compares four NSE notices with five archived cash files. Both actions changed the number of shares by a factor of ten. Keep separate fields for the trading identifier and the identifier printed in each report.
 
 | Security | Trade ex-date | Check against the cash files | Corporate action |
