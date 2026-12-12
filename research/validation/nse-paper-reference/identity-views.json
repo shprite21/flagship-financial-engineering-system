@@ -1,0 +1,186 @@
+{
+  "BAJAJFINSV": [
+    {
+      "label": "Session date \u00b7 reconstructed",
+      "rows": [
+        {
+          "cutoff": "2022-09-12T00:00:00+05:30",
+          "discrepancy": null,
+          "notice_hash": "8e299c3da147bd544ce20df041727054cdff18b1937d16a1801af83801eaa372",
+          "report_hash": null,
+          "reported_isin": null,
+          "security_id": "NSE:EQ:INE918I01018",
+          "session": "2022-09-12",
+          "trade_isin": "INE918I01018"
+        },
+        {
+          "cutoff": "2022-09-13T00:00:00+05:30",
+          "discrepancy": null,
+          "notice_hash": "8e299c3da147bd544ce20df041727054cdff18b1937d16a1801af83801eaa372",
+          "report_hash": null,
+          "reported_isin": null,
+          "security_id": "NSE:EQ:INE918I01018",
+          "session": "2022-09-13",
+          "trade_isin": "INE918I01026"
+        },
+        {
+          "cutoff": "2022-09-14T00:00:00+05:30",
+          "discrepancy": null,
+          "notice_hash": "8e299c3da147bd544ce20df041727054cdff18b1937d16a1801af83801eaa372",
+          "report_hash": null,
+          "reported_isin": null,
+          "security_id": "NSE:EQ:INE918I01018",
+          "session": "2022-09-14",
+          "trade_isin": "INE918I01026"
+        }
+      ]
+    },
+    {
+      "label": "Session date \u00b7 local receipts",
+      "rows": [
+        {
+          "cutoff": "2022-09-12T00:00:00+05:30",
+          "discrepancy": null,
+          "notice_hash": null,
+          "report_hash": null,
+          "reported_isin": null,
+          "security_id": null,
+          "session": "2022-09-12",
+          "trade_isin": null
+        },
+        {
+          "cutoff": "2022-09-13T00:00:00+05:30",
+          "discrepancy": null,
+          "notice_hash": null,
+          "report_hash": null,
+          "reported_isin": null,
+          "security_id": null,
+          "session": "2022-09-13",
+          "trade_isin": null
+        },
+        {
+          "cutoff": "2022-09-14T00:00:00+05:30",
+          "discrepancy": null,
+          "notice_hash": null,
+          "report_hash": null,
+          "reported_isin": null,
+          "security_id": null,
+          "session": "2022-09-14",
+          "trade_isin": null
+        }
+      ]
+    },
+    {
+      "label": "After archive capture \u00b7 local receipts",
+      "rows": [
+        {
+          "cutoff": "2026-12-12T14:05:58.507743+00:00",
+          "discrepancy": false,
+          "notice_hash": "8e299c3da147bd544ce20df041727054cdff18b1937d16a1801af83801eaa372",
+          "report_hash": "026ef33d49534b8c32e5705ef05723c68009a49b7c2b709f019b1de7fc0ffe0f",
+          "reported_isin": "INE918I01018",
+          "security_id": "NSE:EQ:INE918I01018",
+          "session": "2022-09-12",
+          "trade_isin": "INE918I01018"
+        },
+        {
+          "cutoff": "2026-12-12T14:05:58.507743+00:00",
+          "discrepancy": true,
+          "notice_hash": "8e299c3da147bd544ce20df041727054cdff18b1937d16a1801af83801eaa372",
+          "report_hash": "a1273ce4304e06b642423b3bc8351329a7cfac25afa89337a05269fb80e810c4",
+          "reported_isin": "INE918I01018",
+          "security_id": "NSE:EQ:INE918I01018",
+          "session": "2022-09-13",
+          "trade_isin": "INE918I01026"
+        },
+        {
+          "cutoff": "2026-12-12T14:05:58.507743+00:00",
+          "discrepancy": false,
+          "notice_hash": "8e299c3da147bd544ce20df041727054cdff18b1937d16a1801af83801eaa372",
+          "report_hash": "5ec8914e9588313af12f6a7b036cc77b7e7ef83238a2b2f3f196ccfc252a51dd",
+          "reported_isin": "INE918I01026",
+          "security_id": "NSE:EQ:INE918I01018",
+          "session": "2022-09-14",
+          "trade_isin": "INE918I01026"
+        }
+      ]
+    }
+  ],
+  "BAJFINANCE": [
+    {
+      "label": "Session date \u00b7 reconstructed",
+      "rows": [
+        {
+          "cutoff": "2025-06-13T00:00:00+05:30",
+          "discrepancy": null,
+          "notice_hash": "0513f355122e2af95a87ed9ccad859d7aca03625c59eaa5cf7795d8da7b7cb56",
+          "report_hash": null,
+          "reported_isin": null,
+          "security_id": "NSE:EQ:INE296A01024",
+          "session": "2025-06-13",
+          "trade_isin": "INE296A01024"
+        },
+        {
+          "cutoff": "2025-06-16T00:00:00+05:30",
+          "discrepancy": null,
+          "notice_hash": "0513f355122e2af95a87ed9ccad859d7aca03625c59eaa5cf7795d8da7b7cb56",
+          "report_hash": null,
+          "reported_isin": null,
+          "security_id": "NSE:EQ:INE296A01024",
+          "session": "2025-06-16",
+          "trade_isin": "INE296A01032"
+        }
+      ]
+    },
+    {
+      "label": "Session date \u00b7 local receipts",
+      "rows": [
+        {
+          "cutoff": "2025-06-13T00:00:00+05:30",
+          "discrepancy": null,
+          "notice_hash": null,
+          "report_hash": null,
+          "reported_isin": null,
+          "security_id": null,
+          "session": "2025-06-13",
+          "trade_isin": null
+        },
+        {
+          "cutoff": "2025-06-16T00:00:00+05:30",
+          "discrepancy": null,
+          "notice_hash": null,
+          "report_hash": null,
+          "reported_isin": null,
+          "security_id": null,
+          "session": "2025-06-16",
+          "trade_isin": null
+        }
+      ]
+    },
+    {
+      "label": "After archive capture \u00b7 local receipts",
+      "rows": [
+        {
+          "cutoff": "2026-12-12T14:05:58.507743+00:00",
+          "discrepancy": false,
+          "notice_hash": "0513f355122e2af95a87ed9ccad859d7aca03625c59eaa5cf7795d8da7b7cb56",
+          "report_hash": "381fc9d384cf646bc892367cde51dc33ce3f3865bdcd65376476dd049e71053a",
+          "reported_isin": "INE296A01024",
+          "security_id": "NSE:EQ:INE296A01024",
+          "session": "2025-06-13",
+          "trade_isin": "INE296A01024"
+        },
+        {
+          "cutoff": "2026-12-12T14:05:58.507743+00:00",
+          "discrepancy": false,
+          "notice_hash": "0513f355122e2af95a87ed9ccad859d7aca03625c59eaa5cf7795d8da7b7cb56",
+          "report_hash": "cea6ea73f3a7c61cf1f5ec6656c9fca54a43451a7acac2afbf164f21a752c66e",
+          "reported_isin": "INE296A01032",
+          "security_id": "NSE:EQ:INE296A01024",
+          "session": "2025-06-16",
+          "trade_isin": "INE296A01032"
+        }
+      ]
+    }
+  ]
+}

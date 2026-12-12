@@ -9,6 +9,7 @@ import models from '../../../../research/execution/model-results.json';
 import audit from '../../../../research/execution/paper-store-audit.json';
 import nse from '../../../../research/validation/nse-paper-reference/result.json';
 import identities from '../../../../research/validation/nse-paper-reference/identity.json';
+import identityViews from '../../../../research/validation/nse-paper-reference/identity-views.json';
 import bonus from '../../../../research/validation/nse-paper-reference/bonus.json';
 import views from '../../../../research/validation/nse-paper-reference/disclosure-views.json';
 import PerformanceEvidence from './performance-evidence';
@@ -16,9 +17,11 @@ import PerformanceEvidence from './performance-evidence';
 function IdentityAudit(){
   const [index,setIndex]=useState(0);
   const [cutoff,setCutoff]=useState(0);
+  const [basis,setBasis]=useState(2);
   const event=identities.events[index];
   const symbol=event.symbol as keyof typeof views;
   const snapshot=views[symbol][cutoff];
+  const identity=identityViews[symbol][basis];
   const facts: {disclosure?:string; allotment?:string; issuance?:string; listing?:string|null}=snapshot.facts;
   const listing=identities.sources[event.listing as keyof typeof identities.sources];
   return <section aria-label="NSE identifier history" className="space-y-3 border-t pt-3">
@@ -28,12 +31,20 @@ function IdentityAudit(){
         {identities.events.map((r,i)=><option key={r.symbol} value={i}>{r.symbol}</option>)}
       </select>
     </label>
-    <p>Trade ex-date {event.trade_ex_date} · {event.split_multiple} for 1 split · {event.bonus_per_post_split_share} bonus per post-split share.</p>
-    <div className="grid gap-2 md:grid-cols-3">{event.checks.map(r=>
+    <label className="flex flex-wrap items-center gap-2">Identifier evidence
+      <select className="min-w-0 max-w-full rounded border bg-background p-2" value={basis} onChange={e=>setBasis(Number(e.target.value))}>
+        {identityViews[symbol].map((v,i)=><option key={v.label} value={i}>{v.label}</option>)}
+      </select>
+    </label>
+    <p className="text-sm">{basis===0?'At midnight in India, a prior notice is eligible. The session’s final cash file is withheld until the following day.':
+      basis===1?'At midnight in India on each session date, the local archive had received neither source.':
+      'Both sources were captured by '+identity.rows[0].cutoff.slice(0,10)+' UTC. These records are retrospective.'}</p>
+    {basis===2&&<p>Trade ex-date {event.trade_ex_date} · {event.split_multiple} for 1 split · {event.bonus_per_post_split_share} bonus per post-split share.</p>}
+    <div aria-live="polite" className="grid gap-2 md:grid-cols-3">{identity.rows.map(r=>
       <div key={r.session} className="min-w-0 rounded border p-2 text-sm">
         <strong>{r.session}</strong>
-        <p>Trade ISIN <code>{r.trade_isin}</code></p>
-        <p>File ISIN <code>{r.reported_isin}</code></p>
+        <p>Trade ISIN <code>{r.trade_isin??'Unavailable'}</code></p>
+        <p>File ISIN <code>{r.reported_isin??'Unavailable'}</code></p>
         {r.discrepancy&&<p className="text-amber-300">The cash file still used the previous ISIN.</p>}
       </div>)}</div>
     <h3>What could the later company report confirm?</h3>
@@ -48,7 +59,7 @@ function IdentityAudit(){
         : <p>Report withheld. A date-only disclosure becomes eligible the following day.</p>}
       <p>Account credit and sale availability remain unverified.</p>
     </div>
-    <div className="flex flex-wrap gap-3"><a className="underline" href={listing.url}>NSE listing notice</a>
+    <div className="flex flex-wrap gap-3">{basis!==1&&<a className="underline" href={listing.url}>NSE listing notice</a>}
       {'disclosure' in facts&&<a className="underline" href={bonus.sources[symbol].url}>Company report</a>}</div>
   </section>;
 }

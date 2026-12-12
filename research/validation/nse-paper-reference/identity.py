@@ -1,7 +1,8 @@
 """Cross-check the two changes between the formation roster and the later NSE audit."""
 import csv
 import argparse
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
+import sys
 import json
 from io import BytesIO, StringIO
 from pathlib import Path
@@ -11,6 +12,8 @@ from capture import PdfReader, capture, exchange, stored_bytes
 
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[2] / "apps/engine"))
+from data.nse_identity import IdentityBook, IST
 STORE = HERE.parents[2] / ".data" / "nse-identity"
 ISSUERS = {symbol: ("https://cms-assets.bajajfinserv.in/is/content/bajajfinance/" + path + "?fmt=pdf&scl=1",)
            for symbol, path in (("BAJAJFINSV", "bfs-q3-2022-23-financialspdf"),
@@ -79,6 +82,29 @@ def disclosure_views(events, reports):
     return views
 
 
+def identity_views(pinned):
+    formation = json.loads((HERE.parent / "nse-momentum/protocol.json").read_bytes())["selection_isins_as_of_formation"]
+    changes = json.loads((HERE / "result.json").read_bytes())["changed_since_formation"]
+    book = IdentityBook.from_audit(pinned, formation, changes)
+    captured = max(datetime.fromisoformat(r["captured_utc"]) for r in pinned["sources"].values())
+    views = {}
+    for event in pinned["events"]:
+        symbol = event["symbol"]
+        views[symbol] = []
+        for label, historical, use_capture in (
+            ("Session date · reconstructed", True, False),
+            ("Session date · local receipts", False, False),
+            ("After archive capture · local receipts", False, True),
+        ):
+            rows = []
+            for check in event["checks"]:
+                day = date.fromisoformat(check["session"])
+                at = captured if use_capture else datetime.combine(day, datetime.min.time(), IST)
+                rows.append(dict(cutoff=at.isoformat(), **book.resolve(symbol, day, at, reconstruction=historical)))
+            views[symbol].append(dict(label=label, rows=rows))
+    return views
+
+
 def audit(receipts, store=STORE):
     data = {k: stored_bytes(store, k, receipts[k], SOURCES) for k in SOURCES}
     formation = json.loads((HERE.parent / "nse-momentum/protocol.json").read_bytes())["selection_isins_as_of_formation"]
@@ -118,6 +144,7 @@ if __name__ == "__main__":
     parser.add_argument("--capture", action="store_true")
     parser.add_argument("--store", type=Path, default=STORE)
     parser.add_argument("--export-views", type=Path)
+    parser.add_argument("--export-identities", type=Path)
     args = parser.parse_args()
     if args.capture:
         capture(args.store, SOURCES, "receipts.json")
@@ -128,6 +155,13 @@ if __name__ == "__main__":
     result = audit(receipts, args.store)
     if {**pinned, "sources": receipts} != result:
         raise ValueError("Identity audit differs from published record")
+    identities = identity_views(pinned)
+    if args.export_identities:
+        with args.export_identities.open("x", encoding="utf-8", newline="\n") as output:
+            json.dump(identities, output, indent=2, sort_keys=True)
+            output.write("\n")
+    elif identities != json.loads((HERE / "identity-views.json").read_bytes()):
+        raise ValueError("Published identity views differ from the audit")
     issuer = json.loads((HERE / "bonus.json").read_bytes())
     acquired = json.loads((args.store / "issuers.json").read_bytes())
     verify_receipts(acquired, issuer["sources"], ISSUERS)

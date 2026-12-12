@@ -81,6 +81,16 @@ try{
       const cutoff=history.getByRole('combobox',{name:'Disclosure cutoff'});
       assert.equal(await cutoff.inputValue(),'0');
       assert.equal(await history.getByText(/cash file still used/).count(),i===0?1:0);
+      const basis=history.getByRole('combobox',{name:'Identifier evidence'});
+      await basis.selectOption('0');
+      assert.equal(await history.getByText('Unavailable',{exact:true}).count(),i===0?3:2);
+      assert.ok(await history.getByText(i===0?'INE918I01026':'INE296A01032',{exact:true}).count()>0);
+      assert.equal(await history.getByText(/cash file still used/).count(),0);
+      await basis.selectOption('1');
+      assert.equal(await history.getByText('Unavailable',{exact:true}).count(),i===0?6:4);
+      assert.equal(await history.getByRole('link',{name:'NSE listing notice'}).count(),0);
+      await basis.selectOption('2');
+      assert.equal(await history.getByText('Unavailable',{exact:true}).count(),0);
       await cutoff.selectOption('1');
       await history.getByText(/Report withheld/).waitFor();
       assert.equal(await history.getByRole('link',{name:'Company report'}).count(),0);

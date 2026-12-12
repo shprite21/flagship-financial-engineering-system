@@ -18,6 +18,10 @@ The [bonus audit](../research/validation/nse-paper-reference/bonus.json) separat
 
 The [historical identity audit](../research/validation/nse-paper-reference/identity.json) compares four NSE notices with five archived cash files. Both actions changed the number of shares by a factor of ten. Keep separate fields for the trading identifier and the identifier printed in each report.
 
+In **Research evidence → NSE identifier history**, choose **Identifier evidence**. The [engine lookup](../apps/engine/data/nse_identity.py) produces [three views](../research/validation/nse-paper-reference/identity-views.json) for each symbol. The reconstruction evaluates each session at midnight in India, assuming date-only sources become available the following day. The local receipt view uses the timestamps in the pinned archive. Neither document had reached this installation on those historical dates. The post-capture view shows both identifiers and flags the discrepancy only when both are available. The company disclosure selector is independent.
+
+The lookup uses the formation ISIN as a stable internal key for these two histories. It rejects unverified sessions and future sessions, and defaults to actual receipt cutoffs. A lookup never changes prices, trade quantities or account balances. It cannot demonstrate continuous coverage between observations. Replaying the audit also checks the three views against the pinned receipt times, even when the downloaded copy has a later acquisition time.
+
 | Security | Trade ex-date | Check against the cash files | Corporate action |
 |---|---|---|---|
 | Bajaj Finserv | [September 13, 2022](https://archives.nseindia.com/content/circulars/CML53597.pdf) | September 12 and 13 show the old ISIN. September 14 shows the new ISIN. The listing notice specifies September 13 for trades and September 14 for the formal change. | [Five shares per old share, then one bonus share per new share](https://archives.nseindia.com/content/circulars/FAOP53548.pdf) |
