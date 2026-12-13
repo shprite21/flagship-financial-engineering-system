@@ -3,6 +3,24 @@ import test from 'node:test';
 import { projectComparison } from '../lib/flagship/project-comparison.ts';
 
 const hash = letter => letter.repeat(64);
+test('stage changes require comparable trials with complete engine versions',()=>{
+  const project=fixture();
+  const compare=()=>projectComparison(project,['first','second']).changes;
+  assert.equal(compare(),null);
+  for(const t of project.trials)t.result.provenance.components=Object.fromEntries(
+    ['signal','sizing','risk','execution'].map((s,i)=>[s,{sha256:hash(String(i)),settings:{}}]));
+  assert.deepEqual(compare(),[{id:'second',stages:[]}]);
+  const other=project.trials[1].result;
+  other.provenance.components.risk.sha256=hash('a');
+  assert.deepEqual(compare()[0].stages,['risk']);
+  other.provenance.components.sizing.sha256=hash('b');
+  assert.deepEqual(compare()[0].stages,['sizing','risk']);
+  other.data.snapshot_sha256=hash('e');
+  assert.equal(compare(),null);
+  other.data.snapshot_sha256=hash('b');
+  delete other.provenance.components.execution;
+  assert.equal(compare(),null);
+});
 function fixture() {
   const request = { sleeves: [{ lookback: 63 }], initial_capital: 100, data_mode: 'demo', benchmark: 'SPY', train_window: 252, test_window: 63 };
   const result = { request, data: { snapshot_sha256: hash('b'), evaluation_start: '2024-01-02', end_date: '2024-01-03', currency: 'USD' },

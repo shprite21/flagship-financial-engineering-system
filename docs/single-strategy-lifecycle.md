@@ -1,5 +1,20 @@
 # Q single-strategy research lifecycle
 
+## Comparing four component versions
+
+Open **Research projects → Compare**. Select a baseline trial first, then up to three other trials. The first selection is the reference even when a different candidate is highlighted on the chart. Expand a version in the evidence table to see its full SHA-256 and resolved settings. A configuration change alone cannot establish a performance advantage. The comparison requires matching engine sources, data, evaluation dates, walk-forward windows and account conventions. Older trials without all four fingerprints remain inspectable, with version comparison unavailable.
+
+| Component | Settings recorded by the historical research pipeline |
+|---|---|
+| Signal | Strategy implementation, direction, lookback and derived parameters |
+| Sizing | Portfolio weighting, lookback, sleeve budgets, allocation limits and regime multipliers |
+| Risk | Volatility target, exposure limits and risk configuration, including alert settings |
+| Execution | Initial capital, rebalance frequency, lag, drift, shorting and cost assumptions |
+
+Each new experiment stores these settings in `result.json` under `provenance.components`. The digest covers schema version 1, stage name, the full engine source hash and resolved settings. A source revision invalidates all four comparisons. A shared asset cap changes both sizing and risk. Some parameters are inactive under particular settings. Inspect weights and returns before attributing any effect. The project ZIP retains the results, data and source for each completed trial. The freeze stores the same provenance.
+
+From `apps/engine`, run `.venv/Scripts/python.exe -m pytest -q tests/test_component_versions.py`. The test holds the seeded panel fixed and varies the lookback, weighting, volatility target and commission separately. The fee experiment compares next-session weights on every weekly rebalance. Between rebalances, fees change account value and therefore the weights of unchanged holdings. This is a test of fractional historical accounting. It provides no prospective or whole-share execution evidence.
+
 ## Architecture audit before implementation
 
 This extension builds on the code traced in [the V2 audit](v2-audit.md), [architecture map](audit-architecture.md), [implementation](implementation.md), [Survival methodology](strategy-survival.md), and [paper service](paper-trading.md). Q remains one application. V1 remains unchanged.

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 
 import pandas as pd
 
@@ -62,6 +62,24 @@ class ResearchPipeline:
         self.regime_enabled = regime_enabled
         self.portfolio_method = portfolio_method
         self.portfolio_lookback = portfolio_lookback
+
+    def component_versions(self, source_sha256: str) -> dict:
+        """Bind resolved stage settings to the archived engine, including shared limits."""
+        from evidence.storage import digest
+        settings = {
+            "signal": {"strategies": [
+                {"implementation": type(s).__module__ + "." + type(s).__qualname__, "config": asdict(s.config)}
+                for s in self.strategy_pipeline.strategies
+            ]},
+            "sizing": {"allocation": asdict(self.allocation_config), "method": self.portfolio_method,
+                       "lookback": self.portfolio_lookback, "budgets": self.strategy_budgets,
+                       "regime_enabled": self.regime_enabled},
+            "risk": asdict(self.risk_config),
+            "execution": asdict(self.backtest_config),
+        }
+        return {stage: {"settings": values, "sha256": digest({
+            "schema": 1, "stage": stage, "source_sha256": source_sha256, "settings": values
+        })} for stage, values in settings.items()}
 
     def decide(self, bundle: MarketDataBundle) -> PortfolioDecision:
         """Calculate the same constrained targets for research and paper accounts."""

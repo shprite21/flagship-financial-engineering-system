@@ -1,6 +1,7 @@
 import type { Project, Trial } from './projects';
 
 const fingerprint = (value: unknown) => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
+export const stages = ['signal','sizing','risk','execution'] as const;
 
 /** Project GET supplies sealed evidence. This adapter only presents it; no reruns or ranking. */
 export function projectComparison(project: Project, ids: string[]) {
@@ -66,5 +67,11 @@ export function projectComparison(project: Project, ids: string[]) {
     date: point.date,
     ...Object.fromEntries(trials.map(trial => [trial.id, trial.result!.equity_curve[i].portfolio / trial.result!.request.initial_capital - 1])),
   }));
-  return { rows, series, curve, issues: [...issues] };
+  const versions = trials.map(t=>t.result?.provenance.components);
+  const canCompare = !issues.size && versions.every(v=>stages.every(stage=>fingerprint(v?.[stage]?.sha256)));
+  const changes = canCompare ? versions.slice(1).map((v,i)=>({
+    id:trials[i+1].id,
+    stages:stages.filter(stage=>v![stage].sha256!==versions[0]![stage].sha256)
+  })) : null;
+  return { rows, series, curve, issues: [...issues], changes };
 }

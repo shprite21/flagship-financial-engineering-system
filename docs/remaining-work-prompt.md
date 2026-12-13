@@ -21,7 +21,7 @@ Reproduce the [70-session release](nse-session-audit.md#replay-the-december-11-e
 
 ## First deliverable — eligible evidence from source to decision
 
-First check backend access without displaying secrets. At handoff neither FYERS credential variable was present in the shell. If access is still missing, prioritize gaps in the dated data and a complete strategy experiment with separately versioned signal, sizing, execution and risk. Implement and independently test substitutions in each component while holding the other three fixed. Preserve each failed trial and its inputs. Do not spend the next cycle repeating a completed historical comparison unless source or implementation changes require it.
+First check backend access without displaying secrets. At handoff neither FYERS credential variable was present in the shell. If access is still missing, prioritize dated data coverage and extend the [four-component comparison](single-strategy-lifecycle.md#comparing-four-component-versions). Historical catalogue runs now retain resolved configuration fingerprints for each stage, bound to the full engine source. A single synthetic time-series strategy passed four independent substitutions. Extend this to independently versioned implementations, the remaining model families and research-to-paper replay. Verify each component at the point where its output enters the next stage. Preserve failed trials, shared-limit effects and archived versions. Do not treat a matching configuration as proof of matching numerical results.
 
 The NSE inspector now compares five dated cash files and shows the retrospective bonus disclosures at six cutoffs. Use the existing [bonus evidence](../research/validation/nse-paper-reference/bonus.json). The 2022 listing date is known, while the 2025 listing date and both account credit dates remain unverified. Keep the historical display separate from the sellable inventory calculation.
 
@@ -54,12 +54,13 @@ Push-Location apps/gateway/tests
 node --test
 Pop-Location
 Push-Location apps/web
-node --test tests/quant.test.mjs
+node --test tests/quant.test.mjs tests/project-comparison.test.mjs
 Push-Location tests
 node --test
 Pop-Location
 node node_modules/typescript/bin/tsc --noEmit
 node node_modules/vinext/dist/cli.js build
+node scripts/verify-paper-costs.mjs --project
 Pop-Location
 ```
 

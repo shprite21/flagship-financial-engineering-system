@@ -66,6 +66,12 @@ try{
     if(!ready)await delay(500);
   }
   assert.ok(ready,log);
+  if(process.argv.includes('--project')){
+    const project=spawn(process.execPath,[path.join(web,'scripts/project-e2e.cjs'),origin,output],
+      {cwd:web,windowsHide:true,stdio:'inherit'});
+    const [code]=await once(project,'exit');
+    assert.equal(code,0,output);
+  }else{
   browser=await chromium.launch({channel:process.env.Q_E2E_BROWSER_CHANNEL||'msedge'});
   page=await browser.newPage({viewport:{width:1440,height:900}});
   page.setDefaultTimeout(60000);
@@ -230,6 +236,7 @@ try{
   assert.deepEqual(errors,[]);
   await writeFile(path.join(output,'checks.json'),JSON.stringify({fixture:'Artificial prices and quotes',results,...exports},null,2));
   console.log(output);
+  }
   }
 }catch(error){console.error(log,await page?.locator('body').innerText({timeout:2000}).catch(()=>''));throw error;}
 finally{

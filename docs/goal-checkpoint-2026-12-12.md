@@ -18,7 +18,7 @@ These are counts of acceptance criteria. They have unequal effort and dependenci
 
 | # | Target | Status | Evidence and boundary |
 |---|---|---|---|
-| 1 | Four configurable components | Partial | [Shared decisions](../apps/engine/research/pipeline.py), allocation, execution and risk exist. Independent versions and controlled substitutions across all model families remain open. |
+| 1 | Four configurable components | Partial | [Historical catalogue trials](single-strategy-lifecycle.md#comparing-four-component-versions) now retain four configuration hashes. One seeded strategy passed isolated changes in all four stages. Coverage across model families and independent implementation versions remain open. |
 | 2 | Data identity and integrity | Partial | [Dated events and grades](dated-allocation.md) cover selected workflows. Historical security changes, delistings and per-run grading remain incomplete. |
 | 3 | Temporal correctness | Met | [Timing tests](../apps/engine/tests/test_market_panel.py) and [dated decisions](../apps/engine/tests/test_dated_allocation.py) passed their publication, revision, future-perturbation and execution checks. This covers the designated fixtures. |
 | 4 | Three universe methods | Met | [Survivorship lab](dated-allocation.md) compares eligible, final-survivor and final-index portfolios on shared draws for 2,000 synthetic securities. |
@@ -62,6 +62,10 @@ These are counts of acceptance criteria. They have unequal effort and dependenci
 The 30-day source objective has bounded historical evidence. The 90-day comparator ran on the documented sample. Six-month [personal reconciliation](personal-portfolio.md) and learning evidence remain open. The twelve-month clean replication, counterexamples and independent valuation work also remain open. No mastery or personal portfolio accuracy is inferred from software tests.
 
 ## December 13 handoff
+
+Edge verified the comparison at 1600, 900 and 390 pixels and retained all four versions through freeze and reload. The synthetic project exported its evidence and flagged 180 previously exposed sessions after recapture. Survival reported 1 pass, 14 warnings and 3 unavailable layers, with zero prospective observations. The workflow passed its mechanical checks. No candidate earned investment approval. The production build and TypeScript checks passed.
+
+The [component experiment](../apps/engine/tests/test_component_versions.py) used one seeded time-series momentum baseline and four variants. Only the intended stage fingerprint changed in each variant. Changing commission from 2 to 20 basis points preserved every target and all 179 weekly reset weights. Weights drifted apart between resets as fees changed NAV. A shared asset cap changed both sizing and risk. This checks historical mechanics only. The 44 focused engine tests and 35 web comparison and quantitative tests passed. The local engine source also included unrelated work in progress, so a clean checkout should regenerate its own fingerprints.
 
 The extended release reproduced byte for byte from the local cache. Eight reference tests passed, including rejection of changed source hashes, sizes, URLs, overlaps and omissions. The replay rejected a one-paise change to the ETF close. The web quant tests, TypeScript check, production build and Edge checks at 1440 and 390 pixels passed. The full engine suite was not repeated. No FYERS credentials were present in the shell. The operational and engineering counts remain unchanged.
 

@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import type { Project, Trial } from '@/lib/flagship/projects';
-import { projectComparison } from '@/lib/flagship/project-comparison';
+import { projectComparison, stages } from '@/lib/flagship/project-comparison';
 import { num, pct } from '@/lib/flagship/research';
 import { PerformancePlot } from './performance-plot';
 import { Panel, Pnl, Status } from './research-primitives';
@@ -34,11 +34,27 @@ export default function ProjectComparison({ project, candidateId }: { project: P
         <span>{trial.request.sleeves[0].lookback} bars · {trial.request.rebalance} · {trial.id.slice(0, 8)}<span className="mt-1 block text-xs text-muted-foreground">{trial.status} · {trial.request.data_mode === 'demo' || trial.request.data_mode === 'synthetic' ? 'SYNTHETIC' : trial.request.data_mode} · {trial.post_oos ? 'After OOS reveal' : 'Development attempt'}</span></span>
       </label>)}
     </fieldset>
+    {comparison.rows.length>=2&&<section className="mt-4 text-sm" aria-label="Component changes">
+      <h3 className="font-medium">Configuration changes from {comparison.rows[0].trial.id.slice(0,8)}</h3>
+      {comparison.changes ? comparison.changes.map(change=><p key={change.id}>
+        {change.id.slice(0,8)} · {change.stages.length?change.stages.join(', '):'Same four configurations'}
+      </p>):<p>Comparison requires matched trials with all four component versions.</p>}
+    </section>}
     {!project.trials.length && <p className="mt-3 text-sm text-muted-foreground">Run development trials to populate the experiment book. Failed attempts are retained here too.</p>}
     <div className="my-4" role="status">{comparison.issues.length ? <><p className="text-sm font-medium">Curve overlay unavailable</p><ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-muted-foreground">{comparison.issues.map(issue => <li key={issue}>{issue}</li>)}</ul></> : <p className="text-sm text-blue-300">Matched data, dates, engine and account convention. Different parameters and costs remain explicit below.</p>}</div>
     {comparison.curve.length > 0 && <><PerformancePlot data={comparison.curve} series={comparison.series.map(series => ({ ...series, primary: series.key === candidateId }))} percent baseline={0} /><p className="mt-3 text-xs text-muted-foreground">Each curve is a total strategy portfolio, net of modeled costs, relative to its recorded initial capital. The selected candidate is emphasized. No dates are trimmed or filled.</p></>}
     {comparison.rows.length > 0 && <div className="mt-5 overflow-x-auto"><table className="w-full text-left text-sm"><caption className="mb-3 text-left font-medium">Stored experiment evidence · development only</caption><thead><tr><th scope="col" className="p-2">Assumption / evidence</th>{comparison.rows.map(({ trial }) => <th scope="col" key={trial.id} className="min-w-52 p-2">{trial.request.sleeves[0].lookback} bars · {trial.id.slice(0, 8)}</th>)}</tr></thead><tbody>
       <tr className="border-t"><th scope="row" className="p-2 font-normal">Outcome / decision</th>{comparison.rows.map(({ trial, decision }) => <td key={trial.id} className="p-2"><Status value={trial.status} /><p className="mt-1">{decision ?? 'Not reviewed'}</p>{trial.error && <p className="mt-1 text-red-300">{trial.error}</p>}</td>)}</tr>
+      {stages.map(stage=><tr className="border-t" key={stage}>
+        <th scope="row" className="p-2 text-left font-normal capitalize">{stage} version</th>
+        {comparison.rows.map(({trial})=>{
+          const component=trial.result?.provenance.components?.[stage];
+          return <td key={trial.id} className="p-2 align-top">{component?
+            <details><summary className="cursor-pointer font-mono">{component.sha256.slice(0,12)}</summary>
+              <pre className="max-w-72 whitespace-pre-wrap break-all text-xs">{component.sha256}{'\n'}{JSON.stringify(component.settings,null,2)}</pre>
+            </details>:'Unavailable'}</td>;
+        })}
+      </tr>)}
       {[
         { label: 'Saved revision', render: (t: Trial) => t.revision_id.slice(0, 12) },
         { label: 'Development dates', render: (t: Trial) => t.result ? `${t.result.data.evaluation_start} → ${t.result.data.end_date}` : 'Unavailable' },

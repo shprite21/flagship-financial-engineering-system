@@ -674,7 +674,8 @@ def run_research(
             "symbols": list(prices.columns),
             "snapshot_sha256": snapshot_hash,
         },
-        "provenance": {**provenance, "execution": asdict(pipeline.backtest_config)},
+        "provenance": {**provenance, "execution": asdict(pipeline.backtest_config),
+                       "components": pipeline.component_versions(provenance["source_sha256"])},
         "metrics": metrics,
         "equity_curve": rows(curve),
         "validation": {
