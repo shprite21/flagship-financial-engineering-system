@@ -8,6 +8,8 @@ import strategies from '../../../../research/validation/results/summary.json';
 import models from '../../../../research/execution/model-results.json';
 import audit from '../../../../research/execution/paper-store-audit.json';
 import nse from '../../../../research/validation/nse-paper-reference/result-2026-12-11.json';
+import publisher from '../../../../research/validation/nse-paper-reference/publisher-warmup.json';
+import warmup from '../../../../research/validation/nse-paper-reference/warmup-result.json';
 import identities from '../../../../research/validation/nse-paper-reference/identity.json';
 import identityViews from '../../../../research/validation/nse-paper-reference/identity-views.json';
 import bonus from '../../../../research/validation/nse-paper-reference/bonus.json';
@@ -82,7 +84,14 @@ function ReturnValue({ value }: { value: number }) {
 export default function ResearchEvidence({ navigate }: { navigate: (page: string) => void }) {
   const [cost, setCost] = useState<(typeof costs)[number]['result']>('net');
   const [nseDate, setNseDate] = useState(nse.last_session);
-  const session = nse.sessions.find(row => row.date === nseDate) ?? nse.sessions[0];
+  const [extended, setExtended] = useState(true);
+  const sessions = extended ? publisher.sessions : publisher.sessions.filter(row => row.date >= nse.first_session);
+  const session = sessions.find(row => row.date === nseDate) ?? sessions[0];
+  const hours = nse.sessions.find(row => row.date === session.date);
+  const notices = [...warmup.earlier_notices, ...nse.corporate_actions.map(row=>({
+    ...row, first_report:row.exchange_report_dates[0]
+  }))].filter(row => row.ex_date === session.date);
+  const receipt = (iso: string) => new Date(iso).toISOString().slice(0,19).replace('T',' ') + ' UTC';
   const hedge = models.derivatives.market_making;
   const paths = hedge.mean_across_paths;
   const risk = models.risk.holdout_one_session;
@@ -130,22 +139,53 @@ export default function ResearchEvidence({ navigate }: { navigate: (page: string
       On breach days, losses averaged {dollars(risk.mean_loss_on_var_breaches_usd)} against forecast ES of {dollars(risk.mean_forecast_es_on_var_breaches_usd)} per $100,000.</p>)}
     <section aria-labelledby="nse-reference-heading" className="flagship-panel space-y-3">
       <h2 id="nse-reference-heading">NSE session and price audit</h2>
-      <p>Across {nse.observed_sessions} sessions from {nse.first_session} through {nse.last_session}, two exchange reports agreed on the open, high, low, close and volume
-        for {nse.exchange_bars} daily bars across ten stocks and their ETF benchmark. The official close differed from the last trade
-        on {nse.official_close_different_from_last} bars. FYERS candle reconciliation is pending.</p>
-      <label className="flex flex-wrap items-center gap-2">Audited session
-        <select className="rounded border bg-background p-2" value={session.date} onChange={e => setNseDate(e.target.value)}>
-          {nse.sessions.map(row => <option key={row.date}>{row.date}</option>)}
+      <label className="flex flex-wrap items-center gap-2">Audit window
+        <select className="max-w-full rounded border bg-background p-2" value={extended?'full':'recent'}
+          onChange={e => {setExtended(e.target.value==='full'); setNseDate(nse.last_session);}}>
+          <option value="full">June–December · {warmup.sessions} sessions</option>
+          <option value="recent">September–December · {nse.observed_sessions} sessions</option>
         </select>
       </label>
-      <p>Scheduled open {session.open_ist} IST. Stock auction close {session.auction_close_ist} IST.
-        ETF continuous close {session.etf_close_ist} IST.</p>
+      {extended ? <>
+        <p>From {sessions[sessions.length-1].date} through {sessions[0].date}, the NSE cash and press reports agreed on
+          {' '}{warmup.matched_fields.toLocaleString('en-US')} price and volume fields. Authenticated FYERS observations remain at {publisher.authenticated_fyers_observations}.</p>
+        <dl className="grid gap-2 sm:grid-cols-2">
+          {([['Ten stocks',publisher.scopes.stocks],['Nifty BeES',publisher.scopes.etf]] as const).map(([label,scope])=>
+            <div className="min-w-0 rounded border p-3" key={label}>
+              <dt>{label}</dt><dd className="font-mono">{scope.matched_fields.toLocaleString('en-US')} matched fields</dd>
+              <dd><details><summary className="cursor-pointer">Baseline SHA-256</summary>
+                <code className="break-all text-xs">{scope.baseline_sha256}</code></details></dd>
+            </div>)}
+        </dl>
+        <p>Both checks rejected a missing session, absent cash report, changed ISIN, late receipt and one-paise revision.</p>
+      </> : <p>Across {nse.observed_sessions} sessions from {nse.first_session} through {nse.last_session}, two exchange reports agreed on the open, high, low, close and volume
+        for {nse.exchange_bars} daily bars across ten stocks and their ETF benchmark. The official close differed from the last trade
+        on {nse.official_close_different_from_last} bars. FYERS candle reconciliation is pending.</p>}
+      <label className="flex flex-wrap items-center gap-2">Audited session
+        <select className="rounded border bg-background p-2" value={session.date} onChange={e => setNseDate(e.target.value)}>
+          {sessions.map(row => <option key={row.date}>{row.date}</option>)}
+        </select>
+      </label>
+      <div aria-live="polite" className="space-y-2">
+      <p>Cash report acquired {receipt(session.cash_received)}<br/>Press report acquired {receipt(session.press_received)}</p>
+      {hours ? <p>Scheduled open {hours.open_ist} IST. Stock auction close {hours.auction_close_ist} IST.
+        ETF continuous close {hours.etf_close_ist} IST.</p> : <p>Intraday trading hours were not verified for this earlier session.</p>}
       <p>Clearing settlement {session.number} was scheduled for {session.settlement}
-        {session.scheduled_payout_ist ? `, with a clearing payout at ${session.scheduled_payout_ist} IST.` : '.'}</p>
-      <div className="flex flex-wrap gap-3">
-        <a className="underline" href={session.schedule_url}>NSE Clearing schedule</a>
-        {session.scheduled_payout_ist&&<a className="underline" href={nse.sources.CMPT77037}>Special payout notice</a>}
+        {hours?.scheduled_payout_ist ? `, with a clearing payout at ${hours.scheduled_payout_ist} IST.` : '.'}</p>
+      {notices.map(row=><p key={row.symbol}>{row.symbol} · {row.purpose} · First report in this window {row.first_report}. Account credit unverified.</p>)}
       </div>
+      <div className="flex flex-wrap gap-3">
+        {session.date !== nse.last_session && <button type="button" className="underline" onClick={()=>setNseDate(nse.last_session)}>Latest session</button>}
+        <a className="underline" href={session.schedule_url}>NSE Clearing schedule</a>
+        {hours?.scheduled_payout_ist&&<a className="underline" href={nse.sources.CMPT77037}>Special payout notice</a>}
+      </div>
+      {extended && <section aria-label="Historical paper replay" className="space-y-2 border-t pt-3">
+        <h3>Historical paper replay</h3>
+        <p>The adapter required {warmup.replay.accepted_sessions} sessions. Its first modeled decision was on {warmup.replay.first_decision},
+          with the first simulated fill on {warmup.replay.first_fill}.</p>
+        <p>{warmup.replay.decisions} historical decisions · {warmup.replay.simulated_fills} simulated fills · {warmup.replay.forward_observations} forward observations</p>
+        <p>Receipt and settlement times in the simulation were hypothetical. This replay provides no broker confirmation.</p>
+      </section>}
       <IdentityAudit/>
     </section>
     <section className="flagship-panel space-y-3"><h2>Forward execution evidence</h2>

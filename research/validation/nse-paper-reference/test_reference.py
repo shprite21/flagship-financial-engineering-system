@@ -6,6 +6,33 @@ from run import HERE, Reference, check_paper_reference, verify_extension
 from capture import EXTENDED_SESSION, LAST_SESSION, daily_sources
 
 
+def test_publisher_windows_match_pinned_receipts_and_calendar():
+    from run import utc
+    from identity_windows import STORE, build_windows
+    published = json.loads((HERE / 'publisher-warmup.json').read_bytes())
+    earlier = json.loads((HERE / 'warmup-receipts.json').read_bytes())
+    recent = json.loads((HERE / 'result-2026-12-11.json').read_bytes())
+    rows = published['sessions']
+    assert [r['number'] for r in rows] == list(range(2026234, 2026099, -1))
+    assert [r['date'] for r in rows] == sorted({r['date'] for r in rows}, reverse=True)
+    for row, original in zip(rows[:70], recent['sessions'], strict=True):
+        assert all(row[k] == original[k] for k in ('date','number','settlement','schedule_url'))
+    for row in rows[70:]:
+        assert row['cash_received'] == earlier['close-'+row['date']]['captured_utc']
+        assert row['press_received'] == earlier['press-'+row['date']]['captured_utc']
+    for row in rows:
+        assert all(utc(row[k]).date().isoformat() >= row['date'] for k in ('cash_received','press_received'))
+    assert published['authenticated_fyers_observations'] == 0
+    for name, count in [('stocks',10), ('etf',1)]:
+        scope = published['scopes'][name]
+        assert scope['instruments'] == count
+        assert scope['matched_fields'] == len(rows)*count*5
+        assert set(scope['rejected']) == {'missing_session','missing_report','changed_isin',
+                                          'late_receipt','one_paise_revision'}
+    with pytest.raises(ValueError, match='recent source directory'):
+        build_windows(STORE, None, portfolio='etf')
+
+
 def test_warmup_receipts_and_rank_replay():
     from warmup import CALENDARS, verify_receipts, digest
     pinned = json.loads((HERE / 'warmup-receipts.json').read_bytes())

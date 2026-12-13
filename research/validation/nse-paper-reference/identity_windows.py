@@ -11,7 +11,7 @@ from data.nse_bhavcopy import DATED_FORMAT, PORTFOLIO_FORMAT, compare_pinned_arc
 from evidence.storage import atomic_json, digest
 
 
-def recent_window(store, directory, roster, events, receipts, at, archive, extend):
+def recent_window(store, directory, roster, events, receipts, at, archive, extend, warmup=False):
     summary = json.loads((HERE / (f"result-{EXTENDED_SESSION}.json" if extend else "result.json")).read_bytes())
     sources = {**json.loads((directory / "receipts.json").read_bytes()),
                **json.loads((directory / "daily-receipts.json").read_bytes())}
@@ -23,6 +23,14 @@ def recent_window(store, directory, roster, events, receipts, at, archive, exten
     if digest(original) != summary["raw_price_baseline_sha256"]:
         raise ValueError("Original baseline differs from pinned NSE audit")
     reports = json.loads(original)["reports"]
+    if warmup:
+        from warmup import inputs, verify_receipts
+        if not extend:
+            raise ValueError("Warmup requires the December 11 release")
+        sessions, _, earlier = inputs(directory, False)
+        verify_receipts(earlier, json.loads((HERE / "warmup-receipts.json").read_bytes()))
+        sources.update(earlier)
+        reports.update({str(r["date"]): earlier[f"close-{r['date']}"]["sha256"] for r in sessions})
     proof = {d:sources["exchange_close" if d == str(LAST_SESSION) else "close-"+d] for d in reports}
     instruments = dict(roster)
     for event in events:
@@ -47,7 +55,9 @@ def recent_window(store, directory, roster, events, receipts, at, archive, exten
             raw_fields_read=sum(len(rows)*5 for rows in prices.values()),provider_comparison=comparison)}
 
 
-def build_windows(store, at, archive=None, *, portfolio=None, recent=None, extend=False):
+def build_windows(store, at, archive=None, *, portfolio=None, recent=None, extend=False, warmup=False):
+    if (warmup or portfolio == "etf") and not recent:
+        raise ValueError("Warmup and ETF windows require a recent source directory")
     receipts = json.loads((store / "receipts.json").read_bytes())
     pinned = json.loads((HERE / "identity.json").read_bytes())
     verify_receipts(receipts, pinned["sources"], SOURCES)
@@ -57,13 +67,17 @@ def build_windows(store, at, archive=None, *, portfolio=None, recent=None, exten
     changes = json.loads((HERE / "result.json").read_bytes())["changed_since_formation"]
     protocol = json.loads((HERE.parent / "nse-momentum/protocol.json").read_bytes())
     roster = dict(protocol["selection_isins_as_of_formation"])
-    if portfolio == "research":
+    if portfolio == "etf":
+        roster = {}
+    if portfolio in ("research", "etf"):
         # The ETF identifier is checked directly against each dated EQ file.
         roster[protocol["benchmark"]] = "INF204KB14I2"
     windows = {}
     prior = []
     for event in sorted(result["events"], key=lambda e:e["trade_ex_date"]):
         symbol = event["symbol"] + ".NS"
+        if symbol not in roster:
+            continue
         days = [r["session"] for r in event["checks"]]
         prior.append(dict(event, old_isin=changes[symbol]["formation"], new_isin=changes[symbol]["current"]))
         if recent:
@@ -99,7 +113,7 @@ def build_windows(store, at, archive=None, *, portfolio=None, recent=None, exten
     if recent:
         if not portfolio:
             raise ValueError("Choose a portfolio for the recent NSE audit")
-        return recent_window(store,recent,roster,prior,receipts,at,archive,extend)
+        return recent_window(store,recent,roster,prior,receipts,at,archive,extend,warmup)
     if not windows:
         raise ValueError("No transition security in the supplied archive")
     return windows
@@ -109,7 +123,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--store", type=Path, default=STORE)
     parser.add_argument("--archive-id")
-    parser.add_argument("--portfolio", choices=["stocks","research"])
+    parser.add_argument("--portfolio", choices=["stocks","research","etf"])
+    parser.add_argument("--warmup", action="store_true", help="Add June through August to --recent --extend")
     parser.add_argument("--recent", type=Path, help="Use the pinned 66-session source directory")
     parser.add_argument("--extend", action="store_true", help="Include the four additional verified sessions")
     parser.add_argument("--output", type=Path, required=True)
@@ -118,7 +133,8 @@ if __name__ == "__main__":
         parser.error("--extend requires --recent")
     archive = archive_store().get(args.archive_id,"fyers_history") if args.archive_id else None
     at = datetime.now(timezone.utc)
-    windows = build_windows(args.store, at, archive, portfolio=args.portfolio, recent=args.recent, extend=args.extend)
+    windows = build_windows(args.store, at, archive, portfolio=args.portfolio, recent=args.recent,
+                            extend=args.extend, warmup=args.warmup)
     report = dict(archive_id=args.archive_id, cutoff=at.isoformat(), portfolio=args.portfolio, windows=windows)
     path = args.output / ("identity-windows-" + digest(report) + ".json")
     atomic_json(path, report)

@@ -84,9 +84,33 @@ try{
   const auditedDate=audit.getByRole('combobox',{name:'Audited session'});
   await auditedDate.waitFor();
   assert.equal(await auditedDate.inputValue(),'2026-12-11');
-  assert.equal(await auditedDate.locator('option').count(),70);
+  const windowSelect=audit.getByRole('combobox',{name:'Audit window'});
+  assert.equal(await auditedDate.locator('option').count(),135);
   for(const width of [1440,390]){
     await page.setViewportSize({width,height:900});
+    await auditedDate.selectOption('2026-06-30');
+    await audit.getByText(/Clearing settlement 2026120 was scheduled for 2026-07-01/).waitFor();
+    await audit.getByText(/Cash report acquired 2026-12-13/).waitFor();
+    await audit.getByText(/9 historical decisions/).waitFor();
+    assert.equal(await audit.getByText(/First report in this window/).count(),2);
+    assert.match(await audit.getByRole('link',{name:'NSE Clearing schedule'}).getAttribute('href'),/CMPT74047.pdf$/);
+    await audit.locator('summary').first().click();
+    assert.ok(await audit.evaluate(el=>el.scrollWidth<=el.clientWidth+1&&el.getBoundingClientRect().right<=innerWidth+1));
+    await page.screenshot({path:path.join(output,'nse-warmup-'+width+'.png')});
+    await audit.locator('summary').first().click();
+    const replay=audit.getByRole('region',{name:'Historical paper replay'});
+    await replay.scrollIntoViewIfNeeded();
+    await replay.screenshot({path:path.join(output,'nse-replay-'+width+'.png')});
+    await audit.getByRole('button',{name:'Latest session'}).click();
+    assert.equal(await auditedDate.inputValue(),'2026-12-11');
+    await auditedDate.selectOption('2026-08-31');
+    await windowSelect.selectOption('recent');
+    assert.equal(await auditedDate.inputValue(),'2026-12-11');
+    assert.equal(await auditedDate.locator('option').count(),70);
+    assert.equal(await audit.getByRole('region',{name:'Historical paper replay'}).count(),0);
+    await auditedDate.selectOption('2026-11-04');
+    await audit.getByText(/ASIANPAINT.NS.*First report in this window 2026-10-30/).waitFor();
+    await windowSelect.selectOption('full');
     for(const [day,number,settlement,close] of [['2026-09-01',2026165,'2026-09-02','15:35'],
       ['2026-11-08',2026211,'2026-11-09','15:35'],['2026-12-11',2026234,'2026-12-14','15:45']]){
       await auditedDate.selectOption(day);
@@ -118,8 +142,11 @@ try{
       await history.screenshot({path:path.join(output,'identity-'+width+'-'+i+'.png')});
     }
   }
+  await windowSelect.selectOption('recent');
   await page.reload({waitUntil:'commit'});
   await history.getByText(/Report withheld/).waitFor();
+  assert.equal(await windowSelect.inputValue(),'full');
+  assert.equal(await auditedDate.locator('option').count(),135);
   await page.goto(origin+'/?page=Deployments',{waitUntil:'commit'});
   if(bonus){
     const holdings=page.getByRole('table').filter({hasText:'Locked bonus'});

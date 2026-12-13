@@ -10,10 +10,7 @@ from data.nse_bhavcopy import verify_paper_baseline
 from evidence.storage import atomic_json
 
 
-def replay(directory, audit, portfolio_baseline=None):
-    receipts = audit["source_receipts"]
-    routes = daily_sources(calendar(directory, receipts), date.fromisoformat(audit["last_session"]))
-    instruments = {s: identity["isin"] for s, identity in audit["instruments"].items()}
+def press_panel(directory, receipts, routes, instruments):
     bars, dates = [], []
     for name in sorted(routes):
         if not name.startswith("press-"):
@@ -28,6 +25,14 @@ def replay(directory, audit, portfolio_baseline=None):
             bars.append(SimpleNamespace(session=str(day), symbol=symbol, open=float(row["OPEN_PRICE"]),
                 high=float(row["HIGH_PRICE"]), low=float(row["LOW_PRICE"]), close=float(row["CLOSE_PRICE"]),
                 volume=int(row["NET_TRDQTY"])))
+    return bars, dates
+
+
+def replay(directory, audit, portfolio_baseline=None):
+    receipts = audit["source_receipts"]
+    routes = daily_sources(calendar(directory, receipts), date.fromisoformat(audit["last_session"]))
+    instruments = {s: identity["isin"] for s, identity in audit["instruments"].items()}
+    bars, dates = press_panel(directory, receipts, routes, instruments)
     baseline = portfolio_baseline or audit["raw_price_baseline_sha256"]
     at = datetime.now(timezone.utc)
     verify_paper_baseline(directory, baseline, instruments, dates, bars, at=at)
