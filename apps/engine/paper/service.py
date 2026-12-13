@@ -110,6 +110,8 @@ class PaperService:
 
     @staticmethod
     def _check_feed_identity(state, feed):
+        if feed.provider == 'fyers' and state.get('feed_generated_at') and utc(feed.generated_at) < utc(state['feed_generated_at']):
+            raise ValueError('FYERS feed moved backwards. Restore the latest publication.')
         if state.get('feed_source', feed.source) != feed.source:
             raise ValueError('Feed source changed; review a new deployment')
         if (state.get('calendar_version', feed.calendar_version) != feed.calendar_version
@@ -207,7 +209,12 @@ class PaperService:
                         raise ValueError('Long-only paper adapter returned a negative target')
         except (ValueError, OSError) as exc:
             errors.append(safe_error(exc))
-        return {'ready': not errors, 'blockers': errors, 'live_order_submission': False}, feed
+        ready = {'ready': not errors, 'blockers': errors, 'live_order_submission': False}
+        if not errors and feed.provider == 'fyers' and feed.interval == '1d':
+            upcoming = min(future, key=lambda s: utc(s.open))
+            ready['daily_feed'] = dict(source=feed.source, generated_at=feed.generated_at,
+                                       session=upcoming.date, close=upcoming.close)
+        return ready, feed
 
     def control(self, key, action):
         activation_feed = None
@@ -231,6 +238,8 @@ class PaperService:
                 if not any(utc(s.open) > utc(at) for s in activation_feed.sessions):
                     raise ValueError('Calendar has no future session after readiness')
                 state['feed_source'] = activation_feed.source
+                if activation_feed.provider == 'fyers':
+                    state['feed_generated_at'] = activation_feed.generated_at
                 detail['input_hash'] = self.ledger.save_input(activation_feed.model_dump())
                 universe = set(frozen['spec']['universe'])
                 self._check_bar_receipts(state, activation_feed.bars, activation_feed.provider)
@@ -312,6 +321,8 @@ class PaperService:
             self._check_feed_identity(state, feed)
             self._check_bar_receipts(state, bars, cfg.provider)
             self._check_action_history(state, feed, cfg.universe)
+            if cfg.provider == 'fyers':
+                state['feed_generated_at'] = feed.generated_at
             activation = utc(state.get('first_active_at', state['active_since']))
             groups = {}
             for b in bars:

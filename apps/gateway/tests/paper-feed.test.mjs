@@ -1,9 +1,49 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtemp,writeFile,rm} from 'node:fs/promises';
+import {mkdtemp,writeFile,rm,mkdir} from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import {paperFeed} from '../paper-feed.mjs';
+
+test('daily routing requires complete disjoint groups and preserves unsplit legacy feeds',async t=>{
+  const root=await mkdtemp(path.join(os.tmpdir(),'daily-route-'));
+  t.after(()=>rm(root,{recursive:true,force:true}));
+  const file='fyers-IN-1d.json';
+  const read=(...symbols)=>paperFeed('fyers','IN','1d',root,symbols);
+  const write=(name,data)=>writeFile(path.join(root,name),JSON.stringify(data));
+  const config='fyers-IN-1d.routes.json';
+  const groups={stocks:['M&M.NS','BBB.NS'],etf:['ETF.NS']};
+  function feed(source,symbols){
+    return {source,provider:'fyers',market:'IN',interval:'1d',price_basis:'raw',
+      generated_at:'2026-12-07T11:00Z',sessions:[{date:'2026-12-07',close:'2026-12-07T10:00Z'}],
+      bars:symbols.map(symbol=>({symbol,session:'2026-12-07'}))};
+  }
+  try{
+    await write(file,feed('legacy',groups.stocks));
+    assert.equal((await read('M&M.NS')).source,'legacy');
+    for(const [group,symbols] of Object.entries(groups)){
+      await mkdir(path.join(root,group));
+      await write(path.join(group,file),feed(group,symbols));
+    }
+    await assert.rejects(read('M&M.NS'));
+    await write(config,groups);
+    const feeds=await Promise.all([read('M&M.NS'),read('ETF.NS'),read('BBB.NS','M&M.NS')]);
+    assert.deepEqual(feeds.map(f=>f.source),['stocks','etf','stocks']);
+    for(const invalid of [[],['X.NS'],['M&M.NS','ETF.NS'],['BBB.NS','BBB.NS']])
+      await assert.rejects(read(...invalid));
+    await write(config,{...groups,etf:['ETF.NS','M&M.NS']});
+    await assert.rejects(read('M&M.NS'));
+    await write(config,groups);
+    for(const symbols of [['BBB.NS'],['BBB.NS','BBB.NS'],['ETF.NS'],[]]){
+      await write(path.join('stocks',file),feed('stocks',symbols));
+      await assert.rejects(read('BBB.NS'));
+      assert.equal((await read('ETF.NS')).source,'etf');
+    }
+  }finally{
+    await rm(path.join(root,'stocks',file));
+  }
+  await assert.rejects(read('M&M.NS'));
+});
 
 test('paper feeds are explicit and never fall back to historical caches',async()=>{
   const root=await mkdtemp(path.join(os.tmpdir(),'q-paper-feed-'));

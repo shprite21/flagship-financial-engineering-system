@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 from urllib.request import Request, urlopen
 from urllib.error import URLError
+from urllib.parse import urlencode
 from fastapi import APIRouter
 from pydantic import Field
 from .models import Deployment, Strict, Feed, OrderIntent, utc
@@ -18,12 +19,16 @@ def gateway_feed(cfg):
     if not base:
         raise ValueError('Paper feed gateway is not connected')
     url = f'{base}/internal/paper-feed?provider={cfg.provider}&market={cfg.market}&interval={cfg.interval}'
+    if (cfg.provider, cfg.market, cfg.interval) == ('fyers', 'IN', '1d'):
+        url += '&' + urlencode({'symbol': cfg.universe}, doseq=True)
     try:
         with urlopen(Request(url, headers={'x-q-engine-token': os.environ.get('Q_ENGINE_TOKEN', '')}), timeout=15) as response:
             data = response.read(32_000_001)
             if len(data) > 32_000_000: raise ValueError('Paper feed exceeds 32 MB')
             return json.loads(data)
     except (URLError, json.JSONDecodeError):
+        if cfg.provider == 'fyers':
+            raise ValueError('FYERS feed unavailable. Check that one configured daily feed covers the entire account.') from None
         raise ValueError('Paper feed unavailable. Configure a compatible provider adapter in the gateway.') from None
 
 

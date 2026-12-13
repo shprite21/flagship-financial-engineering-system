@@ -63,6 +63,8 @@ The 30-day source objective has bounded historical evidence. The 90-day comparat
 
 ## December 13 handoff
 
+The [daily feed routing exercise](paper-trading.md#routing-separate-daily-schedules) used the gateway and terminal with separate artificial stock and ETF accounts. The accounts showed different closes, survived engine restart and rejected mixed coverage. A stock publication rollback left the ETF feed available. This verifies routing mechanics only. The default single-feed configuration remains available. No user provider configuration was changed.
+
 The [auction schedule correction](nse-session-audit.md#when-the-closing-auction-started) removes a five-minute error from 44 pre-rollout sessions. The 135-session replay reproduced its December summary. Ten stocks had futures in all 21 August reports. Direct security-master evidence remains unavailable. Both publisher schedules retained the prior feed on failed batches and clock reversals in separate fixture directories. Checks passed for 109 Python tests with one deprecation warning, 35 web tests, TypeScript, production build and desktop and mobile browser workflows. Prospective acceptance is unchanged.
 
 The [publisher replay](nse-session-audit.md#separate-stock-and-etf-publisher-checks) now verifies separate stock and ETF baselines across all 135 sessions. Both rejected five invalid inputs. The inspector exposes both windows, report receipts, historical decisions and scheduled settlement. Edge checks passed at 1440 and 390 pixels, along with 46 focused Python tests, 35 web tests, TypeScript and production build. These are historical checks with no new prospective observations.

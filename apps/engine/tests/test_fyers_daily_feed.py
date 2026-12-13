@@ -278,6 +278,19 @@ def test_separate_closes_preserve_previous_publication(tmp_path, symbol, close, 
     assert output.read_bytes() == saved
 
 
+def test_readiness_reports_next_open_after_current_time_not_feed_generation(tmp_path):
+    from paper.models import Deployment
+    from paper.service import PaperService
+    generated = datetime.fromisoformat("2020-10-06T03:44:00+00:00")
+    feed = fyers.build_feed(fyers.Reference(**reference()), FixtureClient(), None, lambda:generated)
+    service = PaperService(tmp_path, lambda cfg:feed, lambda:"2020-10-06T03:46:00+00:00")
+    cfg = Deployment(name="Preview", market="IN", currency="INR", provider="fyers",
+        universe=["ABC.NS"], strategies=[dict(name="Test", adapter="allocation", reference="fixture",
+                                                parameters={"weights":{"ABC.NS":.1}})])
+    result = service.readiness(service.create(cfg)["id"])
+    assert result["ready"] and result["daily_feed"]["session"] == "2020-10-07"
+
+
 def test_capture_must_finish_before_the_next_boundary():
     ref=fyers.Reference(**reference())
     with pytest.raises(ValueError,match="completed sessions"):
@@ -495,6 +508,14 @@ def test_published_envelope_drives_frozen_momentum_and_replays_next_open(tmp_pat
     decided = service.get(key)
     assert decided["status"] == "active" and decided["last_decision"] == current.isoformat()
     assert decided["accounts"]["0"]["orders"] and not decided["accounts"]["0"]["fills"]
+    feed_file = directory / "fyers-IN-1d.json"
+    latest = load_feed(cfg)
+    assert decided["feed_generated_at"] == latest["generated_at"]
+    feed_file.write_text(json.dumps(dict(latest, generated_at=(current-timedelta(seconds=1)).isoformat())))
+    with pytest.raises(ValueError, match="moved backwards"):
+        start_account().process(key)
+    assert service.get(key) == decided
+    feed_file.write_text(json.dumps(latest))
     first_decision = current
     current = after_close(days[-2])
     refresh()

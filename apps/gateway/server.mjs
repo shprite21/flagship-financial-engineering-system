@@ -24,7 +24,7 @@ export function allowedRequest(req,configuredWebPort=webPort,configuredPort=port
 }
 async function readBody(req,limit=40000){let text='';for await(const chunk of req){text+=chunk;if(text.length>limit)throw new Error('Request is too large.');}return JSON.parse(text||'{}');}
 function json(res,status,data){res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(JSON.stringify(data));}
-export function createGateway({codex=new CodexGateway({cwd:root}),angel=new AngelOneAdapter(),ibkr=new IbkrAdapter(),market=new MarketDataService(),engine=new EngineBridge(),alpaca=new AlpacaPaperAdapter()}={}) {
+export function createGateway({codex=new CodexGateway({cwd:root}),angel=new AngelOneAdapter(),ibkr=new IbkrAdapter(),market=new MarketDataService(),engine=new EngineBridge(),alpaca=new AlpacaPaperAdapter(),paperDirectory}={}) {
   market.alternateHistory=(symbol,source)=>engine.history(symbol,source);
   const server=createServer(async(req,res)=>{
     if(!allowedRequest(req,webPort,server.address()?.port||port))return json(res,403,{error:'Q21 integrations accept only same-origin local requests.'});
@@ -35,7 +35,7 @@ export function createGateway({codex=new CodexGateway({cwd:root}),angel=new Ange
       if(req.method==='GET'&&route==='/internal/paper-feed'){
         const supplied=Buffer.from(req.headers['x-q-engine-token']||''),expected=Buffer.from(engine.token||'');
         if(!expected.length||supplied.length!==expected.length||!timingSafeEqual(supplied,expected))return json(res,403,{error:'Internal paper access only.'});
-        return json(res,200,await paperFeed(params.get('provider'),params.get('market'),params.get('interval')));
+        return json(res,200,await paperFeed(params.get('provider'),params.get('market'),params.get('interval'),paperDirectory,params.getAll('symbol')));
       }
       if(req.method==='GET'&&route==='/internal/market-history'){
         const supplied=Buffer.from(req.headers['x-q-engine-token']||''),expected=Buffer.from(engine.token||'');

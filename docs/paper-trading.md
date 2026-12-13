@@ -40,7 +40,24 @@ On December 12, 2026, a 1440 and 390 pixel browser check used a copy of the ten-
 
 ### FYERS NSE daily publisher
 
-For separate stock and ETF closing schedules, keep separate reference files and output directories. Each directory holds one feed identity. The [historical timing check](nse-session-audit.md#when-the-closing-auction-started) distinguishes normal trading from the August and December auction rules. The publisher rejects a capture starting before the previous publication, a generation timestamp earlier than the start or a bar receipt, and a request spanning a closing boundary. Fixture tests preserve the last published bytes in each case, then retry with complete inputs and retain first receipts. These tests use isolated directories and establish no simultaneous gateway routing.
+For separate stock and ETF closing schedules, keep separate reference files and output directories. Each directory holds one feed identity. The [historical timing check](nse-session-audit.md#when-the-closing-auction-started) distinguishes normal trading from the August and December auction rules. The publisher rejects a capture starting before the previous publication, a generation timestamp earlier than the start or a bar receipt, and a request spanning a closing boundary. Fixture tests preserve the last published bytes in each case, then retry with complete inputs and retain first receipts.
+
+#### Routing separate daily schedules
+
+The existing single-file configuration still works when no split feed or route map exists. For two schedules, place a private `.data/paper-feeds/fyers-IN-1d.routes.json` at the gateway root. The example illustrates symbol membership only. Use the complete, independently verified roster from each publisher reference.
+
+```json
+{
+  "stocks": ["AXISBANK.NS", "M&M.NS"],
+  "etf": ["NIFTYBEES.NS"]
+}
+```
+
+Run the two publisher processes with their respective references and `--directory ../../.data/paper-feeds/stocks` or `--directory ../../.data/paper-feeds/etf` from apps/engine. Each writes its own `fyers-IN-1d.json`. The map and both directories belong on the backend. No credentials belong in the map. Keep each group disjoint, with one to thirty symbols. The assignment to a closing schedule needs external review. Routing does not infer eligibility from a ticker.
+
+Use **Deployments → Check readiness** on each daily INR account with provider `fyers`. The gateway receives the frozen universe through the authenticated engine request. An account may use a subset of one group. Mixed, unlisted or duplicate symbols block selection. Each completed session must contain the whole mapped group. The presence of scoped feeds without a map blocks fallback to the root feed. Preserve source, calendar, rules and prior receipts when moving an existing publisher. A changed identity requires a new deployment. The engine also refuses a publication older than the last accepted one. Existing engine-version checks still apply to deployments frozen before a code change.
+
+Check the displayed UTC publication time, next session and scheduled close in IST before activation. An unavailable feed should be restored through its publisher and checked again. The [offline browser exercise](../apps/web/scripts/verify-daily-routes.mjs), run by `node scripts/verify-paper-costs.mjs --bonus` in apps/web, uses invented bars, calendars and identities. It activates both test accounts, rejects a mixed draft, restarts the engine, tests rollback, stale and missing stock data, and recovers without using the ETF feed for stocks. It performs no authenticated market capture.
 
 The backend publisher captures explicitly mapped NSE cash equities using the FYERS V3 History API. A separate historical capture produces a content-addressed research dataset for **Portfolio engineering** or **Research projects**. Prospective mode polls for newly completed exchange sessions and supplies the existing internal simulator. Each bar retains its actual first receipt time. The publisher refuses incomplete batches, changed previously checked bars, changed session definitions and expired action coverage. A failed refresh leaves the previous complete envelope in place. Its heartbeat expires after five minutes. The current publisher polls daily candles. WebSocket quotes, depth, options, OAuth refresh and broker order routing remain open.
 

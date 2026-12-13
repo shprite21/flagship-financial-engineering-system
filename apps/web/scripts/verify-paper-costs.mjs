@@ -1,5 +1,6 @@
 // Open an isolated stopped paper account through the normal terminal, gateway and engine.
 import assert from 'node:assert/strict';
+import {verifyDailyRoutes} from './verify-daily-routes.mjs';
 import {execFileSync,spawn} from 'node:child_process';
 import {once} from 'node:events';
 import {copyFile,mkdir,mkdtemp,readdir,readFile,writeFile} from 'node:fs/promises';
@@ -50,7 +51,8 @@ const {EngineBridge}=await import('../../gateway/engine.mjs');
 const {MarketDataService}=await import('../../gateway/market-data.mjs');
 const engine=new EngineBridge();
 const market=new MarketDataService({root:path.join(output,'market'),request:async()=>{throw new Error('Offline paper fixture');}});
-const gateway=createGateway({engine,market,codex:{stop(){}}});
+const paperDirectory=path.join(output,'feeds');
+const gateway=createGateway({engine,market,paperDirectory,codex:{stop(){}}});
 gateway.listen(0,'127.0.0.1');await once(gateway,'listening');
 process.env.Q21_GATEWAY_PORT=String(gateway.address().port);
 const origin='http://127.0.0.1:'+port;
@@ -161,6 +163,7 @@ try{
       assert.ok(await holdings.evaluate(el=>el.parentElement.getBoundingClientRect().right<=innerWidth+1));
       await holdings.screenshot({path:path.join(output,'bonus-'+width+'.png')});
     }
+    await verifyDailyRoutes(page,engine,paperDirectory,output);
     assert.deepEqual(errors,[]);
     console.log(output);
   }else{
