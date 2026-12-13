@@ -2,6 +2,22 @@
 
 Open **Research evidence → NSE session and price audit** to inspect 70 scheduled sessions from September 1 through December 11, 2026. The [extended release](../research/validation/nse-paper-reference/result-2026-12-11.json) adds twelve NSE files acquired on December 12 to the [December 7 release](../research/validation/nse-paper-reference/result.json). The December 7 FYERS symbol master remains the reference. Each additional EQ file matched its ISIN and token. The two NSE formats agreed on all 3,850 OHLCV fields for 770 bars. The last trade differed from the official close in 68 bars. The scheduled settlement for December 11 is December 14. Actual settlement, authenticated provider prices and prospective decisions remain unverified.
 
+### Research adapter warmup
+
+The separate [135-session replay](../research/validation/nse-paper-reference/warmup.py) extends the historical archive back to June 1. The terminal inspector still displays the 70-session release. The [June](https://archives.nseindia.com/content/circulars/CMPT74047.pdf), [July](https://archives.nseindia.com/content/circulars/CMPT74512.pdf) and [August](https://archives.nseindia.com/content/circulars/CMPT75013.pdf) normal rolling annexures supply 65 sessions numbered 2026100 through 2026164. Together with the existing release the sequence reaches 2026234 on December 11. For ten stocks and Nifty BeES, the final cash and press files match on 7,425 OHLCV fields across 1,485 bars. Each cash report matches the ISIN and exchange token in the archived December 7 master. The earlier window checks cash and press files only. The earlier futures population remains unverified.
+
+Run from the checkout with the original December 11 release cache. Add `--capture` once if the three calendars and 130 earlier cash and press files are missing. The [receipt manifest](../research/validation/nse-paper-reference/warmup-receipts.json) pins the original URLs, hashes, sizes and retrieval times. A new acquisition retains its own times. An alternate URL or different bytes need review.
+
+```powershell
+& ./apps/engine/.venv/Scripts/python.exe research/validation/nse-paper-reference/warmup.py .data/flagship/reference-inputs/nse-reference-2026-12-07
+```
+
+The [pinned result](../research/validation/nse-paper-reference/warmup-result.json) records eight earlier dividend notices and one buyback. First report means the earliest report seen in this window. The archive was acquired retrospectively. The test uses raw closes and no holdings before December. It infers neither earlier account entitlements nor actual credit times.
+
+In a temporary paper store the research adapter refused 125 sessions and accepted 126. The capped rank stress case below now recomputes daily targets from each available prefix. On December 1 it projected three buys. A separate process reopened the pending ledger and simulated fills at the December 2 open. All nine decisions through December 11 matched independent ranks. Replacing closes with highs on the eight later sessions preserved the first decision. A decimal calculation used the 14 simulated fill quantities, raw opening prices, 3 basis points of slippage and 2 basis points of commission to check prices, fees, holdings, cash, unsettled proceeds and NAV. Daily balances agreed within half a paisa. The parent verified the event chain and archived inputs.
+
+The exercise uses hypothetical receipt and payout times, a later symbol master and a local research configuration with no promotion decision. It checks software behavior only. No broker, authenticated FYERS feed, prospective activation or strategy approval is established.
+
 ### Historical ledger stress test
 
 Run the [offline replay](../research/validation/nse-paper-reference/ledger_replay.py) from the checkout with the original private archive. It verifies the December 11 release before calculating targets, creates a temporary isolated ledger and compares its results to the [pinned summary](../research/validation/nse-paper-reference/ledger-result.json).

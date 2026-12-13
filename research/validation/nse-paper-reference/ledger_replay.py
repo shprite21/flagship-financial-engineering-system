@@ -41,14 +41,17 @@ def load_panel(directory, work):
     return record, panel
 
 
-def freeze(record, panel):
-    symbols = sorted(panel[0])
-    request = ResearchRequest(name='Historical cap stress', data_mode='demo', symbols=symbols,
+def stress_request(symbols):
+    return ResearchRequest(name='Historical cap stress', data_mode='demo', symbols=symbols,
         hypothesis='Test accounting with a capped rank allocation on exchange reports.',
         sleeves=[dict(strategy='cross_sectional_momentum', lookback=20, budget=100)],
         initial_capital=100000, regime_enabled=False, max_asset_weight=.15,
         portfolio_method='equal', volatility_target=.6, rebalance='daily')
-    pipeline = pipeline_for(request)
+
+
+def freeze(record, panel):
+    symbols = sorted(panel[0])
+    pipeline = pipeline_for(stress_request(symbols))
     dates = pd.to_datetime([r['date'] for r in record['calendar'][:len(panel)]])
 
     def decide(rows):
@@ -73,15 +76,16 @@ def freeze(record, panel):
     return prefix.iloc[-1].to_dict()
 
 
-def feed_for(record, panel, index):
+def feed_for(record, panel, index, *, start_index=62, stop_index=71):
     sessions, bars = [], []
-    for i in range(62, 71):
+    for i in range(start_index, stop_index):
         row = record['calendar'][i]
         day = row['date']
         opened, closed = trading_hours(day)
         start, end = [f'{day}T{t}:00+05:30' for t in (opened, closed)]
+        payout = '21:00' if day == '2026-11-08' else '16:00'
         sessions.append(dict(date=day, open=start, close=end,
-                             settlement=row['settlement'] + 'T16:00:00+05:30'))
+                             settlement=row['settlement'] + f'T{payout}:00+05:30'))
         if i <= index:
             at = (utc(end) + timedelta(minutes=5)).isoformat()
             for symbol, (o, h, low, c, volume) in panel[i].items():

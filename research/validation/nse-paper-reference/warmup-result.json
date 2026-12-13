@@ -1,0 +1,77 @@
+{
+  "sessions": 135,
+  "matched_fields": 7425,
+  "warmup_receipts_sha256": "18383514413fac14d9192f1a87e8364681c7c03d3c8fba48658ed53bed227d60",
+  "recent_receipts_sha256": "27a9ba3fd50707cff592d8e50a82a9de6c1515558ecab343601e11fd1147ba86",
+  "earlier_notices": [
+    {
+      "symbol": "ADANIPORTS.NS",
+      "ex_date": "2026-06-12",
+      "purpose": "DIV - RS 7.50 PER SH",
+      "first_report": "2026-06-01"
+    },
+    {
+      "symbol": "ASIANPAINT.NS",
+      "ex_date": "2026-06-23",
+      "purpose": "DIV - RS 23 PER SH",
+      "first_report": "2026-06-09"
+    },
+    {
+      "symbol": "AXISBANK.NS",
+      "ex_date": "2026-07-10",
+      "purpose": "DIV - RE 1 PER SH",
+      "first_report": "2026-06-25"
+    },
+    {
+      "symbol": "BAJAJ-AUTO.NS",
+      "ex_date": "2026-06-24",
+      "purpose": "BUY BACK",
+      "first_report": "2026-06-19"
+    },
+    {
+      "symbol": "BAJAJFINSV.NS",
+      "ex_date": "2026-06-30",
+      "purpose": "DIV - RS 1.50 PER SH",
+      "first_report": "2026-06-15"
+    },
+    {
+      "symbol": "BAJFINANCE.NS",
+      "ex_date": "2026-06-30",
+      "purpose": "DIV - RS 6 PER SH",
+      "first_report": "2026-06-15"
+    },
+    {
+      "symbol": "BHARTIARTL.NS",
+      "ex_date": "2026-07-24",
+      "purpose": "DIV - RS 24 PER SH",
+      "first_report": "2026-07-20"
+    },
+    {
+      "symbol": "BRITANNIA.NS",
+      "ex_date": "2026-07-31",
+      "purpose": "DIV - RS 90.50 PER SH",
+      "first_report": "2026-07-16"
+    },
+    {
+      "symbol": "CIPLA.NS",
+      "ex_date": "2026-06-05",
+      "purpose": "DIV - RS 13 PER SH",
+      "first_report": "2026-06-01"
+    }
+  ],
+  "replay": {
+    "rejected_sessions": 125,
+    "accepted_sessions": 126,
+    "decisions": 9,
+    "first_decision": "2026-12-01",
+    "orders": {
+      "AXISBANK.NS": 10,
+      "BAJFINANCE.NS": 13,
+      "BAJAJFINSV.NS": 8
+    },
+    "first_fill": "2026-12-02",
+    "simulated_fills": 14,
+    "future_sessions_perturbed": 8,
+    "forward_observations": 0
+  }
+}

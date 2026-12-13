@@ -48,9 +48,13 @@ def stored_bytes(directory, name, receipt, sources):
 
 
 def calendar(directory, receipts):
+    return clearing_rows(directory, receipts, MONTHLY, SOURCES, 9, (2026165, 2026247))
+
+
+def clearing_rows(directory, receipts, monthly, sources, start_month, bounds):
     rows = []
-    for month, name in enumerate(MONTHLY, start=9):
-        raw = stored_bytes(directory, name, receipts[name], SOURCES)
+    for month, name in enumerate(monthly, start=start_month):
+        raw = stored_bytes(directory, name, receipts[name], sources)
         annex = PdfReader(BytesIO(raw)).pages[1].extract_text(extraction_mode="layout")
         if "SETTLEMENT CALENDAR NORMAL SEGMENT (ROLLING T+1)" not in annex:
             raise ValueError(f"Unexpected clearing annexure for {name}")
@@ -65,8 +69,8 @@ def calendar(directory, receipts):
             if rows and (int(number) != rows[-1]["number"] + 1 or day <= rows[-1]["date"]):
                 raise ValueError(f"Gap or duplication in clearing sequence at {day}")
             rows.append(dict(date=day, number=int(number), settlement=settled, source=name))
-    if not rows or (rows[0]["number"], rows[-1]["number"]) != (2026165, 2026247):
-        raise ValueError("Expected the complete four-annexure clearing sequence")
+    if not rows or (rows[0]["number"], rows[-1]["number"]) != bounds:
+        raise ValueError("Expected the complete clearing sequence")
     return rows
 
 

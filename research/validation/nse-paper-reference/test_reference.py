@@ -6,6 +6,29 @@ from run import HERE, Reference, check_paper_reference, verify_extension
 from capture import EXTENDED_SESSION, LAST_SESSION, daily_sources
 
 
+def test_warmup_receipts_and_rank_replay():
+    from warmup import CALENDARS, verify_receipts, digest
+    pinned = json.loads((HERE / 'warmup-receipts.json').read_bytes())
+    result = json.loads((HERE / 'warmup-result.json').read_bytes())
+    assert result['warmup_receipts_sha256'] == digest(pinned)
+    days = sorted(date.fromisoformat(k[6:]) for k in pinned if k.startswith('close-'))
+    assert len(days) == 65 and days[0] == date(2026,6,1) and days[-1] == date(2026,8,31)
+    routes = daily_sources([{'date': d} for d in days])
+    routes = {k:v for k,v in routes.items() if not k.startswith('derivatives-')}
+    routes.update(CALENDARS)
+    assert routes.keys() == pinned.keys()
+    assert all(row['url'] in routes[k] for k,row in pinned.items())
+    assert result['matched_fields'] == result['sessions'] * 11 * 5 == 7425
+    assert result['replay']['forward_observations'] == 0
+    key = 'press-2026-06-01'
+    for field, value in [('url','https://example.org'), ('size',1), ('sha256','0'*64)]:
+        with pytest.raises(ValueError, match='differs from pinned'):
+            verify_receipts({**pinned, key: {**pinned[key], field:value}}, pinned)
+    with pytest.raises(ValueError, match='coverage'):
+        verify_receipts({k:v for k,v in pinned.items() if k != key}, pinned)
+    verify_receipts({**pinned,key:{**pinned[key],'captured_utc':'2026-12-14T10:00:00Z'}}, pinned)
+
+
 def test_extended_release_preserves_original_and_adds_only_scheduled_dates():
     original = json.loads((HERE / "result.json").read_bytes())
     release = json.loads((HERE / "result-2026-12-11.json").read_bytes())
