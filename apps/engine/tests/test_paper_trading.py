@@ -7,6 +7,23 @@ from paper import accounting as ac
 from paper.service import PaperService
 
 
+def test_ledger_releases_connections_after_commit_and_rollback(tmp_path):
+    from paper.storage import Ledger
+    ledger = Ledger(tmp_path)
+    with ledger.transaction() as committed:
+        committed.execute("CREATE TABLE probe (value INTEGER)")
+    with pytest.raises(sqlite3.ProgrammingError):
+        committed.execute("SELECT 1")
+    with pytest.raises(RuntimeError, match="abort"):
+        with ledger.transaction() as aborted:
+            aborted.execute("INSERT INTO probe VALUES (1)")
+            raise RuntimeError("abort")
+    with pytest.raises(sqlite3.ProgrammingError):
+        aborted.execute("SELECT 1")
+    with ledger.transaction() as reopened:
+        assert reopened.execute("SELECT count(*) FROM probe").fetchone()[0] == 0
+
+
 def config(**changes):
     return Deployment.model_validate({'name': 'Fixture', 'market': 'US', 'currency': 'USD',
         'provider': 'fixture', 'universe': ['A'], 'capital': 1000,

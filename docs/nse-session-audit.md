@@ -2,6 +2,20 @@
 
 Open **Research evidence → NSE session and price audit** to inspect 70 scheduled sessions from September 1 through December 11, 2026. The [extended release](../research/validation/nse-paper-reference/result-2026-12-11.json) adds twelve NSE files acquired on December 12 to the [December 7 release](../research/validation/nse-paper-reference/result.json). The December 7 FYERS symbol master remains the reference. Each additional EQ file matched its ISIN and token. The two NSE formats agreed on all 3,850 OHLCV fields for 770 bars. The last trade differed from the official close in 68 bars. The scheduled settlement for December 11 is December 14. Actual settlement, authenticated provider prices and prospective decisions remain unverified.
 
+### Historical ledger stress test
+
+Run the [offline replay](../research/validation/nse-paper-reference/ledger_replay.py) from the checkout with the original private archive. It verifies the December 11 release before calculating targets, creates a temporary isolated ledger and compares its results to the [pinned summary](../research/validation/nse-paper-reference/ledger-result.json).
+
+```powershell
+& ./apps/engine/.venv/Scripts/python.exe research/validation/nse-paper-reference/ledger_replay.py .data/flagship/reference-inputs/nse-reference-2026-12-07
+```
+
+This retrospective exercise uses ten stocks and raw NSE closes. The research pipeline receives the exchange panel directly. The demo setting is local to the test and no vendor adapter runs. For 19 dates through December 2, an independent calculation ranks 20-session price ratios ending one session earlier. A percentile of at least 0.8 selects ranks 8 through 10. Equal sizing, a 15% cap, disabled regimes and a high 60% volatility target leave each selected stock at the cap. Replacing all seven subsequent closes with daily highs preserved the entire earlier weight history exactly.
+
+The paper service uses the December 2 frozen allocation on December 3. The 70-session panel falls short of the research adapter's 126-session minimum. The test therefore exercises the allocation adapter and makes no claim of autonomous strategy qualification. With ₹100,000, 10 basis points commission and 5 basis points slippage, a new Python process reopened three pending purchases and executed 28 shares on December 4. A deliberately small participation limit of 0.0008% of previous volume forced the December 7 liquidation to leave one Asian Paints share. That share sold December 8. The exercise used observed volumes to construct the stress case and is unsuitable for evaluating performance.
+
+The hypothetical receipt clock is five minutes after close. Scheduled settlement dates use a modeled 16:00 IST payout, after polling. Proceeds become visible on the following session's poll. A decimal calculation checked all seven fills, fees, remaining basis, NAV, cash and outstanding proceeds to within half a paisa. The ledger reached ₹99,698.58 settled cash on December 10 with zero shares and zero basis. Duplicate polls preserved state and the parent process verified the exported event chain and inputs. There are no actual provider receipts, account payouts or forward observations in this replay.
+
 ### Replay the December 11 extension
 
 Use the original archived master and input directory. The extension writes separate receipt and output files. The capture command fetches missing public archives. Omit it for an offline replay after capture. Add `--extend` when checking an extended paper reference or FYERS history with run.py.

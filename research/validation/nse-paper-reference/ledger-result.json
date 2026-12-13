@@ -1,0 +1,59 @@
+{
+  "scope": "Retrospective NSE stress, modeled receipts and payouts, no broker",
+  "forward_observations": 0,
+  "source_receipts_sha256": "27a9ba3fd50707cff592d8e50a82a9de6c1515558ecab343601e11fd1147ba86",
+  "prefixes_checked": 19,
+  "future_sessions_changed": 7,
+  "orders": {
+    "ASIANPAINT.NS": 5,
+    "AXISBANK.NS": 10,
+    "BAJFINANCE.NS": 13
+  },
+  "partial_sales": [
+    {
+      "day": "2026-12-07",
+      "symbol": "ASIANPAINT.NS",
+      "sold": 4,
+      "remaining": 1
+    }
+  ],
+  "fill_count": 7,
+  "ledger": [
+    {
+      "date": "2026-12-04",
+      "shares": 28,
+      "settled_inr": "58676.09",
+      "pending_inr": "0.00"
+    },
+    {
+      "date": "2026-12-07",
+      "shares": 1,
+      "settled_inr": "58676.09",
+      "pending_inr": "38454.25"
+    },
+    {
+      "date": "2026-12-08",
+      "shares": 0,
+      "settled_inr": "58676.09",
+      "pending_inr": "41022.49"
+    },
+    {
+      "date": "2026-12-09",
+      "shares": 0,
+      "settled_inr": "97130.34",
+      "pending_inr": "2568.24"
+    },
+    {
+      "date": "2026-12-10",
+      "shares": 0,
+      "settled_inr": "99698.58",
+      "pending_inr": "0.00"
+    },
+    {
+      "date": "2026-12-11",
+      "shares": 0,
+      "settled_inr": "99698.58",
+      "pending_inr": "0.00"
+    }
+  ]
+}
