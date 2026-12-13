@@ -9,7 +9,7 @@ from pydantic import ValidationError
 from .models import Deployment, Feed, utc
 from .storage import Ledger, canonical, digest
 from . import accounting as ac
-from .strategies import targets
+from .strategies import research_versions, targets
 
 
 def now():
@@ -57,6 +57,9 @@ class PaperService:
             raise ValueError('Engine source changed; restart Q before freezing a deployment')
         at, key = self.clock(), uuid4().hex
         frozen = {'spec': cfg.model_dump(), 'engine': self.identity, 'snapshots': snapshots or {}, 'created_at': at}
+        versions = research_versions(cfg, frozen['snapshots'])
+        if versions:
+            frozen['research_versions'] = versions
         frozen['engine_source_hash'] = self.ledger.save_input(engine_sources())
         accounts = {str(i): ac.account(cfg.capital * s.budget) for i, s in enumerate(cfg.strategies)} if cfg.mode == 'funded' else {'0': ac.account(cfg.capital)}
         state = {'status': 'draft', 'created_at': at, 'accounts': accounts, 'last_bar': None,
@@ -136,12 +139,21 @@ class PaperService:
         if through and self._action_history(feed, universe, through) != state['action_history_hash']:
             raise ValueError('Feed historical corporate actions changed; review the frozen account')
 
+    @staticmethod
+    def _check_research_versions(cfg, config):
+        if research_versions(cfg, config['snapshots']) != config.get('research_versions', {}):
+            raise ValueError('Frozen research adapter versions changed')
+
     def _readiness(self, deployment):
         cfg = Deployment.model_validate(deployment['config']['spec'])
         errors = []
         feed = None
         if deployment['config']['engine'] != self.identity or self.identity != engine_identity():
             errors.append('Frozen engine differs from installed code; create a new deployment')
+        try:
+            self._check_research_versions(cfg, deployment['config'])
+        except (ValueError, OSError) as exc:
+            errors.append(safe_error(exc))
         for ref, snapshot in deployment['config']['snapshots'].items():
             review = snapshot.get('review')
             if not review or not any(s.adapter == 'research' and s.reference == ref for s in cfg.strategies):
@@ -283,6 +295,7 @@ class PaperService:
         cfg = Deployment.model_validate(deployment['config']['spec'])
         if deployment['config']['engine'] != self.identity or self.identity != engine_identity():
             raise ValueError('Frozen engine changed; processing blocked')
+        self._check_research_versions(cfg, deployment['config'])
         feed = self.feed(cfg, key)
         at = self.clock()
         sessions = {s.date: s for s in feed.sessions}

@@ -63,6 +63,8 @@ The 30-day source objective has bounded historical evidence. The 90-day comparat
 
 ## December 13 handoff
 
+The [research-to-paper checks](paper-trading.md#research-version-checks) verified two synthetic trends in combined and funded accounts through the next opening. Changed settings and source versions were rejected. The runner preserved the last processed bar when the source changed. A focused rerun passed 124 engine tests and 35 web tests, TypeScript and production build. The engine emitted one test-client deprecation warning. These totals overlap earlier runs. This evidence does not change the prospective acceptance counts.
+
 Edge verified the comparison at 1600, 900 and 390 pixels and retained all four versions through freeze and reload. The synthetic project exported its evidence and flagged 180 previously exposed sessions after recapture. Survival reported 1 pass, 14 warnings and 3 unavailable layers, with zero prospective observations. The workflow passed its mechanical checks. No candidate earned investment approval. The production build and TypeScript checks passed.
 
 The [component experiment](../apps/engine/tests/test_component_versions.py) used one seeded time-series momentum baseline and four variants. Only the intended stage fingerprint changed in each variant. Changing commission from 2 to 20 basis points preserved every target and all 179 weekly reset weights. Weights drifted apart between resets as fees changed NAV. A shared asset cap changed both sizing and risk. This checks historical mechanics only. The 44 focused engine tests and 35 web comparison and quantitative tests passed. The local engine source also included unrelated work in progress, so a clean checkout should regenerate its own fingerprints.

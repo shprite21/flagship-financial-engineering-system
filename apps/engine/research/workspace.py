@@ -144,7 +144,7 @@ class ResearchRequest(StrictModel):
     period: Literal["2y", "5y", "10y"] = "5y"
     sleeves: list[Sleeve] = Field(min_length=1, max_length=8)
     long_only: bool = True
-    initial_capital: float = Field(default=1_000_000, ge=1000, le=1e9)
+    initial_capital: float = Field(default=1_000_000.0, ge=1000, le=1e9)
     volatility_target: float = Field(default=0.10, ge=0.01, le=0.60)
     max_asset_weight: float = Field(default=0.20, ge=0.01, le=1)
     max_gross_exposure: float = Field(default=1.0, ge=0.1, le=2)
@@ -153,7 +153,7 @@ class ResearchRequest(StrictModel):
     rebalance: Literal["daily", "weekly", "monthly"] = "weekly"
     commission_bps: float = Field(default=2.0, ge=0, le=100)
     slippage_bps: float = Field(default=3.0, ge=0, le=100)
-    annual_borrow_bps: float = Field(default=100, ge=0, le=5000)
+    annual_borrow_bps: float = Field(default=100.0, ge=0, le=5000)
     regime_enabled: bool = True
     defensive_multiplier: float = Field(default=0.5, ge=0, le=1)
     constructive_multiplier: float = Field(default=1.0, ge=0, le=1.5)
@@ -316,7 +316,8 @@ def rows(frame: pd.DataFrame, index_name: str | None = None) -> list[dict]:
     return clean_json(frame.to_dict(orient="records"))
 
 
-def code_provenance(output_dir: Path) -> dict:
+def research_source_hash(archive: zipfile.ZipFile | None = None) -> str:
+    """Fingerprint exactly the same bytes for archived runs and paper readiness."""
     digest = hashlib.sha256()
     paths = [PROJECT_ROOT / name for name in ("pyproject.toml", "flagship_api.py", "serve.py", "requirements.lock.txt") if (PROJECT_ROOT / name).is_file()]
     for directory in (
@@ -337,15 +338,19 @@ def code_provenance(output_dir: Path) -> dict:
         "scripts",
     ):
         paths.extend(sorted((PROJECT_ROOT / directory).glob("**/*.py")))
-    with zipfile.ZipFile(
-        output_dir / "source.zip", "w", compression=zipfile.ZIP_DEFLATED
-    ) as archive:
-        for path in paths:
-            relative = path.relative_to(PROJECT_ROOT).as_posix()
-            content = path.read_bytes()
-            digest.update(relative.encode())
-            digest.update(content)
+    for path in paths:
+        relative = path.relative_to(PROJECT_ROOT).as_posix()
+        content = path.read_bytes()
+        digest.update(relative.encode())
+        digest.update(content)
+        if archive is not None:
             archive.writestr(relative, content)
+    return digest.hexdigest()
+
+
+def code_provenance(output_dir: Path) -> dict:
+    with zipfile.ZipFile(output_dir / "source.zip", "w", compression=zipfile.ZIP_DEFLATED) as archive:
+        source_hash = research_source_hash(archive)
     try:
         revision = (
             subprocess.check_output(
@@ -368,7 +373,7 @@ def code_provenance(output_dir: Path) -> dict:
     return {
         "git_revision": revision,
         "working_tree_dirty": dirty,
-        "source_sha256": digest.hexdigest(),
+        "source_sha256": source_hash,
         "python": sys.version,
         "dependencies": {
             name: version(name) for name in ("numpy", "pandas", "scipy", "pydantic", "yfinance", "statsmodels", "scikit-learn", "hmmlearn")

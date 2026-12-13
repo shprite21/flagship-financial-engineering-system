@@ -34,6 +34,14 @@ def verify_automated_mandate(paper, experiment_id, request, dataset_hash, proven
     if (source.get('snapshot_sha256') != dataset_hash or not provenance.get('source_sha256')
             or source.get('source', {}).get('source_sha256') != provenance['source_sha256']):
         raise HTTPException(422, 'Research dataset or source fingerprint differs or is unavailable')
+    components = provenance.get('components')
+    if components is not None or 'components' in source['source'] or 'research_versions' in config:
+        if (not isinstance(components, dict) or set(components) != {'signal','sizing','risk','execution'}
+                or any(not isinstance(v,dict) or not re.fullmatch(r'[a-f0-9]{64}',str(v.get('sha256','')))
+                       for v in components.values())
+                or source['source'].get('components') != components
+                or config.get('research_versions') != {'0': {k:v['sha256'] for k,v in components.items()}}):
+            raise HTTPException(422, 'Research component versions differ or are unavailable')
     if (sorted(cfg.universe) != sorted(request.symbols) or cfg.interval != '1d'
             or cfg.rebalance != request.rebalance or cfg.capital != request.initial_capital
             or cfg.commission_bps != request.commission_bps or cfg.slippage_bps != request.slippage_bps

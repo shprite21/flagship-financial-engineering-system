@@ -37,6 +37,43 @@ def terminal(spec, history, actions, holding):
     return {symbol: float(p['allocation']) if signal else 0}
 
 
+def research_versions(cfg, snapshots):
+    """Verify the saved parent, then resolve the exact research adapter for each sleeve."""
+    if not any(spec.adapter == 'research' for spec in cfg.strategies):
+        return {}
+    from research.workspace import ResearchRequest, pipeline_for, research_source_hash
+    from .storage import digest
+    versions = {}
+    installed = None
+    for i, spec in enumerate(cfg.strategies):
+        if spec.adapter != 'research':
+            continue
+        snapshot = snapshots.get(spec.reference, {})
+        source = snapshot.get('source', {})
+        if not isinstance(source, dict):
+            raise ValueError('Invalid research source evidence')
+        if 'components' not in source:
+            continue  # Legacy records carry no component-level attribution.
+        installed = installed or research_source_hash()
+        if source.get('source_sha256') != installed:
+            raise ValueError('Research engine source differs from the installed engine')
+        parent = ResearchRequest.model_validate(snapshot.get('request'))
+        expected = pipeline_for(parent).component_versions(installed)
+        if digest(expected) != digest(source['components']):
+            raise ValueError('Saved research component settings or versions differ')
+        request = parent.model_dump()
+        if spec.research_sleeve:
+            selected = [s for s in request['sleeves'] if s['strategy'] == spec.research_sleeve]
+            if len(selected) != 1:
+                raise ValueError('Unknown frozen research sleeve')
+            request['sleeves'] = [{**selected[0], 'budget': 100.0}]
+        if request != spec.parameters:
+            raise ValueError('Paper research parameters differ from the frozen selection')
+        resolved = pipeline_for(ResearchRequest.model_validate(request)).component_versions(installed)
+        versions[str(i)] = {stage: row['sha256'] for stage, row in resolved.items()}
+    return versions
+
+
 def targets(spec, history, actions, account):
     if spec.adapter.startswith('custom_'):
         raise ValueError('Custom execution blocked: verified isolated worker is not configured')

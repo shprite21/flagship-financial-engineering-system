@@ -12,6 +12,14 @@ Flagship now has a prospective paper-account service, distinct from historical b
 
 The dashboard shows actual holdings separately from intended targets, cash reservations, unsettled proceeds, dividend receivables, orders, modeled fills, NAV, drawdown and processing exceptions. Copy the deployment ID into Survival's automated-record field to evaluate the exact saved research mandate. A funded or altered mandate cannot masquerade as that original research portfolio. Existing manual paper records are untouched.
 
+### Research version checks
+
+When a saved experiment has [four component versions](single-strategy-lifecycle.md#comparing-four-component-versions), paper registration verifies the source fingerprint against the installed engine. It rebuilds the parent settings from the saved request and verifies each setting and digest. It then resolves the selected strategy, giving a separately funded signal 100% of its own account. Readiness and processing repeat the checks. A mismatch blocks the next decision before consuming a new bar. Preserve the existing ledger and review the engine and mandate before creating a new version.
+
+In the ledger export, `config.snapshots[reference].source.components` is the historical parent. `config.research_versions` maps each research strategy's zero-based index in `config.spec.strategies` to its resolved signal, sizing, risk and execution fingerprints. Funded selections can differ from their parent. These fingerprints describe the historical adapter settings. The paper account's actual costs, liquidity limits, risk controls and whole-share execution are specified separately in `config.spec`. Strategy Survival checks those mandate fields independently and rejects component mismatches for automated attribution. Legacy records without component metadata retain their earlier checks and receive no retroactive version evidence.
+
+The source fingerprint covers the complete archived research source set. Even edits to another included module change it. A matching hash proves the recorded source bytes agree. It cannot establish numerical agreement, vendor authenticity or profitability.
+
 ## Research sleeves and decision timing
 
 In **Deployments → Decision and holdings**, select **Compare positions** to read the verified ledger. The displayed decision predates the comparison bar’s open. The table compares its targets with actual weights at the closing mark. A positive gap means overweight in percentage points. Select **Refresh comparison** to read later events. The separate holdings table can show a newly calculated target for a future session. [Desktop and mobile evidence](goal-checkpoint-2026-12-12.md)

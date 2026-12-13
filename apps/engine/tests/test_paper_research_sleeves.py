@@ -11,7 +11,7 @@ from data.models import MarketDataBundle
 from paper import api
 from paper.models import Deployment
 from paper.service import PaperService
-from research.workspace import ResearchRequest, pipeline_for
+from research.workspace import ResearchRequest, pipeline_for, research_source_hash, clean_json
 
 
 def mandate():
@@ -56,13 +56,43 @@ def fixture_prices():
     return frames, bars, sessions
 
 
+def test_research_versions_reject_changed_parameters_and_defaults_survive_roundtrip(tmp_path):
+    from copy import deepcopy
+    from research.workspace import code_provenance
+    from paper.strategies import research_versions
+    data = mandate().model_dump()
+    del data['initial_capital'], data['annual_borrow_bps']
+    request = ResearchRequest.model_validate(data)
+    source = code_provenance(tmp_path)
+    assert source['source_sha256'] == research_source_hash()
+    source['components'] = clean_json(pipeline_for(request).component_versions(source['source_sha256']))
+    cfg = deployment(request, 'combined')
+    cfg.strategies[0].parameters = request.model_dump()
+    snapshots = {'fixture':dict(request=request.model_dump(),source=source)}
+    versions = research_versions(cfg, snapshots)
+    assert versions['0']['execution'] == source['components']['execution']['sha256']
+    for field,value in [('settings',{}),('sha256','0'*64)]:
+        altered = deepcopy(snapshots)
+        altered['fixture']['source']['components']['risk'][field] = value
+        with pytest.raises(ValueError, match='component settings'):
+            research_versions(cfg,altered)
+    cfg.strategies[0].parameters['volatility_target'] = .25
+    with pytest.raises(ValueError, match='frozen selection'):
+        research_versions(cfg,snapshots)
+
+
 @pytest.mark.parametrize('mode', ['funded', 'combined'])
-def test_freeze_through_next_open_and_ledger(tmp_path, monkeypatch, mode):
+@pytest.mark.parametrize('versioned', [True, False])
+def test_freeze_through_next_open_and_ledger(tmp_path, monkeypatch, mode, versioned):
     request = mandate()
     job = dict(status='completed', request=request.model_dump(), snapshot_sha256='a'*64,
                decision={'status': 'paper_candidate'},
                result={'provenance': {'source': 'artificial offline fixture', 'source_sha256': 'b'*64},
                        'paper_candidate_eligible': True})
+    if versioned:
+        fingerprint = research_source_hash()
+        job['result']['provenance'].update(source_sha256=fingerprint,
+            components=clean_json(pipeline_for(request).component_versions(fingerprint)))
     read = Mock(return_value=job)
     monkeypatch.setattr(research_api, 'workspace', lambda: SimpleNamespace(get=read))
     frames, bars, sessions = fixture_prices()
@@ -88,8 +118,23 @@ def test_freeze_through_next_open_and_ledger(tmp_path, monkeypatch, mode):
     assert [a['cash'] for a in draft['accounts'].values()] == amounts
     job['request']['sleeves'][0]['lookback'] = 5
     assert api.readiness(key)['ready']
+    if versioned:
+        import research.workspace as workspace
+        with monkeypatch.context() as changed:
+            changed.setattr(workspace, 'research_source_hash', lambda:'d'*64)
+            assert not api.readiness(key)['ready']
+            with pytest.raises(ValueError, match='Research engine source differs'):
+                paper.control(key, 'activate')
+    else:
+        assert 'research_versions' not in draft['config']
     api.control(key, api.Control(action='activate'))
     advance(140)
+    if versioned:
+        with monkeypatch.context() as changed:
+            changed.setattr(workspace, 'research_source_hash', lambda:'d'*64)
+            with pytest.raises(ValueError, match='Research engine source differs'):
+                paper.process(key)
+            assert paper.get(key)['last_bar'] is None
     paper.process(key)
     decision = api.get(key)
     assert decision['status'] == 'active' and not decision['exceptions']
@@ -101,6 +146,10 @@ def test_freeze_through_next_open_and_ledger(tmp_path, monkeypatch, mode):
             expected = ResearchRequest(**{**request.model_dump(),
                 'sleeves': [{**sleeve.model_dump(), 'budget': 100}]})
         assert ResearchRequest.model_validate(strategy['parameters']) == expected
+        if versioned:
+            expected_versions = pipeline_for(expected).component_versions(fingerprint)
+            assert draft['config']['research_versions'][str(i)] == {
+                stage:version['sha256'] for stage,version in expected_versions.items()}
         weights = pipeline_for(expected).run(MarketDataBundle(
             ohlcv={s: f.iloc[:140].copy() for s, f in frames.items()})).weights.iloc[-1]
         account = decision['accounts'][str(i)]
@@ -128,6 +177,12 @@ def test_freeze_through_next_open_and_ledger(tmp_path, monkeypatch, mode):
             check(record['monitoring'])
     else:
         check(record['monitoring'])
+        if versioned:
+            for stage in ('signal','sizing','risk','execution'):
+                altered = deepcopy(record['monitoring'])
+                altered['config']['research_versions']['0'][stage] = '0'*64
+                with pytest.raises(HTTPException, match='component versions'):
+                    check(altered)
         for changes in [dict(mode='funded'), dict(capital=90000), dict(slippage_bps=0),
                         dict(commission_bps=0), dict(max_asset_weight=.5), dict(drawdown_limit=.4),
                         dict(rebalance='weekly'), dict(max_gross=.8)]:
