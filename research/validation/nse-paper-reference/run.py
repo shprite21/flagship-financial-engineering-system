@@ -22,7 +22,7 @@ from scripts.fyers_daily_feed import IST, Reference
 
 def trading_hours(day):
     return ("14:20" if day == "2026-11-08" else "09:15",
-            "15:45" if day >= "2026-12-07" else "15:35")
+            "15:30" if day < "2026-08-03" else "15:35" if day < "2026-12-07" else "15:45")
 
 
 SPECIAL_PAYOUT = {"2026-11-06": "15:30", "2026-11-08": "21:00"}

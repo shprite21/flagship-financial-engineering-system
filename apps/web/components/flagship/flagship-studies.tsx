@@ -168,8 +168,12 @@ export default function ResearchEvidence({ navigate }: { navigate: (page: string
       </label>
       <div aria-live="polite" className="space-y-2">
       <p>Cash report acquired {receipt(session.cash_received)}<br/>Press report acquired {receipt(session.press_received)}</p>
-      {hours ? <p>Scheduled open {hours.open_ist} IST. Stock auction close {hours.auction_close_ist} IST.
-        ETF continuous close {hours.etf_close_ist} IST.</p> : <p>Intraday trading hours were not verified for this earlier session.</p>}
+      <p>Scheduled open {session.open_ist} IST. {session.stock_close_ist === session.etf_close_ist ?
+        'Stock continuous close' : 'Stock auction close'} {session.stock_close_ist} IST.
+        ETF continuous close {session.etf_close_ist} IST.</p>
+      {session.stock_close_ist === session.etf_close_ist ?
+        <p>Before the August 3 auction rollout, the replay uses normal market hours. Intraday exceptions remain unverified.</p> :
+        <p>Stock eligibility is inferred from daily futures records. Individual auction outcomes remain unverified.</p>}
       <p>Clearing settlement {session.number} was scheduled for {session.settlement}
         {hours?.scheduled_payout_ist ? `, with a clearing payout at ${hours.scheduled_payout_ist} IST.` : '.'}</p>
       {notices.map(row=><p key={row.symbol}>{row.symbol} · {row.purpose} · First report in this window {row.first_report}. Account credit unverified.</p>)}
@@ -177,6 +181,7 @@ export default function ResearchEvidence({ navigate }: { navigate: (page: string
       <div className="flex flex-wrap gap-3">
         {session.date !== nse.last_session && <button type="button" className="underline" onClick={()=>setNseDate(nse.last_session)}>Latest session</button>}
         <a className="underline" href={session.schedule_url}>NSE Clearing schedule</a>
+        <a className="underline" href={publisher.auction_rule}>Auction rollout notice (ZIP)</a>
         {hours?.scheduled_payout_ist&&<a className="underline" href={nse.sources.CMPT77037}>Special payout notice</a>}
       </div>
       {extended && <section aria-label="Historical paper replay" className="space-y-2 border-t pt-3">

@@ -1,5 +1,6 @@
 """Publish completed FYERS daily cash-equity observations to the FES paper runner."""
 import argparse
+from contextlib import closing
 from datetime import date, datetime, timezone
 import json
 import os
@@ -134,6 +135,8 @@ def build_feed(reference, client, previous, clock, cancel=lambda:False, *, nse_s
         identity += " · NSE " + baseline
     previous_bars = {}
     if previous:
+        if utc(previous.generated_at) > started:
+            raise ValueError("A published feed cannot be replaced by an earlier capture")
         if (previous.source, previous.calendar_version, previous.rules_version) != (
                 identity, reference.calendar_version, reference.rules_version):
             raise ValueError("Feed identity or rule version changed. Review existing deployments before replacing their feed.")
@@ -163,7 +166,9 @@ def build_feed(reference, client, previous, clock, cancel=lambda:False, *, nse_s
         verify_paper_baseline(nse_source_directory, baseline, reference.instruments, closed, bars,
                               at=started, actions=reference.actions)
     generated = clock()
-    if utc(reference.actions_complete_through) < generated or any(started < utc(s.close) <= generated for s in sessions):
+    if (generated < started or any(utc(b.received_at) > generated for b in bars)
+            or utc(reference.actions_complete_through) < generated
+            or any(started < utc(s.close) <= generated for s in sessions)):
         raise ValueError("Session or action coverage changed during capture. Retry.")
     # A release first published after an opening cannot make inventory sellable at that opening.
     known = {a.id for a in previous.actions} if previous else set()
@@ -182,7 +187,7 @@ def publish(reference_path, directory, client, *, clock=lambda: datetime.now(tim
     reference = Reference.model_validate_json(reference_path.read_bytes())
     directory.mkdir(parents=True, exist_ok=True)
     target = directory/"fyers-IN-1d.json"
-    with sqlite3.connect(directory/"fyers-publisher.sqlite", timeout=1) as lock:
+    with closing(sqlite3.connect(directory/"fyers-publisher.sqlite", timeout=1)) as lock, lock:
         lock.execute("BEGIN IMMEDIATE")
         previous = Feed.model_validate_json(target.read_bytes()) if target.exists() else None
         feed = build_feed(reference,client,previous,clock,nse_source_directory=nse_source_directory)

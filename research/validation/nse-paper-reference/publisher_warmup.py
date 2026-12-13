@@ -4,11 +4,16 @@ from datetime import datetime, timedelta, timezone
 import json
 from pathlib import Path
 import tempfile
+from io import BytesIO
+from zipfile import ZipFile
 
-from capture import EXTENDED_SESSION, LAST_SESSION, calendar, daily_sources
+from pypdf import PdfReader
+
+from capture import EXTENDED_SESSION, LAST_SESSION, calendar, daily_sources, exchange, capture, stored_bytes
+from run import read_rows, trading_hours
 from identity_windows import STORE, build_windows
 from replay import press_panel
-from warmup import HERE, extend, inputs, require, utc
+from warmup import HERE, extend, inputs, require, utc, verify_receipts
 from data.nse_bhavcopy import verify_paper_baseline
 from evidence.storage import atomic_json
 
@@ -65,11 +70,46 @@ def check_scope(directory, scope, bars, dates, cutoff):
                 rejected=["missing_session", "missing_report", "changed_isin", "late_receipt", "one_paise_revision"])
 
 
-def publish(directory):
+def check_auction(directory, early, instruments, acquire):
+    routes = {k:v for k,v in daily_sources(early).items() if k.startswith("derivatives-2026-08")}
+    routes["CMTR73362"] = exchange("content/circulars/CMTR73362.pdf")
+    circular = {"CMTR74466": exchange("content/circulars/CMTR74466.zip")}
+    receipts = {}
+    for sources, name in ((routes, "auction-receipts.json"), (circular, "auction-zip.json")):
+        receipts.update(capture(directory, sources, name) if acquire else json.loads((directory/name).read_bytes()))
+    verify_receipts(receipts, json.loads((HERE/"auction-receipts.json").read_bytes()))
+    sop = stored_bytes(directory, "CMTR73362", receipts["CMTR73362"], routes)
+    raw = stored_bytes(directory, "CMTR74466", receipts["CMTR74466"], circular)
+    with ZipFile(BytesIO(raw)) as archive:
+        rule = archive.read("CMTR74466.pdf")
+    for pdf, terms in [(sop, ["derivative contracts are available"]),
+                       (rule, ["effective from August 03, 2026", "3:15 pm to 3:35 pm"])]:
+        text = " ".join(" ".join(page.extract_text() for page in PdfReader(BytesIO(pdf)).pages).split())
+        require(all(term in text for term in terms), "Auction rule needs review")
+    stocks = set(instruments) - {"NIFTYBEES.NS"}
+    for row in early:
+        day = row["date"]
+        if day.month != 8:
+            continue
+        key = f"derivatives-{day}"
+        raw = stored_bytes(directory, key, receipts[key], routes)
+        found = set()
+        for contract in read_rows(raw, f"BhavCopy_NSE_FO_0_0_0_{day:%Y%m%d}_F_0000.csv"):
+            symbol = contract["TckrSymb"] + ".NS"
+            if symbol in instruments and contract["FinInstrmTp"] == "STF":
+                require((contract["TradDt"],contract["Src"],contract["Sgmt"]) ==
+                        (str(day),"NSE","FO"), "Unexpected futures identity")
+                found.add(symbol)
+        require(found == stocks, f"Review auction eligibility on {day}")
+    return receipts["CMTR74466"]["url"]
+
+
+def publish(directory, acquire=False):
     early, routes, receipts = inputs(directory, False)
     with tempfile.TemporaryDirectory() as work:
         record, _, _ = extend(directory, Path(work), early, routes, receipts)
     receipts.update(record["source_receipts"])
+    rule = check_auction(directory, early, record["instruments"], acquire)
     routes.update(daily_sources(calendar(directory, receipts), EXTENDED_SESSION))
     bars, dates = press_panel(directory, receipts, routes, record["instruments"])
     rows = record["calendar"][:len(dates)]
@@ -81,18 +121,21 @@ def publish(directory):
         day = row["date"]
         cash = receipts["exchange_close" if day == str(LAST_SESSION) else "close-" + day]
         press = receipts["press-" + day]
+        opened, closed = trading_hours(day)
         sessions.append(dict(date=day, number=row["number"], settlement=row["settlement"],
+                             open_ist=opened, stock_close_ist=closed, etf_close_ist="15:30",
                              schedule_url=receipts[row["source"]]["url"],
                              cash_received=cash["captured_utc"], press_received=press["captured_utc"]))
-    return dict(scopes=scopes, sessions=sessions[::-1], authenticated_fyers_observations=0)
+    return dict(scopes=scopes, sessions=sessions[::-1], auction_rule=rule, authenticated_fyers_observations=0)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--capture-auction", action="store_true")
     args = parser.parse_args()
-    result = publish(args.directory)
+    result = publish(args.directory, args.capture_auction)
     if args.output:
         atomic_json(args.output, result)
     else:

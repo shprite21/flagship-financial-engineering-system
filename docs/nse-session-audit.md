@@ -1,6 +1,14 @@
 # NSE daily reference audit
 
-Open **Research evidence → NSE session and price audit** to inspect 135 sessions from June 1 through December 11, 2026. Choose September–December for the earlier 70-session comparison. Changing windows returns to December 11. Each date shows both report acquisition times in UTC, scheduled settlement, a clearing notice and any identified ex-date event. The inspector withholds unverified intraday hours for June–August. The historical replay uses hypothetical clocks. Actual settlement, authenticated provider prices and prospective decisions remain unverified.
+Open **Research evidence → NSE session and price audit** to inspect 135 sessions from June 1 through December 11, 2026. Choose September–December for the earlier 70-session comparison. Changing windows returns to December 11. Each date shows both report acquisition times in UTC, scheduled settlement, a clearing notice and any identified ex-date event. The historical replay uses hypothetical receipt and payout clocks. Actual settlement, authenticated provider prices and prospective decisions remain unverified.
+
+### When the closing auction started
+
+The first warmup replay incorrectly assigned the 15:35 auction close to the 44 June and July sessions. The corrected replay uses the [normal equity schedule](https://www.nseindia.com/static/market-data/market-timings) of 09:15–15:30 IST for those dates. This is a historical reconstruction from the general schedule, with any session-specific interruptions unverified. The December decisions, first projected quantities and 14 simulated fills still reproduced the pinned summary.
+
+The [May 29 rollout circular and annexures](https://archives.nseindia.com/content/circulars/CMTR74466.zip) establish August 3 as the start of the 15:15–15:35 closing auction. The [March operating guidance](https://archives.nseindia.com/content/circulars/CMTR73362.pdf) links applicability to derivatives availability. All ten stocks had a futures contract in each of the 21 August final reports. The August 3 security master timed out on three archive hosts. The resulting classification is inferred and does not prove that an auction matched on a particular day. The ETF remains on a 15:30 close. The November special session and December revision are documented below.
+
+Add `--capture-auction` to the publisher replay once to acquire the [23 additional sources](../research/validation/nse-paper-reference/auction-receipts.json). Replaying offline verifies the receipts, the rule language and the August derivatives population. The UI shows the stock and ETF schedules separately. The publisher still requires a reviewed session reference for each group.
 
 ### Separate stock and ETF publisher checks
 

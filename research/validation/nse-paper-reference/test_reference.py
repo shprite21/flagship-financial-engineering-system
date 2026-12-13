@@ -22,6 +22,14 @@ def test_publisher_windows_match_pinned_receipts_and_calendar():
         assert row['press_received'] == earlier['press-'+row['date']]['captured_utc']
     for row in rows:
         assert all(utc(row[k]).date().isoformat() >= row['date'] for k in ('cash_received','press_received'))
+        assert row['open_ist'] == ('14:20' if row['date']=='2026-11-08' else '09:15')
+        assert row['etf_close_ist'] == '15:30'
+        assert row['stock_close_ist'] == ('15:30' if row['date'] <= '2026-07-31' else
+                                         '15:35' if row['date'] <= '2026-12-04' else '15:45')
+    auction = json.loads((HERE/'auction-receipts.json').read_bytes())
+    assert auction['CMTR74466']['url'] == published['auction_rule']
+    assert {k for k in auction if k.startswith('derivatives-')} == {
+        'derivatives-'+r['date'] for r in rows if r['date'].startswith('2026-08-')}
     assert published['authenticated_fyers_observations'] == 0
     for name, count in [('stocks',10), ('etf',1)]:
         scope = published['scopes'][name]

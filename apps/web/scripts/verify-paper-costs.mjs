@@ -89,6 +89,7 @@ try{
   for(const width of [1440,390]){
     await page.setViewportSize({width,height:900});
     await auditedDate.selectOption('2026-06-30');
+    await audit.getByText(/Stock continuous close 15:30 IST/).waitFor();
     await audit.getByText(/Clearing settlement 2026120 was scheduled for 2026-07-01/).waitFor();
     await audit.getByText(/Cash report acquired 2026-12-13/).waitFor();
     await audit.getByText(/9 historical decisions/).waitFor();
@@ -111,7 +112,10 @@ try{
     await auditedDate.selectOption('2026-11-04');
     await audit.getByText(/ASIANPAINT.NS.*First report in this window 2026-10-30/).waitFor();
     await windowSelect.selectOption('full');
-    for(const [day,number,settlement,close] of [['2026-09-01',2026165,'2026-09-02','15:35'],
+    await auditedDate.selectOption('2026-07-31');
+    await audit.getByText(/Stock continuous close 15:30 IST/).waitFor();
+    for(const [day,number,settlement,close] of [['2026-08-03',2026144,'2026-08-04','15:35'],
+      ['2026-09-01',2026165,'2026-09-02','15:35'],
       ['2026-11-08',2026211,'2026-11-09','15:35'],['2026-12-11',2026234,'2026-12-14','15:45']]){
       await auditedDate.selectOption(day);
       await audit.getByText('Clearing settlement '+number+' was scheduled for '+settlement,{exact:false}).waitFor();

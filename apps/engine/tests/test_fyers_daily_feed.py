@@ -226,6 +226,58 @@ def test_restart_preserves_previously_announced_next_session(tmp_path):
     assert fyers.publish(path, tmp_path, client, clock=lambda:NOW) == 4
 
 
+@pytest.mark.parametrize("symbol,close,other", [
+    ("AXISBANK.NS", "15:45", "15:30"), ("NIFTYBEES.NS", "15:30", "15:45")])
+def test_separate_closes_preserve_previous_publication(tmp_path, symbol, close, other):
+    def instant(day, hour):
+        return datetime.fromisoformat(f"2026-12-{day}T{hour}:00+05:30")
+
+    days = ["04", "07", "08"]
+    sessions = [dict(date=f"2026-12-{day}", open=instant(day, "09:15").isoformat(),
+                     close=instant(day, "15:35" if day == "04" and close == "15:45" else close).isoformat(),
+                     settlement=instant(payout, "16:00").isoformat())
+                for day, payout in zip(days, ["07","08","09"])]
+    path = tmp_path / "reference.json"
+    ref = dict(reference(), instruments={symbol:"IN0000000001"}, sessions=sessions,
+               actions_complete_through=instant("09", "18:00").isoformat())
+    path.write_text(json.dumps(ref))
+    directory = tmp_path / symbol
+    output = directory / "fyers-IN-1d.json"
+    client = FixtureClient()
+    rows = [[int(instant(day, "00:00").timestamp()),100,104,98,102,4000] for day in days]
+    client.candles = lambda *_: rows[:1]
+    before = instant("07", close) - timedelta(seconds=1)
+    assert fyers.publish(path, directory, client, clock=lambda:before) == 1
+    saved = output.read_bytes()
+    after = instant("07", close) + timedelta(seconds=1)
+    with pytest.raises(ValueError, match="every requested"):
+        fyers.publish(path, directory, client, clock=lambda:after)
+    assert output.read_bytes() == saved
+    for times, message in [
+        ([before - timedelta(seconds=1)], "earlier capture"),
+        ([before, before, after], "changed during capture"),
+    ]:
+        clock = iter(times)
+        with pytest.raises(ValueError, match=message):
+            fyers.publish(path, directory, client, clock=lambda:next(clock))
+        assert output.read_bytes() == saved
+    client.candles = lambda *_: rows[:2]
+    clock = iter([after, after+timedelta(seconds=2), after+timedelta(seconds=1)])
+    with pytest.raises(ValueError, match="changed during capture"):
+        fyers.publish(path, directory, client, clock=lambda:next(clock))
+    assert output.read_bytes() == saved
+    assert fyers.publish(path, directory, client, clock=lambda:after) == 2
+    updated = fyers.Feed.model_validate_json(output.read_bytes())
+    assert updated.bars[0].received_at == fyers.utc(before.isoformat()).isoformat()
+    assert fyers.utc(updated.bars[1].end) == instant("07", close)
+    sessions[1]["close"] = instant("07", other).isoformat()
+    path.write_text(json.dumps(ref))
+    saved = output.read_bytes()
+    with pytest.raises(ValueError, match="session was revised"):
+        fyers.publish(path, directory, client, clock=lambda:after)
+    assert output.read_bytes() == saved
+
+
 def test_capture_must_finish_before_the_next_boundary():
     ref=fyers.Reference(**reference())
     with pytest.raises(ValueError,match="completed sessions"):
