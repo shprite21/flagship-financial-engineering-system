@@ -213,7 +213,8 @@ def process_bar(a, bar, previous_volume, session, cfg, received_at, mark_close=T
             p['cost'] += qty * price + fee
             p['quantity'] += qty
         else:
-            cost = p['cost'] * qty / p['quantity']
+            # Retire the exact remaining basis on liquidation, including any prior rounding.
+            cost = p['cost'] if qty == p['quantity'] else p['cost'] * qty / p['quantity']
             pnl = qty * price - fee - cost
             p['cost'] -= cost
             p['quantity'] -= qty

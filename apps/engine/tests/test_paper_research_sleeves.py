@@ -1,4 +1,6 @@
-"""Offline, artificial two-trend fixture. No provider or broker is contacted."""
+"""Offline trend and reversal fixtures. No provider or broker is contacted."""
+from math import sqrt
+from statistics import mean, stdev
 from types import SimpleNamespace
 from unittest.mock import Mock
 
@@ -35,13 +37,13 @@ def deployment(request, mode='funded'):
         slippage_bps=request.slippage_bps, rebalance=request.rebalance, drawdown_limit=request.drawdown_limit)
 
 
-def fixture_prices():
-    days = pd.bdate_range('2024-01-02', periods=143)
+def fixture_prices(closes=None):
+    days = pd.bdate_range('2024-01-02', periods=len(closes['A']) if closes is not None else 143)
     trend = np.arange(len(days))
     reversal = trend - 2 * np.maximum(0, trend - 119) + .3 * np.sin(trend)
     frames, bars, sessions = {}, [], []
     for symbol, sign in [('A', 1), ('B', -1)]:
-        close = 100 + sign * reversal * .25
+        close = closes[symbol] if closes is not None else 100 + sign * reversal * .25
         frames[symbol] = pd.DataFrame(dict(Open=close-.1, High=close+1, Low=close-1,
             Close=close, Volume=1000000), index=days)
     for day in days:
@@ -54,6 +56,106 @@ def fixture_prices():
                 received_at=date+'T21:01:00+00:00',
                 **{name.lower(): float(v) for name, v in frame.loc[day].items()}))
     return frames, bars, sessions
+
+
+def reversal_reference(closes, method):
+    """Scalar reference for this two-asset, uncapped, regime-neutral test mandate."""
+    returns = {s: [0.] + [b / a - 1 for a, b in zip(p, p[1:])] for s, p in closes.items()}
+
+    def allocation(day):
+        scores = {}
+        for s, series in returns.items():
+            # Yesterday's return shock triggers entry. Sizing includes today's close.
+            window = series[day-20:day]
+            z = (window[-1] - mean(window)) / stdev(window)
+            vol = stdev(series[day-19:day+1]) if method == 'inverse_volatility' else 1.
+            scores[s] = 1 / vol if z <= -1.5 else 0.
+        return {s: v / (sum(scores.values()) or 1.) for s, v in scores.items()}
+
+    today = len(closes['A']) - 1
+    pnl = []
+    for day in range(today-21, today):
+        previous = allocation(day-1)
+        pnl.append(sum(previous[s] * r[day] for s, r in returns.items()))
+    scale = .01 / (sqrt(252) * stdev(pnl))
+    assert 0 < scale < 1
+    raw = allocation(today)
+    return raw, {s: w * scale for s, w in raw.items()}
+
+
+@pytest.mark.parametrize('method', ['equal', 'inverse_volatility'])
+def test_reversal_prefixes_and_restart(tmp_path, monkeypatch, method):
+    request = ResearchRequest(**{**mandate().model_dump(), 'portfolio_method': method,
+        'regime_enabled': False, 'volatility_target': .01, 'max_asset_weight': 1.,
+        'sleeves': [dict(strategy='mean_reversion', budget=100, lookback=20)]})
+    # The final decision requires a known next session, without its bars.
+    days = np.arange(144)
+    closes = {s: 100 * np.cumprod(1 + amplitude * np.where(days % 10 == 8, -.04,
+              np.where(days % 10 == 0, .02, .002 * np.sin(days))))
+              for s, amplitude in [('A', 1.), ('B', 2.)]}
+    frames, bars, sessions = fixture_prices(closes)
+    pipeline = pipeline_for(request)
+    digest = research_source_hash()
+    source = dict(source='artificial offline fixture', source_sha256=digest,
+                  components=clean_json(pipeline.component_versions(digest)))
+    job = dict(status='completed', request=request.model_dump(), snapshot_sha256='a'*64,
+               decision={'status': 'paper_candidate'},
+               result=dict(provenance=source, paper_candidate_eligible=True))
+    monkeypatch.setattr(research_api, 'workspace', lambda: SimpleNamespace(get=lambda _: job))
+    feed = dict(provider='fixture', market='US', interval='1d', price_basis='raw',
+                source='artificial offline fixture', calendar_version='test', rules_version='test',
+                sessions=sessions)
+
+    def advance(count):
+        at = bars[2*count-1]['received_at']
+        feed.update(bars=bars[:2*count], generated_at=at, actions_complete_through=at)
+
+    def reopen():
+        return PaperService(tmp_path, lambda cfg: feed, lambda: feed['generated_at'])
+
+    advance(138)
+    paper = reopen()
+    monkeypatch.setattr(api, 'service', lambda: paper)
+    key = api.create(deployment(request, 'combined'))['id']
+    api.control(key, api.Control(action='activate'))
+    for count in range(139, 144):
+        advance(count)
+        raw, expected = reversal_reference({s: p[:count].tolist() for s, p in closes.items()}, method)
+        decision = pipeline.decide(MarketDataBundle(ohlcv={s: f.iloc[:count] for s, f in frames.items()}))
+        assert decision.weights.iloc[-1].to_dict() == pytest.approx(expected, abs=1e-12)
+        paper.process(key)
+        state = paper.get(key)
+        assert state['status'] == 'active' and not state['exceptions']
+        account = state['accounts']['0']
+        assert account['targets'] == pytest.approx(expected, abs=1e-12)
+        if count == 140:
+            assert raw['A'] == pytest.approx(.5 if method == 'equal' else 2/3)
+            qty = {s: int(100000 * w / closes[s][139]) for s, w in expected.items()}
+            assert min(qty.values()) > 0
+            assert {o['symbol']: o['quantity'] for o in account['orders']} == qty
+            assert not account['fills']
+            paper = reopen()
+        else:
+            assert sum(expected.values()) == 0
+        if count == 141:
+            assert len(account['fills']) == 2
+            cash = 100000.
+            for fill in account['fills']:
+                s = fill['symbol']
+                price = (closes[s][140] - .1) * 1.0003
+                assert fill['market_at'] == sessions[140]['open']
+                assert fill['quantity'] == qty[s]
+                assert fill['price'] == pytest.approx(price)
+                cash -= qty[s] * price * 1.0002
+            assert account['cash'] == pytest.approx(cash)
+        if count >= 142:
+            assert len(account['fills']) == 4
+            for s in qty:
+                assert account['positions'][s]['quantity'] == account['positions'][s]['cost'] == 0
+            proceeds = sum(q * (closes[s][141] - .1) * .9997 * .9998 for s, q in qty.items())
+            assert account['nav'] == pytest.approx(cash + proceeds)
+            assert account['cash'] == pytest.approx(cash if count == 142 else cash + proceeds)
+            assert bool(account['unsettled']) == (count == 142)
 
 
 def test_research_versions_reject_changed_parameters_and_defaults_survive_roundtrip(tmp_path):
