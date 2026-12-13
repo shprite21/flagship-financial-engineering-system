@@ -1,0 +1,908 @@
+{
+  "first_session": "2026-09-01",
+  "last_session": "2026-12-11",
+  "observed_sessions": 70,
+  "scheduled_sessions": 83,
+  "exchange_bars": 770,
+  "matching_exchange_fields": 3850,
+  "official_close_different_from_last": 68,
+  "changed_since_formation": {
+    "BAJAJFINSV.NS": {
+      "formation": "INE918I01018",
+      "current": "INE918I01026"
+    },
+    "BAJFINANCE.NS": {
+      "formation": "INE296A01024",
+      "current": "INE296A01032"
+    }
+  },
+  "stock_futures_confirmations": 700,
+  "corporate_actions": [
+    {
+      "symbol": "ASIANPAINT.NS",
+      "ex_date": "2026-11-04",
+      "record_date": "2026-11-04",
+      "purpose": "INTDIV - RS 5.75 PER SH",
+      "exchange_report_dates": [
+        "2026-10-30",
+        "2026-11-02",
+        "2026-11-03",
+        "2026-11-04"
+      ]
+    }
+  ],
+  "history_reference_sha256": "9e2af896acbd19ef2e93e47662acd1278c5f62ff261ebf5f76119102f4f01fca",
+  "raw_price_baseline_sha256": "32a9096cc065de333b2343d7b30273aa8b9c09a18c51d0cdf35e9e7dab447379",
+  "sessions": [
+    {
+      "date": "2026-12-11",
+      "settlement": "2026-12-14",
+      "number": 2026234,
+      "source": "CMPT77281",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:45",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT77281.pdf"
+    },
+    {
+      "date": "2026-12-10",
+      "settlement": "2026-12-11",
+      "number": 2026233,
+      "source": "CMPT77281",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:45",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT77281.pdf"
+    },
+    {
+      "date": "2026-12-09",
+      "settlement": "2026-12-10",
+      "number": 2026232,
+      "source": "CMPT77281",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:45",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT77281.pdf"
+    },
+    {
+      "date": "2026-12-08",
+      "settlement": "2026-12-09",
+      "number": 2026231,
+      "source": "CMPT77281",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:45",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT77281.pdf"
+    },
+    {
+      "date": "2026-12-07",
+      "settlement": "2026-12-08",
+      "number": 2026230,
+      "source": "CMPT77281",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:45",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT77281.pdf"
+    },
+    {
+      "date": "2026-12-04",
+      "settlement": "2026-12-07",
+      "number": 2026229,
+      "source": "CMPT77281",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT77281.pdf"
+    },
+    {
+      "date": "2026-12-03",
+      "settlement": "2026-12-04",
+      "number": 2026228,
+      "source": "CMPT77281",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT77281.pdf"
+    },
+    {
+      "date": "2026-12-02",
+      "settlement": "2026-12-03",
+      "number": 2026227,
+      "source": "CMPT77281",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT77281.pdf"
+    },
+    {
+      "date": "2026-12-01",
+      "settlement": "2026-12-02",
+      "number": 2026226,
+      "source": "CMPT77281",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT77281.pdf"
+    },
+    {
+      "date": "2026-11-30",
+      "settlement": "2026-12-01",
+      "number": 2026225,
+      "source": "CMPT76729",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT76729.pdf"
+    },
+    {
+      "date": "2026-11-27",
+      "settlement": "2026-11-30",
+      "number": 2026224,
+      "source": "CMPT76729",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT76729.pdf"
+    },
+    {
+      "date": "2026-11-26",
+      "settlement": "2026-11-27",
+      "number": 2026223,
+      "source": "CMPT76729",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT76729.pdf"
+    },
+    {
+      "date": "2026-11-25",
+      "settlement": "2026-11-26",
+      "number": 2026222,
+      "source": "CMPT76729",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT76729.pdf"
+    },
+    {
+      "date": "2026-11-23",
+      "settlement": "2026-11-25",
+      "number": 2026221,
+      "source": "CMPT76729",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT76729.pdf"
+    },
+    {
+      "date": "2026-11-20",
+      "settlement": "2026-11-23",
+      "number": 2026220,
+      "source": "CMPT76729",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT76729.pdf"
+    },
+    {
+      "date": "2026-11-19",
+      "settlement": "2026-11-20",
+      "number": 2026219,
+      "source": "CMPT76729",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT76729.pdf"
+    },
+    {
+      "date": "2026-11-18",
+      "settlement": "2026-11-19",
+      "number": 2026218,
+      "source": "CMPT76729",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT76729.pdf"
+    },
+    {
+      "date": "2026-11-17",
+      "settlement": "2026-11-18",
+      "number": 2026217,
+      "source": "CMPT76729",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT76729.pdf"
+    },
+    {
+      "date": "2026-11-16",
+      "settlement": "2026-11-17",
+      "number": 2026216,
+      "source": "CMPT76729",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT76729.pdf"
+    },
+    {
+      "date": "2026-11-13",
+      "settlement": "2026-11-16",
+      "number": 2026215,
+      "source": "CMPT76729",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT76729.pdf"
+    },
+    {
+      "date": "2026-11-12",
+      "settlement": "2026-11-13",
+      "number": 2026214,
+      "source": "CMPT76729",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT76729.pdf"
+    },
+    {
+      "date": "2026-11-11",
+      "settlement": "2026-11-12",
+      "number": 2026213,
+      "source": "CMPT76729",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT76729.pdf"
+    },
+    {
+      "date": "2026-11-09",
+      "settlement": "2026-11-11",
+      "number": 2026212,
+      "source": "CMPT76729",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT76729.pdf"
+    },
+    {
+      "date": "2026-11-08",
+      "settlement": "2026-11-09",
+      "number": 2026211,
+      "source": "CMPT76729",
+      "open_ist": "14:20",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": "21:00",
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT76729.pdf"
+    },
+    {
+      "date": "2026-11-06",
+      "settlement": "2026-11-09",
+      "number": 2026210,
+      "source": "CMPT76729",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": "15:30",
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT76729.pdf"
+    },
+    {
+      "date": "2026-11-05",
+      "settlement": "2026-11-06",
+      "number": 2026209,
+      "source": "CMPT76729",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT76729.pdf"
+    },
+    {
+      "date": "2026-11-04",
+      "settlement": "2026-11-05",
+      "number": 2026208,
+      "source": "CMPT76729",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT76729.pdf"
+    },
+    {
+      "date": "2026-11-03",
+      "settlement": "2026-11-04",
+      "number": 2026207,
+      "source": "CMPT76729",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT76729.pdf"
+    },
+    {
+      "date": "2026-11-02",
+      "settlement": "2026-11-03",
+      "number": 2026206,
+      "source": "CMPT76729",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT76729.pdf"
+    },
+    {
+      "date": "2026-10-30",
+      "settlement": "2026-11-02",
+      "number": 2026205,
+      "source": "CMPT76152",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT76152.pdf"
+    },
+    {
+      "date": "2026-10-29",
+      "settlement": "2026-10-30",
+      "number": 2026204,
+      "source": "CMPT76152",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT76152.pdf"
+    },
+    {
+      "date": "2026-10-28",
+      "settlement": "2026-10-29",
+      "number": 2026203,
+      "source": "CMPT76152",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT76152.pdf"
+    },
+    {
+      "date": "2026-10-27",
+      "settlement": "2026-10-28",
+      "number": 2026202,
+      "source": "CMPT76152",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT76152.pdf"
+    },
+    {
+      "date": "2026-10-26",
+      "settlement": "2026-10-27",
+      "number": 2026201,
+      "source": "CMPT76152",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT76152.pdf"
+    },
+    {
+      "date": "2026-10-23",
+      "settlement": "2026-10-26",
+      "number": 2026200,
+      "source": "CMPT76152",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT76152.pdf"
+    },
+    {
+      "date": "2026-10-22",
+      "settlement": "2026-10-23",
+      "number": 2026199,
+      "source": "CMPT76152",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT76152.pdf"
+    },
+    {
+      "date": "2026-10-21",
+      "settlement": "2026-10-22",
+      "number": 2026198,
+      "source": "CMPT76152",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT76152.pdf"
+    },
+    {
+      "date": "2026-10-19",
+      "settlement": "2026-10-21",
+      "number": 2026197,
+      "source": "CMPT76152",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT76152.pdf"
+    },
+    {
+      "date": "2026-10-16",
+      "settlement": "2026-10-19",
+      "number": 2026196,
+      "source": "CMPT76152",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT76152.pdf"
+    },
+    {
+      "date": "2026-10-15",
+      "settlement": "2026-10-16",
+      "number": 2026195,
+      "source": "CMPT76152",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT76152.pdf"
+    },
+    {
+      "date": "2026-10-14",
+      "settlement": "2026-10-15",
+      "number": 2026194,
+      "source": "CMPT76152",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT76152.pdf"
+    },
+    {
+      "date": "2026-10-13",
+      "settlement": "2026-10-14",
+      "number": 2026193,
+      "source": "CMPT76152",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT76152.pdf"
+    },
+    {
+      "date": "2026-10-12",
+      "settlement": "2026-10-13",
+      "number": 2026192,
+      "source": "CMPT76152",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT76152.pdf"
+    },
+    {
+      "date": "2026-10-09",
+      "settlement": "2026-10-12",
+      "number": 2026191,
+      "source": "CMPT76152",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT76152.pdf"
+    },
+    {
+      "date": "2026-10-08",
+      "settlement": "2026-10-09",
+      "number": 2026190,
+      "source": "CMPT76152",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT76152.pdf"
+    },
+    {
+      "date": "2026-10-07",
+      "settlement": "2026-10-08",
+      "number": 2026189,
+      "source": "CMPT76152",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT76152.pdf"
+    },
+    {
+      "date": "2026-10-06",
+      "settlement": "2026-10-07",
+      "number": 2026188,
+      "source": "CMPT76152",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT76152.pdf"
+    },
+    {
+      "date": "2026-10-05",
+      "settlement": "2026-10-06",
+      "number": 2026187,
+      "source": "CMPT76152",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT76152.pdf"
+    },
+    {
+      "date": "2026-10-01",
+      "settlement": "2026-10-05",
+      "number": 2026186,
+      "source": "CMPT76152",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT76152.pdf"
+    },
+    {
+      "date": "2026-09-30",
+      "settlement": "2026-10-01",
+      "number": 2026185,
+      "source": "CMPT75576",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT75576.pdf"
+    },
+    {
+      "date": "2026-09-29",
+      "settlement": "2026-09-30",
+      "number": 2026184,
+      "source": "CMPT75576",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT75576.pdf"
+    },
+    {
+      "date": "2026-09-28",
+      "settlement": "2026-09-29",
+      "number": 2026183,
+      "source": "CMPT75576",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT75576.pdf"
+    },
+    {
+      "date": "2026-09-25",
+      "settlement": "2026-09-28",
+      "number": 2026182,
+      "source": "CMPT75576",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT75576.pdf"
+    },
+    {
+      "date": "2026-09-24",
+      "settlement": "2026-09-25",
+      "number": 2026181,
+      "source": "CMPT75576",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT75576.pdf"
+    },
+    {
+      "date": "2026-09-23",
+      "settlement": "2026-09-24",
+      "number": 2026180,
+      "source": "CMPT75576",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT75576.pdf"
+    },
+    {
+      "date": "2026-09-22",
+      "settlement": "2026-09-23",
+      "number": 2026179,
+      "source": "CMPT75576",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT75576.pdf"
+    },
+    {
+      "date": "2026-09-21",
+      "settlement": "2026-09-22",
+      "number": 2026178,
+      "source": "CMPT75576",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT75576.pdf"
+    },
+    {
+      "date": "2026-09-18",
+      "settlement": "2026-09-21",
+      "number": 2026177,
+      "source": "CMPT75576",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT75576.pdf"
+    },
+    {
+      "date": "2026-09-17",
+      "settlement": "2026-09-18",
+      "number": 2026176,
+      "source": "CMPT75576",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT75576.pdf"
+    },
+    {
+      "date": "2026-09-16",
+      "settlement": "2026-09-17",
+      "number": 2026175,
+      "source": "CMPT75576",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT75576.pdf"
+    },
+    {
+      "date": "2026-09-15",
+      "settlement": "2026-09-16",
+      "number": 2026174,
+      "source": "CMPT75576",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT75576.pdf"
+    },
+    {
+      "date": "2026-09-11",
+      "settlement": "2026-09-15",
+      "number": 2026173,
+      "source": "CMPT75576",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT75576.pdf"
+    },
+    {
+      "date": "2026-09-10",
+      "settlement": "2026-09-11",
+      "number": 2026172,
+      "source": "CMPT75576",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT75576.pdf"
+    },
+    {
+      "date": "2026-09-09",
+      "settlement": "2026-09-10",
+      "number": 2026171,
+      "source": "CMPT75576",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT75576.pdf"
+    },
+    {
+      "date": "2026-09-08",
+      "settlement": "2026-09-09",
+      "number": 2026170,
+      "source": "CMPT75576",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT75576.pdf"
+    },
+    {
+      "date": "2026-09-07",
+      "settlement": "2026-09-08",
+      "number": 2026169,
+      "source": "CMPT75576",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT75576.pdf"
+    },
+    {
+      "date": "2026-09-04",
+      "settlement": "2026-09-07",
+      "number": 2026168,
+      "source": "CMPT75576",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT75576.pdf"
+    },
+    {
+      "date": "2026-09-03",
+      "settlement": "2026-09-04",
+      "number": 2026167,
+      "source": "CMPT75576",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT75576.pdf"
+    },
+    {
+      "date": "2026-09-02",
+      "settlement": "2026-09-03",
+      "number": 2026166,
+      "source": "CMPT75576",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT75576.pdf"
+    },
+    {
+      "date": "2026-09-01",
+      "settlement": "2026-09-02",
+      "number": 2026165,
+      "source": "CMPT75576",
+      "open_ist": "09:15",
+      "auction_close_ist": "15:35",
+      "etf_close_ist": "15:30",
+      "scheduled_payout_ist": null,
+      "schedule_url": "https://archives.nseindia.com/content/circulars/CMPT75576.pdf"
+    }
+  ],
+  "source_count": 223,
+  "source_receipts_sha256": "27a9ba3fd50707cff592d8e50a82a9de6c1515558ecab343601e11fd1147ba86",
+  "sources": {
+    "CMPT77037": "https://archives.nseindia.com/content/circulars/CMPT77037.pdf",
+    "CMPT77281": "https://archives.nseindia.com/content/circulars/CMPT77281.pdf",
+    "CMTR76941": "https://archives.nseindia.com/content/circulars/CMTR76941.pdf",
+    "CMTR77754": "https://archives.nseindia.com/content/circulars/CMTR77754.pdf",
+    "cas_faq": "https://archives.nseindia.com/web/mediaattachment/2026-11/FAQs_for_CM_and_FO_FOR_CAS_2.0_20261109152618.pdf",
+    "asian_paints_filing": "https://archives.nseindia.com/corporate/ASIANPAINT_29102026140936_OutcomeofBM29102026signed.pdf",
+    "CMPT76729": "https://archives.nseindia.com/content/circulars/CMPT76729.pdf",
+    "CMPT76152": "https://archives.nseindia.com/content/circulars/CMPT76152.pdf",
+    "CMPT75576": "https://archives.nseindia.com/content/circulars/CMPT75576.pdf"
+  },
+  "price_comparison": "No authenticated FYERS archive supplied",
+  "extension_receipts": {
+    "close-2026-12-08": {
+      "captured_utc": "2026-12-12T14:36:21.032278+00:00",
+      "last_modified": "Tue, 08 Dec 2026 11:03:02 GMT",
+      "sha256": "0211a00fc7d9f50dd6a9c48647a25d99082b2da96e84637361d9877dd8a5a201",
+      "size": 209760,
+      "url": "https://archives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20261208_F_0000.csv.zip"
+    },
+    "close-2026-12-09": {
+      "captured_utc": "2026-12-12T14:36:21.227409+00:00",
+      "last_modified": "Wed, 09 Dec 2026 11:03:02 GMT",
+      "sha256": "aea91014301f689b99dc1b0001741c418d309ca625fbad19eb40d56ea02f5f3e",
+      "size": 209553,
+      "url": "https://archives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20261209_F_0000.csv.zip"
+    },
+    "close-2026-12-10": {
+      "captured_utc": "2026-12-12T14:36:21.509670+00:00",
+      "last_modified": "Thu, 10 Dec 2026 11:12:03 GMT",
+      "sha256": "abfebd1f29d736f876f4dd2548cce77a16a0df60a023281998f41708c3cf9dfd",
+      "size": 207425,
+      "url": "https://archives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20261210_F_0000.csv.zip"
+    },
+    "close-2026-12-11": {
+      "captured_utc": "2026-12-12T14:36:21.638572+00:00",
+      "last_modified": "Fri, 11 Dec 2026 11:03:02 GMT",
+      "sha256": "563078caadcc1ac311e12255c3f67e21085b52fa9ffc6c07c1ccf24722a188f4",
+      "size": 208955,
+      "url": "https://archives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20261211_F_0000.csv.zip"
+    },
+    "derivatives-2026-12-08": {
+      "captured_utc": "2026-12-12T14:36:21.071394+00:00",
+      "last_modified": "Tue, 08 Dec 2026 14:22:03 GMT",
+      "sha256": "f1c37201b3c73c3dae8b7e934ddfc8bc9b5894b5fe814064c700e980da20954b",
+      "size": 1257710,
+      "url": "https://archives.nseindia.com/content/fo/BhavCopy_NSE_FO_0_0_0_20261208_F_0000.csv.zip"
+    },
+    "derivatives-2026-12-09": {
+      "captured_utc": "2026-12-12T14:36:21.278328+00:00",
+      "last_modified": "Wed, 09 Dec 2026 12:51:02 GMT",
+      "sha256": "3203f6bb4abe64073d1ce01f2575bb5f46f21946adb0fb57517a82a503e169e0",
+      "size": 1253440,
+      "url": "https://archives.nseindia.com/content/fo/BhavCopy_NSE_FO_0_0_0_20261209_F_0000.csv.zip"
+    },
+    "derivatives-2026-12-10": {
+      "captured_utc": "2026-12-12T14:36:21.517357+00:00",
+      "last_modified": "Thu, 10 Dec 2026 12:59:03 GMT",
+      "sha256": "5330bde1f4cfb6f62c3e9ccbe704ecb6f48cf077ca77b65e370b7bc5dfac89c9",
+      "size": 1254328,
+      "url": "https://archives.nseindia.com/content/fo/BhavCopy_NSE_FO_0_0_0_20261210_F_0000.csv.zip"
+    },
+    "derivatives-2026-12-11": {
+      "captured_utc": "2026-12-12T14:36:22.947610+00:00",
+      "last_modified": "Fri, 11 Dec 2026 13:01:02 GMT",
+      "sha256": "87714c182541bd0a9298d472f071aa66b060de356932aa2bd943991d8f8390dd",
+      "size": 1275360,
+      "url": "https://archives.nseindia.com/content/fo/BhavCopy_NSE_FO_0_0_0_20261211_F_0000.csv.zip"
+    },
+    "press-2026-12-08": {
+      "captured_utc": "2026-12-12T14:36:21.340645+00:00",
+      "last_modified": "Tue, 08 Dec 2026 11:07:04 GMT",
+      "sha256": "988466366e1ea3c829cb124adc40895c883e70e0889089fa2e692a7d398d2d22",
+      "size": 657731,
+      "url": "https://archives.nseindia.com/archives/equities/bhavcopy/pr/PR081226.zip"
+    },
+    "press-2026-12-09": {
+      "captured_utc": "2026-12-12T14:36:21.432822+00:00",
+      "last_modified": "Wed, 09 Dec 2026 11:06:05 GMT",
+      "sha256": "5fca122e8367bbe3e5f7cc5fdf87ecf1f2dd522b9288399bfa67eaa71711d498",
+      "size": 656001,
+      "url": "https://archives.nseindia.com/archives/equities/bhavcopy/pr/PR091226.zip"
+    },
+    "press-2026-12-10": {
+      "captured_utc": "2026-12-12T14:36:21.941552+00:00",
+      "last_modified": "Thu, 10 Dec 2026 11:16:04 GMT",
+      "sha256": "9361ae1087bb1932264b0b21b8f712d999fd3d24c67da440dd56ba8ec027c714",
+      "size": 653495,
+      "url": "https://archives.nseindia.com/archives/equities/bhavcopy/pr/PR101226.zip"
+    },
+    "press-2026-12-11": {
+      "captured_utc": "2026-12-12T14:36:21.951591+00:00",
+      "last_modified": "Fri, 11 Dec 2026 11:06:04 GMT",
+      "sha256": "acf4247a85661712889c0701807b2ce4c224846a4dbf973f531615b379952b63",
+      "size": 654473,
+      "url": "https://archives.nseindia.com/archives/equities/bhavcopy/pr/PR111226.zip"
+    }
+  }
+}

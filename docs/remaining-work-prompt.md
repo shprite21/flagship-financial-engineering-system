@@ -1,6 +1,6 @@
-# FES remaining implementation prompt
+# FES remaining implementation prompt · December 13, 2026
 
-Use the following as the next Codex objective. The [December 12 review](goal-checkpoint-2026-12-12.md) records the starting evidence.
+Use this file as the next Codex objective. Begin on `research/performance-enhancement-20261208` or its merged successor. The [checkpoint review](goal-checkpoint-2026-12-12.md) records the evidence behind each count. Verify the current checkout before updating any status.
 
 ## Objective
 
@@ -8,7 +8,20 @@ Continue implementing the Flagship Financial Engineering System in the existing 
 
 Read `AGENTS.md`, [implementation](implementation.md), [master vision](MASTER_VISION.md), [learning boundary](learning-workstation.md), [roadmap](engine-roadmap.md), [implementation brief](engine-implementation-brief.md), the checkpoint review and the methodology for the subsystem being changed. Inspect Git status, source, registered studies, current test reports and available provider capabilities. Start from the existing research branch or its merged successor. Preserve unrelated changes, original projects, rejected trials, ledgers and private inputs. Reuse the Python engines, event store, gateway and React terminal. Keep the Sites manifest and Vite plugin.
 
+## Starting evidence and completion criteria
+
+| Scope | Verified at handoff | Evidence still required |
+|---|---|---|
+| Section 28 | 8 of 18 targets met in tested scope | Close partial targets 1, 2, 8, 11 and 13–17. Target 12 requires an actual prospective strategy. Recheck all 18 at release. |
+| Section 29 | Steps 3–12 used the historical alternative | Verify entitled access for steps 1–2, qualify and activate a frozen account for 13–16, then collect, reconcile and export actual observations for 17–25. |
+| Historical study | 24 of 24 Dow policy, window and cost comparisons completed | Retain the inconclusive result. Keep new tests separate from exposed samples. |
+| NSE source evidence | 70 sessions through December 11, 770 bars and 3,850 matched fields from two NSE reports | Verify provider candles and actual receipt times. The symbol master is dated December 7. December 14 is the next scheduled settlement for December 11 and has no confirmed payout here. |
+
+Reproduce the [70-session release](nse-session-audit.md#replay-the-december-11-extension) using the documented PowerShell commands and the original private cache. Compare the generated summary with [the pinned result](../research/validation/nse-paper-reference/result-2026-12-11.json). Run `apps/engine/.venv/Scripts/python.exe -m pytest -q research/validation/nse-paper-reference/test_identity.py research/validation/nse-paper-reference/test_reference.py`. The reference checks must reject changes to source hashes, sizes, URLs and coverage. Verify that the one-paise negative control fails. Preserve the original 66-session release and use a separate output directory for each new cutoff. If a private cache is absent, record that limitation and run the portable tests independently.
+
 ## First deliverable — eligible evidence from source to decision
+
+First check backend access without displaying secrets. At handoff neither FYERS credential variable was present in the shell. If access is still missing, prioritize gaps in the dated data and a complete strategy experiment with separately versioned signal, sizing, execution and risk. Implement and independently test substitutions in each component while holding the other three fixed. Preserve each failed trial and its inputs. Do not spend the next cycle repeating a completed historical comparison unless source or implementation changes require it.
 
 The NSE inspector now compares five dated cash files and shows the retrospective bonus disclosures at six cutoffs. Use the existing [bonus evidence](../research/validation/nse-paper-reference/bonus.json). The 2022 listing date is known, while the 2025 listing date and both account credit dates remain unverified. Keep the historical display separate from the sellable inventory calculation.
 
@@ -53,3 +66,5 @@ Pop-Location
 Resolve or isolate native and statsmodels failures in a supported environment while preserving Windows security controls. Measure branch coverage again on designated critical paths, targeting at least 90%. Verify all core public API schemas, authorization and failure behavior. Run independent numerical and temporal checks, fresh-process replay, benchmark the seven categories in section 28 and record hardware, versions, workload, method, tolerances and timing distributions. Test the actual user workflow and preserve the evidence for failures as well as successes.
 
 Start the local terminal with `./start-flagship.ps1`. Keep the 18-target scorecard and 25-step operational ledger current with direct evidence, exact setup and reproduction instructions, date, source identity, test scope, failed checks, limits and unresolved dependencies. Follow all 20 reporting items in section 32 for completed phases. Verify each of the 33 sections against the current checkout before claiming completion. Report actual operational acceptance, research findings and learner evidence separately.
+
+At each requested handoff, commit only the relevant code, tests, reproducible evidence and documentation. Exclude private inputs, credentials, local logs and unrelated edits. Push the research branch, compare its remote SHA with local HEAD and report the commit link. Update this prompt with the next unverified requirement, its test and any prerequisite that only the user or an external provider can supply.

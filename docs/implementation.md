@@ -4,7 +4,7 @@ The [engine roadmap](engine-roadmap.md) maps 45 capabilities to their source cod
 
 The [unified implementation directive](unified-implementation-prompt.md) orders the next releases. The [dated allocation study](dated-allocation.md) documents the implemented membership queries, survivorship laboratory, historical policy comparison and first FYERS publisher contract.
 
-Research evidence includes an NSE session inspector and a 66-session raw-price comparison for the ten-stock momentum cohort and its ETF benchmark. The offline audit can compare a captured FYERS archive or a proposed paper reference with the exchange records. [NSE session audit](nse-session-audit.md)
+Research evidence includes an NSE session inspector and a 70-session raw-price comparison for the ten-stock momentum cohort and its ETF benchmark through December 11, 2026. The offline audit can compare a captured FYERS archive or a proposed paper reference with the exchange records. [NSE session audit](nse-session-audit.md)
 
 The [published profitability study](published-profitability.md) links each monthly rank to a dated SEC filing. It uses the existing whole-share account with an explicit monthly decision schedule. The [historical forecast lesson](learning-workstation.md#hidden-markov-forecasts) connects individual HMM probabilities and their outcomes to the archived six-equity study.
 

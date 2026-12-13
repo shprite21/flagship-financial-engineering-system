@@ -12,7 +12,7 @@ from evidence.storage import atomic_json
 
 def replay(directory, audit, portfolio_baseline=None):
     receipts = audit["source_receipts"]
-    routes = daily_sources(calendar(directory, receipts))
+    routes = daily_sources(calendar(directory, receipts), date.fromisoformat(audit["last_session"]))
     instruments = {s: identity["isin"] for s, identity in audit["instruments"].items()}
     bars, dates = [], []
     for name in sorted(routes):

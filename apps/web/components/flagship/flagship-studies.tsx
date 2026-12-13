@@ -7,7 +7,7 @@ import { performanceTone } from '@/lib/performance-colors';
 import strategies from '../../../../research/validation/results/summary.json';
 import models from '../../../../research/execution/model-results.json';
 import audit from '../../../../research/execution/paper-store-audit.json';
-import nse from '../../../../research/validation/nse-paper-reference/result.json';
+import nse from '../../../../research/validation/nse-paper-reference/result-2026-12-11.json';
 import identities from '../../../../research/validation/nse-paper-reference/identity.json';
 import identityViews from '../../../../research/validation/nse-paper-reference/identity-views.json';
 import bonus from '../../../../research/validation/nse-paper-reference/bonus.json';
@@ -130,7 +130,7 @@ export default function ResearchEvidence({ navigate }: { navigate: (page: string
       On breach days, losses averaged {dollars(risk.mean_loss_on_var_breaches_usd)} against forecast ES of {dollars(risk.mean_forecast_es_on_var_breaches_usd)} per $100,000.</p>)}
     <section aria-labelledby="nse-reference-heading" className="flagship-panel space-y-3">
       <h2 id="nse-reference-heading">NSE session and price audit</h2>
-      <p>From {nse.first_session} through {nse.last_session}, two exchange reports agreed on the open, high, low, close and volume
+      <p>Across {nse.observed_sessions} sessions from {nse.first_session} through {nse.last_session}, two exchange reports agreed on the open, high, low, close and volume
         for {nse.exchange_bars} daily bars across ten stocks and their ETF benchmark. The official close differed from the last trade
         on {nse.official_close_different_from_last} bars. FYERS candle reconciliation is pending.</p>
       <label className="flex flex-wrap items-center gap-2">Audited session
@@ -138,11 +138,14 @@ export default function ResearchEvidence({ navigate }: { navigate: (page: string
           {nse.sessions.map(row => <option key={row.date}>{row.date}</option>)}
         </select>
       </label>
-      <p>Regular trading opened at {session.open_ist} IST. Stock auction matching ended at {session.auction_close_ist} IST.
-        The ETF closed continuous trading at {session.etf_close_ist} IST.</p>
+      <p>Scheduled open {session.open_ist} IST. Stock auction close {session.auction_close_ist} IST.
+        ETF continuous close {session.etf_close_ist} IST.</p>
       <p>Clearing settlement {session.number} was scheduled for {session.settlement}
         {session.scheduled_payout_ist ? `, with a clearing payout at ${session.scheduled_payout_ist} IST.` : '.'}</p>
-      <a className="underline" href={session.scheduled_payout_ist ? nse.sources.CMPT77037 : nse.sources.CMPT77281}>NSE Clearing schedule</a>
+      <div className="flex flex-wrap gap-3">
+        <a className="underline" href={session.schedule_url}>NSE Clearing schedule</a>
+        {session.scheduled_payout_ist&&<a className="underline" href={nse.sources.CMPT77037}>Special payout notice</a>}
+      </div>
       <IdentityAudit/>
     </section>
     <section className="flagship-panel space-y-3"><h2>Forward execution evidence</h2>

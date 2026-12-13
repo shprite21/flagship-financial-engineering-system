@@ -74,8 +74,20 @@ try{
   await page.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():route.abort());
   await page.goto(origin+'/?page=Research%20evidence',{waitUntil:'commit'});
   const history=page.getByRole('region',{name:'NSE identifier history'});
+  const audit=page.getByRole('region',{name:'NSE session and price audit'});
+  const auditedDate=audit.getByRole('combobox',{name:'Audited session'});
+  await auditedDate.waitFor();
+  assert.equal(await auditedDate.inputValue(),'2026-12-11');
+  assert.equal(await auditedDate.locator('option').count(),70);
   for(const width of [1440,390]){
     await page.setViewportSize({width,height:900});
+    for(const [day,number,settlement,close] of [['2026-09-01',2026165,'2026-09-02','15:35'],
+      ['2026-11-08',2026211,'2026-11-09','15:35'],['2026-12-11',2026234,'2026-12-14','15:45']]){
+      await auditedDate.selectOption(day);
+      await audit.getByText('Clearing settlement '+number+' was scheduled for '+settlement,{exact:false}).waitFor();
+      await audit.getByText('Stock auction close '+close,{exact:false}).waitFor();
+      assert.equal(await audit.getByRole('link',{name:'Special payout notice'}).count(),day==='2026-11-08'?1:0);
+    }
     for(const [i,expected] of ['Listing 2022-09-22','Listing unconfirmed in this report'].entries()){
       await history.getByRole('combobox',{name:'Security'}).selectOption(String(i));
       const cutoff=history.getByRole('combobox',{name:'Disclosure cutoff'});

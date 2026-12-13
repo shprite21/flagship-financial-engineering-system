@@ -1,6 +1,45 @@
 from datetime import date
 
-from run import Reference, check_paper_reference
+import json
+import pytest
+from run import HERE, Reference, check_paper_reference, verify_extension
+from capture import EXTENDED_SESSION, LAST_SESSION, daily_sources
+
+
+def test_extended_release_preserves_original_and_adds_only_scheduled_dates():
+    original = json.loads((HERE / "result.json").read_bytes())
+    release = json.loads((HERE / "result-2026-12-11.json").read_bytes())
+    assert original["last_session"] == str(LAST_SESSION)
+    assert release["last_session"] == str(EXTENDED_SESSION)
+    assert release["observed_sessions"] == len(release["sessions"]) == 70
+    assert release["matching_exchange_fields"] == release["exchange_bars"]*5 == 3850
+    assert [s["number"] for s in release["sessions"]] == list(range(2026234,2026164,-1))
+    assert all(s["schedule_url"] == release["sources"][s["source"]] for s in release["sessions"])
+    later = [{"date":date.fromisoformat(s["date"])} for s in reversed(release["sessions"])
+             if s["date"] > original["last_session"]]
+    assert daily_sources(later) == {}
+    routes = daily_sources(later, EXTENDED_SESSION)
+    assert len(routes) == 12 and routes.keys() == release["extension_receipts"].keys()
+    for key, receipt in release["extension_receipts"].items():
+        assert receipt["url"] in routes[key]
+    assert release["corporate_actions"] == original["corporate_actions"]
+
+
+def test_extension_reacquisition_cannot_rewrite_pinned_evidence():
+    release = json.loads((HERE / "result-2026-12-11.json").read_bytes())
+    sessions = [{"date":date.fromisoformat(s["date"])} for s in reversed(release["sessions"])]
+    fresh = release["extension_receipts"]
+    key = "close-2026-12-11"
+    fresh[key]["captured_utc"] = "2026-12-13T00:00:00Z"
+    verify_extension(fresh, sessions, {}, EXTENDED_SESSION)
+    for values in ({"sha256":"0"*64}, {"size":0}, {"url":"https://example.org/report"}):
+        with pytest.raises(ValueError, match="differs from pinned"):
+            verify_extension({**fresh,key:{**fresh[key],**values}}, sessions, {}, EXTENDED_SESSION)
+    with pytest.raises(ValueError, match="overlapping"):
+        verify_extension(fresh, sessions, {key:fresh[key]}, EXTENDED_SESSION)
+    del fresh[key]
+    with pytest.raises(ValueError, match="Incomplete"):
+        verify_extension(fresh, sessions, {}, EXTENDED_SESSION)
 
 
 def test_clearing_close_and_entitlement_exceptions():
@@ -25,6 +64,10 @@ def test_clearing_close_and_entitlement_exceptions():
         return check_paper_reference(Reference(**{**fields, **changes}), scheduled, ids, events)["errors"]
 
     assert errors() == []
+    extra = dict(date=EXTENDED_SESSION,settlement=date(2026,12,14))
+    extended = check_paper_reference(Reference(**fields), [*scheduled,extra], ids, events, EXTENDED_SESSION)
+    assert extended["last_session"] == "2026-12-11"
+    assert any("exclude non-trading" in e for e in extended["errors"])
     early = [*sessions[:-1], {**sessions[-1], "close":"2026-12-07T15:40:00+05:30"}]
     assert "15:45" in errors(sessions=early)[0]
     early_cash = {**sessions[2], "settlement":"2026-11-09T15:30:00+05:30"}

@@ -5,22 +5,25 @@ import json
 from pathlib import Path
 
 from identity import HERE, STORE, SOURCES, audit, verify_receipts
+from capture import LAST_SESSION, EXTENDED_SESSION
 from data.fyers_archive import archive_store
 from data.nse_bhavcopy import DATED_FORMAT, PORTFOLIO_FORMAT, compare_pinned_archive, read_baseline
 from evidence.storage import atomic_json, digest
 
 
-def recent_window(store, directory, roster, events, receipts, at, archive):
-    summary = json.loads((HERE / "result.json").read_bytes())
+def recent_window(store, directory, roster, events, receipts, at, archive, extend):
+    summary = json.loads((HERE / (f"result-{EXTENDED_SESSION}.json" if extend else "result.json")).read_bytes())
     sources = {**json.loads((directory / "receipts.json").read_bytes()),
                **json.loads((directory / "daily-receipts.json").read_bytes())}
+    if extend:
+        sources.update(json.loads((directory / f"extension-{EXTENDED_SESSION}.json").read_bytes()))
     if digest(sources) != summary["source_receipts_sha256"]:
         raise ValueError("Session receipts differ from pinned NSE audit")
     original = (directory / summary["raw_price_baseline_sha256"]).read_bytes()
     if digest(original) != summary["raw_price_baseline_sha256"]:
         raise ValueError("Original baseline differs from pinned NSE audit")
     reports = json.loads(original)["reports"]
-    proof = {d:sources["exchange_close" if d == summary["last_session"] else "close-"+d] for d in reports}
+    proof = {d:sources["exchange_close" if d == str(LAST_SESSION) else "close-"+d] for d in reports}
     instruments = dict(roster)
     for event in events:
         instruments[event["symbol"]+".NS"] = event["new_isin"]
@@ -44,7 +47,7 @@ def recent_window(store, directory, roster, events, receipts, at, archive):
             raw_fields_read=sum(len(rows)*5 for rows in prices.values()),provider_comparison=comparison)}
 
 
-def build_windows(store, at, archive=None, *, portfolio=None, recent=None):
+def build_windows(store, at, archive=None, *, portfolio=None, recent=None, extend=False):
     receipts = json.loads((store / "receipts.json").read_bytes())
     pinned = json.loads((HERE / "identity.json").read_bytes())
     verify_receipts(receipts, pinned["sources"], SOURCES)
@@ -96,7 +99,7 @@ def build_windows(store, at, archive=None, *, portfolio=None, recent=None):
     if recent:
         if not portfolio:
             raise ValueError("Choose a portfolio for the recent NSE audit")
-        return recent_window(store,recent,roster,prior,receipts,at,archive)
+        return recent_window(store,recent,roster,prior,receipts,at,archive,extend)
     if not windows:
         raise ValueError("No transition security in the supplied archive")
     return windows
@@ -108,11 +111,14 @@ if __name__ == "__main__":
     parser.add_argument("--archive-id")
     parser.add_argument("--portfolio", choices=["stocks","research"])
     parser.add_argument("--recent", type=Path, help="Use the pinned 66-session source directory")
+    parser.add_argument("--extend", action="store_true", help="Include the four additional verified sessions")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    if args.extend and not args.recent:
+        parser.error("--extend requires --recent")
     archive = archive_store().get(args.archive_id,"fyers_history") if args.archive_id else None
     at = datetime.now(timezone.utc)
-    windows = build_windows(args.store, at, archive, portfolio=args.portfolio, recent=args.recent)
+    windows = build_windows(args.store, at, archive, portfolio=args.portfolio, recent=args.recent, extend=args.extend)
     report = dict(archive_id=args.archive_id, cutoff=at.isoformat(), portfolio=args.portfolio, windows=windows)
     path = args.output / ("identity-windows-" + digest(report) + ".json")
     atomic_json(path, report)

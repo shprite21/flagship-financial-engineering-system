@@ -1,6 +1,25 @@
 # NSE daily reference audit
 
-Open **Research evidence → NSE session and price audit** to inspect the closing times and clearing schedules for December 7 and the two November trades that settled on the same day. FES acquired the underlying files on December 8, 2026. They support historical checks. Authenticated FYERS prices and prospective decision receipts are still outstanding. [Measured results](../research/validation/nse-paper-reference/result.json)
+Open **Research evidence → NSE session and price audit** to inspect 70 scheduled sessions from September 1 through December 11, 2026. The [extended release](../research/validation/nse-paper-reference/result-2026-12-11.json) adds twelve NSE files acquired on December 12 to the [December 7 release](../research/validation/nse-paper-reference/result.json). The December 7 FYERS symbol master remains the reference. Each additional EQ file matched its ISIN and token. The two NSE formats agreed on all 3,850 OHLCV fields for 770 bars. The last trade differed from the official close in 68 bars. The scheduled settlement for December 11 is December 14. Actual settlement, authenticated provider prices and prospective decisions remain unverified.
+
+### Replay the December 11 extension
+
+Use the original archived master and input directory. The extension writes separate receipt and output files. The capture command fetches missing public archives. Omit it for an offline replay after capture. Add `--extend` when checking an extended paper reference or FYERS history with run.py.
+
+```powershell
+$py = (Resolve-Path 'apps/engine/.venv/Scripts/python.exe').Path
+$sources = '.data/flagship/reference-inputs/nse-reference-2026-12-07'
+$out = 'outputs/verification/nse-paper-reference'
+$study = 'research/validation/nse-paper-reference'
+& $py "$study/capture.py" $sources --extend
+& $py "$study/run.py" $sources --output $out --extend --release-summary "$out/2026-12-11/summary.json"
+foreach ($scope in @('stocks','research')) {
+  & $py "$study/identity_windows.py" --portfolio $scope --recent $sources --extend --output $out
+}
+& $py "$study/replay.py" $sources --audit "$out/2026-12-11/audit.json" --portfolio-baseline cd44e9eeaa7365dce6a6f49d345cab86093710f4f5e43917da0f5f5fabbf926f --output "$out/2026-12-11/portfolio-reader-replay.json"
+```
+
+For the original receipts the ten-stock dated digest is `ab96219567b3e1ad386451d18b6d1e10fcbe5dfe11ff252c2232bc0c1cae076c`. The research digest above also includes the ETF. The press replay rejected a one-paise change to its December 11 close. The receipt hash includes acquisition times. A new capture requires separate review and a matching receipt manifest. The following sections retain the earlier verification scope.
 
 On December 12, all three dates were checked through the local FES web server at widths of 1,440 and 390 pixels. Each selection showed its recorded time, and reloading restored the December 7 view. [Browser verification](../outputs/verification/nse-paper-reference/browser-http.json)
 

@@ -9,7 +9,7 @@ import sys
 from zipfile import ZipFile
 
 from pypdf import PdfReader
-from capture import LAST_SESSION, SOURCES, calendar, daily_sources, stored_bytes
+from capture import EXTENDED_SESSION, LAST_SESSION, SOURCES, calendar, daily_sources, stored_bytes
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[2] / "apps/engine"))
@@ -28,10 +28,10 @@ def trading_hours(day):
 SPECIAL_PAYOUT = {"2026-11-06": "15:30", "2026-11-08": "21:00"}
 
 
-def check_paper_reference(reference, sessions, instruments, events):
+def check_paper_reference(reference, sessions, instruments, events, through=LAST_SESSION):
     """Compare this dated cohort's reference to verified elapsed sessions only."""
     errors = []
-    expected = {row["date"].isoformat(): row for row in sessions if row["date"] <= LAST_SESSION}
+    expected = {row["date"].isoformat(): row for row in sessions if row["date"] <= through}
     selected = set(reference.instruments)
     if any(reference.instruments[s] != instruments.get(s) for s in selected):
         errors.append("Instrument ISIN differs from the verified cash series")
@@ -130,7 +130,21 @@ def press_checks(raw, day, cash, actions, benchmark):
     return indicators
 
 
-def audit(directory, output, fyers_id=None, paper_path=None):
+def verify_extension(extension, scheduled, original, through):
+    if through != EXTENDED_SESSION or through not in {s["date"] for s in scheduled}:
+        raise ValueError("Unsupported audit cutoff")
+    later = [s for s in scheduled if s["date"] > LAST_SESSION]
+    routes = daily_sources(later, through)
+    pinned = json.loads((HERE / f"result-{through}.json").read_bytes())["extension_receipts"]
+    if extension.keys() != routes.keys() or extension.keys() != pinned.keys() or extension.keys() & original.keys():
+        raise ValueError("Incomplete or overlapping extension")
+    for name, receipt in extension.items():
+        if (receipt["url"] not in routes[name] or
+                any(receipt[field] != pinned[name][field] for field in ("size", "sha256"))):
+            raise ValueError(f"Exchange report differs from pinned extension: {name}")
+
+
+def audit(directory, output, fyers_id=None, paper_path=None, *, through=LAST_SESSION):
     protocol = json.loads((HERE.parent / "nse-momentum/protocol.json").read_bytes())
     receipts = json.loads((directory / "receipts.json").read_bytes())
     materials = {name: stored_bytes(directory, name, receipts[name], SOURCES) for name in SOURCES}
@@ -147,7 +161,12 @@ def audit(directory, output, fyers_id=None, paper_path=None):
             raise ValueError(f"Trading or clearing notice {name} differs from the reviewed rules")
     scheduled = calendar(directory, receipts)
     daily = json.loads((directory / "daily-receipts.json").read_bytes())
-    routes = daily_sources(scheduled)
+    if through != LAST_SESSION:
+        extension = json.loads((directory / f"extension-{through}.json").read_bytes())
+        verify_extension(extension, scheduled, daily, through)
+        daily.update(extension)
+        output = output / str(through)
+    routes = daily_sources(scheduled, through)
     if daily.keys() != routes.keys():
         raise ValueError("Incomplete or unexpected set of daily exchange files")
     def data(name):
@@ -163,7 +182,7 @@ def audit(directory, output, fyers_id=None, paper_path=None):
     different_last, future_confirmations = 0, 0
     for session in scheduled:
         day = session["date"]
-        if day > LAST_SESSION:
+        if day > through:
             break
         raw = materials["exchange_close"] if day == LAST_SESSION else data(f"close-{day}")
         cash = cash_report(raw, day, ids)
@@ -204,7 +223,7 @@ def audit(directory, output, fyers_id=None, paper_path=None):
         for day in prices})
     baseline_id = digest(baseline)
     atomic_json(directory / baseline_id, baseline)
-    summary = dict(first_session=next(iter(prices)), last_session=str(LAST_SESSION),
+    summary = dict(first_session=next(iter(prices)), last_session=str(through),
         observed_sessions=len(prices), scheduled_sessions=len(scheduled), instruments=meta,
         changed_since_formation={s: dict(formation=old, current=ids[s]) for s, old in formation.items() if ids[s] != old},
         exchange_bars=len(prices)*len(ids), matching_exchange_fields=len(prices)*len(ids)*5,
@@ -221,7 +240,7 @@ def audit(directory, output, fyers_id=None, paper_path=None):
             archive_store().get(fyers_id, "fyers_history"), ids, prices))
     if paper_path:
         summary["paper_reference_check"] = check_paper_reference(
-            Reference.model_validate_json(paper_path.read_bytes()), scheduled, ids, events)
+            Reference.model_validate_json(paper_path.read_bytes()), scheduled, ids, events, through)
         summary["paper_reference_check"]["input_sha256"] = digest(paper_path.read_bytes())
     atomic_json(output / "history-reference.json", history.model_dump(mode="json"))
     result_path = output / f"audit-{digest(summary)}.json" if fyers_id or paper_path else output / "audit.json"
@@ -233,7 +252,10 @@ def audit(directory, output, fyers_id=None, paper_path=None):
 def release_summary(result, destination):
     days = {s["date"]: s for s in result["calendar"]}
     examples = []
-    for day in ("2026-12-07", "2026-11-08", "2026-11-06"):
+    extended = result["last_session"] == str(EXTENDED_SESSION)
+    selected = (sorted((day for day in days if day <= result["last_session"]), reverse=True)
+                if extended else ["2026-12-07", "2026-11-08", "2026-11-06"])
+    for day in selected:
         opened, closed = trading_hours(day)
         examples.append(dict(**days[day], open_ist=opened, auction_close_ist=closed, etf_close_ist="15:30",
                              scheduled_payout_ist=SPECIAL_PAYOUT.get(day)))
@@ -245,6 +267,13 @@ def release_summary(result, destination):
                    sources={k: result["source_receipts"][k]["url"] for k in (
                        "CMPT77037", "CMPT77281", "CMTR76941", "CMTR77754", "cas_faq", "asian_paints_filing")},
                    price_comparison=result["price_comparison"])
+    if extended:
+        for row in examples:
+            source = row["source"]
+            summary["sources"][source] = result["source_receipts"][source]["url"]
+            row["schedule_url"] = summary["sources"][source]
+        summary["extension_receipts"] = {name:r for name,r in result["source_receipts"].items()
+                                         if name.startswith(("close-", "derivatives-", "press-")) and name[-10:] > str(LAST_SESSION)}
     destination.write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
@@ -252,13 +281,15 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--extend", action="store_true")
     parser.add_argument("--fyers-archive", help="Immutable ID from the FES FYERS historical capture")
     parser.add_argument("--paper-reference", type=Path, help="Audit a candidate daily paper reference over this historical slice")
     parser.add_argument("--release-summary", type=Path, help="Write the public summary used by Research evidence")
     args = parser.parse_args()
     if args.release_summary and (args.fyers_archive or args.paper_reference):
         parser.error("The release summary describes the public exchange-only study")
-    result = audit(args.directory, args.output, args.fyers_archive, args.paper_reference)
+    result = audit(args.directory, args.output, args.fyers_archive, args.paper_reference,
+                   through=EXTENDED_SESSION if args.extend else LAST_SESSION)
     if args.release_summary:
         release_summary(result, args.release_summary)
     print(f'{result["observed_sessions"]} sessions, {result["exchange_bars"]} EQ observations, '

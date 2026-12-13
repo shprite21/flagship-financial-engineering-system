@@ -16,6 +16,7 @@ from pypdf import PdfReader
 
 HOSTS = ("archives.nseindia.com", "nsearchives.nseindia.in", "nsearchives.nseindia.com")
 LAST_SESSION = date(2026, 12, 7)
+EXTENDED_SESSION = date(2026, 12, 11)
 MONTHLY = ("CMPT75576", "CMPT76152", "CMPT76729", "CMPT77281")
 
 
@@ -69,11 +70,11 @@ def calendar(directory, receipts):
     return rows
 
 
-def daily_sources(sessions):
+def daily_sources(sessions, through=LAST_SESSION):
     sources = {}
     for session in sessions:
         day = session["date"]
-        if day > LAST_SESSION:
+        if day > through:
             break
         if day != LAST_SESSION:
             sources[f"close-{day}"] = exchange(f"content/cm/BhavCopy_NSE_CM_0_0_0_{day:%Y%m%d}_F_0000.csv.zip")
@@ -145,10 +146,16 @@ def capture(directory, sources, filename):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
-    directory = parser.parse_args().directory
+    parser.add_argument("--extend", action="store_true")
+    args = parser.parse_args()
+    directory = args.directory
     directory.mkdir(parents=True, exist_ok=True)
     with closing(sqlite3.connect(directory / "capture.lock.sqlite", timeout=2)) as lock:
         lock.execute("BEGIN IMMEDIATE")
         primary = capture(directory, SOURCES, "receipts.json")
-        capture(directory, daily_sources(calendar(directory, primary)), "daily-receipts.json")
+        sessions = calendar(directory, primary)
+        capture(directory, daily_sources(sessions), "daily-receipts.json")
+        if args.extend:
+            later = [s for s in sessions if s["date"] > LAST_SESSION]
+            capture(directory, daily_sources(later, EXTENDED_SESSION), f"extension-{EXTENDED_SESSION}.json")
         lock.commit()
