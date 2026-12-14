@@ -165,7 +165,7 @@ def test_research_versions_reject_changed_parameters_and_defaults_survive_roundt
     data = mandate().model_dump()
     del data['initial_capital'], data['annual_borrow_bps']
     request = ResearchRequest.model_validate(data)
-    source = code_provenance(tmp_path)
+    source = code_provenance(tmp_path, catalogue=True)
     assert source['source_sha256'] == research_source_hash()
     source['components'] = clean_json(pipeline_for(request).component_versions(source['source_sha256']))
     cfg = deployment(request, 'combined')
@@ -173,6 +173,10 @@ def test_research_versions_reject_changed_parameters_and_defaults_survive_roundt
     snapshots = {'fixture':dict(request=request.model_dump(),source=source)}
     versions = research_versions(cfg, snapshots)
     assert versions['0']['execution'] == source['components']['execution']['sha256']
+    altered = deepcopy(snapshots)
+    altered['fixture']['source']['component_sources']['stages']['risk']['files'].clear()
+    with pytest.raises(ValueError, match='component sources'):
+        research_versions(cfg, altered)
     for field,value in [('settings',{}),('sha256','0'*64)]:
         altered = deepcopy(snapshots)
         altered['fixture']['source']['components']['risk'][field] = value
@@ -280,6 +284,10 @@ def test_freeze_through_next_open_and_ledger(tmp_path, monkeypatch, mode, versio
     else:
         check(record['monitoring'])
         if versioned:
+            altered = deepcopy(record['monitoring'])
+            altered['config']['snapshots']['fixture']['source']['component_sources'] = {}
+            with pytest.raises(HTTPException, match='component sources'):
+                check(altered)
             for stage in ('signal','sizing','risk','execution'):
                 altered = deepcopy(record['monitoring'])
                 altered['config']['research_versions']['0'][stage] = '0'*64

@@ -3,6 +3,35 @@ import test from 'node:test';
 import { projectComparison } from '../lib/flagship/project-comparison.ts';
 
 const hash = letter => letter.repeat(64);
+test('file history compares across builds without unlocking curves or rewriting legacy trials',()=>{
+  const project=fixture();
+  const view=()=>projectComparison(project,['first','second']);
+  assert.equal(view().sourceChanges,null);
+  for(const trial of project.trials){
+    trial.result.provenance.component_sources={schema:1,other_sha256:hash('0'),
+      stages:Object.fromEntries(['signal','sizing','risk','execution'].map((name,i)=>[name,
+        {sha256:hash(String(i)),files:{'shared.py':hash('b')}}]))};
+  }
+  const other=project.trials[1].result.provenance;
+  assert.deepEqual(view().sourceChanges[0].stages,[]);
+  other.source_sha256=hash('e');
+  other.component_sources.other_sha256=hash('a');
+  assert.equal(view().sourceChanges[0].other,true);
+  for(const stage of ['signal','sizing']){
+    const source=other.component_sources.stages[stage];
+    source.sha256=hash('d');
+    source.files['shared.py']=hash('d');
+  }
+  const result=view();
+  assert.deepEqual(result.sourceChanges,[{id:'second',stages:['signal','sizing'],files:['shared.py'],other:true}]);
+  assert.equal(result.changes,null);
+  assert.deepEqual(result.curve,[]);
+  assert.match(result.issues.join(' '),/Engine source/);
+  other.component_sources.stages.execution.files={};
+  assert.equal(view().sourceChanges,null);
+  delete other.component_sources;
+  assert.equal(view().sourceChanges,null);
+});
 test('stage changes require comparable trials with complete engine versions',()=>{
   const project=fixture();
   const compare=()=>projectComparison(project,['first','second']).changes;

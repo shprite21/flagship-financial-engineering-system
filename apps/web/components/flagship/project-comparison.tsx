@@ -39,6 +39,15 @@ export default function ProjectComparison({ project, candidateId }: { project: P
       {comparison.changes ? comparison.changes.map(change=><p key={change.id}>
         {change.id.slice(0,8)} · {change.stages.length?change.stages.join(', '):'Same four configurations'}
       </p>):<p>Comparison requires matched trials with all four component versions.</p>}
+      <h3 className="mt-3 font-medium">Implementation files</h3>
+      {comparison.sourceChanges ? comparison.sourceChanges.map(change=><div key={change.id}>
+        <p>{change.id.slice(0,8)} · {change.stages.length?change.stages.join(', '):'Same four source groups'}
+          {change.other?' · Other engine files changed':''}</p>
+        {change.files.length>0&&<details><summary className="cursor-pointer">{change.files.length} changed component files</summary>
+          <ul className="break-all font-mono text-xs">{change.files.map(path=><li key={path}>{path}</li>)}</ul>
+        </details>}
+      </div>):<p>Source comparison unavailable for trials without complete file records.</p>}
+      <p className="mt-1 text-xs text-muted-foreground">Shared files count toward each affected stage. A file change alone does not establish a change in results.</p>
     </section>}
     {!project.trials.length && <p className="mt-3 text-sm text-muted-foreground">Run development trials to populate the experiment book. Failed attempts are retained here too.</p>}
     <div className="my-4" role="status">{comparison.issues.length ? <><p className="text-sm font-medium">Curve overlay unavailable</p><ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-muted-foreground">{comparison.issues.map(issue => <li key={issue}>{issue}</li>)}</ul></> : <p className="text-sm text-blue-300">Matched data, dates, engine and account convention. Different parameters and costs remain explicit below.</p>}</div>
@@ -49,9 +58,13 @@ export default function ProjectComparison({ project, candidateId }: { project: P
         <th scope="row" className="p-2 text-left font-normal capitalize">{stage} version</th>
         {comparison.rows.map(({trial})=>{
           const component=trial.result?.provenance.components?.[stage];
+          const source=trial.result?.provenance.component_sources?.stages?.[stage];
           return <td key={trial.id} className="p-2 align-top">{component?
             <details><summary className="cursor-pointer font-mono">{component.sha256.slice(0,12)}</summary>
+              <p className="text-xs">Configuration and engine</p>
               <pre className="max-w-72 whitespace-pre-wrap break-all text-xs">{component.sha256}{'\n'}{JSON.stringify(component.settings,null,2)}</pre>
+              {source&&<><p className="mt-2 text-xs">Implementation SHA-256</p>
+                <pre className="max-w-72 whitespace-pre-wrap break-all text-xs">{source.sha256}{'\n'}{Object.keys(source.files).sort().join('\n')}</pre></>}
             </details>:'Unavailable'}</td>;
         })}
       </tr>)}

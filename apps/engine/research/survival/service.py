@@ -34,6 +34,8 @@ def verify_automated_mandate(paper, experiment_id, request, dataset_hash, proven
     if (source.get('snapshot_sha256') != dataset_hash or not provenance.get('source_sha256')
             or source.get('source', {}).get('source_sha256') != provenance['source_sha256']):
         raise HTTPException(422, 'Research dataset or source fingerprint differs or is unavailable')
+    if source['source'].get('component_sources') != provenance.get('component_sources'):
+        raise HTTPException(422, 'Research component sources differ or are unavailable')
     components = provenance.get('components')
     if components is not None or 'components' in source['source'] or 'research_versions' in config:
         if (not isinstance(components, dict) or set(components) != {'signal','sizing','risk','execution'}

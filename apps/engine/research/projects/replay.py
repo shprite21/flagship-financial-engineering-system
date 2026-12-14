@@ -13,12 +13,14 @@ import numpy as np
 import pandas as pd
 
 from evidence.storage import digest
+from research.component_sources import verify_component_archive
 from research.workspace import PROJECT_ROOT, ResearchRequest, clean_json, pipeline_for, research_metrics
 from research.survival.replay import replay as replay_survival
 from .service import decode_bundle
 
 
 def verify_source(source, provenance):
+    verify_component_archive(source, provenance)
     fingerprint = hashlib.sha256()
     with zipfile.ZipFile(io.BytesIO(source)) as archive:
         for name in archive.namelist():
@@ -50,6 +52,10 @@ def replay(path):
             if trial['status'] != 'completed':
                 continue
             prefix = 'experiments/' + trial['id'] + '/'
+            if 'component_sources' in trial['result']['provenance']:
+                stored = json.loads(archive.read(prefix + 'result.json'))
+                if stored['provenance'] != trial['result']['provenance']:
+                    raise ValueError('Experiment and project source records differ')
             verify_source(archive.read(prefix + 'source.zip'), trial['result']['provenance'])
             bundle = decode_bundle(json.loads(archive.read(prefix + 'snapshot.json')))
             request = ResearchRequest.model_validate(trial['request'])

@@ -74,6 +74,11 @@ export type Evidence = {
     git_revision: string;
     working_tree_dirty: boolean | null;
     source_sha256: string;
+    component_sources?: {
+      schema: number;
+      other_sha256: string;
+      stages: Record<'signal'|'sizing'|'risk'|'execution', {sha256:string;files:Record<string,string>}>;
+    };
     components?: Record<'signal'|'sizing'|'risk'|'execution', {sha256:string; settings:Record<string,unknown>}>;
     execution?: { execution_lag: number; drift_between_rebalances: boolean };
   };

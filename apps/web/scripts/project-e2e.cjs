@@ -87,6 +87,7 @@ async function main() {
     const comparisonTable = page.getByRole('table').filter({ has: page.getByText('Stored experiment evidence · development only', { exact: true }) });
     const changes = page.getByRole('region',{name:'Component changes'});
     await changes.getByText(neighbor.id.slice(0,8)+' · signal',{exact:true}).waitFor();
+    await changes.getByText(neighbor.id.slice(0,8)+' · Same four source groups',{exact:true}).waitFor();
     for (const stage of ['signal','sizing','risk','execution']) {
       const versions = comparisonTable.getByRole('row').filter({hasText:stage+' version'}).locator('summary');
       const hashes = await versions.allTextContents();
@@ -94,6 +95,7 @@ async function main() {
       assert.equal(hashes[0] !== hashes[1],stage==='signal');
       await versions.first().click();
       await comparisonTable.getByText(candidate.result.provenance.components[stage].sha256,{exact:false}).first().waitFor();
+      await comparisonTable.getByText(candidate.result.provenance.component_sources.stages[stage].sha256,{exact:false}).first().waitFor();
       await versions.first().click();
     }
     assert.equal(await comparisonTable.getByText('rejected', { exact: true }).count(), 1);
@@ -169,6 +171,8 @@ async function main() {
     assert.equal(project.forward.length, 1);
     assert.deepEqual(project.freezes.find(f=>f.id===frozen.strategy_version_id).provenance.components,
       candidate.result.provenance.components);
+    assert.deepEqual(project.freezes.find(f=>f.id===frozen.strategy_version_id).provenance.component_sources,
+      candidate.result.provenance.component_sources);
     assert.equal(project.integrity.oos_reveals, 1);
     assert.ok(project.journal.some(e => e.action === 'experiment_decision_recorded' && e.body.status === 'rejected'));
     assert.deepEqual(errors, []);

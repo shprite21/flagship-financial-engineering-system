@@ -316,7 +316,7 @@ def rows(frame: pd.DataFrame, index_name: str | None = None) -> list[dict]:
     return clean_json(frame.to_dict(orient="records"))
 
 
-def research_source_hash(archive: zipfile.ZipFile | None = None) -> str:
+def research_source_hash(archive: zipfile.ZipFile | None = None, *, files: dict[str, str] | None = None) -> str:
     """Fingerprint exactly the same bytes for archived runs and paper readiness."""
     digest = hashlib.sha256()
     paths = [PROJECT_ROOT / name for name in ("pyproject.toml", "flagship_api.py", "serve.py", "requirements.lock.txt") if (PROJECT_ROOT / name).is_file()]
@@ -341,6 +341,8 @@ def research_source_hash(archive: zipfile.ZipFile | None = None) -> str:
     for path in paths:
         relative = path.relative_to(PROJECT_ROOT).as_posix()
         content = path.read_bytes()
+        if files is not None:
+            files[relative] = hashlib.sha256(content).hexdigest()
         digest.update(relative.encode())
         digest.update(content)
         if archive is not None:
@@ -348,9 +350,11 @@ def research_source_hash(archive: zipfile.ZipFile | None = None) -> str:
     return digest.hexdigest()
 
 
-def code_provenance(output_dir: Path) -> dict:
+def code_provenance(output_dir: Path, *, catalogue: bool = False) -> dict:
+    files = {} if catalogue else None
     with zipfile.ZipFile(output_dir / "source.zip", "w", compression=zipfile.ZIP_DEFLATED) as archive:
-        source_hash = research_source_hash(archive)
+        source_hash = research_source_hash(archive, files=files)
+    from research.component_sources import component_sources
     try:
         revision = (
             subprocess.check_output(
@@ -374,6 +378,7 @@ def code_provenance(output_dir: Path) -> dict:
         "git_revision": revision,
         "working_tree_dirty": dirty,
         "source_sha256": source_hash,
+        **({"component_sources": component_sources(files)} if files is not None else {}),
         "python": sys.version,
         "dependencies": {
             name: version(name) for name in ("numpy", "pandas", "scipy", "pydantic", "yfinance", "statsmodels", "scikit-learn", "hmmlearn")
@@ -438,7 +443,7 @@ def run_research(
     snapshot_hash = hashlib.sha256(
         (output_dir / "prices.csv").read_bytes() + (output_dir / "benchmark.csv").read_bytes()
     ).hexdigest()
-    provenance = code_provenance(output_dir)
+    provenance = code_provenance(output_dir, catalogue=True)
     progress("Generating signals, regimes and constrained portfolio")
     pipeline = pipeline_for(request)
     result = pipeline.run(bundle)

@@ -18,7 +18,7 @@ These are counts of acceptance criteria. They have unequal effort and dependenci
 
 | # | Target | Status | Evidence and boundary |
 |---|---|---|---|
-| 1 | Four configurable components | Partial | [Historical catalogue trials](single-strategy-lifecycle.md#comparing-four-component-versions) now retain four configuration hashes. One seeded strategy passed isolated changes in all four stages. Coverage across model families and independent implementation versions remain open. |
+| 1 | Four configurable components | Partial | [Historical catalogue trials](single-strategy-lifecycle.md#comparing-implementation-files) retain four configuration and four implementation hashes. One seeded strategy passed four isolated settings changes and a signal implementation change. Broader model coverage and independent numerical checks for the other implementations remain open. |
 | 2 | Data identity and integrity | Partial | [Dated events and grades](dated-allocation.md) cover selected workflows. Historical security changes, delistings and per-run grading remain incomplete. |
 | 3 | Temporal correctness | Met | [Timing tests](../apps/engine/tests/test_market_panel.py) and [dated decisions](../apps/engine/tests/test_dated_allocation.py) passed their publication, revision, future-perturbation and execution checks. This covers the designated fixtures. |
 | 4 | Three universe methods | Met | [Survivorship lab](dated-allocation.md) compares eligible, final-survivor and final-index portfolios on shared draws for 2,000 synthetic securities. |
@@ -60,6 +60,12 @@ These are counts of acceptance criteria. They have unequal effort and dependenci
 | 13 · Independent validation | Focused tests, multiple replay and benchmark records | Clean full-suite results, fresh coverage, operational and security review, reproducibility handoff. |
 
 The 30-day source objective has bounded historical evidence. The 90-day comparator ran on the documented sample. Six-month [personal reconciliation](personal-portfolio.md) and learning evidence remain open. The twelve-month clean replication, counterexamples and independent valuation work also remain open. No mastery or personal portfolio accuracy is inferred from software tests.
+
+## December 14 handoff
+
+New historical catalogue trials record [source files for each stage](single-strategy-lifecycle.md#comparing-implementation-files). In a temporary checkout, reversing the momentum signal changed only its stage fingerprint, the overall source hash, targets and net returns on fixed synthetic prices. Shared files changed the expected groups. Project comparison can show changed files across builds while keeping incompatible performance overlays disabled. Legacy records retain their original evidence.
+
+The focused run passed 60 engine tests. Three additional tests rejected repacked exports with altered code or inconsistent component records after recalculating the outer checksums. The test client emitted one deprecation warning. All 36 focused web tests, TypeScript and the production build passed. The browser comparison, freeze and reload ran on a synthetic project. Replaying its downloaded ZIP verified two development trials, one reserved-period result and one Survival run. This adds no prospective observations. The scorecard is unchanged.
 
 ## December 13 handoff
 

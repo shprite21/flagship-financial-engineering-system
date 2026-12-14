@@ -45,6 +45,7 @@ def research_versions(cfg, snapshots):
     from .storage import digest
     versions = {}
     installed = None
+    installed_sources = None
     for i, spec in enumerate(cfg.strategies):
         if spec.adapter != 'research':
             continue
@@ -52,6 +53,14 @@ def research_versions(cfg, snapshots):
         source = snapshot.get('source', {})
         if not isinstance(source, dict):
             raise ValueError('Invalid research source evidence')
+        if 'component_sources' in source:
+            from research.component_sources import component_sources
+            if installed_sources is None:
+                files = {}
+                installed = research_source_hash(files=files)
+                installed_sources = component_sources(files)
+            if 'components' not in source or digest(installed_sources) != digest(source['component_sources']):
+                raise ValueError('Research component sources differ from the installed engine')
         if 'components' not in source:
             continue  # Legacy records carry no component-level attribution.
         installed = installed or research_source_hash()

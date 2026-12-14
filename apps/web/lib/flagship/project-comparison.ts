@@ -73,5 +73,24 @@ export function projectComparison(project: Project, ids: string[]) {
     id:trials[i+1].id,
     stages:stages.filter(stage=>v![stage].sha256!==versions[0]![stage].sha256)
   })) : null;
-  return { rows, series, curve, issues: [...issues], changes };
+  // Source inspection remains useful across builds, even when performance comparisons are blocked.
+  const sources=trials.map(t=>t.result?.provenance.component_sources);
+  const inspectable=trials.length===ids.length && ids.length>=2 && ids.length<=4 &&
+    new Set(ids).size===ids.length && trials.every(t=>t.status==='completed' && fingerprint(t.result?.provenance.source_sha256)) &&
+    sources.every(source=>source?.schema===1 && fingerprint(source.other_sha256) && stages.every(stage=>{
+      const item=source.stages?.[stage];
+      return fingerprint(item?.sha256) && !!item.files && Object.keys(item.files).length>0 &&
+        Object.values(item.files).every(fingerprint);
+    }));
+  const sourceChanges=inspectable?sources.slice(1).map((source,i)=>{
+    const baseline=sources[0]!;
+    const changed=stages.filter(stage=>source!.stages[stage].sha256!==baseline.stages[stage].sha256);
+    const paths=new Set<string>();
+    for(const stage of changed){
+      const a=baseline.stages[stage].files,b=source!.stages[stage].files;
+      for(const path of [...Object.keys(a),...Object.keys(b)])if(a[path]!==b[path])paths.add(path);
+    }
+    return {id:trials[i+1].id,stages:changed,files:[...paths].sort(),other:source!.other_sha256!==baseline.other_sha256};
+  }):null;
+  return { rows, series, curve, issues: [...issues], changes, sourceChanges };
 }

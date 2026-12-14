@@ -362,6 +362,37 @@ def test_reproducibility_pack_hashes_sections_and_existing_replay(completed, tmp
     assert replayed['development_trials'] == replayed['reserved_oos_results'] == replayed['survival_replays'] == 1
 
 
+@pytest.mark.parametrize('change', ['archive', 'project', 'both_manifests'])
+def test_repacked_export_cannot_hide_component_source_changes(completed, tmp_path, change):
+    from research.projects.replay import replay
+    _, summary, root = completed
+    with zipfile.ZipFile(root / 'research-project.zip') as archive:
+        files = {name:archive.read(name) for name in archive.namelist()}
+    project = json.loads(files['project.json'])
+    trial = next(t for t in project['trials'] if t['id'] == summary['trial_id'])
+    prefix = 'experiments/' + trial['id'] + '/'
+    if change == 'archive':
+        output = io.BytesIO()
+        with zipfile.ZipFile(io.BytesIO(files[prefix+'source.zip'])) as original, zipfile.ZipFile(output, 'w') as altered:
+            for name in original.namelist():
+                data = original.read(name)
+                altered.writestr(name, data + b'\n# revised\n' if name == 'risk/management.py' else data)
+        files[prefix+'source.zip'] = output.getvalue()
+    else:
+        trial['result']['provenance']['component_sources']['stages']['risk']['sha256'] = '0'*64
+        files['project.json'] = json.dumps(project).encode()
+        if change == 'both_manifests':
+            files[prefix+'result.json'] = json.dumps(trial['result']).encode()
+    manifest = json.loads(files.pop('manifest.json'))
+    manifest['files'] = {name:digest(raw) for name,raw in files.items()}
+    with zipfile.ZipFile(tmp_path/'repacked.zip', 'w') as out:
+        out.writestr('manifest.json', json.dumps(manifest))
+        for name, raw in files.items():
+            out.writestr(name, raw)
+    with pytest.raises(ValueError, match='source records differ|Component sources differ'):
+        replay(tmp_path/'repacked.zip')
+
+
 def test_export_never_exposes_reserved_bars_before_reveal(projects):
     project = projects.create(example_spec())
     data = capture(projects, project['id'])

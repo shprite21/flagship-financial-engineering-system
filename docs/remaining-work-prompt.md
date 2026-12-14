@@ -1,4 +1,4 @@
-# FES remaining implementation prompt · December 13, 2026
+# FES remaining implementation prompt · December 14, 2026
 
 Use this file as the next Codex objective. Begin on `research/performance-enhancement-20261208` or its merged successor. The [checkpoint review](goal-checkpoint-2026-12-12.md) records the evidence behind each count. Verify the current checkout before updating any status.
 
@@ -27,7 +27,7 @@ Reproduce the [dated ledger stress test](nse-session-audit.md#historical-ledger-
 
 The [split daily feed checks](paper-trading.md#routing-separate-daily-schedules) exercise both publishers' close boundaries with fixtures. The browser checks use synthetic envelopes to test account routing, different closing schedules, mixed coverage, restart, rollback, stale and missing observations and recovery. No user feed was configured. Next verify the two actual publisher processes against entitled observations when available. Reconcile first receipt times, account-scoped actions and the next eligible decision through the gateway. Preserve unknown corporate-action payments.
 
-Independently of provider access, implement and verify separate source identities for the four strategy components. Demonstrate the effect of a source edit confined to one stage and a shared dependency change. Keep the full engine fingerprint for replay. Preserve failed trials, shared-limit effects and archived versions. Compare versions in the terminal and test old records without assigning new historical evidence. Keep historical replay separate from prospective evidence.
+New catalogue trials retain [four file-level source identities](single-strategy-lifecycle.md#comparing-implementation-files) alongside the original configuration and engine fingerprints. Reproduce the seeded signal inversion and shared-file checks in tests/test_component_versions.py. In Compare, preserve the full engine guard on curves and keep legacy source evidence unavailable. Next demonstrate isolated implementation changes to sizing, risk and execution with independent numerical expectations, including at least one non-momentum model. Verify shared-limit effects and preserve failed trials. Audit the [section 5 component contracts](unified-implementation-prompt.md#5-unified-quantitative-model-architecture) and extend coverage beyond the historical catalogue to each active research and paper path. Keep historical replay separate from prospective evidence.
 
 The NSE inspector now compares five dated cash files and shows the retrospective bonus disclosures at six cutoffs. Use the existing [bonus evidence](../research/validation/nse-paper-reference/bonus.json). The 2022 listing date is known, while the 2025 listing date and both account credit dates remain unverified. Keep the historical display separate from the sellable inventory calculation.
 

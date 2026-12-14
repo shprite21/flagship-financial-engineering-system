@@ -11,6 +11,7 @@ from fastapi import HTTPException
 from data.models import MarketDataBundle
 from data.research_source import load_research_bundle
 from evidence.storage import canonical, digest, now
+from research.component_sources import verify_component_archive
 from research.workspace import (ResearchRequest, clean_json, code_provenance,
                                 make_demo_bundle, pipeline_for, research_metrics, subset_bundle)
 from research.survival.models import SurvivalSubmission
@@ -304,7 +305,9 @@ class ProjectService:
         complete = self.ws.get(job['run_id'])
         _, snapshot = self.survival._snapshot(job['run_id'])
         path = self.ws.directory(job['run_id'])
-        source = self.store.put('survival_source', {'source_sha256': complete['result']['provenance']['source_sha256'], 'zip_hex': (path / 'source.zip').read_bytes().hex()})
+        raw = (path / 'source.zip').read_bytes()
+        verify_component_archive(raw, complete['result']['provenance'])
+        source = self.store.put('survival_source', {'source_sha256': complete['result']['provenance']['source_sha256'], 'zip_hex': raw.hex()})
         evidence = self.store.put('project_evidence', {'project_id': body['project_id'], 'trial_id': trial,
             'run_id': job['run_id'], 'result': complete['result'], 'snapshot': snapshot, 'source_id': source,
             'files': {name: (path / name).read_text(encoding='utf-8') for name in ('targets.csv', 'executed_weights.csv', 'returns.csv')}})
@@ -356,6 +359,11 @@ class ProjectService:
         _, snapshot = self.survival._snapshot(trial['run_id'])
         if snapshot['dataset_hash'] != sealed['snapshot']['dataset_hash']:
             raise ValueError('Archived dataset no longer matches immutable project evidence')
+        provenance = sealed['result']['provenance']
+        if 'component_sources' in provenance:
+            source = self.store.get(sealed['source_id'], 'survival_source')
+            verify_component_archive(bytes.fromhex(source['zip_hex']), provenance)
+            verify_component_archive((self.ws.directory(trial['run_id']) / 'source.zip').read_bytes(), provenance)
         return sealed
 
     def reveal(self, project, trial_id, reason):
