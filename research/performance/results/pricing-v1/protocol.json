@@ -1,0 +1,50 @@
+{
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "inputs": {
+    "seed": 42,
+    "count": 5000,
+    "repeats": 1
+  },
+  "mc_seeds": [
+    9100,
+    9101,
+    9102,
+    9103,
+    9104,
+    9105,
+    9106,
+    9107,
+    9108,
+    9109,
+    9110,
+    9111,
+    9112,
+    9113,
+    9114,
+    9115,
+    9116,
+    9117,
+    9118,
+    9119,
+    9120,
+    9121,
+    9122,
+    9123,
+    9124,
+    9125,
+    9126,
+    9127,
+    9128,
+    9129,
+    9130,
+    9131
+  ],
+  "status": "Numerical validation only",
+  "contract": "ATM one-year 100 call, 5% rate, 20% volatility",
+  "sources": {
+    "benchmark.cpp": "66d68aa27a20f1a46914eaa008761ffcc3d5394362af4099287d080d402dfd7e",
+    "black_scholes.cpp": "b61eea532b08e5c50ef8fd8a8baee00a3d00bf639ecf48cb7da2f5eaa37f3c85",
+    "greeks.cpp": "98d8db2a12eb8e17e8c49fa0b04b6b24118e6f10c6ca0a53d063a55ce03181a1",
+    "q_pricing.hpp": "d58165a03dd5a0abbb279b8a50da03088f3800c6ca3144eea2638572b0f0f6f4"
+  }
+}

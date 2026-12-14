@@ -29,12 +29,14 @@ def ou_diagnostics(spread):
                 stable=bool(half_life is not None and 2<=half_life<=60 and .25<=variance_ratio<=4 and mean_shift<=1))
 
 
-def execution_eligibility(assets,as_of,records):
+def execution_eligibility(assets,as_of,records,*,notional=None,participation=.01,max_cost_bps=None,max_borrow=None):
     """Use only records explicitly available by formation date, effective then.
 
     Required records include historical borrow and estimated cost/liquidity.
     Current metadata cannot be backfilled into historical decisions.
     """
+    if not 0 < participation <= 1:
+        raise ValueError('Invalid participation limit')
     reasons=[]
     for asset in assets:
         eligible=[r for r in records if r['asset']==asset and r['available_at']<=as_of
@@ -42,6 +44,15 @@ def execution_eligibility(assets,as_of,records):
         if not eligible:
             reasons.append(asset+': missing dated execution metadata'); continue
         record=max(eligible,key=lambda r:r['available_at'])
+        if notional is not None:
+            size=notional.get(asset)
+            adv=record.get('dollar_adv')
+            if (not isinstance(size,(float,int)) or not np.isfinite(size) or
+                    not isinstance(adv,(float,int)) or abs(size)>participation*adv):
+                reasons.append(asset+': unavailable size or participation limit exceeded')
+        for field,limit in [('one_way_cost_bps',max_cost_bps),('annual_borrow_rate',max_borrow)]:
+            if limit is not None and isinstance(record.get(field),(float,int)) and record[field]>limit:
+                reasons.append(asset+': '+field+' exceeds budget')
         if record.get('borrow_available') is not True:
             reasons.append(asset+': borrow unavailable')
         for key in ['dollar_adv','one_way_cost_bps','annual_borrow_rate']:

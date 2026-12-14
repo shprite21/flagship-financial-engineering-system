@@ -1,0 +1,4228 @@
+[
+  {
+    "fold": 0,
+    "cost_bps": 0,
+    "entry": 2.5,
+    "net_pnl": 858.1512097250379,
+    "total_return": 0.008581512097250332,
+    "sharpe": 0.872714925557217,
+    "max_drawdown_percent": -1.7736184779561626,
+    "annualized_return": 0.017236666544375945,
+    "calmar": 0.9718362070877101,
+    "sortino": 1.5129413023122178,
+    "observations": 126,
+    "insolvent": false,
+    "commission": 0.0,
+    "slippage": 0.0,
+    "borrow": 149.29305012681175,
+    "accepted_rebalances": 51,
+    "rejected_rebalances": 0
+  },
+  {
+    "fold": 0,
+    "cost_bps": 2,
+    "entry": 2.5,
+    "net_pnl": 473.50665220087103,
+    "total_return": 0.004735066522008724,
+    "sharpe": 0.487206305561298,
+    "max_drawdown_percent": -1.8688285200737842,
+    "annualized_return": 0.0094925538989854,
+    "calmar": 0.5079414080544222,
+    "sortino": 0.825482866783887,
+    "observations": 126,
+    "insolvent": false,
+    "commission": 149.75745214532608,
+    "slippage": 224.6361925749102,
+    "borrow": 149.10811469374184,
+    "accepted_rebalances": 51,
+    "rejected_rebalances": 0
+  },
+  {
+    "fold": 0,
+    "cost_bps": 5,
+    "entry": 2.5,
+    "net_pnl": -93.43298286902427,
+    "total_return": -0.0009343298286902391,
+    "sharpe": -0.08463479244872918,
+    "max_drawdown_percent": -2.0071907030702274,
+    "annualized_return": -0.001867786685151751,
+    "calmar": -0.09305476964868152,
+    "sortino": -0.13849302551563353,
+    "observations": 126,
+    "insolvent": false,
+    "commission": 373.2687751798163,
+    "slippage": 559.903251738713,
+    "borrow": 148.8052714936031,
+    "accepted_rebalances": 51,
+    "rejected_rebalances": 0
+  },
+  {
+    "fold": 0,
+    "cost_bps": 10,
+    "entry": 2.5,
+    "net_pnl": -1019.5281016959489,
+    "total_return": -0.010195281016959434,
+    "sharpe": -1.0159999195735165,
+    "max_drawdown_percent": -2.247937205010142,
+    "annualized_return": -0.0202866182789041,
+    "calmar": -0.9024548476572135,
+    "sortino": -1.5662346851931443,
+    "observations": 126,
+    "insolvent": false,
+    "commission": 743.0040339307694,
+    "slippage": 1114.5064059035726,
+    "borrow": 148.14937974771786,
+    "accepted_rebalances": 51,
+    "rejected_rebalances": 0
+  },
+  {
+    "fold": 0,
+    "cost_bps": 20,
+    "entry": 2.5,
+    "net_pnl": -2869.572841505389,
+    "total_return": -0.028695728415053856,
+    "sharpe": -2.7713474241697313,
+    "max_drawdown_percent": -3.4007104171013602,
+    "annualized_return": -0.056568012000837165,
+    "calmar": -1.6634174940733015,
+    "sortino": -3.777064221580837,
+    "observations": 126,
+    "insolvent": false,
+    "commission": 1474.6998891211917,
+    "slippage": 2212.0512218626877,
+    "borrow": 146.83624565011914,
+    "accepted_rebalances": 51,
+    "rejected_rebalances": 0
+  },
+  {
+    "fold": 1,
+    "cost_bps": 0,
+    "entry": 2.5,
+    "net_pnl": 511.2189528668823,
+    "total_return": 0.005112189528668765,
+    "sharpe": 0.5544559918232645,
+    "max_drawdown_percent": -1.390576137328503,
+    "annualized_return": 0.010250513539114658,
+    "calmar": 0.7371414814299467,
+    "sortino": 0.8548955391762626,
+    "observations": 126,
+    "insolvent": false,
+    "commission": 0.0,
+    "slippage": 0.0,
+    "borrow": 136.06033235595206,
+    "accepted_rebalances": 54,
+    "rejected_rebalances": 0
+  },
+  {
+    "fold": 1,
+    "cost_bps": 2,
+    "entry": 2.5,
+    "net_pnl": 157.00841656124976,
+    "total_return": 0.0015700841656125508,
+    "sharpe": 0.1764744179600098,
+    "max_drawdown_percent": -1.4977668083177575,
+    "annualized_return": 0.003142633495512248,
+    "calmar": 0.20982128045966988,
+    "sortino": 0.2651929067727336,
+    "observations": 126,
+    "insolvent": false,
+    "commission": 140.90500123626103,
+    "slippage": 211.35751114286847,
+    "borrow": 135.7621938660017,
+    "accepted_rebalances": 54,
+    "rejected_rebalances": 0
+  },
+  {
+    "fold": 1,
+    "cost_bps": 5,
+    "entry": 2.5,
+    "net_pnl": -359.84943070836016,
+    "total_return": -0.0035984943070835884,
+    "sharpe": -0.3722341706270493,
+    "max_drawdown_percent": -1.648688992613978,
+    "annualized_return": -0.007184039452889035,
+    "calmar": -0.43574254969088017,
+    "sortino": -0.5404029461060662,
+    "observations": 126,
+    "insolvent": false,
+    "commission": 351.38936210949475,
+    "slippage": 527.0841020295725,
+    "borrow": 135.43519144375986,
+    "accepted_rebalances": 54,
+    "rejected_rebalances": 0
+  },
+  {
+    "fold": 1,
+    "cost_bps": 10,
+    "entry": 2.5,
+    "net_pnl": -1234.8106645783555,
+    "total_return": -0.012348106645783563,
+    "sharpe": -1.2825416873848448,
+    "max_drawdown_percent": -2.0220697408257826,
+    "annualized_return": -0.024543737553831435,
+    "calmar": -1.213792831092371,
+    "sortino": -1.7548647201902716,
+    "observations": 126,
+    "insolvent": false,
+    "commission": 700.3594639191389,
+    "slippage": 1050.5394301894398,
+    "borrow": 134.77491418384227,
+    "accepted_rebalances": 54,
+    "rejected_rebalances": 0
+  },
+  {
+    "fold": 1,
+    "cost_bps": 20,
+    "entry": 2.5,
+    "net_pnl": -2980.976804569247,
+    "total_return": -0.029809768045692464,
+    "sharpe": -2.9589165074732633,
+    "max_drawdown_percent": -2.9809768045692464,
+    "annualized_return": -0.05873091382044693,
+    "calmar": -1.9701902319543072,
+    "sortino": -3.6360107601635274,
+    "observations": 126,
+    "insolvent": false,
+    "commission": 1388.2600196587248,
+    "slippage": 2082.3909269598453,
+    "borrow": 133.57013379187663,
+    "accepted_rebalances": 54,
+    "rejected_rebalances": 0
+  },
+  {
+    "fold": 2,
+    "cost_bps": 0,
+    "entry": 2.5,
+    "net_pnl": 3234.9341193525324,
+    "total_return": 0.032349341193525394,
+    "sharpe": 2.507196678529974,
+    "max_drawdown_percent": -1.7917204510388918,
+    "annualized_return": 0.06574516226270588,
+    "calmar": 3.6693872766024924,
+    "sortino": 4.326200052942842,
+    "observations": 126,
+    "insolvent": false,
+    "commission": 0.0,
+    "slippage": 0.0,
+    "borrow": 186.1926852214619,
+    "accepted_rebalances": 73,
+    "rejected_rebalances": 0
+  },
+  {
+    "fold": 2,
+    "cost_bps": 2,
+    "entry": 2.5,
+    "net_pnl": 2668.300045747048,
+    "total_return": 0.026683000457470518,
+    "sharpe": 2.1012855411625826,
+    "max_drawdown_percent": -1.8450532170813605,
+    "annualized_return": 0.05407798342835446,
+    "calmar": 2.9309714715925077,
+    "sortino": 3.5395968360408596,
+    "observations": 126,
+    "insolvent": false,
+    "commission": 211.43431064743754,
+    "slippage": 317.15151468062936,
+    "borrow": 185.7164202519541,
+    "accepted_rebalances": 73,
+    "rejected_rebalances": 0
+  },
+  {
+    "fold": 2,
+    "cost_bps": 5,
+    "entry": 2.5,
+    "net_pnl": 1874.2624721397442,
+    "total_return": 0.01874262472139754,
+    "sharpe": 1.5056911657880794,
+    "max_drawdown_percent": -1.9113415800849132,
+    "annualized_return": 0.03783653542424226,
+    "calmar": 1.9795799881338496,
+    "sortino": 2.4470098067517174,
+    "observations": 126,
+    "insolvent": false,
+    "commission": 526.3201550142957,
+    "slippage": 789.4805362718481,
+    "borrow": 184.94133622779748,
+    "accepted_rebalances": 73,
+    "rejected_rebalances": 0
+  },
+  {
+    "fold": 2,
+    "cost_bps": 10,
+    "entry": 2.5,
+    "net_pnl": 549.445656474607,
+    "total_return": 0.00549445656474612,
+    "sharpe": 0.4606834489652756,
+    "max_drawdown_percent": -2.046296629445876,
+    "annualized_return": 0.011019102182434182,
+    "calmar": 0.538489973734555,
+    "sortino": 0.7007562254658891,
+    "observations": 126,
+    "insolvent": false,
+    "commission": 1044.9455012813125,
+    "slippage": 1567.4194562976647,
+    "borrow": 183.67742899460475,
+    "accepted_rebalances": 73,
+    "rejected_rebalances": 0
+  },
+  {
+    "fold": 2,
+    "cost_bps": 20,
+    "entry": 2.5,
+    "net_pnl": -2066.6622580621624,
+    "total_return": -0.020666622580621574,
+    "sharpe": -1.7291371245932952,
+    "max_drawdown_percent": -3.554309220902707,
+    "annualized_return": -0.040906135872353255,
+    "calmar": -1.150888494219535,
+    "sortino": -2.2957759658858485,
+    "observations": 126,
+    "insolvent": false,
+    "commission": 2063.2807330368455,
+    "slippage": 3094.9258123031186,
+    "borrow": 181.19727482406907,
+    "accepted_rebalances": 73,
+    "rejected_rebalances": 0
+  },
+  {
+    "fold": 3,
+    "cost_bps": 0,
+    "entry": 2.0,
+    "net_pnl": 88.57925931435602,
+    "total_return": 0.0008857925931435862,
+    "sharpe": 0.10065594358338294,
+    "max_drawdown_percent": -1.6922897350078125,
+    "annualized_return": 0.0017723698148053302,
+    "calmar": 0.10473205492776613,
+    "sortino": 0.14208126911184185,
+    "observations": 126,
+    "insolvent": false,
+    "commission": 0.0,
+    "slippage": 0.0,
+    "borrow": 212.78903610613665,
+    "accepted_rebalances": 76,
+    "rejected_rebalances": 0
+  },
+  {
+    "fold": 3,
+    "cost_bps": 2,
+    "entry": 2.0,
+    "net_pnl": -466.7337767292629,
+    "total_return": -0.0046673377672926675,
+    "sharpe": -0.469921072119861,
+    "max_drawdown_percent": -1.883229424256383,
+    "annualized_return": -0.009312891492751385,
+    "calmar": -0.49451709774706276,
+    "sortino": -0.6432186389951939,
+    "observations": 126,
+    "insolvent": false,
+    "commission": 224.7419336831291,
+    "slippage": 337.1129049508521,
+    "borrow": 212.25102341718204,
+    "accepted_rebalances": 76,
+    "rejected_rebalances": 0
+  },
+  {
+    "fold": 3,
+    "cost_bps": 5,
+    "entry": 2.0,
+    "net_pnl": -1306.0700132947386,
+    "total_return": -0.013060700132947356,
+    "sharpe": -1.3215775128682195,
+    "max_drawdown_percent": -2.2035670200332036,
+    "annualized_return": -0.025950818377931895,
+    "calmar": -1.17767320630624,
+    "sortino": -1.729883938354283,
+    "observations": 126,
+    "insolvent": false,
+    "commission": 559.8279380784891,
+    "slippage": 839.7419345620734,
+    "borrow": 211.43724558510544,
+    "accepted_rebalances": 77,
+    "rejected_rebalances": 0
+  },
+  {
+    "fold": 3,
+    "cost_bps": 10,
+    "entry": 2.0,
+    "net_pnl": -2671.3012864203047,
+    "total_return": -0.026713012864203023,
+    "sharpe": -2.68046104933627,
+    "max_drawdown_percent": -2.750392101966803,
+    "annualized_return": -0.052712440672122995,
+    "calmar": -1.9165427589189328,
+    "sortino": -3.2682681757492125,
+    "observations": 126,
+    "insolvent": false,
+    "commission": 1112.7553551440208,
+    "slippage": 1669.1331481097388,
+    "borrow": 209.9508593193504,
+    "accepted_rebalances": 75,
+    "rejected_rebalances": 0
+  },
+  {
+    "fold": 3,
+    "cost_bps": 20,
+    "entry": 2.0,
+    "net_pnl": -5376.048584537493,
+    "total_return": -0.05376048584537496,
+    "sharpe": -5.098433535891384,
+    "max_drawdown_percent": -5.376048584537497,
+    "annualized_return": -0.10463078185241914,
+    "calmar": -1.9462395141546247,
+    "sortino": -5.5069898796509555,
+    "observations": 126,
+    "insolvent": false,
+    "commission": 2195.8340064059826,
+    "slippage": 3293.7514709791567,
+    "borrow": 206.85906866843823,
+    "accepted_rebalances": 76,
+    "rejected_rebalances": 0
+  },
+  {
+    "fold": 4,
+    "cost_bps": 0,
+    "entry": 2.5,
+    "net_pnl": 2710.342879949196,
+    "total_return": 0.027103428799492013,
+    "sharpe": 2.150856571096082,
+    "max_drawdown_percent": -0.806268188471615,
+    "annualized_return": 0.05494145345167323,
+    "calmar": 6.814290113048093,
+    "sortino": 4.622848379512979,
+    "observations": 126,
+    "insolvent": false,
+    "commission": 0.0,
+    "slippage": 0.0,
+    "borrow": 174.53389570735854,
+    "accepted_rebalances": 58,
+    "rejected_rebalances": 0
+  },
+  {
+    "fold": 4,
+    "cost_bps": 2,
+    "entry": 2.5,
+    "net_pnl": 2305.0928457688715,
+    "total_return": 0.023050928457688746,
+    "sharpe": 1.8430225290415896,
+    "max_drawdown_percent": -0.9481580496371489,
+    "annualized_return": 0.04663320221813905,
+    "calmar": 4.918294184812873,
+    "sortino": 3.827354441529634,
+    "observations": 126,
+    "insolvent": false,
+    "commission": 163.40382585176698,
+    "slippage": 245.10578036153635,
+    "borrow": 174.1674091529854,
+    "accepted_rebalances": 58,
+    "rejected_rebalances": 0
+  },
+  {
+    "fold": 4,
+    "cost_bps": 5,
+    "entry": 2.5,
+    "net_pnl": 1689.2152199478878,
+    "total_return": 0.016892152199478927,
+    "sharpe": 1.364528907447691,
+    "max_drawdown_percent": -1.1579610336275192,
+    "annualized_return": 0.0340696492048882,
+    "calmar": 2.942210334846843,
+    "sortino": 2.6875112818398432,
+    "observations": 126,
+    "insolvent": false,
+    "commission": 407.26984214726787,
+    "slippage": 610.9050225270714,
+    "borrow": 173.78957799866168,
+    "accepted_rebalances": 58,
+    "rejected_rebalances": 0
+  },
+  {
+    "fold": 4,
+    "cost_bps": 10,
+    "entry": 2.5,
+    "net_pnl": 648.1481831370475,
+    "total_return": 0.006481481831370539,
+    "sharpe": 0.5349446069275431,
+    "max_drawdown_percent": -1.6302270178386702,
+    "annualized_return": 0.013004973269471476,
+    "calmar": 0.7977400157870815,
+    "sortino": 0.963653629654517,
+    "observations": 126,
+    "insolvent": false,
+    "commission": 811.3161497127394,
+    "slippage": 1216.9752503161371,
+    "borrow": 172.85771709169748,
+    "accepted_rebalances": 58,
+    "rejected_rebalances": 0
+  },
+  {
+    "fold": 4,
+    "cost_bps": 20,
+    "entry": 2.5,
+    "net_pnl": -1400.0575111475482,
+    "total_return": -0.014000575111475455,
+    "sharpe": -1.115552217123741,
+    "max_drawdown_percent": -3.0694180868163112,
+    "annualized_return": -0.02780513411949881,
+    "calmar": -0.905876401749463,
+    "sortino": -1.7199336870106483,
+    "observations": 126,
+    "insolvent": false,
+    "commission": 1607.7283924297594,
+    "slippage": 2411.596606683915,
+    "borrow": 171.03756375653458,
+    "accepted_rebalances": 58,
+    "rejected_rebalances": 0
+  },
+  {
+    "fold": 5,
+    "cost_bps": 0,
+    "entry": 2.5,
+    "net_pnl": 34.87465518958925,
+    "total_return": 0.0003487465518958732,
+    "sharpe": 0.05963528198111178,
+    "max_drawdown_percent": -0.9507138758837574,
+    "annualized_return": 0.0006976147279491585,
+    "calmar": 0.07337798949244062,
+    "sortino": 0.08410796498054228,
+    "observations": 126,
+    "insolvent": false,
+    "commission": 0.0,
+    "slippage": 0.0,
+    "borrow": 80.60648667132413,
+    "accepted_rebalances": 32,
+    "rejected_rebalances": 0
+  },
+  {
+    "fold": 5,
+    "cost_bps": 2,
+    "entry": 2.5,
+    "net_pnl": -210.6118297243811,
+    "total_return": -0.002106118297243831,
+    "sharpe": -0.31416656885295674,
+    "max_drawdown_percent": -1.0162673562651547,
+    "annualized_return": -0.004207800860205668,
+    "calmar": -0.41404467380213766,
+    "sortino": -0.43332529959855337,
+    "observations": 126,
+    "insolvent": false,
+    "commission": 98.56710888788004,
+    "slippage": 147.85066500688092,
+    "borrow": 80.51772508077516,
+    "accepted_rebalances": 33,
+    "rejected_rebalances": 0
+  },
+  {
+    "fold": 5,
+    "cost_bps": 5,
+    "entry": 2.5,
+    "net_pnl": -610.8083958639181,
+    "total_return": -0.006108083958639154,
+    "sharpe": -0.91772057187504,
+    "max_drawdown_percent": -1.2742991009030202,
+    "annualized_return": -0.01217885922763251,
+    "calmar": -0.9557300337889334,
+    "sortino": -1.217039717419458,
+    "observations": 126,
+    "insolvent": false,
+    "commission": 245.76075183960566,
+    "slippage": 368.6411353048682,
+    "borrow": 80.24495038578729,
+    "accepted_rebalances": 33,
+    "rejected_rebalances": 0
+  },
+  {
+    "fold": 5,
+    "cost_bps": 10,
+    "entry": 2.5,
+    "net_pnl": -1222.9301437130925,
+    "total_return": -0.012229301437130968,
+    "sharpe": -1.803892198824762,
+    "max_drawdown_percent": -1.7367044726350866,
+    "annualized_return": -0.024309047060621758,
+    "calmar": -1.3997227187270296,
+    "sortino": -2.2610447389791353,
+    "observations": 126,
+    "insolvent": false,
+    "commission": 490.1393979443727,
+    "slippage": 735.2091266133064,
+    "borrow": 80.07258386204447,
+    "accepted_rebalances": 33,
+    "rejected_rebalances": 0
+  },
+  {
+    "fold": 5,
+    "cost_bps": 20,
+    "entry": 2.5,
+    "net_pnl": -2460.0683842214203,
+    "total_return": -0.024600683842214255,
+    "sharpe": -3.3471077526607265,
+    "max_drawdown_percent": -2.685681868401124,
+    "annualized_return": -0.04859617403892391,
+    "calmar": -1.8094538526953243,
+    "sortino": -3.814124480567617,
+    "observations": 126,
+    "insolvent": false,
+    "commission": 976.3197727127335,
+    "slippage": 1464.4797459893712,
+    "borrow": 79.6301648557878,
+    "accepted_rebalances": 33,
+    "rejected_rebalances": 0
+  },
+  {
+    "fold": 6,
+    "cost_bps": 0,
+    "entry": 2.5,
+    "net_pnl": 475.3226336713269,
+    "total_return": 0.004753226336713379,
+    "sharpe": 0.5011639726402576,
+    "max_drawdown_percent": -0.9103669789604529,
+    "annualized_return": 0.009529045834034688,
+    "calmar": 1.046725776995547,
+    "sortino": 0.6539056757867627,
+    "observations": 126,
+    "insolvent": false,
+    "commission": 0.0,
+    "slippage": 0.0,
+    "borrow": 114.88957427799535,
+    "accepted_rebalances": 52,
+    "rejected_rebalances": 0
+  },
+  {
+    "fold": 6,
+    "cost_bps": 2,
+    "entry": 2.5,
+    "net_pnl": 170.72713767642563,
+    "total_return": 0.0017072713767642966,
+    "sharpe": 0.1863792279911866,
+    "max_drawdown_percent": -0.9107412837471407,
+    "annualized_return": 0.0034174575290824016,
+    "calmar": 0.37523911456189446,
+    "sortino": 0.2396732047035028,
+    "observations": 126,
+    "insolvent": false,
+    "commission": 124.26955775099717,
+    "slippage": 186.40434521139497,
+    "borrow": 114.77251107672677,
+    "accepted_rebalances": 52,
+    "rejected_rebalances": 0
+  },
+  {
+    "fold": 6,
+    "cost_bps": 5,
+    "entry": 2.5,
+    "net_pnl": -295.51132550551847,
+    "total_return": -0.002955113255055153,
+    "sharpe": -0.2960764635133111,
+    "max_drawdown_percent": -0.9113028881876373,
+    "annualized_return": -0.005901493815760106,
+    "calmar": -0.6475886219889812,
+    "sortino": -0.37174391990721134,
+    "observations": 126,
+    "insolvent": false,
+    "commission": 309.87131374622686,
+    "slippage": 464.807024043235,
+    "borrow": 114.43181904886285,
+    "accepted_rebalances": 51,
+    "rejected_rebalances": 0
+  },
+  {
+    "fold": 6,
+    "cost_bps": 10,
+    "entry": 2.5,
+    "net_pnl": -1078.642984639373,
+    "total_return": -0.010786429846393775,
+    "sharpe": -1.0985728560476704,
+    "max_drawdown_percent": -1.3764254114614238,
+    "annualized_return": -0.021456512623956425,
+    "calmar": -1.5588576355310753,
+    "sortino": -1.3280072169902317,
+    "observations": 126,
+    "insolvent": false,
+    "commission": 617.3531260685508,
+    "slippage": 926.0298974543751,
+    "borrow": 114.01426234565868,
+    "accepted_rebalances": 51,
+    "rejected_rebalances": 0
+  },
+  {
+    "fold": 6,
+    "cost_bps": 20,
+    "entry": 2.5,
+    "net_pnl": -2614.8577169864584,
+    "total_return": -0.02614857716986463,
+    "sharpe": -2.5842199597202433,
+    "max_drawdown_percent": -2.81283831674769,
+    "annualized_return": -0.05161340625172084,
+    "calmar": -1.8349226098213214,
+    "sortino": -2.9210457409887214,
+    "observations": 126,
+    "insolvent": false,
+    "commission": 1225.6019155344236,
+    "slippage": 1838.4036831526173,
+    "borrow": 113.2486333484008,
+    "accepted_rebalances": 50,
+    "rejected_rebalances": 0
+  },
+  {
+    "fold": 7,
+    "cost_bps": 0,
+    "entry": 2.0,
+    "net_pnl": 432.9903990395833,
+    "total_return": 0.0043299039903959,
+    "sharpe": 0.3509392955445052,
+    "max_drawdown_percent": -1.5769509308719787,
+    "annualized_return": 0.008678556049357855,
+    "calmar": 0.5503377359090702,
+    "sortino": 0.4772180686209369,
+    "observations": 126,
+    "insolvent": false,
+    "commission": 0.0,
+    "slippage": 0.0,
+    "borrow": 273.06128238178763,
+    "accepted_rebalances": 89,
+    "rejected_rebalances": 0
+  },
+  {
+    "fold": 7,
+    "cost_bps": 2,
+    "entry": 2.0,
+    "net_pnl": -164.9040995004034,
+    "total_return": -0.0016490409950040696,
+    "sharpe": -0.11633265976043737,
+    "max_drawdown_percent": -1.837274692383506,
+    "annualized_return": -0.003295362653804923,
+    "calmar": -0.1793614568069749,
+    "sortino": -0.15506741498302468,
+    "observations": 126,
+    "insolvent": false,
+    "commission": 245.80308703107576,
+    "slippage": 368.70464094043155,
+    "borrow": 272.1892905862025,
+    "accepted_rebalances": 89,
+    "rejected_rebalances": 0
+  },
+  {
+    "fold": 7,
+    "cost_bps": 5,
+    "entry": 2.0,
+    "net_pnl": -1049.876786093213,
+    "total_return": -0.010498767860932179,
+    "sharpe": -0.808148197598396,
+    "max_drawdown_percent": -2.2644690784785926,
+    "annualized_return": -0.020887311595266578,
+    "calmar": -0.9223933236173814,
+    "sortino": -1.0457666319312238,
+    "observations": 126,
+    "insolvent": false,
+    "commission": 611.5942117587365,
+    "slippage": 917.3913851475575,
+    "borrow": 270.9962191450063,
+    "accepted_rebalances": 89,
+    "rejected_rebalances": 0
+  },
+  {
+    "fold": 7,
+    "cost_bps": 10,
+    "entry": 2.0,
+    "net_pnl": -2567.0202700354566,
+    "total_return": -0.025670202700354583,
+    "sharpe": -1.9882302511747243,
+    "max_drawdown_percent": -3.1519282869527765,
+    "annualized_return": -0.05068144609403191,
+    "calmar": -1.6079504823705795,
+    "sortino": -2.4438986507909317,
+    "observations": 126,
+    "insolvent": false,
+    "commission": 1216.034663252512,
+    "slippage": 1824.0522620008217,
+    "borrow": 268.9390495647741,
+    "accepted_rebalances": 90,
+    "rejected_rebalances": 0
+  },
+  {
+    "fold": 7,
+    "cost_bps": 20,
+    "entry": 2.0,
+    "net_pnl": -5528.294174407885,
+    "total_return": -0.055282941744078884,
+    "sharpe": -4.166089523925879,
+    "max_drawdown_percent": -5.6413983355458335,
+    "annualized_return": -0.1075096798402786,
+    "calmar": -1.9057275066515313,
+    "sortino": -4.666864337903601,
+    "observations": 126,
+    "insolvent": false,
+    "commission": 2392.6796052485583,
+    "slippage": 3589.020442140531,
+    "borrow": 264.83558199769345,
+    "accepted_rebalances": 90,
+    "rejected_rebalances": 0
+  },
+  {
+    "fold": 8,
+    "cost_bps": 0,
+    "entry": 2.5,
+    "net_pnl": 2076.5402656274964,
+    "total_return": 0.02076540265627491,
+    "sharpe": 1.7668091377433521,
+    "max_drawdown_percent": -0.42441848128558224,
+    "annualized_return": 0.04196200726002708,
+    "calmar": 9.886941570716315,
+    "sortino": 6.728458373215891,
+    "observations": 126,
+    "insolvent": false,
+    "commission": 0.0,
+    "slippage": 0.0,
+    "borrow": 86.10482624870261,
+    "accepted_rebalances": 44,
+    "rejected_rebalances": 0
+  },
+  {
+    "fold": 8,
+    "cost_bps": 2,
+    "entry": 2.5,
+    "net_pnl": 1802.4912394753483,
+    "total_return": 0.018024912394753567,
+    "sharpe": 1.5654803304654334,
+    "max_drawdown_percent": -0.4781815223423469,
+    "annualized_return": 0.03637472225634575,
+    "calmar": 7.606885786419788,
+    "sortino": 5.6597678524135375,
+    "observations": 126,
+    "insolvent": false,
+    "commission": 108.38717687406606,
+    "slippage": 162.5807964065524,
+    "borrow": 85.9472698059423,
+    "accepted_rebalances": 44,
+    "rejected_rebalances": 0
+  },
+  {
+    "fold": 8,
+    "cost_bps": 5,
+    "entry": 2.5,
+    "net_pnl": 1412.527892830054,
+    "total_return": 0.014125278928300622,
+    "sharpe": 1.2387424954284703,
+    "max_drawdown_percent": -0.5796468397391452,
+    "annualized_return": 0.02845008136140348,
+    "calmar": 4.908175014670431,
+    "sortino": 4.11904519111194,
+    "observations": 126,
+    "insolvent": false,
+    "commission": 270.14975580696967,
+    "slippage": 405.22482933539607,
+    "borrow": 85.70798408211984,
+    "accepted_rebalances": 43,
+    "rejected_rebalances": 0
+  },
+  {
+    "fold": 8,
+    "cost_bps": 10,
+    "entry": 2.5,
+    "net_pnl": 729.4325406746066,
+    "total_return": 0.007294325406746127,
+    "sharpe": 0.6506149289242205,
+    "max_drawdown_percent": -0.7802657751964426,
+    "annualized_return": 0.014641857996631646,
+    "calmar": 1.8765218803740762,
+    "sortino": 1.8692434757875882,
+    "observations": 126,
+    "insolvent": false,
+    "commission": 538.9044196410225,
+    "slippage": 808.3574078544485,
+    "borrow": 85.50817304587366,
+    "accepted_rebalances": 44,
+    "rejected_rebalances": 0
+  },
+  {
+    "fold": 8,
+    "cost_bps": 20,
+    "entry": 2.5,
+    "net_pnl": -597.0339250348334,
+    "total_return": -0.005970339250348289,
+    "sharpe": -0.5126952563874647,
+    "max_drawdown_percent": -1.4058179525459513,
+    "annualized_return": -0.011905033549932331,
+    "calmar": -0.8468403414803594,
+    "sortino": -1.1248406837253981,
+    "observations": 126,
+    "insolvent": false,
+    "commission": 1072.0270319098292,
+    "slippage": 1608.0436698257176,
+    "borrow": 84.99167699017984,
+    "accepted_rebalances": 44,
+    "rejected_rebalances": 0
+  },
+  {
+    "fold": 9,
+    "cost_bps": 0,
+    "entry": 1.5,
+    "net_pnl": -2979.9298844881414,
+    "total_return": -0.029799298844881417,
+    "sharpe": -1.5947183011890422,
+    "max_drawdown_percent": -3.9914172430520645,
+    "annualized_return": -0.06106106396501032,
+    "calmar": -1.5298090940329645,
+    "sortino": -2.0553586633979912,
+    "observations": 121,
+    "insolvent": false,
+    "commission": 0.0,
+    "slippage": 0.0,
+    "borrow": 469.94028332756903,
+    "accepted_rebalances": 121,
+    "rejected_rebalances": 0
+  },
+  {
+    "fold": 9,
+    "cost_bps": 2,
+    "entry": 1.5,
+    "net_pnl": -3924.8123484638054,
+    "total_return": -0.03924812348463802,
+    "sharpe": -2.121337898202458,
+    "max_drawdown_percent": -4.721379010363657,
+    "annualized_return": -0.08000515199679015,
+    "calmar": -1.6945293275793984,
+    "sortino": -2.6746008713280323,
+    "observations": 121,
+    "insolvent": false,
+    "commission": 397.27425839054274,
+    "slippage": 595.9113521058721,
+    "borrow": 467.7418693197463,
+    "accepted_rebalances": 121,
+    "rejected_rebalances": 0
+  },
+  {
+    "fold": 9,
+    "cost_bps": 5,
+    "entry": 1.5,
+    "net_pnl": -5470.063783342106,
+    "total_return": -0.05470063783342105,
+    "sharpe": -2.97408720999887,
+    "max_drawdown_percent": -5.904598269226491,
+    "annualized_return": -0.11055383082847836,
+    "calmar": -1.8723345058826677,
+    "sortino": -3.616675288860154,
+    "observations": 121,
+    "insolvent": false,
+    "commission": 983.460715627096,
+    "slippage": 1475.1908441814564,
+    "borrow": 464.087917020447,
+    "accepted_rebalances": 121,
+    "rejected_rebalances": 0
+  },
+  {
+    "fold": 9,
+    "cost_bps": 10,
+    "entry": 1.5,
+    "net_pnl": -7839.065024626427,
+    "total_return": -0.07839065024626424,
+    "sharpe": -4.2947695713890965,
+    "max_drawdown_percent": -8.04745415058077,
+    "annualized_return": -0.15634723641433457,
+    "calmar": -1.942816119095892,
+    "sortino": -4.933989451907073,
+    "observations": 121,
+    "insolvent": false,
+    "commission": 1945.6654203782316,
+    "slippage": 2918.4972246975285,
+    "borrow": 458.59732390654773,
+    "accepted_rebalances": 121,
+    "rejected_rebalances": 0
+  },
+  {
+    "fold": 9,
+    "cost_bps": 20,
+    "entry": 1.5,
+    "net_pnl": -12489.645458851941,
+    "total_return": -0.12489645458851939,
+    "sharpe": -6.924094958287777,
+    "max_drawdown_percent": -12.58342104018152,
+    "annualized_return": -0.24259108792825912,
+    "calmar": -1.9278627580974568,
+    "sortino": -7.107998081890186,
+    "observations": 121,
+    "insolvent": false,
+    "commission": 3801.876696475434,
+    "slippage": 5702.8113906075105,
+    "borrow": 447.38401320753945,
+    "accepted_rebalances": 121,
+    "rejected_rebalances": 0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      2,
+      3,
+      5
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      2,
+      3,
+      6
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      2,
+      3,
+      7
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      2,
+      3,
+      8
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      2,
+      3,
+      9
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      2,
+      4,
+      5
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      2,
+      4,
+      6
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      2,
+      4,
+      7
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      2,
+      4,
+      8
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      2,
+      4,
+      9
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      2,
+      5,
+      6
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      2,
+      5,
+      7
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      2,
+      5,
+      8
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      2,
+      5,
+      9
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      2,
+      6,
+      7
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      2,
+      6,
+      8
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      2,
+      6,
+      9
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      2,
+      7,
+      8
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      2,
+      7,
+      9
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      2,
+      8,
+      9
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      3,
+      4,
+      5
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      3,
+      4,
+      6
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      3,
+      4,
+      7
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      3,
+      4,
+      8
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      3,
+      4,
+      9
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      3,
+      5,
+      6
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      3,
+      5,
+      8
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      3,
+      5,
+      9
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      3,
+      6,
+      8
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      3,
+      6,
+      9
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      3,
+      7,
+      8
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      3,
+      7,
+      9
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      3,
+      8,
+      9
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      4,
+      5,
+      6
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      4,
+      5,
+      8
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      4,
+      5,
+      9
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      4,
+      6,
+      7
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      4,
+      6,
+      8
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      4,
+      6,
+      9
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      4,
+      7,
+      8
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      4,
+      7,
+      9
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      4,
+      8,
+      9
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      5,
+      6,
+      7
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      5,
+      6,
+      8
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      5,
+      6,
+      9
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      5,
+      7,
+      8
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      5,
+      7,
+      9
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      5,
+      8,
+      9
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      6,
+      7,
+      8
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      6,
+      7,
+      9
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      6,
+      8,
+      9
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      1,
+      7,
+      8,
+      9
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      2,
+      3,
+      4,
+      5
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      2,
+      3,
+      4,
+      6
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      2,
+      3,
+      4,
+      7
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      2,
+      3,
+      4,
+      8
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      2,
+      3,
+      4,
+      9
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      2,
+      3,
+      5,
+      6
+    ],
+    "winners": [
+      "mean_variance"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "winners": [
+      "mean_variance"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      0,
+      2,
+      3,
+      5,
+      8
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      2,
+      3,
+      5,
+      9
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      2,
+      3,
+      6,
+      7
+    ],
+    "winners": [
+      "mean_variance"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      0,
+      2,
+      3,
+      6,
+      8
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      2,
+      3,
+      6,
+      9
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      2,
+      3,
+      7,
+      8
+    ],
+    "winners": [
+      "mean_variance"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      0,
+      2,
+      3,
+      7,
+      9
+    ],
+    "winners": [
+      "mean_variance"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      0,
+      2,
+      3,
+      8,
+      9
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      2,
+      4,
+      5,
+      6
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      0,
+      2,
+      4,
+      5,
+      8
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      0,
+      2,
+      4,
+      5,
+      9
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      2,
+      4,
+      6,
+      7
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      2,
+      4,
+      6,
+      8
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      0,
+      2,
+      4,
+      6,
+      9
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      2,
+      4,
+      7,
+      8
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      2,
+      4,
+      7,
+      9
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      2,
+      4,
+      8,
+      9
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      2,
+      5,
+      6,
+      7
+    ],
+    "winners": [
+      "mean_variance"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      0,
+      2,
+      5,
+      6,
+      8
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      2,
+      5,
+      6,
+      9
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      2,
+      5,
+      7,
+      8
+    ],
+    "winners": [
+      "mean_variance"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      0,
+      2,
+      5,
+      7,
+      9
+    ],
+    "winners": [
+      "mean_variance"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      0,
+      2,
+      5,
+      8,
+      9
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      2,
+      6,
+      7,
+      8
+    ],
+    "winners": [
+      "mean_variance"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      0,
+      2,
+      6,
+      7,
+      9
+    ],
+    "winners": [
+      "mean_variance"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      0,
+      2,
+      6,
+      8,
+      9
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      2,
+      7,
+      8,
+      9
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      3,
+      4,
+      5,
+      6
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      0,
+      3,
+      4,
+      5,
+      7
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      0,
+      3,
+      4,
+      5,
+      8
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      3,
+      4,
+      5,
+      9
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      3,
+      4,
+      6,
+      7
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      0,
+      3,
+      4,
+      6,
+      8
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      3,
+      4,
+      6,
+      9
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      3,
+      4,
+      7,
+      8
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      3,
+      4,
+      7,
+      9
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      3,
+      4,
+      8,
+      9
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      3,
+      5,
+      6,
+      7
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      3,
+      5,
+      6,
+      8
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      3,
+      5,
+      6,
+      9
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      3,
+      5,
+      7,
+      8
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      3,
+      5,
+      7,
+      9
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      3,
+      5,
+      8,
+      9
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      3,
+      6,
+      7,
+      8
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      3,
+      6,
+      7,
+      9
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      3,
+      6,
+      8,
+      9
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      3,
+      7,
+      8,
+      9
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      4,
+      5,
+      6,
+      7
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      0,
+      4,
+      5,
+      6,
+      8
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      4,
+      5,
+      6,
+      9
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      4,
+      5,
+      7,
+      8
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      4,
+      5,
+      7,
+      9
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      4,
+      5,
+      8,
+      9
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      4,
+      6,
+      7,
+      8
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      4,
+      6,
+      7,
+      9
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      4,
+      6,
+      8,
+      9
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      4,
+      7,
+      8,
+      9
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      5,
+      6,
+      7,
+      8
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      5,
+      6,
+      7,
+      9
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      5,
+      6,
+      8,
+      9
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      5,
+      7,
+      8,
+      9
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      0,
+      6,
+      7,
+      8,
+      9
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      1,
+      2,
+      3,
+      4,
+      6
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      1,
+      2,
+      3,
+      4,
+      7
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      1,
+      2,
+      3,
+      4,
+      8
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      1,
+      2,
+      3,
+      4,
+      9
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      1,
+      2,
+      3,
+      5,
+      6
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      1,
+      2,
+      3,
+      5,
+      7
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      1,
+      2,
+      3,
+      5,
+      8
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      1,
+      2,
+      3,
+      5,
+      9
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      1,
+      2,
+      3,
+      6,
+      7
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      1,
+      2,
+      3,
+      6,
+      8
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      1,
+      2,
+      3,
+      6,
+      9
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      1,
+      2,
+      3,
+      7,
+      8
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      1,
+      2,
+      3,
+      7,
+      9
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      1,
+      2,
+      3,
+      8,
+      9
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      1,
+      2,
+      4,
+      5,
+      6
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      1,
+      2,
+      4,
+      5,
+      7
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      1,
+      2,
+      4,
+      5,
+      8
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      1,
+      2,
+      4,
+      5,
+      9
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      1,
+      2,
+      4,
+      6,
+      7
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      1,
+      2,
+      4,
+      6,
+      8
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      1,
+      2,
+      4,
+      6,
+      9
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      1,
+      2,
+      4,
+      7,
+      8
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      1,
+      2,
+      4,
+      7,
+      9
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      1,
+      2,
+      4,
+      8,
+      9
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      1,
+      2,
+      5,
+      6,
+      7
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      1,
+      2,
+      5,
+      6,
+      8
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      1,
+      2,
+      5,
+      6,
+      9
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      1,
+      2,
+      5,
+      7,
+      8
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      1,
+      2,
+      5,
+      7,
+      9
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      1,
+      2,
+      5,
+      8,
+      9
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      1,
+      2,
+      6,
+      7,
+      8
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      1,
+      2,
+      6,
+      7,
+      9
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      1,
+      2,
+      6,
+      8,
+      9
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      1,
+      2,
+      7,
+      8,
+      9
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      1,
+      3,
+      4,
+      5,
+      6
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      1,
+      3,
+      4,
+      5,
+      7
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      1,
+      3,
+      4,
+      5,
+      8
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      1,
+      3,
+      4,
+      5,
+      9
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      1,
+      3,
+      4,
+      6,
+      7
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      1,
+      3,
+      4,
+      6,
+      8
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      1,
+      3,
+      4,
+      6,
+      9
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      1,
+      3,
+      4,
+      7,
+      8
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      1,
+      3,
+      4,
+      7,
+      9
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      1,
+      3,
+      4,
+      8,
+      9
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      1,
+      3,
+      5,
+      6,
+      7
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      1,
+      3,
+      5,
+      6,
+      8
+    ],
+    "winners": [
+      "maximum_diversification"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      1,
+      3,
+      5,
+      6,
+      9
+    ],
+    "winners": [
+      "maximum_diversification"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      1,
+      3,
+      5,
+      7,
+      8
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      1,
+      3,
+      5,
+      7,
+      9
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      1,
+      3,
+      5,
+      8,
+      9
+    ],
+    "winners": [
+      "maximum_diversification"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      1,
+      3,
+      6,
+      7,
+      8
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      1,
+      3,
+      6,
+      7,
+      9
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      1,
+      3,
+      6,
+      8,
+      9
+    ],
+    "winners": [
+      "maximum_diversification"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      1,
+      3,
+      7,
+      8,
+      9
+    ],
+    "winners": [
+      "risk_parity"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      1,
+      4,
+      5,
+      6,
+      7
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      1,
+      4,
+      5,
+      6,
+      8
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      1,
+      4,
+      5,
+      6,
+      9
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      1,
+      4,
+      5,
+      7,
+      8
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      1,
+      4,
+      5,
+      7,
+      9
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      1,
+      4,
+      5,
+      8,
+      9
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      1,
+      4,
+      6,
+      7,
+      8
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      1,
+      4,
+      6,
+      7,
+      9
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      1,
+      4,
+      6,
+      8,
+      9
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      1,
+      4,
+      7,
+      8,
+      9
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      1,
+      5,
+      6,
+      7,
+      8
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      1,
+      5,
+      6,
+      7,
+      9
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      1,
+      5,
+      6,
+      8,
+      9
+    ],
+    "winners": [
+      "maximum_diversification"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      1,
+      5,
+      7,
+      8,
+      9
+    ],
+    "winners": [
+      "inverse_volatility"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      1,
+      6,
+      7,
+      8,
+      9
+    ],
+    "winners": [
+      "risk_parity"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      2,
+      3,
+      4,
+      5,
+      7
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      2,
+      3,
+      4,
+      5,
+      8
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      2,
+      3,
+      4,
+      5,
+      9
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      2,
+      3,
+      4,
+      6,
+      8
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      2,
+      3,
+      4,
+      6,
+      9
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      2,
+      3,
+      4,
+      7,
+      8
+    ],
+    "winners": [
+      "mean_variance"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      2,
+      3,
+      4,
+      7,
+      9
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      2,
+      3,
+      4,
+      8,
+      9
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      2,
+      3,
+      5,
+      6,
+      7
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      2,
+      3,
+      5,
+      6,
+      8
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      2,
+      3,
+      5,
+      6,
+      9
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      2,
+      3,
+      5,
+      7,
+      8
+    ],
+    "winners": [
+      "mean_variance"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      2,
+      3,
+      5,
+      7,
+      9
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      2,
+      3,
+      5,
+      8,
+      9
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      2,
+      3,
+      6,
+      7,
+      8
+    ],
+    "winners": [
+      "mean_variance"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      2,
+      3,
+      6,
+      7,
+      9
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      2,
+      3,
+      6,
+      8,
+      9
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      2,
+      3,
+      7,
+      8,
+      9
+    ],
+    "winners": [
+      "mean_variance"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      2,
+      4,
+      5,
+      6,
+      7
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      2,
+      4,
+      5,
+      6,
+      8
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      2,
+      4,
+      5,
+      6,
+      9
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      2,
+      4,
+      5,
+      7,
+      8
+    ],
+    "winners": [
+      "mean_variance"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      2,
+      4,
+      5,
+      7,
+      9
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      2,
+      4,
+      5,
+      8,
+      9
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      2,
+      4,
+      6,
+      7,
+      8
+    ],
+    "winners": [
+      "mean_variance"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      2,
+      4,
+      6,
+      7,
+      9
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      2,
+      4,
+      6,
+      8,
+      9
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      2,
+      4,
+      7,
+      8,
+      9
+    ],
+    "winners": [
+      "mean_variance"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      2,
+      5,
+      6,
+      7,
+      8
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      2,
+      5,
+      6,
+      7,
+      9
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      2,
+      5,
+      6,
+      8,
+      9
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      2,
+      5,
+      7,
+      8,
+      9
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      2,
+      6,
+      7,
+      8,
+      9
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      3,
+      4,
+      5,
+      6,
+      8
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      3,
+      4,
+      5,
+      6,
+      9
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      3,
+      4,
+      5,
+      7,
+      8
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      3,
+      4,
+      5,
+      7,
+      9
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      3,
+      4,
+      5,
+      8,
+      9
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      3,
+      4,
+      6,
+      7,
+      8
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      3,
+      4,
+      6,
+      7,
+      9
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      3,
+      4,
+      6,
+      8,
+      9
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      3,
+      4,
+      7,
+      8,
+      9
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      3,
+      5,
+      6,
+      7,
+      8
+    ],
+    "winners": [
+      "mean_variance"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      3,
+      5,
+      6,
+      7,
+      9
+    ],
+    "winners": [
+      "robust"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      3,
+      5,
+      6,
+      8,
+      9
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      3,
+      5,
+      7,
+      8,
+      9
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      3,
+      6,
+      7,
+      8,
+      9
+    ],
+    "winners": [
+      "mean_variance"
+    ],
+    "below_median": 1.0
+  },
+  {
+    "blocks": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      4,
+      5,
+      6,
+      7,
+      9
+    ],
+    "winners": [
+      "black_litterman"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      4,
+      5,
+      6,
+      8,
+      9
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      4,
+      5,
+      7,
+      8,
+      9
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      4,
+      6,
+      7,
+      8,
+      9
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  },
+  {
+    "blocks": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "winners": [
+      "equal"
+    ],
+    "below_median": 0.0
+  }
+]

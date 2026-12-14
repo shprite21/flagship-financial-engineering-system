@@ -25,9 +25,13 @@ def main():
     linear=one(sentiment,horizon=1,phase='holdout',model='price_only')
     text=one(sentiment,horizon=1,phase='holdout',model='sentiment_extended')
     paths=['regime-v1/results.json','risk-v1/results.json','hedging-v1/results.json','portfolio-v1/results.json','sentiment-v1/results.json','spreads-v3/results.json']
-    output=dict(schema=1,status='Exploratory research · upgrade in progress',
+    paths.extend(['controls-v1/results.json','diagnostics-v1/results.json','stress-v1/results.json','forecast-controls-v1/results.json'])
+    controls=load('controls-v1/results.json')
+    output=dict(schema=1,status='Exploratory research · version 1',
         notice='Historical periods were previously inspected. Synthetic trials do not demonstrate executable market returns. No external execution is active.',
         regime=dict(baseline=baseline,monthly=monthly,monthly_static=static,
+            targeted_hmm=one(controls,policy='hmm_vol5',cost_bps=5)['sharpe'],
+            targeted_static=one(controls,policy='static_vol5',cost_bps=5)['sharpe'],
             interval=one(regime['comparisons'],specification='monthly',arm='hmm')['paired_daily_return']['interval'],
             classification='Promising but statistically inconclusive'),
         risk=dict(baseline_rate=before['rate'],candidate_rate=after['rate'],baseline_score=before['fz0'],candidate_score=after['fz0'],
@@ -35,7 +39,7 @@ def main():
         hedge=dict(baseline=fixed,candidate=candidate,classification='Synthetic cost reduction; risk superiority unconfirmed'),
         portfolio=[{k:r[k] for k in ['policy','sharpe','annualized_return','realized_volatility']} for r in portfolio if r['window']==252 and r['cost_bps']==5],
         sentiment=dict(price_only_mae=linear['price_mae'],extended_mae=text['price_mae'],classification='No demonstrated improvement',
-            timely_posts=0,limitation='All raw posts were first observed after the historical window.'),
+            timely_posts=load('sentiment-v1/protocol.json')['posts_first_seen_before_final_origin'],limitation='All raw posts were first observed after the historical window.'),
         spreads=dict(classification='No demonstrated improvement',note='Cointegration families stayed in cash; the separately evaluated PCA family had negative net Sharpe. Historical borrow and liquidity eligibility remain unavailable.'),
         source_hashes={p:hashlib.sha256((HERE/'results'/p).read_bytes()).hexdigest() for p in paths})
     (HERE/'dashboard.json').write_text(json.dumps(output,indent=2,allow_nan=False)+'\n')

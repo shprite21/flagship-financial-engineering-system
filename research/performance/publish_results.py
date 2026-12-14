@@ -20,7 +20,7 @@ import matplotlib.pyplot as plt
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 sys.path.insert(0,str(ROOT/'apps/engine'))
-from evidence.storage import Store
+from evidence.storage import Store, canonical, digest as identity_hash, now
 
 
 def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -33,6 +33,9 @@ def clean_json(value):
 
 
 def main():
+    import os
+    os.environ['SOURCE_DATE_EPOCH']='0'
+    plt.rcParams['svg.hashsalt']='fes-performance-v1'
     figures=HERE/'figures';figures.mkdir(exist_ok=True)
     plt.rcParams.update({'font.size':10,'figure.dpi':140,'savefig.dpi':180,'axes.spines.top':False,'axes.spines.right':False})
     colors=['#2563eb','#7c3aed','#0891b2','#d97706','#475569','#be185d','#0f766e','#9333ea','#b45309','#334155']
@@ -57,11 +60,38 @@ def main():
     axes[0].set_ylabel('Net annualized Sharpe');axes[1].set_ylabel('Annual traded notional / equity')
     for ax in axes:ax.set_xlabel('One-way execution cost (bp)')
     axes[0].legend(fontsize=8);save('regime-cost-turnover')
+    states=pd.read_csv(HERE/'results/controls-v1/states.csv',parse_dates=['date'])
+    fig,axes=plt.subplots(2,1,figsize=(11,5),sharex=True)
+    axes[0].stackplot(states.date,states.trend,states['range'],states.high_volatility,
+        labels=['Trend','Range','High volatility'],colors=[colors[0],colors[2],colors[3]])
+    axes[0].set_title('Filtered state probabilities at the decision close')
+    axes[0].legend(ncol=3,loc='lower left')
+    axes[1].plot(states.date,states.entropy,color=colors[1],lw=.8)
+    axes[1].set_ylabel('Normalized entropy')
+    axes[1].set_ylim(0,1)
+    save('regime-timeline')
+    attribution=read('diagnostics-v1/results.json')
+    screens=pd.DataFrame(attribution['screens'])
+    counts=screens[screens.family=='dynamic_pairs'].groupby('fold')[['raw','eligible']].sum()
+    fig,axes=plt.subplots(1,2,figsize=(10,4))
+    counts.plot.bar(ax=axes[0],color=[colors[0],colors[3]],rot=0)
+    axes[0].set_ylabel('Pairs passing out of 36')
+    axes[0].legend(['Nominal','Full screen'])
+    axes[0].set_title('Formation screens before entry tuning')
+    curve=next(r for r in attribution['break_even'] if r['name']=='pca_residual')
+    axes[1].plot(curve['costs'],np.array(curve['cagr'])*100,marker='o',color=colors[1])
+    axes[1].axhline(0,color='gray',ls='--')
+    axes[1].set_title('Separate PCA residual strategy')
+    axes[1].set_xlabel('One-way cost (bp)')
+    axes[1].set_ylabel('CAGR (%)')
+    save('spread-diagnostics')
     hedge=pd.DataFrame(read('hedging-v1/results.json')['summary'])
     fig,axes=plt.subplots(1,2,figsize=(11,4))
     for ax,scenario in zip(axes,['gbm','volatility_shock']):
         for color,(_,row) in zip(colors,hedge[(hedge.partition=='unseen_simulation')&(hedge.scenario==scenario)].iterrows()):
             ax.scatter(row.hedge_cost,row.delta_rmse,color=color,label=row.policy)
+        frontier=hedge[(hedge.partition=='unseen_simulation')&(hedge.scenario==scenario)&~hedge.pareto_dominated].sort_values('hedge_cost')
+        ax.plot(frontier.hedge_cost,frontier.delta_rmse,ls='--',color='gray',zorder=0)
         ax.set_title(scenario+' · 256 unseen simulation seeds');ax.set_xlabel('Mean hedge costs ($)');ax.set_ylabel('Mean residual delta RMSE (shares)')
     axes[0].legend(fontsize=8);save('hedge-cost-risk')
     risk=pd.read_csv(HERE/'results/risk-v1/forecasts.csv',parse_dates=['date'])
@@ -106,7 +136,7 @@ def main():
         protocol=json.loads((folder/'protocol.json').read_text())
         review=json.loads((folder/'review.json').read_text()) if (folder/'review.json').exists() else None
         status=review.get('status','rejected') if review else ('exploratory completed' if (folder/'results.json').exists() else 'incomplete')
-        body=dict(name=folder.name,status=status,protocol=protocol,
+        body=dict(name=folder.name,status=status,protocol=protocol,configuration_sha256=digest(folder/'protocol.json'),
             files={p.relative_to(HERE).as_posix():digest(p) for p in sorted(paths)},
             review=review)
         key=store.put('research_experiment',body)
@@ -123,23 +153,52 @@ def main():
             trial_records=pd.read_csv(folder/'multiday.csv').to_dict('records')
             if (folder/'evt.json').exists():trial_records+=json.loads((folder/'evt.json').read_text())
             if (folder/'convergence.csv').exists():trial_records+=pd.read_csv(folder/'convergence.csv').to_dict('records')
-        elif folder.name.startswith('regime-'):
-            trial_records=json.loads((folder/'results.json').read_text())['results']
+        if (folder/'results.json').exists():
+            outcome=json.loads((folder/'results.json').read_text())
+            if isinstance(outcome,list):
+                trial_records.extend(dict(stage='evaluation',**row) for row in outcome)
+            elif 'results' in outcome:
+                trial_records.extend(dict(stage='evaluation',**row) for row in outcome['results'])
+            elif 'robustness' in outcome:
+                trial_records.extend(dict(stage='evaluation',**row) for row in outcome['robustness'])
         trial_ids=[]
+        artifacts=[]
         for ordinal,record in enumerate(trial_records):
             # Normalize pandas missing fields to JSON null without losing failed trials.
             clean=clean_json(record)
-            trial_ids.append(store.put('research_trial',dict(experiment=key,ordinal=ordinal,status=record.get('status','completed'),record=clean)))
+            item=dict(experiment=key,ordinal=ordinal,status=record.get('status','completed'),record=clean)
+            trial_id=identity_hash(dict(kind='research_trial',body=item))
+            trial_ids.append(trial_id)
+            artifacts.append((trial_id,'research_trial',canonical(item),now()))
+        with store.db() as con:
+            con.executemany('INSERT OR IGNORE INTO artifacts VALUES(?,?,?,?)',artifacts)
         experiments.append(dict(id=key,trial_count=len(trial_ids),trial_ids=trial_ids,**body))
-    sources=[*list((ROOT/'apps/engine/qresearch').rglob('*.py')),*list(HERE.glob('*.py'))]
+    sources=sorted([*(ROOT/'apps/engine/qresearch').rglob('*.py'),*HERE.glob('*.py'),
+        ROOT/'research/validation/run.py',ROOT/'apps/engine/paper/research_review.py',ROOT/'apps/engine/evidence/storage.py'])
     source_map={p.relative_to(ROOT).as_posix():digest(p) for p in sorted(sources)}
     source_id=hashlib.sha256(json.dumps(source_map,sort_keys=True).encode()).hexdigest()
     archive=ROOT/'.data/performance-registry'/f'source-{source_id}.zip'
     if not archive.exists():
         with zipfile.ZipFile(archive,'x',zipfile.ZIP_DEFLATED) as zipped:
             for p in sources:zipped.write(p,p.relative_to(ROOT).as_posix())
-    inventory=dict(schema=1,experiments=experiments,
-        git_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip(),dirty=True,
+    inventory=dict(schema=2,experiments=experiments,
+        accounting='Rows include fold fits, split diagnostics, individual forecasts, policy paths and evaluation summaries. They are not independent trials.',
+        design_index=dict(
+            historical_controls='baseline-manifest.json',
+            prospective='prospective/specifications-v1.json',
+            studies_and_blockers='WORK_PLAN.md',
+            historical_equity_period=['2021-01-04','2025-12-31'],
+            historical_risk_period=['2020-01-02','2025-12-31'],
+            btc_evaluation_period=['2026-08-20T16:00:00Z','2026-11-17T07:00:00Z'],
+            regime_initial_seed=42,regime_seed_increment_per_refit=1,
+            paired_bootstrap_seed=1729,logistic_seed=42,
+            deterministic=['spread screening','portfolio solvers'],
+            stress_reference='results/hedging-v1/trials.csv',
+            failed_and_rejected=['risk-extensions-v1','spreads-v1']),
+        git_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip(),
+        dirty=bool(subprocess.check_output(['git','status','--porcelain'],cwd=ROOT)),
+        related={name:digest(HERE/name) for name in ['AUDIT.md','prospective/registration.json','prospective/specifications-v1.json',
+            'dashboard.json','REPORT-v1.md','RESUME_EVIDENCE.md','REPRODUCE.md','WORK_PLAN.md']},
         source_snapshot_sha256=digest(archive),source_files=source_map,
         source_capture='Post-execution checkpoint; original run-specific fingerprints remain in each protocol. No claim that a dirty tree is identified by commit alone.',
         libraries={p:version(p) for p in ['numpy','pandas','scipy','statsmodels','scikit-learn','hmmlearn','matplotlib']},

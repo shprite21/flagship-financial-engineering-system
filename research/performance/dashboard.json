@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "Exploratory research \u00b7 upgrade in progress",
+  "status": "Exploratory research \u00b7 version 1",
   "notice": "Historical periods were previously inspected. Synthetic trials do not demonstrate executable market returns. No external execution is active.",
   "regime": {
     "baseline": {
@@ -39,6 +39,8 @@
       "annual_execution_cost": 0.003823368132782847,
       "annual_borrow_cost": 0.008199929368240426
     },
+    "targeted_hmm": 0.571481743795281,
+    "targeted_static": 0.6258781819747401,
     "interval": [
       -0.00011381753560985685,
       0.00042313341770552166
@@ -168,6 +170,10 @@
     "hedging-v1/results.json": "14949c469031876a0ad08dc1ed8dd6642282e1cd5f1ccafefa61a71562d11b59",
     "portfolio-v1/results.json": "6e95c1ac86c1b95728a42f7655f6b83f41f2aa4aab22be1706134a2fa1b54d69",
     "sentiment-v1/results.json": "9719941cd121c1c9ad9037a3141c0c35a00b4de968e17af9f7fd8335db68a3cd",
-    "spreads-v3/results.json": "38daa3299bd7f42d96a63450398652c0e528496f1a2b536bd2e638441ffe6d9a"
+    "spreads-v3/results.json": "38daa3299bd7f42d96a63450398652c0e528496f1a2b536bd2e638441ffe6d9a",
+    "controls-v1/results.json": "2e6b829ba1c7a46ab0ba05b590957ce38b874746b18382d5ff75d55c6184e5f7",
+    "diagnostics-v1/results.json": "ba0045ea99e7daddf94bd7ea094dd05cdc5459834d165788d06f581860b7ae88",
+    "stress-v1/results.json": "b1b54b66675c28a1fb5be9c027cdc1fe4b946070f8e91730a753792b03a29e15",
+    "forecast-controls-v1/results.json": "c9c56a421a123462a17462e85d06f29dd7f27ccf8aa1f0c6adf7e9bd29ff4e9c"
   }
 }

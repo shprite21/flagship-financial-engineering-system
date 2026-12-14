@@ -1,0 +1,602 @@
+[
+  {
+    "fold": 1,
+    "horizon": 1,
+    "model": "arima100",
+    "status": "completed",
+    "intercept": -3.2719297913672494e-05,
+    "ar": -0.02508399873980782
+  },
+  {
+    "fold": 1,
+    "horizon": 1,
+    "model": "tree_price",
+    "status": "completed"
+  },
+  {
+    "fold": 1,
+    "horizon": 1,
+    "model": "tree_text",
+    "status": "completed"
+  },
+  {
+    "fold": 1,
+    "horizon": 2,
+    "model": "arima100",
+    "status": "completed",
+    "intercept": -3.2719297913672494e-05,
+    "ar": -0.02508399873980782
+  },
+  {
+    "fold": 1,
+    "horizon": 2,
+    "model": "tree_price",
+    "status": "completed"
+  },
+  {
+    "fold": 1,
+    "horizon": 2,
+    "model": "tree_text",
+    "status": "completed"
+  },
+  {
+    "fold": 1,
+    "horizon": 3,
+    "model": "arima100",
+    "status": "completed",
+    "intercept": -3.2719297913672494e-05,
+    "ar": -0.02508399873980782
+  },
+  {
+    "fold": 1,
+    "horizon": 3,
+    "model": "tree_price",
+    "status": "completed"
+  },
+  {
+    "fold": 1,
+    "horizon": 3,
+    "model": "tree_text",
+    "status": "completed"
+  },
+  {
+    "fold": 1,
+    "horizon": 4,
+    "model": "arima100",
+    "status": "completed",
+    "intercept": -3.2719297913672494e-05,
+    "ar": -0.02508399873980782
+  },
+  {
+    "fold": 1,
+    "horizon": 4,
+    "model": "tree_price",
+    "status": "completed"
+  },
+  {
+    "fold": 1,
+    "horizon": 4,
+    "model": "tree_text",
+    "status": "completed"
+  },
+  {
+    "fold": 1,
+    "horizon": 5,
+    "model": "arima100",
+    "status": "completed",
+    "intercept": -3.2719297913672494e-05,
+    "ar": -0.02508399873980782
+  },
+  {
+    "fold": 1,
+    "horizon": 5,
+    "model": "tree_price",
+    "status": "completed"
+  },
+  {
+    "fold": 1,
+    "horizon": 5,
+    "model": "tree_text",
+    "status": "completed"
+  },
+  {
+    "fold": 2,
+    "horizon": 1,
+    "model": "arima100",
+    "status": "completed",
+    "intercept": 4.637752693845407e-06,
+    "ar": -0.031310257146607415
+  },
+  {
+    "fold": 2,
+    "horizon": 1,
+    "model": "tree_price",
+    "status": "completed"
+  },
+  {
+    "fold": 2,
+    "horizon": 1,
+    "model": "tree_text",
+    "status": "completed"
+  },
+  {
+    "fold": 2,
+    "horizon": 2,
+    "model": "arima100",
+    "status": "completed",
+    "intercept": 4.637752693845407e-06,
+    "ar": -0.031310257146607415
+  },
+  {
+    "fold": 2,
+    "horizon": 2,
+    "model": "tree_price",
+    "status": "completed"
+  },
+  {
+    "fold": 2,
+    "horizon": 2,
+    "model": "tree_text",
+    "status": "completed"
+  },
+  {
+    "fold": 2,
+    "horizon": 3,
+    "model": "arima100",
+    "status": "completed",
+    "intercept": 4.637752693845407e-06,
+    "ar": -0.031310257146607415
+  },
+  {
+    "fold": 2,
+    "horizon": 3,
+    "model": "tree_price",
+    "status": "completed"
+  },
+  {
+    "fold": 2,
+    "horizon": 3,
+    "model": "tree_text",
+    "status": "completed"
+  },
+  {
+    "fold": 2,
+    "horizon": 4,
+    "model": "arima100",
+    "status": "completed",
+    "intercept": 4.637752693845407e-06,
+    "ar": -0.031310257146607415
+  },
+  {
+    "fold": 2,
+    "horizon": 4,
+    "model": "tree_price",
+    "status": "completed"
+  },
+  {
+    "fold": 2,
+    "horizon": 4,
+    "model": "tree_text",
+    "status": "completed"
+  },
+  {
+    "fold": 2,
+    "horizon": 5,
+    "model": "arima100",
+    "status": "completed",
+    "intercept": 4.637752693845407e-06,
+    "ar": -0.031310257146607415
+  },
+  {
+    "fold": 2,
+    "horizon": 5,
+    "model": "tree_price",
+    "status": "completed"
+  },
+  {
+    "fold": 2,
+    "horizon": 5,
+    "model": "tree_text",
+    "status": "completed"
+  },
+  {
+    "fold": 3,
+    "horizon": 1,
+    "model": "arima100",
+    "status": "completed",
+    "intercept": -1.5977359409780032e-06,
+    "ar": -0.028695561404255863
+  },
+  {
+    "fold": 3,
+    "horizon": 1,
+    "model": "tree_price",
+    "status": "completed"
+  },
+  {
+    "fold": 3,
+    "horizon": 1,
+    "model": "tree_text",
+    "status": "completed"
+  },
+  {
+    "fold": 3,
+    "horizon": 2,
+    "model": "arima100",
+    "status": "completed",
+    "intercept": -1.5977359409780032e-06,
+    "ar": -0.028695561404255863
+  },
+  {
+    "fold": 3,
+    "horizon": 2,
+    "model": "tree_price",
+    "status": "completed"
+  },
+  {
+    "fold": 3,
+    "horizon": 2,
+    "model": "tree_text",
+    "status": "completed"
+  },
+  {
+    "fold": 3,
+    "horizon": 3,
+    "model": "arima100",
+    "status": "completed",
+    "intercept": -1.5977359409780032e-06,
+    "ar": -0.028695561404255863
+  },
+  {
+    "fold": 3,
+    "horizon": 3,
+    "model": "tree_price",
+    "status": "completed"
+  },
+  {
+    "fold": 3,
+    "horizon": 3,
+    "model": "tree_text",
+    "status": "completed"
+  },
+  {
+    "fold": 3,
+    "horizon": 4,
+    "model": "arima100",
+    "status": "completed",
+    "intercept": -1.5977359409780032e-06,
+    "ar": -0.028695561404255863
+  },
+  {
+    "fold": 3,
+    "horizon": 4,
+    "model": "tree_price",
+    "status": "completed"
+  },
+  {
+    "fold": 3,
+    "horizon": 4,
+    "model": "tree_text",
+    "status": "completed"
+  },
+  {
+    "fold": 3,
+    "horizon": 5,
+    "model": "arima100",
+    "status": "completed",
+    "intercept": -1.5977359409780032e-06,
+    "ar": -0.028695561404255863
+  },
+  {
+    "fold": 3,
+    "horizon": 5,
+    "model": "tree_price",
+    "status": "completed"
+  },
+  {
+    "fold": 3,
+    "horizon": 5,
+    "model": "tree_text",
+    "status": "completed"
+  },
+  {
+    "fold": 4,
+    "horizon": 1,
+    "model": "arima100",
+    "status": "completed",
+    "intercept": 2.871271661448985e-05,
+    "ar": -0.023144154065906836
+  },
+  {
+    "fold": 4,
+    "horizon": 1,
+    "model": "tree_price",
+    "status": "completed"
+  },
+  {
+    "fold": 4,
+    "horizon": 1,
+    "model": "tree_text",
+    "status": "completed"
+  },
+  {
+    "fold": 4,
+    "horizon": 2,
+    "model": "arima100",
+    "status": "completed",
+    "intercept": 2.871271661448985e-05,
+    "ar": -0.023144154065906836
+  },
+  {
+    "fold": 4,
+    "horizon": 2,
+    "model": "tree_price",
+    "status": "completed"
+  },
+  {
+    "fold": 4,
+    "horizon": 2,
+    "model": "tree_text",
+    "status": "completed"
+  },
+  {
+    "fold": 4,
+    "horizon": 3,
+    "model": "arima100",
+    "status": "completed",
+    "intercept": 2.871271661448985e-05,
+    "ar": -0.023144154065906836
+  },
+  {
+    "fold": 4,
+    "horizon": 3,
+    "model": "tree_price",
+    "status": "completed"
+  },
+  {
+    "fold": 4,
+    "horizon": 3,
+    "model": "tree_text",
+    "status": "completed"
+  },
+  {
+    "fold": 4,
+    "horizon": 4,
+    "model": "arima100",
+    "status": "completed",
+    "intercept": 2.871271661448985e-05,
+    "ar": -0.023144154065906836
+  },
+  {
+    "fold": 4,
+    "horizon": 4,
+    "model": "tree_price",
+    "status": "completed"
+  },
+  {
+    "fold": 4,
+    "horizon": 4,
+    "model": "tree_text",
+    "status": "completed"
+  },
+  {
+    "fold": 4,
+    "horizon": 5,
+    "model": "arima100",
+    "status": "completed",
+    "intercept": 2.871271661448985e-05,
+    "ar": -0.023144154065906836
+  },
+  {
+    "fold": 4,
+    "horizon": 5,
+    "model": "tree_price",
+    "status": "completed"
+  },
+  {
+    "fold": 4,
+    "horizon": 5,
+    "model": "tree_text",
+    "status": "completed"
+  },
+  {
+    "fold": 5,
+    "horizon": 1,
+    "model": "arima100",
+    "status": "completed",
+    "intercept": 1.6676886294259115e-05,
+    "ar": -0.02435492141285662
+  },
+  {
+    "fold": 5,
+    "horizon": 1,
+    "model": "tree_price",
+    "status": "completed"
+  },
+  {
+    "fold": 5,
+    "horizon": 1,
+    "model": "tree_text",
+    "status": "completed"
+  },
+  {
+    "fold": 5,
+    "horizon": 2,
+    "model": "arima100",
+    "status": "completed",
+    "intercept": 1.6676886294259115e-05,
+    "ar": -0.02435492141285662
+  },
+  {
+    "fold": 5,
+    "horizon": 2,
+    "model": "tree_price",
+    "status": "completed"
+  },
+  {
+    "fold": 5,
+    "horizon": 2,
+    "model": "tree_text",
+    "status": "completed"
+  },
+  {
+    "fold": 5,
+    "horizon": 3,
+    "model": "arima100",
+    "status": "completed",
+    "intercept": 1.6676886294259115e-05,
+    "ar": -0.02435492141285662
+  },
+  {
+    "fold": 5,
+    "horizon": 3,
+    "model": "tree_price",
+    "status": "completed"
+  },
+  {
+    "fold": 5,
+    "horizon": 3,
+    "model": "tree_text",
+    "status": "completed"
+  },
+  {
+    "fold": 5,
+    "horizon": 4,
+    "model": "arima100",
+    "status": "completed",
+    "intercept": 1.6676886294259115e-05,
+    "ar": -0.02435492141285662
+  },
+  {
+    "fold": 5,
+    "horizon": 4,
+    "model": "tree_price",
+    "status": "completed"
+  },
+  {
+    "fold": 5,
+    "horizon": 4,
+    "model": "tree_text",
+    "status": "completed"
+  },
+  {
+    "fold": 5,
+    "horizon": 5,
+    "model": "arima100",
+    "status": "completed",
+    "intercept": 1.6676886294259115e-05,
+    "ar": -0.02435492141285662
+  },
+  {
+    "fold": 5,
+    "horizon": 5,
+    "model": "tree_price",
+    "status": "completed"
+  },
+  {
+    "fold": 5,
+    "horizon": 5,
+    "model": "tree_text",
+    "status": "completed"
+  },
+  {
+    "fold": 6,
+    "horizon": 1,
+    "model": "arima100",
+    "status": "completed",
+    "intercept": 1.7336495538079752e-05,
+    "ar": -0.02437480414774429
+  },
+  {
+    "fold": 6,
+    "horizon": 1,
+    "model": "tree_price",
+    "status": "completed"
+  },
+  {
+    "fold": 6,
+    "horizon": 1,
+    "model": "tree_text",
+    "status": "completed"
+  },
+  {
+    "fold": 6,
+    "horizon": 2,
+    "model": "arima100",
+    "status": "completed",
+    "intercept": 1.7336495538079752e-05,
+    "ar": -0.02437480414774429
+  },
+  {
+    "fold": 6,
+    "horizon": 2,
+    "model": "tree_price",
+    "status": "completed"
+  },
+  {
+    "fold": 6,
+    "horizon": 2,
+    "model": "tree_text",
+    "status": "completed"
+  },
+  {
+    "fold": 6,
+    "horizon": 3,
+    "model": "arima100",
+    "status": "completed",
+    "intercept": 1.7336495538079752e-05,
+    "ar": -0.02437480414774429
+  },
+  {
+    "fold": 6,
+    "horizon": 3,
+    "model": "tree_price",
+    "status": "completed"
+  },
+  {
+    "fold": 6,
+    "horizon": 3,
+    "model": "tree_text",
+    "status": "completed"
+  },
+  {
+    "fold": 6,
+    "horizon": 4,
+    "model": "arima100",
+    "status": "completed",
+    "intercept": 1.7336495538079752e-05,
+    "ar": -0.02437480414774429
+  },
+  {
+    "fold": 6,
+    "horizon": 4,
+    "model": "tree_price",
+    "status": "completed"
+  },
+  {
+    "fold": 6,
+    "horizon": 4,
+    "model": "tree_text",
+    "status": "completed"
+  },
+  {
+    "fold": 6,
+    "horizon": 5,
+    "model": "arima100",
+    "status": "completed",
+    "intercept": 1.7336495538079752e-05,
+    "ar": -0.02437480414774429
+  },
+  {
+    "fold": 6,
+    "horizon": 5,
+    "model": "tree_price",
+    "status": "completed"
+  },
+  {
+    "fold": 6,
+    "horizon": 5,
+    "model": "tree_text",
+    "status": "completed"
+  }
+]

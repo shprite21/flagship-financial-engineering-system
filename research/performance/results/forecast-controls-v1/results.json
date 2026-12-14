@@ -1,0 +1,632 @@
+[
+  {
+    "phase": "holdout",
+    "horizon": 1,
+    "model": "arima100",
+    "reference": "price_only",
+    "price_mae": 214.98732331441147,
+    "price_rmse": 332.0662481432673,
+    "return_r2_vs_zero": -0.0004996098402259008,
+    "difference": {
+      "mean": 0.49057398967279175,
+      "interval": [
+        -1.3179752253478867,
+        2.279860026895388
+      ],
+      "block": 24,
+      "replications": 1999,
+      "seed": 1729,
+      "observations": 721,
+      "scope": "conditional on fitted specifications and inspected sample; exploratory"
+    }
+  },
+  {
+    "phase": "holdout",
+    "horizon": 1,
+    "model": "tree_price",
+    "reference": "price_only",
+    "price_mae": 217.55614039828075,
+    "price_rmse": 335.55365906898606,
+    "return_r2_vs_zero": -0.022721579468585995,
+    "difference": {
+      "mean": 3.0593910735420433,
+      "interval": [
+        0.844184724750262,
+        5.27731290837189
+      ],
+      "block": 24,
+      "replications": 1999,
+      "seed": 1729,
+      "observations": 721,
+      "scope": "conditional on fitted specifications and inspected sample; exploratory"
+    }
+  },
+  {
+    "phase": "holdout",
+    "horizon": 1,
+    "model": "tree_text",
+    "reference": "tree_price",
+    "price_mae": 219.48065449167976,
+    "price_rmse": 337.58185377415816,
+    "return_r2_vs_zero": -0.035212998654529315,
+    "difference": {
+      "mean": 1.9245140933990459,
+      "interval": [
+        -0.2827740214255716,
+        4.571710894675085
+      ],
+      "block": 24,
+      "replications": 1999,
+      "seed": 1729,
+      "observations": 721,
+      "scope": "conditional on fitted specifications and inspected sample; exploratory"
+    }
+  },
+  {
+    "phase": "holdout",
+    "horizon": 2,
+    "model": "arima100",
+    "reference": "price_only",
+    "price_mae": 307.5850434630445,
+    "price_rmse": 471.59469109347964,
+    "return_r2_vs_zero": -0.0014234018350451905,
+    "difference": {
+      "mean": 0.3768531480530731,
+      "interval": [
+        -4.647123907763474,
+        5.431951979094055
+      ],
+      "block": 24,
+      "replications": 1999,
+      "seed": 1729,
+      "observations": 721,
+      "scope": "conditional on fitted specifications and inspected sample; exploratory"
+    }
+  },
+  {
+    "phase": "holdout",
+    "horizon": 2,
+    "model": "tree_price",
+    "reference": "price_only",
+    "price_mae": 310.9411210131403,
+    "price_rmse": 471.6909959305418,
+    "return_r2_vs_zero": 0.006831924966915537,
+    "difference": {
+      "mean": 3.7329306981488677,
+      "interval": [
+        -2.1288239913441362,
+        9.809430214616762
+      ],
+      "block": 24,
+      "replications": 1999,
+      "seed": 1729,
+      "observations": 721,
+      "scope": "conditional on fitted specifications and inspected sample; exploratory"
+    }
+  },
+  {
+    "phase": "holdout",
+    "horizon": 2,
+    "model": "tree_text",
+    "reference": "tree_price",
+    "price_mae": 310.85703945158014,
+    "price_rmse": 473.90111155776526,
+    "return_r2_vs_zero": -0.0035755054777535378,
+    "difference": {
+      "mean": -0.08408156156014072,
+      "interval": [
+        -5.038027888579233,
+        5.403655640800066
+      ],
+      "block": 24,
+      "replications": 1999,
+      "seed": 1729,
+      "observations": 721,
+      "scope": "conditional on fitted specifications and inspected sample; exploratory"
+    }
+  },
+  {
+    "phase": "holdout",
+    "horizon": 3,
+    "model": "arima100",
+    "reference": "price_only",
+    "price_mae": 379.3158684812248,
+    "price_rmse": 581.2531393526592,
+    "return_r2_vs_zero": -0.0020349076728438664,
+    "difference": {
+      "mean": -0.5446091007046812,
+      "interval": [
+        -9.364629731075084,
+        7.4155492194347845
+      ],
+      "block": 24,
+      "replications": 1999,
+      "seed": 1729,
+      "observations": 721,
+      "scope": "conditional on fitted specifications and inspected sample; exploratory"
+    }
+  },
+  {
+    "phase": "holdout",
+    "horizon": 3,
+    "model": "tree_price",
+    "reference": "price_only",
+    "price_mae": 382.8958605295491,
+    "price_rmse": 580.1759384833288,
+    "return_r2_vs_zero": 0.012804302889128594,
+    "difference": {
+      "mean": 3.0353829476196332,
+      "interval": [
+        -4.786317321181396,
+        11.301939377512346
+      ],
+      "block": 24,
+      "replications": 1999,
+      "seed": 1729,
+      "observations": 721,
+      "scope": "conditional on fitted specifications and inspected sample; exploratory"
+    }
+  },
+  {
+    "phase": "holdout",
+    "horizon": 3,
+    "model": "tree_text",
+    "reference": "tree_price",
+    "price_mae": 384.2815810234298,
+    "price_rmse": 585.846440462477,
+    "return_r2_vs_zero": -0.010128235174570399,
+    "difference": {
+      "mean": 1.385720493880671,
+      "interval": [
+        -6.348003977183631,
+        10.356530001551835
+      ],
+      "block": 24,
+      "replications": 1999,
+      "seed": 1729,
+      "observations": 721,
+      "scope": "conditional on fitted specifications and inspected sample; exploratory"
+    }
+  },
+  {
+    "phase": "holdout",
+    "horizon": 4,
+    "model": "arima100",
+    "reference": "price_only",
+    "price_mae": 446.87506575014527,
+    "price_rmse": 676.1559734944399,
+    "return_r2_vs_zero": -0.002659416257437819,
+    "difference": {
+      "mean": 0.6496881843962795,
+      "interval": [
+        -10.8310605194167,
+        11.555689520166675
+      ],
+      "block": 24,
+      "replications": 1999,
+      "seed": 1729,
+      "observations": 721,
+      "scope": "conditional on fitted specifications and inspected sample; exploratory"
+    }
+  },
+  {
+    "phase": "holdout",
+    "horizon": 4,
+    "model": "tree_price",
+    "reference": "price_only",
+    "price_mae": 454.2424521442349,
+    "price_rmse": 679.7649008539787,
+    "return_r2_vs_zero": -0.007849997239051554,
+    "difference": {
+      "mean": 8.017074578485913,
+      "interval": [
+        -1.5222386001213815,
+        18.48608570199342
+      ],
+      "block": 24,
+      "replications": 1999,
+      "seed": 1729,
+      "observations": 721,
+      "scope": "conditional on fitted specifications and inspected sample; exploratory"
+    }
+  },
+  {
+    "phase": "holdout",
+    "horizon": 4,
+    "model": "tree_text",
+    "reference": "tree_price",
+    "price_mae": 458.5781860151142,
+    "price_rmse": 688.2555968485699,
+    "return_r2_vs_zero": -0.0325949137763335,
+    "difference": {
+      "mean": 4.335733870879366,
+      "interval": [
+        -9.460515171726307,
+        20.430117614398775
+      ],
+      "block": 24,
+      "replications": 1999,
+      "seed": 1729,
+      "observations": 721,
+      "scope": "conditional on fitted specifications and inspected sample; exploratory"
+    }
+  },
+  {
+    "phase": "holdout",
+    "horizon": 5,
+    "model": "arima100",
+    "reference": "price_only",
+    "price_mae": 508.27015915822926,
+    "price_rmse": 759.8268756187011,
+    "return_r2_vs_zero": -0.0025821667447738506,
+    "difference": {
+      "mean": 0.6941236037670893,
+      "interval": [
+        -13.803135828313815,
+        15.131257347819481
+      ],
+      "block": 24,
+      "replications": 1999,
+      "seed": 1729,
+      "observations": 721,
+      "scope": "conditional on fitted specifications and inspected sample; exploratory"
+    }
+  },
+  {
+    "phase": "holdout",
+    "horizon": 5,
+    "model": "tree_price",
+    "reference": "price_only",
+    "price_mae": 515.84505497508,
+    "price_rmse": 761.9293887573324,
+    "return_r2_vs_zero": -0.0016302830958898618,
+    "difference": {
+      "mean": 8.269019420617827,
+      "interval": [
+        -2.6237309665675115,
+        19.65060809447281
+      ],
+      "block": 24,
+      "replications": 1999,
+      "seed": 1729,
+      "observations": 721,
+      "scope": "conditional on fitted specifications and inspected sample; exploratory"
+    }
+  },
+  {
+    "phase": "holdout",
+    "horizon": 5,
+    "model": "tree_text",
+    "reference": "tree_price",
+    "price_mae": 523.3939570192223,
+    "price_rmse": 773.151594401885,
+    "return_r2_vs_zero": -0.03236038231667515,
+    "difference": {
+      "mean": 7.548902044142265,
+      "interval": [
+        -8.11930744020006,
+        24.93511214980331
+      ],
+      "block": 24,
+      "replications": 1999,
+      "seed": 1729,
+      "observations": 721,
+      "scope": "conditional on fitted specifications and inspected sample; exploratory"
+    }
+  },
+  {
+    "phase": "walk_forward",
+    "horizon": 1,
+    "model": "arima100",
+    "reference": "price_only",
+    "price_mae": 203.53117046389139,
+    "price_rmse": 315.33257414485803,
+    "return_r2_vs_zero": 7.631459566614929e-05,
+    "difference": {
+      "mean": -2.2930128532481797,
+      "interval": [
+        -4.226625317668081,
+        -0.4401117363963156
+      ],
+      "block": 24,
+      "replications": 1999,
+      "seed": 1729,
+      "observations": 1402,
+      "scope": "conditional on fitted specifications and inspected sample; exploratory"
+    }
+  },
+  {
+    "phase": "walk_forward",
+    "horizon": 1,
+    "model": "tree_price",
+    "reference": "price_only",
+    "price_mae": 203.8354603566103,
+    "price_rmse": 315.78212344582073,
+    "return_r2_vs_zero": -0.002443462107548866,
+    "difference": {
+      "mean": -1.988722960529263,
+      "interval": [
+        -4.0085402550679134,
+        0.027058740056274372
+      ],
+      "block": 24,
+      "replications": 1999,
+      "seed": 1729,
+      "observations": 1402,
+      "scope": "conditional on fitted specifications and inspected sample; exploratory"
+    }
+  },
+  {
+    "phase": "walk_forward",
+    "horizon": 1,
+    "model": "tree_text",
+    "reference": "tree_price",
+    "price_mae": 204.18785831442352,
+    "price_rmse": 315.80525225515447,
+    "return_r2_vs_zero": -0.003191378923423027,
+    "difference": {
+      "mean": 0.35239795781323285,
+      "interval": [
+        -0.8154058320676594,
+        1.4884246609782001
+      ],
+      "block": 24,
+      "replications": 1999,
+      "seed": 1729,
+      "observations": 1402,
+      "scope": "conditional on fitted specifications and inspected sample; exploratory"
+    }
+  },
+  {
+    "phase": "walk_forward",
+    "horizon": 2,
+    "model": "arima100",
+    "reference": "price_only",
+    "price_mae": 286.37901766061776,
+    "price_rmse": 440.22440584330076,
+    "return_r2_vs_zero": -0.0003322081007020028,
+    "difference": {
+      "mean": -6.937403825137119,
+      "interval": [
+        -11.598810573026046,
+        -2.5068078213889287
+      ],
+      "block": 24,
+      "replications": 1999,
+      "seed": 1729,
+      "observations": 1402,
+      "scope": "conditional on fitted specifications and inspected sample; exploratory"
+    }
+  },
+  {
+    "phase": "walk_forward",
+    "horizon": 2,
+    "model": "tree_price",
+    "reference": "price_only",
+    "price_mae": 287.7678436089557,
+    "price_rmse": 442.190954883881,
+    "return_r2_vs_zero": -0.008504633694334629,
+    "difference": {
+      "mean": -5.548577876799202,
+      "interval": [
+        -10.380897535131247,
+        -0.7284915813122944
+      ],
+      "block": 24,
+      "replications": 1999,
+      "seed": 1729,
+      "observations": 1402,
+      "scope": "conditional on fitted specifications and inspected sample; exploratory"
+    }
+  },
+  {
+    "phase": "walk_forward",
+    "horizon": 2,
+    "model": "tree_text",
+    "reference": "tree_price",
+    "price_mae": 286.9383695176494,
+    "price_rmse": 440.1776677415375,
+    "return_r2_vs_zero": 6.982038533909218e-05,
+    "difference": {
+      "mean": -0.829474091306335,
+      "interval": [
+        -3.671335461419012,
+        2.1832470905004073
+      ],
+      "block": 24,
+      "replications": 1999,
+      "seed": 1729,
+      "observations": 1402,
+      "scope": "conditional on fitted specifications and inspected sample; exploratory"
+    }
+  },
+  {
+    "phase": "walk_forward",
+    "horizon": 3,
+    "model": "arima100",
+    "reference": "price_only",
+    "price_mae": 353.6931227661715,
+    "price_rmse": 534.8679664503976,
+    "return_r2_vs_zero": -0.000761517676270751,
+    "difference": {
+      "mean": -8.708203821032866,
+      "interval": [
+        -15.791746834084115,
+        -1.9089611881215671
+      ],
+      "block": 24,
+      "replications": 1999,
+      "seed": 1729,
+      "observations": 1402,
+      "scope": "conditional on fitted specifications and inspected sample; exploratory"
+    }
+  },
+  {
+    "phase": "walk_forward",
+    "horizon": 3,
+    "model": "tree_price",
+    "reference": "price_only",
+    "price_mae": 358.0367574668437,
+    "price_rmse": 539.0335065473478,
+    "return_r2_vs_zero": -0.014687358646872983,
+    "difference": {
+      "mean": -4.364569120360632,
+      "interval": [
+        -11.92977208827501,
+        2.8411068413489313
+      ],
+      "block": 24,
+      "replications": 1999,
+      "seed": 1729,
+      "observations": 1402,
+      "scope": "conditional on fitted specifications and inspected sample; exploratory"
+    }
+  },
+  {
+    "phase": "walk_forward",
+    "horizon": 3,
+    "model": "tree_text",
+    "reference": "tree_price",
+    "price_mae": 356.04211069925105,
+    "price_rmse": 536.8683080202399,
+    "return_r2_vs_zero": -0.007866277171760805,
+    "difference": {
+      "mean": -1.994646767592632,
+      "interval": [
+        -5.744643122862823,
+        2.1050857394349185
+      ],
+      "block": 24,
+      "replications": 1999,
+      "seed": 1729,
+      "observations": 1402,
+      "scope": "conditional on fitted specifications and inspected sample; exploratory"
+    }
+  },
+  {
+    "phase": "walk_forward",
+    "horizon": 4,
+    "model": "arima100",
+    "reference": "price_only",
+    "price_mae": 409.14949435562033,
+    "price_rmse": 613.4888990338724,
+    "return_r2_vs_zero": -0.001445784883560286,
+    "difference": {
+      "mean": -9.653396720857174,
+      "interval": [
+        -19.530042253844577,
+        0.32225189956350697
+      ],
+      "block": 24,
+      "replications": 1999,
+      "seed": 1729,
+      "observations": 1402,
+      "scope": "conditional on fitted specifications and inspected sample; exploratory"
+    }
+  },
+  {
+    "phase": "walk_forward",
+    "horizon": 4,
+    "model": "tree_price",
+    "reference": "price_only",
+    "price_mae": 414.5819847104419,
+    "price_rmse": 616.7264700962334,
+    "return_r2_vs_zero": -0.010109911190054222,
+    "difference": {
+      "mean": -4.220906366035612,
+      "interval": [
+        -14.052159254693436,
+        5.551020851239732
+      ],
+      "block": 24,
+      "replications": 1999,
+      "seed": 1729,
+      "observations": 1402,
+      "scope": "conditional on fitted specifications and inspected sample; exploratory"
+    }
+  },
+  {
+    "phase": "walk_forward",
+    "horizon": 4,
+    "model": "tree_text",
+    "reference": "tree_price",
+    "price_mae": 417.95347725558486,
+    "price_rmse": 618.3204824614457,
+    "return_r2_vs_zero": -0.017269790005584262,
+    "difference": {
+      "mean": 3.3714925451429596,
+      "interval": [
+        -3.5650477398917846,
+        10.951341275320978
+      ],
+      "block": 24,
+      "replications": 1999,
+      "seed": 1729,
+      "observations": 1402,
+      "scope": "conditional on fitted specifications and inspected sample; exploratory"
+    }
+  },
+  {
+    "phase": "walk_forward",
+    "horizon": 5,
+    "model": "arima100",
+    "reference": "price_only",
+    "price_mae": 462.1271600565455,
+    "price_rmse": 682.045297034428,
+    "return_r2_vs_zero": -0.002297926841676734,
+    "difference": {
+      "mean": -10.189043591384097,
+      "interval": [
+        -22.315423065457267,
+        1.7636308437496975
+      ],
+      "block": 24,
+      "replications": 1999,
+      "seed": 1729,
+      "observations": 1402,
+      "scope": "conditional on fitted specifications and inspected sample; exploratory"
+    }
+  },
+  {
+    "phase": "walk_forward",
+    "horizon": 5,
+    "model": "tree_price",
+    "reference": "price_only",
+    "price_mae": 468.61895127564446,
+    "price_rmse": 683.1674644092989,
+    "return_r2_vs_zero": -0.002973923772099818,
+    "difference": {
+      "mean": -3.697252372285116,
+      "interval": [
+        -15.56687913865234,
+        7.540629177571696
+      ],
+      "block": 24,
+      "replications": 1999,
+      "seed": 1729,
+      "observations": 1402,
+      "scope": "conditional on fitted specifications and inspected sample; exploratory"
+    }
+  },
+  {
+    "phase": "walk_forward",
+    "horizon": 5,
+    "model": "tree_text",
+    "reference": "tree_price",
+    "price_mae": 469.5364019993183,
+    "price_rmse": 685.2217939077013,
+    "return_r2_vs_zero": -0.011799218413683699,
+    "difference": {
+      "mean": 0.9174507236737722,
+      "interval": [
+        -8.783820278667847,
+        11.637521559833067
+      ],
+      "block": 24,
+      "replications": 1999,
+      "seed": 1729,
+      "observations": 1402,
+      "scope": "conditional on fitted specifications and inspected sample; exploratory"
+    }
+  }
+]

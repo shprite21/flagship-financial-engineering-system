@@ -1,0 +1,144 @@
+{
+  "id": "91467cb470f4d803fa2717474517338c227668121f31054acdfadbb61eadc4ef",
+  "snapshot": {
+    "registration_hash": "6db7a829678d8ca66c24defdc3ce5b63006ca76c72c4371306b93dd525a021ba",
+    "specifications": [
+      {
+        "role": "risk_shadow",
+        "models": [
+          "gaussian",
+          "filtered_historical"
+        ],
+        "config": {
+          "schema": 1,
+          "status": "exploratory; historical dates previously inspected",
+          "hypothesis": "Dynamic scaling and heavier tails improve matched joint VaR/ES loss",
+          "assets": [
+            "MSFT",
+            "JPM",
+            "XOM",
+            "JNJ",
+            "PG"
+          ],
+          "dates": [
+            "2020-01-02",
+            "2025-12-31"
+          ],
+          "window": 252,
+          "paths": 10000,
+          "confidences": [
+            0.95,
+            0.99
+          ],
+          "horizon": 1,
+          "seed": 53021,
+          "models": [
+            "gaussian",
+            "historical",
+            "student",
+            "ewma",
+            "filtered_historical",
+            "shrinkage",
+            "garch",
+            "block_bootstrap"
+          ],
+          "student_df": 5,
+          "decay": 0.94,
+          "bootstrap_block": 20,
+          "dataset_sha256": "926918978e27f3c8b5d661f926718a5234a51bb2051e404ac8e8ce19d5452262",
+          "git_commit": "58cf784cba2c7c5acbedafd0c59f59978057fa6d",
+          "source_sha256": {
+            "run_risk.py": "a9ae8bc7ae701f4026cc703b958dd4588b5b054270c63c45e9676971dcb0c428",
+            "tail_forecasts.py": "2eed6b5956fa8bd3419fbe17cbd992b38444265badb4ed532daa3f7c4f159fb5",
+            "research_validation.py": "0f89dd38f5c4aba731d97517d4758829b831e7c876cbb6c5cd009bcd34415053"
+          },
+          "libraries": {
+            "numpy": "2.5.2",
+            "pandas": "3.0.5",
+            "scipy": "1.18.1",
+            "statsmodels": "0.15.0"
+          },
+          "python": "3.12.14"
+        },
+        "active": false,
+        "external_execution_allowed": false,
+        "source_hashes": {
+          "apps/engine/qresearch/econometrics.py": "2e7fcd4f661e5af8a40ffe55aa1fde9867b2774fdedc6c599647e374e8e569a7",
+          "apps/engine/qresearch/portfolio_design.py": "c5ef54233a977d0fabeff6442454ec8ae49b3a84be34668497b10c8fd7dbabae",
+          "apps/engine/qresearch/research_validation.py": "e435eaab0eae02bcadb7bb268e540113f983aa81906f54b0e0db2d67e38a2f97",
+          "apps/engine/qresearch/risk_simulation.py": "3803b4afd13365b36665b397960f4d932f222d0f92663e8f1396fe5f33a701dd",
+          "apps/engine/qresearch/tail_forecasts.py": "09bb835ae1fc526d322a18171c2e6caadf1e7bb2dd26febaad1c4843221ebfb2",
+          "research/performance/results/risk-v1/protocol.json": "f4109058e3926bb70746f3954b0cbffc834af5898375282805ad09cf9a2f3fb0"
+        },
+        "primary": "95% paired FZ0 change",
+        "secondary": "99% coverage and transition counts",
+        "rule": "252 prior complete log returns, equal exposures, one-day horizon, decay 0.94. Record before next outcome."
+      },
+      {
+        "role": "equity_research",
+        "models": [
+          "hmm",
+          "static"
+        ],
+        "config": {
+          "dataset_sha256": "926918978e27f3c8b5d661f926718a5234a51bb2051e404ac8e8ce19d5452262",
+          "assets": [
+            "KO",
+            "XOM",
+            "JPM",
+            "MSFT",
+            "JNJ",
+            "WMT"
+          ],
+          "config": {
+            "initial_cash": 100000.0,
+            "commission_bps": 2.0,
+            "slippage_bps": 3.0,
+            "annual_borrow_rate": 0.03,
+            "short_collateral": 1.5,
+            "maximum_gross": 1.0,
+            "annualization": 252,
+            "history_id": "",
+            "initial_train": 504,
+            "refit_every": 126,
+            "seed": 42,
+            "iterations": 200,
+            "covariance_type": "full",
+            "rebalance_every": 21,
+            "target_smoothing": 1.0,
+            "no_trade_band": 0.0
+          },
+          "status": "Exploratory, inspected survivor universe. Sector proxies use equal-weight peer returns.",
+          "hypothesis": "Control for volatility and turnover and isolate each sleeve before blending",
+          "costs": [
+            0,
+            2,
+            5,
+            10,
+            20
+          ],
+          "dates": [
+            "2021-01-04",
+            "2025-12-31"
+          ],
+          "constraints": "No dated ADV or borrow. Research only. Optimizer limits each name (one per sector) to 25%, net to 45% and gross to 80%."
+        },
+        "active": false,
+        "external_execution_allowed": false,
+        "source_hashes": {
+          "apps/engine/qresearch/cointegration.py": "160f8496b9bf829b162e9e74ab189a523c269d09b68fc68cffce3e99b675a01c",
+          "apps/engine/qresearch/equity_account.py": "6f24290538a14416e20ad9474898bc85d440b61ca6eb8f08ea7fa0ae19066d3a",
+          "apps/engine/qresearch/origins/regime/strategies/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "apps/engine/qresearch/origins/regime/strategies/base.py": "c859aefd569366be80966132a74588cb6654a1156f7fc605dd11755800933c60",
+          "apps/engine/qresearch/origins/regime/strategies/mean_reversion.py": "4d27b8f88ba29660fe19d90f8ae7dac1c6f8f1070fef272a1bbf383875ace92d",
+          "apps/engine/qresearch/origins/regime/strategies/momentum.py": "711ade4aca78e29edc8938603a2039dfb962efccd4a1531ca90c9f3ce9617a94",
+          "apps/engine/qresearch/origins/regime/strategies/pairs_trading.py": "c7c2d7ca8825c65579730470f9ea7ea6206733974b2fa66ecbb5cbf9b5e7663a",
+          "apps/engine/qresearch/regimes.py": "ad57313bb0104765c7f16068fa446bd5011677b03a376d03aa898fa26552a843",
+          "research/performance/results/controls-v1/protocol.json": "fce4a27d1df37826072edd3ccbc47863d99736674b96997e6aa31a9ea7c0a9c3"
+        },
+        "rule": "Expanding forward filter, every 21 sessions, no volatility overlay, same static schedule",
+        "blocker": "Dated eligibility and short-account parity required"
+      }
+    ]
+  }
+}

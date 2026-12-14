@@ -51,11 +51,11 @@ def test_clustering_detected_even_at_exact_unconditional_coverage():
 
 def test_hac_matches_statsmodels_and_dsr_requires_explicit_assumption():
     from qresearch.research_validation import hac_mean,deflated_sharpe
-    import statsmodels.api as sm
+    from statsmodels.regression.linear_model import OLS
     x=np.random.default_rng(72).normal(size=200)
     x[1:]+=.5*x[:-1]
     result=hac_mean(x,8)
-    reference=sm.OLS(x,np.ones((len(x),1))).fit(cov_type='HAC',cov_kwds={'maxlags':8,'use_correction':False})
+    reference=OLS(x,np.ones((len(x),1))).fit(cov_type='HAC',cov_kwds={'maxlags':8,'use_correction':False})
     assert result['standard_error']==pytest.approx(reference.bse[0])
     assert not deflated_sharpe(x,[.1,.2,.15])['available']
     assert 0<=deflated_sharpe(x,[.1,.2,.15],iid_assumed=True)['probability']<=1

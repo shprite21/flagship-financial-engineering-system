@@ -1,0 +1,86 @@
+[
+  {
+    "fold": 1,
+    "part": "training",
+    "coverage": 0.08625592417061612,
+    "observed_mean": -0.013909863363189138,
+    "hourly_sd": 0.004377581375404756
+  },
+  {
+    "fold": 1,
+    "part": "evaluation",
+    "coverage": 0.09523809523809523,
+    "observed_mean": 0.014608663381870772,
+    "hourly_sd": 0.00483348204353409
+  },
+  {
+    "fold": 2,
+    "part": "training",
+    "coverage": 0.08708094848732624,
+    "observed_mean": -0.009661141110164341,
+    "hourly_sd": 0.004418732790046905
+  },
+  {
+    "fold": 2,
+    "part": "evaluation",
+    "coverage": 0.08333333333333333,
+    "observed_mean": -0.028149228721524738,
+    "hourly_sd": 0.0034488672221294186
+  },
+  {
+    "fold": 3,
+    "part": "training",
+    "coverage": 0.0873472322070453,
+    "observed_mean": -0.011204730459643883,
+    "hourly_sd": 0.004335921495877596
+  },
+  {
+    "fold": 3,
+    "part": "evaluation",
+    "coverage": 0.0744047619047619,
+    "observed_mean": -0.0008697451303350845,
+    "hourly_sd": 0.0039001902890729093
+  },
+  {
+    "fold": 4,
+    "part": "training",
+    "coverage": 0.08595253367543297,
+    "observed_mean": -0.01024064600728299,
+    "hourly_sd": 0.004291496936571197
+  },
+  {
+    "fold": 4,
+    "part": "evaluation",
+    "coverage": 0.08035714285714286,
+    "observed_mean": -0.014987218128483424,
+    "hourly_sd": 0.0035793628818695383
+  },
+  {
+    "fold": 5,
+    "part": "training",
+    "coverage": 0.08540822235089751,
+    "observed_mean": -0.010675078031935233,
+    "hourly_sd": 0.004210673973805317
+  },
+  {
+    "fold": 5,
+    "part": "evaluation",
+    "coverage": 0.08620689655172414,
+    "observed_mean": 0.19639831596182705,
+    "hourly_sd": 0.0026170031866386816
+  },
+  {
+    "fold": 6,
+    "part": "training",
+    "coverage": 0.08529997156667614,
+    "observed_mean": -0.0072238547987058645,
+    "hourly_sd": 0.004202914162756191
+  },
+  {
+    "fold": 6,
+    "part": "evaluation",
+    "coverage": 0.08737864077669903,
+    "observed_mean": 0.036212485836791826,
+    "hourly_sd": 0.004494971830452373
+  }
+]

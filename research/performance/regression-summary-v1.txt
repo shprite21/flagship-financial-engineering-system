@@ -1,0 +1,11 @@
+E   OSError: [WinError 4551] An Application Control policy has blocked this file
+E   OSError: [WinError 4551] An Application Control policy has blocked this file
+E   OSError: [WinError 4551] An Application Control policy has blocked this file
+E   OSError: [WinError 4551] An Application Control policy has blocked this file
+E   OSError: [WinError 4551] An Application Control policy has blocked this file
+FAILED tests/test_consolidated_modules.py::test_native_original_invariants_and_hand_calculation
+FAILED tests/test_consolidated_modules.py::test_native_reproducibility_zero_cash_and_replay
+FAILED tests/test_consolidated_modules.py::test_native_validates_each_row_and_warmups
+FAILED tests/test_consolidated_modules.py::test_benchmark_keeps_completed_observations_after_later_failure
+FAILED tests/test_qresearch_options.py::test_cpp_reference_values_and_shared_boundary_masks
+5 failed, 666 passed, 4 warnings in 151.72s (0:02:31)

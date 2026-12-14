@@ -1,0 +1,19 @@
+{
+  "dataset_sha256": "926918978e27f3c8b5d661f926718a5234a51bb2051e404ac8e8ce19d5452262",
+  "entry_source": "fe7e068c3d84d5b19d38248a315021090250d1cdd934bb4d914f97609c06e30e",
+  "status": "Exploratory post-study ablation. No new entry tuning.",
+  "hypothesis": "Remove peer group, SPY beta and PC1 exposures at decision time. Cap each name at 15%.",
+  "costs": [
+    0,
+    2,
+    5,
+    10,
+    20
+  ],
+  "dates": [
+    "2021-01-04",
+    "2025-12-31"
+  ],
+  "seed": 1729,
+  "pbo": "Ten contiguous blocks of fixed 252-day portfolio-policy paths at 5 bp, all 252 symmetric splits. Rank diagnostic only."
+}

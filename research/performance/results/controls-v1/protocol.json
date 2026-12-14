@@ -1,0 +1,43 @@
+{
+  "dataset_sha256": "926918978e27f3c8b5d661f926718a5234a51bb2051e404ac8e8ce19d5452262",
+  "assets": [
+    "KO",
+    "XOM",
+    "JPM",
+    "MSFT",
+    "JNJ",
+    "WMT"
+  ],
+  "config": {
+    "initial_cash": 100000.0,
+    "commission_bps": 2.0,
+    "slippage_bps": 3.0,
+    "annual_borrow_rate": 0.03,
+    "short_collateral": 1.5,
+    "maximum_gross": 1.0,
+    "annualization": 252,
+    "history_id": "",
+    "initial_train": 504,
+    "refit_every": 126,
+    "seed": 42,
+    "iterations": 200,
+    "covariance_type": "full",
+    "rebalance_every": 21,
+    "target_smoothing": 1.0,
+    "no_trade_band": 0.0
+  },
+  "status": "Exploratory, inspected survivor universe. Sector proxies use equal-weight peer returns.",
+  "hypothesis": "Control for volatility and turnover and isolate each sleeve before blending",
+  "costs": [
+    0,
+    2,
+    5,
+    10,
+    20
+  ],
+  "dates": [
+    "2021-01-04",
+    "2025-12-31"
+  ],
+  "constraints": "No dated ADV or borrow. Research only. Optimizer limits each name (one per sector) to 25%, net to 45% and gross to 80%."
+}

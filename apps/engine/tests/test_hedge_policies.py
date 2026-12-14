@@ -35,3 +35,16 @@ def test_future_spot_changes_do_not_change_prior_hedging_orders():
     b=simulate(cfg,spots=spots)['results']['Options simulation']
     assert a['equity'][:50]==b['equity'][:50]
     assert all(t['signal_step']<t['step'] for t in a['trades'])
+
+
+def test_latency_uses_frozen_targets():
+    cfg = SimulationConfig(steps=80)
+    result = simulate(cfg, hedge_delay=3, adverse_strength=1.)['results']['Options simulation']
+    stock = [t for t in result['trades'] if t['asset']=='stock']
+    assert stock
+    for trade in stock:
+        step = trade['step']
+        assert trade['signal_step']==step-3
+        assert result['equity'][step-3]['hedge_target']==result['equity'][step-1]['shares']+trade['quantity']
+    with pytest.raises(ValueError):
+        simulate(cfg, hedge_delay=0)

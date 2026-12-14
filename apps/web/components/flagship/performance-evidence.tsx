@@ -21,8 +21,8 @@ export default function PerformanceEvidence(){
       <tbody>
         <tr className="border-t"><th scope="row" className="p-2">HMM · 2021–2025 · 5 bp</th>
           <td className="p-2">Daily Sharpe {fixed(evidence.regime.baseline.sharpe)}; turnover {fixed(evidence.regime.baseline.annual_turnover)}×</td>
-          <td className="p-2">Monthly Sharpe {fixed(evidence.regime.monthly.sharpe)}; turnover {fixed(evidence.regime.monthly.annual_turnover)}×</td>
-          <td className="p-2">{evidence.regime.classification}. Monthly static Sharpe: {fixed(evidence.regime.monthly_static.sharpe)}.</td></tr>
+          <td className="p-2">21-session Sharpe {fixed(evidence.regime.monthly.sharpe)}, turnover {fixed(evidence.regime.monthly.annual_turnover)}×</td>
+          <td className="p-2">{evidence.regime.classification}. Static Sharpe was {fixed(evidence.regime.monthly_static.sharpe)}. At a 5% volatility target, static led {fixed(evidence.regime.targeted_static)} to {fixed(evidence.regime.targeted_hmm)}.</td></tr>
         <tr className="border-t"><th scope="row" className="p-2">99% VaR · 1,508 matched dates</th>
           <td className="p-2">Gaussian breaches {percent(evidence.risk.baseline_rate)}</td>
           <td className="p-2">Filtered historical breaches {percent(evidence.risk.candidate_rate)}</td>

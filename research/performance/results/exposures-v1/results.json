@@ -1,0 +1,105 @@
+{
+  "metrics": [
+    {
+      "cost_bps": 0,
+      "sharpe": 0.6280366905455237,
+      "cagr": 0.014729621811939486,
+      "max_drawdown": -0.0399141724305212,
+      "total_return": 0.07553783691499305,
+      "annual_turnover": 47.01141817920089,
+      "paired": {
+        "mean": -5.07442799256358e-05,
+        "interval": [
+          -0.00018374335384676547,
+          8.692279233983402e-05
+        ],
+        "block": 20,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 1255,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      }
+    },
+    {
+      "cost_bps": 2,
+      "sharpe": 0.2367984083602572,
+      "cagr": 0.005337182237225013,
+      "max_drawdown": -0.0472137901036368,
+      "total_return": 0.02686383288587857,
+      "annual_turnover": 47.015732553395964,
+      "paired": {
+        "mean": -3.654018072646649e-05,
+        "interval": [
+          -0.0001682581366711959,
+          0.00010047042638129416
+        ],
+        "block": 20,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 1255,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      }
+    },
+    {
+      "cost_bps": 5,
+      "sharpe": -0.36265185632963487,
+      "cagr": -0.008842721504722428,
+      "max_drawdown": -0.0694748241012545,
+      "total_return": -0.04326996343670675,
+      "annual_turnover": 46.986088771813115,
+      "paired": {
+        "mean": -1.5829505819266667e-05,
+        "interval": [
+          -0.00014535274937823648,
+          0.00012048872321046862
+        ],
+        "block": 20,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 1255,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      }
+    },
+    {
+      "cost_bps": 10,
+      "sharpe": -1.3430576360767954,
+      "cagr": -0.031875473787431274,
+      "max_drawdown": -0.1509130988785755,
+      "total_return": -0.14898884027812587,
+      "annual_turnover": 47.02102682075706,
+      "paired": {
+        "mean": 1.839563706904964e-05,
+        "interval": [
+          -0.00010861812735924961,
+          0.00015529856200697194
+        ],
+        "block": 20,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 1255,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      }
+    },
+    {
+      "cost_bps": 20,
+      "sharpe": -3.2065364788601927,
+      "cagr": -0.07667679050037546,
+      "max_drawdown": -0.32858575494780295,
+      "total_return": -0.3278654995695678,
+      "annual_turnover": 47.04621874441211,
+      "paired": {
+        "mean": 8.700684630333422e-05,
+        "interval": [
+          -4.084584557522232e-05,
+          0.0002231541223706058
+        ],
+        "block": 20,
+        "replications": 1999,
+        "seed": 1729,
+        "observations": 1255,
+        "scope": "conditional on fitted specifications and inspected sample; exploratory"
+      }
+    }
+  ],
+  "pbo_diagnostic": 0.3888888888888889
+}

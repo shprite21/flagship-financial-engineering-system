@@ -1,0 +1,2682 @@
+[
+  {
+    "family": "dynamic_pairs",
+    "cost_bps": 0,
+    "legs": 0,
+    "episodes": 0,
+    "annual_turnover": 0.0,
+    "mean_holding": null,
+    "mean_net_per_episode": null,
+    "episode_detail": []
+  },
+  {
+    "family": "dynamic_pairs",
+    "cost_bps": 2,
+    "legs": 0,
+    "episodes": 0,
+    "annual_turnover": 0.0,
+    "mean_holding": null,
+    "mean_net_per_episode": null,
+    "episode_detail": []
+  },
+  {
+    "family": "dynamic_pairs",
+    "cost_bps": 5,
+    "legs": 0,
+    "episodes": 0,
+    "annual_turnover": 0.0,
+    "mean_holding": null,
+    "mean_net_per_episode": null,
+    "episode_detail": []
+  },
+  {
+    "family": "dynamic_pairs",
+    "cost_bps": 10,
+    "legs": 0,
+    "episodes": 0,
+    "annual_turnover": 0.0,
+    "mean_holding": null,
+    "mean_net_per_episode": null,
+    "episode_detail": []
+  },
+  {
+    "family": "dynamic_pairs",
+    "cost_bps": 20,
+    "legs": 0,
+    "episodes": 0,
+    "annual_turnover": 0.0,
+    "mean_holding": null,
+    "mean_net_per_episode": null,
+    "episode_detail": []
+  },
+  {
+    "family": "fixed_ko_pep",
+    "cost_bps": 0,
+    "legs": 0,
+    "episodes": 0,
+    "annual_turnover": 0.0,
+    "mean_holding": null,
+    "mean_net_per_episode": null,
+    "episode_detail": []
+  },
+  {
+    "family": "fixed_ko_pep",
+    "cost_bps": 2,
+    "legs": 0,
+    "episodes": 0,
+    "annual_turnover": 0.0,
+    "mean_holding": null,
+    "mean_net_per_episode": null,
+    "episode_detail": []
+  },
+  {
+    "family": "fixed_ko_pep",
+    "cost_bps": 5,
+    "legs": 0,
+    "episodes": 0,
+    "annual_turnover": 0.0,
+    "mean_holding": null,
+    "mean_net_per_episode": null,
+    "episode_detail": []
+  },
+  {
+    "family": "fixed_ko_pep",
+    "cost_bps": 10,
+    "legs": 0,
+    "episodes": 0,
+    "annual_turnover": 0.0,
+    "mean_holding": null,
+    "mean_net_per_episode": null,
+    "episode_detail": []
+  },
+  {
+    "family": "fixed_ko_pep",
+    "cost_bps": 20,
+    "legs": 0,
+    "episodes": 0,
+    "annual_turnover": 0.0,
+    "mean_holding": null,
+    "mean_net_per_episode": null,
+    "episode_detail": []
+  },
+  {
+    "family": "johansen_baskets",
+    "cost_bps": 0,
+    "legs": 0,
+    "episodes": 0,
+    "annual_turnover": 0.0,
+    "mean_holding": null,
+    "mean_net_per_episode": null,
+    "episode_detail": []
+  },
+  {
+    "family": "johansen_baskets",
+    "cost_bps": 2,
+    "legs": 0,
+    "episodes": 0,
+    "annual_turnover": 0.0,
+    "mean_holding": null,
+    "mean_net_per_episode": null,
+    "episode_detail": []
+  },
+  {
+    "family": "johansen_baskets",
+    "cost_bps": 5,
+    "legs": 0,
+    "episodes": 0,
+    "annual_turnover": 0.0,
+    "mean_holding": null,
+    "mean_net_per_episode": null,
+    "episode_detail": []
+  },
+  {
+    "family": "johansen_baskets",
+    "cost_bps": 10,
+    "legs": 0,
+    "episodes": 0,
+    "annual_turnover": 0.0,
+    "mean_holding": null,
+    "mean_net_per_episode": null,
+    "episode_detail": []
+  },
+  {
+    "family": "johansen_baskets",
+    "cost_bps": 20,
+    "legs": 0,
+    "episodes": 0,
+    "annual_turnover": 0.0,
+    "mean_holding": null,
+    "mean_net_per_episode": null,
+    "episode_detail": []
+  },
+  {
+    "family": "kalman_pairs",
+    "cost_bps": 0,
+    "legs": 0,
+    "episodes": 0,
+    "annual_turnover": 0.0,
+    "mean_holding": null,
+    "mean_net_per_episode": null,
+    "episode_detail": []
+  },
+  {
+    "family": "kalman_pairs",
+    "cost_bps": 2,
+    "legs": 0,
+    "episodes": 0,
+    "annual_turnover": 0.0,
+    "mean_holding": null,
+    "mean_net_per_episode": null,
+    "episode_detail": []
+  },
+  {
+    "family": "kalman_pairs",
+    "cost_bps": 5,
+    "legs": 0,
+    "episodes": 0,
+    "annual_turnover": 0.0,
+    "mean_holding": null,
+    "mean_net_per_episode": null,
+    "episode_detail": []
+  },
+  {
+    "family": "kalman_pairs",
+    "cost_bps": 10,
+    "legs": 0,
+    "episodes": 0,
+    "annual_turnover": 0.0,
+    "mean_holding": null,
+    "mean_net_per_episode": null,
+    "episode_detail": []
+  },
+  {
+    "family": "kalman_pairs",
+    "cost_bps": 20,
+    "legs": 0,
+    "episodes": 0,
+    "annual_turnover": 0.0,
+    "mean_holding": null,
+    "mean_net_per_episode": null,
+    "episode_detail": []
+  },
+  {
+    "family": "pca_residual",
+    "cost_bps": 0,
+    "legs": 12321,
+    "episodes": 97,
+    "annual_turnover": 64.54521645735242,
+    "mean_holding": 5.731958762886598,
+    "mean_net_per_episode": 139.77717866977815,
+    "episode_detail": [
+      {
+        "fold": 0,
+        "sessions": 1,
+        "net": 2.05482687643962
+      },
+      {
+        "fold": 0,
+        "sessions": 1,
+        "net": 759.6041394665808
+      },
+      {
+        "fold": 0,
+        "sessions": 1,
+        "net": -164.75904111814452
+      },
+      {
+        "fold": 0,
+        "sessions": 2,
+        "net": 1959.4005289183697
+      },
+      {
+        "fold": 0,
+        "sessions": 1,
+        "net": 123.27143422351219
+      },
+      {
+        "fold": 0,
+        "sessions": 15,
+        "net": 572.0865437184839
+      },
+      {
+        "fold": 0,
+        "sessions": 7,
+        "net": -348.4377040704421
+      },
+      {
+        "fold": 0,
+        "sessions": 4,
+        "net": 1864.174983523757
+      },
+      {
+        "fold": 0,
+        "sessions": 1,
+        "net": 287.7882186015195
+      },
+      {
+        "fold": 0,
+        "sessions": 1,
+        "net": -664.5507346028025
+      },
+      {
+        "fold": 0,
+        "sessions": 2,
+        "net": 689.0568265409674
+      },
+      {
+        "fold": 0,
+        "sessions": 3,
+        "net": -87.64186288896599
+      },
+      {
+        "fold": 1,
+        "sessions": 2,
+        "net": 266.49655595475633
+      },
+      {
+        "fold": 1,
+        "sessions": 1,
+        "net": -116.39203307904245
+      },
+      {
+        "fold": 1,
+        "sessions": 2,
+        "net": 246.58276156778447
+      },
+      {
+        "fold": 1,
+        "sessions": 2,
+        "net": 138.8282811519748
+      },
+      {
+        "fold": 1,
+        "sessions": 2,
+        "net": 957.3783847581217
+      },
+      {
+        "fold": 1,
+        "sessions": 1,
+        "net": 73.75336995412363
+      },
+      {
+        "fold": 1,
+        "sessions": 14,
+        "net": -1136.566057963777
+      },
+      {
+        "fold": 1,
+        "sessions": 3,
+        "net": 1054.9354956296738
+      },
+      {
+        "fold": 1,
+        "sessions": 1,
+        "net": -201.69938387983711
+      },
+      {
+        "fold": 1,
+        "sessions": 7,
+        "net": -833.2768355196604
+      },
+      {
+        "fold": 1,
+        "sessions": 4,
+        "net": 599.1437846881454
+      },
+      {
+        "fold": 1,
+        "sessions": 1,
+        "net": 624.3444219114899
+      },
+      {
+        "fold": 1,
+        "sessions": 1,
+        "net": -110.2305507833371
+      },
+      {
+        "fold": 2,
+        "sessions": 1,
+        "net": 119.16244083388301
+      },
+      {
+        "fold": 2,
+        "sessions": 14,
+        "net": -2560.5513018536876
+      },
+      {
+        "fold": 2,
+        "sessions": 1,
+        "net": 479.5791793858516
+      },
+      {
+        "fold": 2,
+        "sessions": 10,
+        "net": -1105.4261290168506
+      },
+      {
+        "fold": 2,
+        "sessions": 3,
+        "net": -369.3585380207369
+      },
+      {
+        "fold": 2,
+        "sessions": 5,
+        "net": -91.06072403508006
+      },
+      {
+        "fold": 2,
+        "sessions": 3,
+        "net": 1075.3514359972614
+      },
+      {
+        "fold": 2,
+        "sessions": 5,
+        "net": 471.78887234115973
+      },
+      {
+        "fold": 2,
+        "sessions": 4,
+        "net": 168.39339609524177
+      },
+      {
+        "fold": 2,
+        "sessions": 1,
+        "net": -262.3001944478892
+      },
+      {
+        "fold": 2,
+        "sessions": 4,
+        "net": 387.9748431736516
+      },
+      {
+        "fold": 2,
+        "sessions": 5,
+        "net": 1388.052372349921
+      },
+      {
+        "fold": 2,
+        "sessions": 1,
+        "net": -134.22673299640883
+      },
+      {
+        "fold": 2,
+        "sessions": 2,
+        "net": -89.4784697148425
+      },
+      {
+        "fold": 3,
+        "sessions": 2,
+        "net": -209.4836002062366
+      },
+      {
+        "fold": 3,
+        "sessions": 6,
+        "net": -926.3296859132388
+      },
+      {
+        "fold": 3,
+        "sessions": 4,
+        "net": -100.3164395585627
+      },
+      {
+        "fold": 3,
+        "sessions": 3,
+        "net": -463.57510726098553
+      },
+      {
+        "fold": 3,
+        "sessions": 15,
+        "net": 117.32125591266959
+      },
+      {
+        "fold": 3,
+        "sessions": 1,
+        "net": 135.87267289448937
+      },
+      {
+        "fold": 3,
+        "sessions": 3,
+        "net": 334.24060534354066
+      },
+      {
+        "fold": 3,
+        "sessions": 1,
+        "net": -110.46011741411348
+      },
+      {
+        "fold": 3,
+        "sessions": 5,
+        "net": 2478.139175099277
+      },
+      {
+        "fold": 3,
+        "sessions": 6,
+        "net": -374.1612803186581
+      },
+      {
+        "fold": 3,
+        "sessions": 20,
+        "net": -1870.4317230542947
+      },
+      {
+        "fold": 4,
+        "sessions": 20,
+        "net": -606.6571755628393
+      },
+      {
+        "fold": 4,
+        "sessions": 1,
+        "net": 134.0387732336385
+      },
+      {
+        "fold": 4,
+        "sessions": 5,
+        "net": -7.069948586315149
+      },
+      {
+        "fold": 4,
+        "sessions": 1,
+        "net": 400.8647825796361
+      },
+      {
+        "fold": 4,
+        "sessions": 14,
+        "net": 4402.314558836035
+      },
+      {
+        "fold": 4,
+        "sessions": 9,
+        "net": 931.7202254110452
+      },
+      {
+        "fold": 4,
+        "sessions": 1,
+        "net": -17.13218748269719
+      },
+      {
+        "fold": 5,
+        "sessions": 1,
+        "net": -427.3381384044769
+      },
+      {
+        "fold": 5,
+        "sessions": 1,
+        "net": -794.530708962644
+      },
+      {
+        "fold": 5,
+        "sessions": 5,
+        "net": 1054.9728216671938
+      },
+      {
+        "fold": 5,
+        "sessions": 4,
+        "net": 68.13067859908915
+      },
+      {
+        "fold": 5,
+        "sessions": 2,
+        "net": -644.0793055659451
+      },
+      {
+        "fold": 5,
+        "sessions": 12,
+        "net": -516.5038068790163
+      },
+      {
+        "fold": 5,
+        "sessions": 1,
+        "net": 192.37067000064417
+      },
+      {
+        "fold": 6,
+        "sessions": 8,
+        "net": 530.8598838537582
+      },
+      {
+        "fold": 6,
+        "sessions": 1,
+        "net": 554.6552703802445
+      },
+      {
+        "fold": 6,
+        "sessions": 1,
+        "net": 665.2061092619988
+      },
+      {
+        "fold": 6,
+        "sessions": 2,
+        "net": 440.33656875735323
+      },
+      {
+        "fold": 6,
+        "sessions": 2,
+        "net": 7.167200900687021
+      },
+      {
+        "fold": 6,
+        "sessions": 2,
+        "net": -464.376121974783
+      },
+      {
+        "fold": 6,
+        "sessions": 1,
+        "net": 271.75900889498007
+      },
+      {
+        "fold": 6,
+        "sessions": 23,
+        "net": -2272.5261957388575
+      },
+      {
+        "fold": 6,
+        "sessions": 1,
+        "net": 8.707428004563553
+      },
+      {
+        "fold": 6,
+        "sessions": 1,
+        "net": 535.3564175610954
+      },
+      {
+        "fold": 7,
+        "sessions": 1,
+        "net": -382.4800451692572
+      },
+      {
+        "fold": 7,
+        "sessions": 14,
+        "net": 1914.7378368173813
+      },
+      {
+        "fold": 7,
+        "sessions": 1,
+        "net": -328.51325376619934
+      },
+      {
+        "fold": 7,
+        "sessions": 3,
+        "net": 444.3672710382525
+      },
+      {
+        "fold": 7,
+        "sessions": 5,
+        "net": 1210.4253878745367
+      },
+      {
+        "fold": 7,
+        "sessions": 34,
+        "net": 643.769608642484
+      },
+      {
+        "fold": 7,
+        "sessions": 7,
+        "net": -492.7276256976038
+      },
+      {
+        "fold": 7,
+        "sessions": 2,
+        "net": 176.39180034352466
+      },
+      {
+        "fold": 7,
+        "sessions": 14,
+        "net": 424.3238106756471
+      },
+      {
+        "fold": 8,
+        "sessions": 6,
+        "net": 1453.9852200911555
+      },
+      {
+        "fold": 8,
+        "sessions": 1,
+        "net": 313.367976002628
+      },
+      {
+        "fold": 8,
+        "sessions": 5,
+        "net": -816.9240113621054
+      },
+      {
+        "fold": 8,
+        "sessions": 2,
+        "net": -50.34323953119747
+      },
+      {
+        "fold": 8,
+        "sessions": 4,
+        "net": -982.6632625170023
+      },
+      {
+        "fold": 8,
+        "sessions": 4,
+        "net": -29.6676048670779
+      },
+      {
+        "fold": 8,
+        "sessions": 3,
+        "net": 1778.0911988102016
+      },
+      {
+        "fold": 8,
+        "sessions": 1,
+        "net": -73.68300768511835
+      },
+      {
+        "fold": 8,
+        "sessions": 2,
+        "net": 613.1987174225505
+      },
+      {
+        "fold": 8,
+        "sessions": 1,
+        "net": 755.1696107185708
+      },
+      {
+        "fold": 8,
+        "sessions": 4,
+        "net": 57.97998219927831
+      },
+      {
+        "fold": 9,
+        "sessions": 77,
+        "net": -1208.399143271963
+      },
+      {
+        "fold": 9,
+        "sessions": 28,
+        "net": -3401.6778073221794
+      },
+      {
+        "fold": 9,
+        "sessions": 13,
+        "net": 2047.3475435425353
+      }
+    ]
+  },
+  {
+    "family": "pca_residual",
+    "cost_bps": 2,
+    "legs": 12311,
+    "episodes": 97,
+    "annual_turnover": 64.55929229304483,
+    "mean_holding": 5.731958762886598,
+    "mean_net_per_episode": 73.23235766886185,
+    "episode_detail": [
+      {
+        "fold": 0,
+        "sessions": 1,
+        "net": -29.48622752535448
+      },
+      {
+        "fold": 0,
+        "sessions": 1,
+        "net": 727.2966969254921
+      },
+      {
+        "fold": 0,
+        "sessions": 1,
+        "net": -196.35941346207983
+      },
+      {
+        "fold": 0,
+        "sessions": 2,
+        "net": 1925.3365154544153
+      },
+      {
+        "fold": 0,
+        "sessions": 1,
+        "net": 91.80032315319113
+      },
+      {
+        "fold": 0,
+        "sessions": 15,
+        "net": 458.0903007135785
+      },
+      {
+        "fold": 0,
+        "sessions": 7,
+        "net": -375.48561427823734
+      },
+      {
+        "fold": 0,
+        "sessions": 4,
+        "net": 1835.2855474278767
+      },
+      {
+        "fold": 0,
+        "sessions": 1,
+        "net": 251.55340102782066
+      },
+      {
+        "fold": 0,
+        "sessions": 1,
+        "net": -694.5753823575069
+      },
+      {
+        "fold": 0,
+        "sessions": 2,
+        "net": 638.8868604079034
+      },
+      {
+        "fold": 0,
+        "sessions": 3,
+        "net": -128.97848233293917
+      },
+      {
+        "fold": 1,
+        "sessions": 2,
+        "net": 234.56507719424553
+      },
+      {
+        "fold": 1,
+        "sessions": 1,
+        "net": -148.56220658740494
+      },
+      {
+        "fold": 1,
+        "sessions": 2,
+        "net": 214.58909778292582
+      },
+      {
+        "fold": 1,
+        "sessions": 2,
+        "net": 106.72144686095999
+      },
+      {
+        "fold": 1,
+        "sessions": 2,
+        "net": 923.3525750209665
+      },
+      {
+        "fold": 1,
+        "sessions": 1,
+        "net": 42.0787001222634
+      },
+      {
+        "fold": 1,
+        "sessions": 14,
+        "net": -1230.4738346295635
+      },
+      {
+        "fold": 1,
+        "sessions": 3,
+        "net": 992.1767816330248
+      },
+      {
+        "fold": 1,
+        "sessions": 1,
+        "net": -233.33433870213048
+      },
+      {
+        "fold": 1,
+        "sessions": 7,
+        "net": -863.8566240149812
+      },
+      {
+        "fold": 1,
+        "sessions": 4,
+        "net": 558.4720644788176
+      },
+      {
+        "fold": 1,
+        "sessions": 1,
+        "net": 593.7707003456744
+      },
+      {
+        "fold": 1,
+        "sessions": 1,
+        "net": -140.39651429587684
+      },
+      {
+        "fold": 2,
+        "sessions": 1,
+        "net": 87.94408854095673
+      },
+      {
+        "fold": 2,
+        "sessions": 14,
+        "net": -2682.696781461156
+      },
+      {
+        "fold": 2,
+        "sessions": 1,
+        "net": 449.30815592572617
+      },
+      {
+        "fold": 2,
+        "sessions": 10,
+        "net": -1163.4815584009339
+      },
+      {
+        "fold": 2,
+        "sessions": 3,
+        "net": -398.35879369443865
+      },
+      {
+        "fold": 2,
+        "sessions": 5,
+        "net": -146.88473608877393
+      },
+      {
+        "fold": 2,
+        "sessions": 3,
+        "net": 1018.4740567955741
+      },
+      {
+        "fold": 2,
+        "sessions": 5,
+        "net": 440.22704035651986
+      },
+      {
+        "fold": 2,
+        "sessions": 4,
+        "net": 118.33091386409069
+      },
+      {
+        "fold": 2,
+        "sessions": 1,
+        "net": -293.4811655963276
+      },
+      {
+        "fold": 2,
+        "sessions": 4,
+        "net": 339.5400558818801
+      },
+      {
+        "fold": 2,
+        "sessions": 5,
+        "net": 1331.560925627622
+      },
+      {
+        "fold": 2,
+        "sessions": 1,
+        "net": -163.54834198576282
+      },
+      {
+        "fold": 2,
+        "sessions": 2,
+        "net": -115.92082403061795
+      },
+      {
+        "fold": 3,
+        "sessions": 2,
+        "net": -241.1166750817938
+      },
+      {
+        "fold": 3,
+        "sessions": 6,
+        "net": -994.1328303393675
+      },
+      {
+        "fold": 3,
+        "sessions": 4,
+        "net": -132.6874537292024
+      },
+      {
+        "fold": 3,
+        "sessions": 3,
+        "net": -502.40921958371473
+      },
+      {
+        "fold": 3,
+        "sessions": 15,
+        "net": -13.120562614261871
+      },
+      {
+        "fold": 3,
+        "sessions": 1,
+        "net": 103.4765401440236
+      },
+      {
+        "fold": 3,
+        "sessions": 3,
+        "net": 274.3701201547228
+      },
+      {
+        "fold": 3,
+        "sessions": 1,
+        "net": -143.53388986906793
+      },
+      {
+        "fold": 3,
+        "sessions": 5,
+        "net": 2394.209157890975
+      },
+      {
+        "fold": 3,
+        "sessions": 6,
+        "net": -440.2864013420767
+      },
+      {
+        "fold": 3,
+        "sessions": 20,
+        "net": -2038.6319029115548
+      },
+      {
+        "fold": 4,
+        "sessions": 20,
+        "net": -824.6572015496058
+      },
+      {
+        "fold": 4,
+        "sessions": 1,
+        "net": 102.3292682585452
+      },
+      {
+        "fold": 4,
+        "sessions": 5,
+        "net": -38.712014355143765
+      },
+      {
+        "fold": 4,
+        "sessions": 1,
+        "net": 364.35044112073956
+      },
+      {
+        "fold": 4,
+        "sessions": 14,
+        "net": 4250.93682518063
+      },
+      {
+        "fold": 4,
+        "sessions": 9,
+        "net": 830.9064230911608
+      },
+      {
+        "fold": 4,
+        "sessions": 1,
+        "net": -49.70854628934467
+      },
+      {
+        "fold": 5,
+        "sessions": 1,
+        "net": -458.49013584015484
+      },
+      {
+        "fold": 5,
+        "sessions": 1,
+        "net": -825.4002673236828
+      },
+      {
+        "fold": 5,
+        "sessions": 5,
+        "net": 1004.0275047210162
+      },
+      {
+        "fold": 5,
+        "sessions": 4,
+        "net": 9.35660483421816
+      },
+      {
+        "fold": 5,
+        "sessions": 2,
+        "net": -674.7059602502704
+      },
+      {
+        "fold": 5,
+        "sessions": 12,
+        "net": -630.4088187119196
+      },
+      {
+        "fold": 5,
+        "sessions": 1,
+        "net": 160.74870387965348
+      },
+      {
+        "fold": 6,
+        "sessions": 8,
+        "net": 471.2069730122603
+      },
+      {
+        "fold": 6,
+        "sessions": 1,
+        "net": 520.9542739426252
+      },
+      {
+        "fold": 6,
+        "sessions": 1,
+        "net": 633.0931706500705
+      },
+      {
+        "fold": 6,
+        "sessions": 2,
+        "net": 408.3181792466203
+      },
+      {
+        "fold": 6,
+        "sessions": 2,
+        "net": -42.931962112299516
+      },
+      {
+        "fold": 6,
+        "sessions": 2,
+        "net": -515.4411609356757
+      },
+      {
+        "fold": 6,
+        "sessions": 1,
+        "net": 237.4956296562741
+      },
+      {
+        "fold": 6,
+        "sessions": 23,
+        "net": -2440.2932214401517
+      },
+      {
+        "fold": 6,
+        "sessions": 1,
+        "net": -21.361504039887222
+      },
+      {
+        "fold": 6,
+        "sessions": 1,
+        "net": 504.25167272088584
+      },
+      {
+        "fold": 7,
+        "sessions": 1,
+        "net": -413.515214154002
+      },
+      {
+        "fold": 7,
+        "sessions": 14,
+        "net": 1824.1425319420377
+      },
+      {
+        "fold": 7,
+        "sessions": 1,
+        "net": -359.9355714702542
+      },
+      {
+        "fold": 7,
+        "sessions": 3,
+        "net": 385.82857905249693
+      },
+      {
+        "fold": 7,
+        "sessions": 5,
+        "net": 1150.2104702198994
+      },
+      {
+        "fold": 7,
+        "sessions": 34,
+        "net": 294.4647621152981
+      },
+      {
+        "fold": 7,
+        "sessions": 7,
+        "net": -542.8657976574759
+      },
+      {
+        "fold": 7,
+        "sessions": 2,
+        "net": 142.0641390360979
+      },
+      {
+        "fold": 7,
+        "sessions": 14,
+        "net": 191.92376298173622
+      },
+      {
+        "fold": 8,
+        "sessions": 6,
+        "net": 1361.3310982579424
+      },
+      {
+        "fold": 8,
+        "sessions": 1,
+        "net": 281.8561738678982
+      },
+      {
+        "fold": 8,
+        "sessions": 5,
+        "net": -849.3885296278459
+      },
+      {
+        "fold": 8,
+        "sessions": 2,
+        "net": -81.05346245695546
+      },
+      {
+        "fold": 8,
+        "sessions": 4,
+        "net": -1018.8538822566188
+      },
+      {
+        "fold": 8,
+        "sessions": 4,
+        "net": -79.42029492478468
+      },
+      {
+        "fold": 8,
+        "sessions": 3,
+        "net": 1728.8671411801042
+      },
+      {
+        "fold": 8,
+        "sessions": 1,
+        "net": -101.8639190265385
+      },
+      {
+        "fold": 8,
+        "sessions": 2,
+        "net": 570.0210925806168
+      },
+      {
+        "fold": 8,
+        "sessions": 1,
+        "net": 723.1255691793776
+      },
+      {
+        "fold": 8,
+        "sessions": 4,
+        "net": 9.219640982206329
+      },
+      {
+        "fold": 9,
+        "sessions": 77,
+        "net": -1959.2192284009943
+      },
+      {
+        "fold": 9,
+        "sessions": 28,
+        "net": -3664.6250914102275
+      },
+      {
+        "fold": 9,
+        "sessions": 13,
+        "net": 1895.7424775869003
+      }
+    ]
+  },
+  {
+    "family": "pca_residual",
+    "cost_bps": 5,
+    "legs": 12311,
+    "episodes": 97,
+    "annual_turnover": 64.56750243861906,
+    "mean_holding": 5.731958762886598,
+    "mean_net_per_episode": -26.22095038292833,
+    "episode_detail": [
+      {
+        "fold": 0,
+        "sessions": 1,
+        "net": -76.7978088894015
+      },
+      {
+        "fold": 0,
+        "sessions": 1,
+        "net": 679.540562442402
+      },
+      {
+        "fold": 0,
+        "sessions": 1,
+        "net": -243.8418748609256
+      },
+      {
+        "fold": 0,
+        "sessions": 2,
+        "net": 1873.978382046902
+      },
+      {
+        "fold": 0,
+        "sessions": 1,
+        "net": 39.672078738498385
+      },
+      {
+        "fold": 0,
+        "sessions": 15,
+        "net": 269.99857910240826
+      },
+      {
+        "fold": 0,
+        "sessions": 7,
+        "net": -427.252885809663
+      },
+      {
+        "fold": 0,
+        "sessions": 4,
+        "net": 1780.1269433638954
+      },
+      {
+        "fold": 0,
+        "sessions": 1,
+        "net": 203.85248899940052
+      },
+      {
+        "fold": 0,
+        "sessions": 1,
+        "net": -739.0990882992337
+      },
+      {
+        "fold": 0,
+        "sessions": 2,
+        "net": 561.4454142812756
+      },
+      {
+        "fold": 0,
+        "sessions": 3,
+        "net": -191.12013795667735
+      },
+      {
+        "fold": 1,
+        "sessions": 2,
+        "net": 186.66786898550345
+      },
+      {
+        "fold": 1,
+        "sessions": 1,
+        "net": -196.99133518434246
+      },
+      {
+        "fold": 1,
+        "sessions": 2,
+        "net": 165.44411478012626
+      },
+      {
+        "fold": 1,
+        "sessions": 2,
+        "net": 58.27127771310916
+      },
+      {
+        "fold": 1,
+        "sessions": 2,
+        "net": 871.860602223067
+      },
+      {
+        "fold": 1,
+        "sessions": 1,
+        "net": -5.285046857286943
+      },
+      {
+        "fold": 1,
+        "sessions": 14,
+        "net": -1387.4525224658137
+      },
+      {
+        "fold": 1,
+        "sessions": 3,
+        "net": 893.9619827880961
+      },
+      {
+        "fold": 1,
+        "sessions": 1,
+        "net": -275.3496837770217
+      },
+      {
+        "fold": 1,
+        "sessions": 7,
+        "net": -906.7351600032416
+      },
+      {
+        "fold": 1,
+        "sessions": 4,
+        "net": 507.2038170398446
+      },
+      {
+        "fold": 1,
+        "sessions": 1,
+        "net": 548.76538552696
+      },
+      {
+        "fold": 1,
+        "sessions": 1,
+        "net": -185.97121979824442
+      },
+      {
+        "fold": 2,
+        "sessions": 1,
+        "net": 41.11656456091441
+      },
+      {
+        "fold": 2,
+        "sessions": 14,
+        "net": -2843.068903339634
+      },
+      {
+        "fold": 2,
+        "sessions": 1,
+        "net": 402.42943707060476
+      },
+      {
+        "fold": 2,
+        "sessions": 10,
+        "net": -1246.2877007369243
+      },
+      {
+        "fold": 2,
+        "sessions": 3,
+        "net": -441.32919409734313
+      },
+      {
+        "fold": 2,
+        "sessions": 5,
+        "net": -237.80875306663802
+      },
+      {
+        "fold": 2,
+        "sessions": 3,
+        "net": 942.8733162226417
+      },
+      {
+        "fold": 2,
+        "sessions": 5,
+        "net": 391.3621972570545
+      },
+      {
+        "fold": 2,
+        "sessions": 4,
+        "net": 61.52023019446642
+      },
+      {
+        "fold": 2,
+        "sessions": 1,
+        "net": -334.87675907989615
+      },
+      {
+        "fold": 2,
+        "sessions": 4,
+        "net": 257.04041363234865
+      },
+      {
+        "fold": 2,
+        "sessions": 5,
+        "net": 1225.3081725274678
+      },
+      {
+        "fold": 2,
+        "sessions": 1,
+        "net": -216.05882234041928
+      },
+      {
+        "fold": 2,
+        "sessions": 2,
+        "net": -155.16679421220033
+      },
+      {
+        "fold": 3,
+        "sessions": 2,
+        "net": -288.56629459309625
+      },
+      {
+        "fold": 3,
+        "sessions": 6,
+        "net": -1096.8081732615246
+      },
+      {
+        "fold": 3,
+        "sessions": 4,
+        "net": -179.02146153782087
+      },
+      {
+        "fold": 3,
+        "sessions": 3,
+        "net": -563.4820553271129
+      },
+      {
+        "fold": 3,
+        "sessions": 15,
+        "net": -220.78387837368064
+      },
+      {
+        "fold": 3,
+        "sessions": 1,
+        "net": 59.245597350934986
+      },
+      {
+        "fold": 3,
+        "sessions": 3,
+        "net": 188.28062268493522
+      },
+      {
+        "fold": 3,
+        "sessions": 1,
+        "net": -192.13430020897067
+      },
+      {
+        "fold": 3,
+        "sessions": 5,
+        "net": 2284.91695380742
+      },
+      {
+        "fold": 3,
+        "sessions": 6,
+        "net": -550.6834483657876
+      },
+      {
+        "fold": 3,
+        "sessions": 20,
+        "net": -2237.5410877349204
+      },
+      {
+        "fold": 4,
+        "sessions": 20,
+        "net": -1145.3502049069066
+      },
+      {
+        "fold": 4,
+        "sessions": 1,
+        "net": 59.601740810699994
+      },
+      {
+        "fold": 4,
+        "sessions": 5,
+        "net": -88.14646333472047
+      },
+      {
+        "fold": 4,
+        "sessions": 1,
+        "net": 303.46023653337033
+      },
+      {
+        "fold": 4,
+        "sessions": 14,
+        "net": 4026.688493125752
+      },
+      {
+        "fold": 4,
+        "sessions": 9,
+        "net": 654.5249974374892
+      },
+      {
+        "fold": 4,
+        "sessions": 1,
+        "net": -98.4950656548026
+      },
+      {
+        "fold": 5,
+        "sessions": 1,
+        "net": -505.2181472111988
+      },
+      {
+        "fold": 5,
+        "sessions": 1,
+        "net": -871.7046333011676
+      },
+      {
+        "fold": 5,
+        "sessions": 5,
+        "net": 932.1012953934114
+      },
+      {
+        "fold": 5,
+        "sessions": 4,
+        "net": -85.1380720637826
+      },
+      {
+        "fold": 5,
+        "sessions": 2,
+        "net": -720.8563240621006
+      },
+      {
+        "fold": 5,
+        "sessions": 12,
+        "net": -811.8939138295682
+      },
+      {
+        "fold": 5,
+        "sessions": 1,
+        "net": 113.1976645264076
+      },
+      {
+        "fold": 6,
+        "sessions": 8,
+        "net": 381.1969347200793
+      },
+      {
+        "fold": 6,
+        "sessions": 1,
+        "net": 473.3530217657826
+      },
+      {
+        "fold": 6,
+        "sessions": 1,
+        "net": 585.4542944359564
+      },
+      {
+        "fold": 6,
+        "sessions": 2,
+        "net": 358.98356572190823
+      },
+      {
+        "fold": 6,
+        "sessions": 2,
+        "net": -117.636727570105
+      },
+      {
+        "fold": 6,
+        "sessions": 2,
+        "net": -574.8802389853226
+      },
+      {
+        "fold": 6,
+        "sessions": 1,
+        "net": 190.0202693698957
+      },
+      {
+        "fold": 6,
+        "sessions": 23,
+        "net": -2702.0737563743896
+      },
+      {
+        "fold": 6,
+        "sessions": 1,
+        "net": -66.90529012087791
+      },
+      {
+        "fold": 6,
+        "sessions": 1,
+        "net": 457.83914542061393
+      },
+      {
+        "fold": 7,
+        "sessions": 1,
+        "net": -460.0679812315211
+      },
+      {
+        "fold": 7,
+        "sessions": 14,
+        "net": 1688.009679502342
+      },
+      {
+        "fold": 7,
+        "sessions": 1,
+        "net": -405.4764367235475
+      },
+      {
+        "fold": 7,
+        "sessions": 3,
+        "net": 297.89923644668306
+      },
+      {
+        "fold": 7,
+        "sessions": 5,
+        "net": 1051.4388198162487
+      },
+      {
+        "fold": 7,
+        "sessions": 34,
+        "net": -239.64342598816438
+      },
+      {
+        "fold": 7,
+        "sessions": 7,
+        "net": -573.4523620956024
+      },
+      {
+        "fold": 7,
+        "sessions": 2,
+        "net": 97.68587311575538
+      },
+      {
+        "fold": 7,
+        "sessions": 14,
+        "net": -121.38058621637174
+      },
+      {
+        "fold": 8,
+        "sessions": 6,
+        "net": 1216.8370268531144
+      },
+      {
+        "fold": 8,
+        "sessions": 1,
+        "net": 233.54628598998534
+      },
+      {
+        "fold": 8,
+        "sessions": 5,
+        "net": -892.8806368593068
+      },
+      {
+        "fold": 8,
+        "sessions": 2,
+        "net": -128.44199179801217
+      },
+      {
+        "fold": 8,
+        "sessions": 4,
+        "net": -1069.3624635151791
+      },
+      {
+        "fold": 8,
+        "sessions": 4,
+        "net": -149.0861472154793
+      },
+      {
+        "fold": 8,
+        "sessions": 3,
+        "net": 1660.4909819899622
+      },
+      {
+        "fold": 8,
+        "sessions": 1,
+        "net": -150.07826926663984
+      },
+      {
+        "fold": 8,
+        "sessions": 2,
+        "net": 507.8640586710826
+      },
+      {
+        "fold": 8,
+        "sessions": 1,
+        "net": 664.0170093034103
+      },
+      {
+        "fold": 8,
+        "sessions": 4,
+        "net": -64.08550911069324
+      },
+      {
+        "fold": 9,
+        "sessions": 77,
+        "net": -3109.728079862398
+      },
+      {
+        "fold": 9,
+        "sessions": 28,
+        "net": -4021.6420436930493
+      },
+      {
+        "fold": 9,
+        "sessions": 13,
+        "net": 1620.613339734453
+      }
+    ]
+  },
+  {
+    "family": "pca_residual",
+    "cost_bps": 10,
+    "legs": 12272,
+    "episodes": 97,
+    "annual_turnover": 64.52575503668534,
+    "mean_holding": 5.731958762886598,
+    "mean_net_per_episode": -188.447277210265,
+    "episode_detail": [
+      {
+        "fold": 0,
+        "sessions": 1,
+        "net": -155.65044385948568
+      },
+      {
+        "fold": 0,
+        "sessions": 1,
+        "net": 601.2454267813591
+      },
+      {
+        "fold": 0,
+        "sessions": 1,
+        "net": -322.0343312603509
+      },
+      {
+        "fold": 0,
+        "sessions": 2,
+        "net": 1780.863265538559
+      },
+      {
+        "fold": 0,
+        "sessions": 1,
+        "net": -41.21427520128782
+      },
+      {
+        "fold": 0,
+        "sessions": 15,
+        "net": -10.772659167909296
+      },
+      {
+        "fold": 0,
+        "sessions": 7,
+        "net": -508.16310387635895
+      },
+      {
+        "fold": 0,
+        "sessions": 4,
+        "net": 1685.6764505609171
+      },
+      {
+        "fold": 0,
+        "sessions": 1,
+        "net": 125.06962347539957
+      },
+      {
+        "fold": 0,
+        "sessions": 1,
+        "net": -815.69429792132
+      },
+      {
+        "fold": 0,
+        "sessions": 2,
+        "net": 437.98924351898313
+      },
+      {
+        "fold": 0,
+        "sessions": 3,
+        "net": -297.02339399573975
+      },
+      {
+        "fold": 1,
+        "sessions": 2,
+        "net": 106.83921512303641
+      },
+      {
+        "fold": 1,
+        "sessions": 1,
+        "net": -277.2551032223564
+      },
+      {
+        "fold": 1,
+        "sessions": 2,
+        "net": 85.48316219587286
+      },
+      {
+        "fold": 1,
+        "sessions": 2,
+        "net": -21.236191768111894
+      },
+      {
+        "fold": 1,
+        "sessions": 2,
+        "net": 788.8820338830847
+      },
+      {
+        "fold": 1,
+        "sessions": 1,
+        "net": -86.16501453284582
+      },
+      {
+        "fold": 1,
+        "sessions": 14,
+        "net": -1634.53504295944
+      },
+      {
+        "fold": 1,
+        "sessions": 3,
+        "net": 749.3390818462649
+      },
+      {
+        "fold": 1,
+        "sessions": 1,
+        "net": -350.9166212482669
+      },
+      {
+        "fold": 1,
+        "sessions": 7,
+        "net": -979.2779137861944
+      },
+      {
+        "fold": 1,
+        "sessions": 4,
+        "net": 421.4928029211587
+      },
+      {
+        "fold": 1,
+        "sessions": 1,
+        "net": 464.8751742483146
+      },
+      {
+        "fold": 1,
+        "sessions": 1,
+        "net": -261.4513818938576
+      },
+      {
+        "fold": 2,
+        "sessions": 1,
+        "net": -36.92929684763658
+      },
+      {
+        "fold": 2,
+        "sessions": 14,
+        "net": -3149.5328352553624
+      },
+      {
+        "fold": 2,
+        "sessions": 1,
+        "net": 326.6220740222052
+      },
+      {
+        "fold": 2,
+        "sessions": 10,
+        "net": -1403.0394034273486
+      },
+      {
+        "fold": 2,
+        "sessions": 3,
+        "net": -511.49678713057074
+      },
+      {
+        "fold": 2,
+        "sessions": 5,
+        "net": -355.6274804073473
+      },
+      {
+        "fold": 2,
+        "sessions": 3,
+        "net": 812.4126307380939
+      },
+      {
+        "fold": 2,
+        "sessions": 5,
+        "net": 321.8518383218907
+      },
+      {
+        "fold": 2,
+        "sessions": 4,
+        "net": -47.70033082210284
+      },
+      {
+        "fold": 2,
+        "sessions": 1,
+        "net": -411.22165590088116
+      },
+      {
+        "fold": 2,
+        "sessions": 4,
+        "net": 145.36173780690297
+      },
+      {
+        "fold": 2,
+        "sessions": 5,
+        "net": 1087.4617112018022
+      },
+      {
+        "fold": 2,
+        "sessions": 1,
+        "net": -296.0827724953706
+      },
+      {
+        "fold": 2,
+        "sessions": 2,
+        "net": -241.45965649480058
+      },
+      {
+        "fold": 3,
+        "sessions": 2,
+        "net": -366.3111872981244
+      },
+      {
+        "fold": 3,
+        "sessions": 6,
+        "net": -1275.7269570595818
+      },
+      {
+        "fold": 3,
+        "sessions": 4,
+        "net": -255.550937140928
+      },
+      {
+        "fold": 3,
+        "sessions": 3,
+        "net": -661.3364435662224
+      },
+      {
+        "fold": 3,
+        "sessions": 15,
+        "net": -527.1712723306991
+      },
+      {
+        "fold": 3,
+        "sessions": 1,
+        "net": -23.55248307203874
+      },
+      {
+        "fold": 3,
+        "sessions": 3,
+        "net": 42.394458484399365
+      },
+      {
+        "fold": 3,
+        "sessions": 1,
+        "net": -267.0134141916642
+      },
+      {
+        "fold": 3,
+        "sessions": 5,
+        "net": 2095.5151127656427
+      },
+      {
+        "fold": 3,
+        "sessions": 6,
+        "net": -715.602177028064
+      },
+      {
+        "fold": 3,
+        "sessions": 20,
+        "net": -2567.548928141885
+      },
+      {
+        "fold": 4,
+        "sessions": 20,
+        "net": -1675.906983490102
+      },
+      {
+        "fold": 4,
+        "sessions": 1,
+        "net": -17.943064649778535
+      },
+      {
+        "fold": 4,
+        "sessions": 5,
+        "net": -161.11496364985942
+      },
+      {
+        "fold": 4,
+        "sessions": 1,
+        "net": 225.22713893922628
+      },
+      {
+        "fold": 4,
+        "sessions": 14,
+        "net": 3650.9348751066136
+      },
+      {
+        "fold": 4,
+        "sessions": 9,
+        "net": 387.8709361221845
+      },
+      {
+        "fold": 4,
+        "sessions": 1,
+        "net": -180.82172261008236
+      },
+      {
+        "fold": 5,
+        "sessions": 1,
+        "net": -583.0982067430741
+      },
+      {
+        "fold": 5,
+        "sessions": 1,
+        "net": -948.8786524257303
+      },
+      {
+        "fold": 5,
+        "sessions": 5,
+        "net": 809.9972449448396
+      },
+      {
+        "fold": 5,
+        "sessions": 4,
+        "net": -232.70451830510865
+      },
+      {
+        "fold": 5,
+        "sessions": 2,
+        "net": -794.5521178393828
+      },
+      {
+        "fold": 5,
+        "sessions": 12,
+        "net": -1117.897591448942
+      },
+      {
+        "fold": 5,
+        "sessions": 1,
+        "net": 35.565784933802206
+      },
+      {
+        "fold": 6,
+        "sessions": 8,
+        "net": 229.93680943196523
+      },
+      {
+        "fold": 6,
+        "sessions": 1,
+        "net": 392.8292118017125
+      },
+      {
+        "fold": 6,
+        "sessions": 1,
+        "net": 507.78305599984014
+      },
+      {
+        "fold": 6,
+        "sessions": 2,
+        "net": 279.6150199038093
+      },
+      {
+        "fold": 6,
+        "sessions": 2,
+        "net": -247.31794329172408
+      },
+      {
+        "fold": 6,
+        "sessions": 2,
+        "net": -692.1082852161635
+      },
+      {
+        "fold": 6,
+        "sessions": 1,
+        "net": 109.62853233148053
+      },
+      {
+        "fold": 6,
+        "sessions": 23,
+        "net": -3111.682679809077
+      },
+      {
+        "fold": 6,
+        "sessions": 1,
+        "net": -143.6532205088879
+      },
+      {
+        "fold": 6,
+        "sessions": 1,
+        "net": 371.5992086389597
+      },
+      {
+        "fold": 7,
+        "sessions": 1,
+        "net": -537.6559626285016
+      },
+      {
+        "fold": 7,
+        "sessions": 14,
+        "net": 1455.0094647739752
+      },
+      {
+        "fold": 7,
+        "sessions": 1,
+        "net": -483.076933201839
+      },
+      {
+        "fold": 7,
+        "sessions": 3,
+        "net": 149.2978214903269
+      },
+      {
+        "fold": 7,
+        "sessions": 5,
+        "net": 899.9486075574823
+      },
+      {
+        "fold": 7,
+        "sessions": 34,
+        "net": -1126.7771655013203
+      },
+      {
+        "fold": 7,
+        "sessions": 7,
+        "net": -692.2619487821212
+      },
+      {
+        "fold": 7,
+        "sessions": 2,
+        "net": 30.918795653924462
+      },
+      {
+        "fold": 7,
+        "sessions": 14,
+        "net": -638.0543810614472
+      },
+      {
+        "fold": 8,
+        "sessions": 6,
+        "net": 984.7640069851623
+      },
+      {
+        "fold": 8,
+        "sessions": 1,
+        "net": 154.82000320925727
+      },
+      {
+        "fold": 8,
+        "sessions": 5,
+        "net": -977.119294792501
+      },
+      {
+        "fold": 8,
+        "sessions": 2,
+        "net": -205.52812885020103
+      },
+      {
+        "fold": 8,
+        "sessions": 4,
+        "net": -1138.6003196445527
+      },
+      {
+        "fold": 8,
+        "sessions": 4,
+        "net": -260.2874384004099
+      },
+      {
+        "fold": 8,
+        "sessions": 3,
+        "net": 1530.4501826974447
+      },
+      {
+        "fold": 8,
+        "sessions": 1,
+        "net": -216.3772308464395
+      },
+      {
+        "fold": 8,
+        "sessions": 2,
+        "net": 403.9985748102772
+      },
+      {
+        "fold": 8,
+        "sessions": 1,
+        "net": 580.6949624068802
+      },
+      {
+        "fold": 8,
+        "sessions": 4,
+        "net": -189.8599969441566
+      },
+      {
+        "fold": 9,
+        "sessions": 77,
+        "net": -5026.561515335634
+      },
+      {
+        "fold": 9,
+        "sessions": 28,
+        "net": -4497.333474553961
+      },
+      {
+        "fold": 9,
+        "sessions": 13,
+        "net": 1221.8163632663927
+      }
+    ]
+  },
+  {
+    "family": "pca_residual",
+    "cost_bps": 20,
+    "legs": 12233,
+    "episodes": 97,
+    "annual_turnover": 64.5456221782916,
+    "mean_holding": 5.731958762886598,
+    "mean_net_per_episode": -506.2077048312236,
+    "episode_detail": [
+      {
+        "fold": 0,
+        "sessions": 1,
+        "net": -313.3557114123396
+      },
+      {
+        "fold": 0,
+        "sessions": 1,
+        "net": 441.07301174841996
+      },
+      {
+        "fold": 0,
+        "sessions": 1,
+        "net": -476.88887890512706
+      },
+      {
+        "fold": 0,
+        "sessions": 2,
+        "net": 1614.306539777448
+      },
+      {
+        "fold": 0,
+        "sessions": 1,
+        "net": -201.00051843831898
+      },
+      {
+        "fold": 0,
+        "sessions": 15,
+        "net": -550.5044825415825
+      },
+      {
+        "fold": 0,
+        "sessions": 7,
+        "net": -655.0745610649028
+      },
+      {
+        "fold": 0,
+        "sessions": 4,
+        "net": 1498.453232746484
+      },
+      {
+        "fold": 0,
+        "sessions": 1,
+        "net": -40.54083378840005
+      },
+      {
+        "fold": 0,
+        "sessions": 1,
+        "net": -960.1658255007642
+      },
+      {
+        "fold": 0,
+        "sessions": 2,
+        "net": 199.5193753933563
+      },
+      {
+        "fold": 0,
+        "sessions": 3,
+        "net": -501.67293316783616
+      },
+      {
+        "fold": 1,
+        "sessions": 2,
+        "net": -48.80203363164037
+      },
+      {
+        "fold": 1,
+        "sessions": 1,
+        "net": -437.6318143452663
+      },
+      {
+        "fold": 1,
+        "sessions": 2,
+        "net": -71.3144407272921
+      },
+      {
+        "fold": 1,
+        "sessions": 2,
+        "net": -174.91490341251483
+      },
+      {
+        "fold": 1,
+        "sessions": 2,
+        "net": 625.717310560387
+      },
+      {
+        "fold": 1,
+        "sessions": 1,
+        "net": -241.98941387579544
+      },
+      {
+        "fold": 1,
+        "sessions": 14,
+        "net": -2123.3309197264753
+      },
+      {
+        "fold": 1,
+        "sessions": 3,
+        "net": 453.14684768264124
+      },
+      {
+        "fold": 1,
+        "sessions": 1,
+        "net": -495.7863855715841
+      },
+      {
+        "fold": 1,
+        "sessions": 7,
+        "net": -1126.8602048462926
+      },
+      {
+        "fold": 1,
+        "sessions": 4,
+        "net": 259.96318820113083
+      },
+      {
+        "fold": 1,
+        "sessions": 1,
+        "net": 306.0140615917044
+      },
+      {
+        "fold": 1,
+        "sessions": 1,
+        "net": -408.9238951574225
+      },
+      {
+        "fold": 2,
+        "sessions": 1,
+        "net": -193.0209750715585
+      },
+      {
+        "fold": 2,
+        "sessions": 14,
+        "net": -3745.5700416236796
+      },
+      {
+        "fold": 2,
+        "sessions": 1,
+        "net": 172.45064341348188
+      },
+      {
+        "fold": 2,
+        "sessions": 10,
+        "net": -1682.0630387946876
+      },
+      {
+        "fold": 2,
+        "sessions": 3,
+        "net": -655.3503580235556
+      },
+      {
+        "fold": 2,
+        "sessions": 5,
+        "net": -627.751300783435
+      },
+      {
+        "fold": 2,
+        "sessions": 3,
+        "net": 548.2200326198508
+      },
+      {
+        "fold": 2,
+        "sessions": 5,
+        "net": 139.7492115000059
+      },
+      {
+        "fold": 2,
+        "sessions": 4,
+        "net": -277.7019430099026
+      },
+      {
+        "fold": 2,
+        "sessions": 1,
+        "net": -549.9225796951941
+      },
+      {
+        "fold": 2,
+        "sessions": 4,
+        "net": -78.07840725620918
+      },
+      {
+        "fold": 2,
+        "sessions": 5,
+        "net": 799.861438678301
+      },
+      {
+        "fold": 2,
+        "sessions": 1,
+        "net": -443.8301804729126
+      },
+      {
+        "fold": 2,
+        "sessions": 2,
+        "net": -379.43358086976514
+      },
+      {
+        "fold": 3,
+        "sessions": 2,
+        "net": -524.4753761799802
+      },
+      {
+        "fold": 3,
+        "sessions": 6,
+        "net": -1617.6120467035798
+      },
+      {
+        "fold": 3,
+        "sessions": 4,
+        "net": -410.97490439859394
+      },
+      {
+        "fold": 3,
+        "sessions": 3,
+        "net": -847.1914085686876
+      },
+      {
+        "fold": 3,
+        "sessions": 15,
+        "net": -1162.0048408319417
+      },
+      {
+        "fold": 3,
+        "sessions": 1,
+        "net": -172.30636389227584
+      },
+      {
+        "fold": 3,
+        "sessions": 3,
+        "net": -246.8265380524681
+      },
+      {
+        "fold": 3,
+        "sessions": 1,
+        "net": -418.57459224239574
+      },
+      {
+        "fold": 3,
+        "sessions": 5,
+        "net": 1718.4433355224028
+      },
+      {
+        "fold": 3,
+        "sessions": 6,
+        "net": -1028.322142326797
+      },
+      {
+        "fold": 3,
+        "sessions": 20,
+        "net": -3253.7079929035244
+      },
+      {
+        "fold": 4,
+        "sessions": 20,
+        "net": -2731.9793917311035
+      },
+      {
+        "fold": 4,
+        "sessions": 1,
+        "net": -169.52397768505034
+      },
+      {
+        "fold": 4,
+        "sessions": 5,
+        "net": -309.6895638098795
+      },
+      {
+        "fold": 4,
+        "sessions": 1,
+        "net": 72.46718309234711
+      },
+      {
+        "fold": 4,
+        "sessions": 14,
+        "net": 2903.7696537278534
+      },
+      {
+        "fold": 4,
+        "sessions": 9,
+        "net": -138.89846422788105
+      },
+      {
+        "fold": 4,
+        "sessions": 1,
+        "net": -337.4775132466457
+      },
+      {
+        "fold": 5,
+        "sessions": 1,
+        "net": -738.8584779821977
+      },
+      {
+        "fold": 5,
+        "sessions": 1,
+        "net": -1099.4043224669294
+      },
+      {
+        "fold": 5,
+        "sessions": 5,
+        "net": 558.2377668348636
+      },
+      {
+        "fold": 5,
+        "sessions": 4,
+        "net": -526.5581890981703
+      },
+      {
+        "fold": 5,
+        "sessions": 2,
+        "net": -947.80495227348
+      },
+      {
+        "fold": 5,
+        "sessions": 12,
+        "net": -1707.6365549938055
+      },
+      {
+        "fold": 5,
+        "sessions": 1,
+        "net": -115.29682615349884
+      },
+      {
+        "fold": 6,
+        "sessions": 8,
+        "net": -69.02823037949565
+      },
+      {
+        "fold": 6,
+        "sessions": 1,
+        "net": 233.96888507626136
+      },
+      {
+        "fold": 6,
+        "sessions": 1,
+        "net": 350.060279700876
+      },
+      {
+        "fold": 6,
+        "sessions": 2,
+        "net": 119.63076769492181
+      },
+      {
+        "fold": 6,
+        "sessions": 2,
+        "net": -494.4326583069196
+      },
+      {
+        "fold": 6,
+        "sessions": 2,
+        "net": -905.8452982929593
+      },
+      {
+        "fold": 6,
+        "sessions": 1,
+        "net": -54.234703478607116
+      },
+      {
+        "fold": 6,
+        "sessions": 23,
+        "net": -3886.5135767439933
+      },
+      {
+        "fold": 6,
+        "sessions": 1,
+        "net": -290.7367863810796
+      },
+      {
+        "fold": 6,
+        "sessions": 1,
+        "net": 217.1242725070333
+      },
+      {
+        "fold": 7,
+        "sessions": 1,
+        "net": -692.832061426554
+      },
+      {
+        "fold": 7,
+        "sessions": 14,
+        "net": 1008.1177921978378
+      },
+      {
+        "fold": 7,
+        "sessions": 1,
+        "net": -634.5780231476674
+      },
+      {
+        "fold": 7,
+        "sessions": 3,
+        "net": -144.90808049777115
+      },
+      {
+        "fold": 7,
+        "sessions": 5,
+        "net": 614.7074659151549
+      },
+      {
+        "fold": 7,
+        "sessions": 34,
+        "net": -2847.373968371234
+      },
+      {
+        "fold": 7,
+        "sessions": 7,
+        "net": -904.1513865820889
+      },
+      {
+        "fold": 7,
+        "sessions": 2,
+        "net": -121.92802675052371
+      },
+      {
+        "fold": 7,
+        "sessions": 14,
+        "net": -1589.8607705068716
+      },
+      {
+        "fold": 8,
+        "sessions": 6,
+        "net": 514.1232370265934
+      },
+      {
+        "fold": 8,
+        "sessions": 1,
+        "net": -0.6660149208328221
+      },
+      {
+        "fold": 8,
+        "sessions": 5,
+        "net": -1141.369592337447
+      },
+      {
+        "fold": 8,
+        "sessions": 2,
+        "net": -355.67285772667674
+      },
+      {
+        "fold": 8,
+        "sessions": 4,
+        "net": -1283.5347330635996
+      },
+      {
+        "fold": 8,
+        "sessions": 4,
+        "net": -482.753842706632
+      },
+      {
+        "fold": 8,
+        "sessions": 3,
+        "net": 1292.7083161308983
+      },
+      {
+        "fold": 8,
+        "sessions": 1,
+        "net": -369.0580735851254
+      },
+      {
+        "fold": 8,
+        "sessions": 2,
+        "net": 205.16078986626235
+      },
+      {
+        "fold": 8,
+        "sessions": 1,
+        "net": 412.39393115941493
+      },
+      {
+        "fold": 8,
+        "sessions": 4,
+        "net": -440.5057382279192
+      },
+      {
+        "fold": 9,
+        "sessions": 77,
+        "net": -8664.792338998857
+      },
+      {
+        "fold": 9,
+        "sessions": 28,
+        "net": -5521.510969073061
+      },
+      {
+        "fold": 9,
+        "sessions": 13,
+        "net": 481.3563939946325
+      }
+    ]
+  }
+]

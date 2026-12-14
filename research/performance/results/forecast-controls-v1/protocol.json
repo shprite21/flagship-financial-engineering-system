@@ -1,0 +1,135 @@
+{
+  "status": "Retrospective exploratory ablation; original holdout already inspected",
+  "availability": "Published aggregates use publication-time alignment; not first-seen historical features",
+  "raw_posts": 414,
+  "posts_first_seen_before_final_origin": 0,
+  "production_sentiment": "blocked: no timely first-seen sample",
+  "models": [
+    "arima100",
+    "tree_price",
+    "tree_text"
+  ],
+  "horizons": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "targets": [
+    "log_return"
+  ],
+  "ridge_alpha": 100,
+  "logistic_C": 1,
+  "quantiles": [
+    0.1,
+    0.9
+  ],
+  "folds": [
+    {
+      "fold": 1,
+      "phase": "walk_forward",
+      "train_rows": 2110,
+      "recent_train_rows": 2110,
+      "archive_train_rows": 0,
+      "test_rows": 336,
+      "train_start": "2026-05-24T13:00:00+00:00",
+      "train_end": "2026-08-20T10:00:00+00:00",
+      "last_train_label": "2026-08-20T15:00:00+00:00",
+      "test_start": "2026-08-20T16:00:00+00:00",
+      "test_end": "2026-09-03T15:00:00+00:00",
+      "last_test_label": "2026-09-03T20:00:00+00:00",
+      "threshold": 0.002
+    },
+    {
+      "fold": 2,
+      "phase": "walk_forward",
+      "train_rows": 2446,
+      "recent_train_rows": 2446,
+      "archive_train_rows": 0,
+      "test_rows": 336,
+      "train_start": "2026-05-24T13:00:00+00:00",
+      "train_end": "2026-09-03T10:00:00+00:00",
+      "last_train_label": "2026-09-03T15:00:00+00:00",
+      "test_start": "2026-09-03T16:00:00+00:00",
+      "test_end": "2026-09-17T15:00:00+00:00",
+      "last_test_label": "2026-09-17T20:00:00+00:00",
+      "threshold": 0.002
+    },
+    {
+      "fold": 3,
+      "phase": "walk_forward",
+      "train_rows": 2782,
+      "recent_train_rows": 2782,
+      "archive_train_rows": 0,
+      "test_rows": 336,
+      "train_start": "2026-05-24T13:00:00+00:00",
+      "train_end": "2026-09-17T10:00:00+00:00",
+      "last_train_label": "2026-09-17T15:00:00+00:00",
+      "test_start": "2026-09-17T16:00:00+00:00",
+      "test_end": "2026-10-01T15:00:00+00:00",
+      "last_test_label": "2026-10-01T20:00:00+00:00",
+      "threshold": 0.002
+    },
+    {
+      "fold": 4,
+      "phase": "walk_forward",
+      "train_rows": 3118,
+      "recent_train_rows": 3118,
+      "archive_train_rows": 0,
+      "test_rows": 336,
+      "train_start": "2026-05-24T13:00:00+00:00",
+      "train_end": "2026-10-01T10:00:00+00:00",
+      "last_train_label": "2026-10-01T15:00:00+00:00",
+      "test_start": "2026-10-01T16:00:00+00:00",
+      "test_end": "2026-10-15T15:00:00+00:00",
+      "last_test_label": "2026-10-15T20:00:00+00:00",
+      "threshold": 0.002
+    },
+    {
+      "fold": 5,
+      "phase": "walk_forward",
+      "train_rows": 3454,
+      "recent_train_rows": 3454,
+      "archive_train_rows": 0,
+      "test_rows": 58,
+      "train_start": "2026-05-24T13:00:00+00:00",
+      "train_end": "2026-10-15T10:00:00+00:00",
+      "last_train_label": "2026-10-15T15:00:00+00:00",
+      "test_start": "2026-10-15T16:00:00+00:00",
+      "test_end": "2026-10-18T01:00:00+00:00",
+      "last_test_label": "2026-10-18T06:00:00+00:00",
+      "threshold": 0.002
+    },
+    {
+      "fold": 6,
+      "phase": "holdout",
+      "train_rows": 3517,
+      "recent_train_rows": 3517,
+      "archive_train_rows": 0,
+      "test_rows": 721,
+      "train_start": "2026-05-24T13:00:00+00:00",
+      "train_end": "2026-10-18T01:00:00+00:00",
+      "last_train_label": "2026-10-18T06:00:00+00:00",
+      "test_start": "2026-10-18T07:00:00+00:00",
+      "test_end": "2026-11-17T07:00:00+00:00",
+      "last_test_label": "2026-11-17T12:00:00+00:00",
+      "threshold": 0.002
+    }
+  ],
+  "source_hashes": {
+    "features.csv": "5cac812cffda700554f2ff922e4e7d7411334126a8567c65bb9172b29d9a1388",
+    "manifest.json": "99543c3ba75cc13b07d46c8258b1d42f98816c3bd271e4fe85c25b734a6f70de",
+    "folds.json": "7d536c9b1411f9dc1be8afdbf356f024e395a4db3a54432039cb988ba3595d61"
+  },
+  "tree": {
+    "max_iter": 60,
+    "max_leaf_nodes": 5,
+    "min_samples_leaf": 80,
+    "learning_rate": 0.05,
+    "l2_regularization": 1.0,
+    "early_stopping": false,
+    "random_state": 42
+  },
+  "ar": "conditional least squares with intercept on hourly log returns"
+}

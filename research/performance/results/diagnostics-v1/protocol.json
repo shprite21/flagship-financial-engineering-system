@@ -1,0 +1,15 @@
+{
+  "status": "Exploratory post-study attribution, no tuning",
+  "dataset_sha256": "926918978e27f3c8b5d661f926718a5234a51bb2051e404ac8e8ce19d5452262",
+  "factors": "SPY plus six peer equal-weight returns less SPY. Descriptive contemporaneous regression.",
+  "reference": "Daily original HMM, 21-session static, equal by window, or flat KO/PEP",
+  "inference": "20-session HAC and circular block intervals. BY on all nondegenerate paired tests.",
+  "robustness": "Two six-stock panels, 252 sessions, every 21 sessions, 5 bp. Alternate is another survivor sample.",
+  "seeds": [
+    1729
+  ],
+  "dates": [
+    "2021-01-04",
+    "2025-12-31"
+  ]
+}

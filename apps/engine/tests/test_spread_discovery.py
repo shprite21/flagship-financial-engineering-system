@@ -38,3 +38,13 @@ def test_pca_residual_orthogonal_to_frozen_loadings():
 def test_explosive_spread_has_no_ou_half_life():
     x=1.01**np.arange(100)
     assert ou_diagnostics(x)['half_life'] is None
+
+
+def test_cost_borrow_and_adv_limits_use_only_known_records():
+    records=[dict(asset='A',available_at='2020-01-01',effective_from='2020-01-01',
+                  dollar_adv=100000,borrow_available=True,one_way_cost_bps=5,annual_borrow_rate=.03)]
+    reasons=execution_eligibility(['A'],'2020-01-02',records,notional={'A':-1001},
+                                  max_cost_bps=4,max_borrow=.02)['reasons']
+    assert len(reasons)==3
+    assert execution_eligibility(['A'],'2020-01-02',records,notional={'A':-1000},
+                                  max_cost_bps=5,max_borrow=.03)['eligible']

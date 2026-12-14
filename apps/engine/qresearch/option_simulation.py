@@ -71,11 +71,15 @@ def hedge_decision(config, step, delta, gamma, contracts, spot, remaining):
     return trunc(target_residual-delta)
 
 
-def simulate(config: SimulationConfig, cancel=lambda: False, progress=lambda *_: None, *, spots=None):
+def simulate(config: SimulationConfig, cancel=lambda: False, progress=lambda *_: None, *, spots=None,
+             hedge_delay=1, adverse_strength=.25):
+    if type(hedge_delay) is not int or hedge_delay < 1 or not 0 <= adverse_strength <= 10:
+        raise ValueError("Positive integer hedge delay and bounded adverse selection required")
     dt = 1/(252*config.steps_per_day)
     rng = np.random.default_rng(config.seed)
     flow = OrderFlowSimulator(OrderFlowConfig(seed=config.seed ^ 0x5A5A5A5A,
-        base_arrival_probability=config.arrival_probability, mean_quantity=config.mean_quantity))
+        base_arrival_probability=config.arrival_probability, mean_quantity=config.mean_quantity,
+        adverse_selection_strength=adverse_strength))
     account = Account(config.initial_cash, config.multiplier, config.strike, config.option_type, config.max_contracts)
     if spots is not None:
         spots = np.asarray(spots, dtype=float)
@@ -98,15 +102,15 @@ def simulate(config: SimulationConfig, cancel=lambda: False, progress=lambda *_:
         # fills and their costs are excluded, so imperfect hedging is visible.
         hedge_error = (account.shares*(spot-previous_spot)
                        + account.contracts*config.multiplier*(v['price']-rows[-1]['fair_value'])) if rows else 0.
-        # Execute ONLY the target recorded at the previous observation. This
-        # hedge cannot respond to today's price or today's customer fill.
+        # Execute stale absolute targets in issue order, with no repricing of the decision.
+        hedge_target = rows[step-hedge_delay]['hedge_target'] if step >= hedge_delay else None
         if hedge_target is not None:
             quantity = int(hedge_target-account.shares)
             if quantity:
                 price = spot*(1+(1 if quantity > 0 else -1)*config.hedge_slippage_bps/10_000)
                 fee = abs(quantity)*price*config.hedge_cost_bps/10_000
                 fill = account.transact('stock', quantity, price, fee, spot)
-                trades.append(dict(step=step, signal_step=step-1, asset='stock', quantity=quantity,
+                trades.append(dict(step=step, signal_step=step-hedge_delay, asset='stock', quantity=quantity,
                     price=price, fee=fee if fill['accepted'] else 0., **fill))
                 if fill['accepted']:
                     hedge_cash += fill['cash_flow']; fees_stock += fee
@@ -177,7 +181,7 @@ def simulate(config: SimulationConfig, cancel=lambda: False, progress=lambda *_:
                                     (['hedging_error'], 'Hedged-position mark change per event · quote units'),
                                     (['free_cash'], 'Cash after modeled collateral')]],
         limitations=['Synthetic GBM and stochastic customer orders adapted from quant-research project 03; no historical order book, queue priority or empirical fill calibration.',
-            'Quotes and hedge targets use the prior event. Stock hedges fill before new customer orders. All-or-none trades must meet cash, collateral and inventory limits; rejected hedges leave residual exposure.',
+            f'Quotes use the prior event. Stock targets lag by {hedge_delay} events and fill before new customer orders. Adverse selection strength is {adverse_strength}. All-or-none trades must meet cash, collateral and inventory limits. Rejected hedges leave residual exposure.',
             'Research collateral reserves short options at full spot notional (calls) or strike notional (puts), plus 150% of short stock value, without offsets. This is not a broker margin or settlement model. Market moves can cause collateral deficits; those remain visible and only trades restoring collateral or reducing gross exposure while improving free cash are allowed.',
             'Cash earns no interest; borrow fees, dividends and funding charges are omitted. Hedge fees and adverse slippage are charged. P&L is marked before expiry; final positions remain open and no close-out cost is assumed.',
             'Delta RMSE measures residual share-equivalent exposure after fills. Hedging error is the per-event mark change of the prior option and stock holdings, including option time decay, excluding new fills and costs; it is not a terminal payoff replication error. Time uses 252 modeled days per year, not a production exchange calendar.'])
