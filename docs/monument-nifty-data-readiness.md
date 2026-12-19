@@ -56,3 +56,12 @@ rights. No provider account or data subscription has been opened.
   validation, and an independent forward result with omissions and risks reported.
 - Installed Windows workstation smoke test and human security/compliance approval.
   GitHub CI and synthetic private Chromium tests are not substitutes.
+
+## Selected-source checkpoint (19 December 2026)
+
+See [permitted NSE UDiFF daily history and private Upstox](monument-nse-upstox-data-paths.md).
+This adds separately bounded local paths for daily premiums, read-only
+REST chains and streaming clock diagnostics. It does not confer data
+rights, CLI access for a third party, approved real quote evidence, or
+paper/live activation. Upstox private use is governed by its distinctions
+for retention and non-redistribution; the NSE website is not scraped.

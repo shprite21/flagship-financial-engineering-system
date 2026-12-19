@@ -634,3 +634,18 @@
 .mn-rehearsal code{overflow-wrap:anywhere}
 .mn-rehearsal [data-pnl=up]{color:var(--ok)}
 .mn-rehearsal [data-pnl=down]{color:var(--down)}
+
+
+/* Compare data clock and rights scopes without adding provider-connect controls. */
+.mn-data-evidence{margin:7px 0 14px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.mn-data-evidence h4{margin:7px 0}
+.mn-data-evidence-sources,.mn-data-evidence-file{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.mn-data-evidence button{padding:5px 8px;border:1px solid var(--line);border-radius:4px}
+.mn-data-evidence button[aria-pressed=true]{border-color:var(--gold);background:var(--raised)}
+.mn-data-evidence dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr));gap:6px;margin:7px 0}
+.mn-data-evidence dl div{padding:5px 8px;background:var(--raised);overflow-wrap:anywhere}
+.mn-data-evidence dt{color:var(--muted)}
+.mn-data-evidence dd{margin:3px 0 0;color:var(--text);font-weight:500}
+.mn-data-evidence code{overflow-wrap:anywhere}
+.mn-data-evidence label,.mn-data-evidence input{max-width:100%}
+.mn-data-evidence time{font-variant-numeric:tabular-nums}

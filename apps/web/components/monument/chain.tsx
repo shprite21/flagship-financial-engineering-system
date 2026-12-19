@@ -10,6 +10,7 @@ import { BreadthLab } from "./breadth-lab";
 import { CorrelationLab } from "./correlation-lab";
 import { VarianceStudy } from "./variance-study";
 import { RehearsalLedger } from "./rehearsal-ledger";
+import { DataEvidence } from "./data-evidence";
 import { downloadCaptureLog, exportUrl, loadChain, loadHistory, loadCoverage, reportsThrough, reportUrl,
   previewAccess, restoreExport, watching, type Access, type Coverage,
   type Schedule, type Observation, type Chain, type Cycle, type Leg, type Profile, type Request,
@@ -261,6 +262,7 @@ function AccessPanel({ profile, cycle, close, restored }: {
     <div className="mn-log-title"><h2 id="mn-access-title">Data access</h2>
       <button onClick={close}>Close</button>
     </div>
+    <DataEvidence/>
     <h3>Import a synthetic snapshot</h3>
     <p>Choose an unchanged JSON export from the same engine version. Only the selection and checksums go to the local engine.</p>
     <input aria-label="Import snapshot" type="file" accept=".json,application/json" disabled={importing}
