@@ -55,7 +55,8 @@ lengths (27 Cartesian combinations, including failed/flat trials).
 The primary comparison is fixed before examining results, not selected
 from the best Sharpe. Empirical inference uses joint date-block
 resampling of matched return arrays and recomputes nonlinear Sharpe
-contrasts within each resample. An interval spanning zero is not proof
+contrasts within each resample. The 20-session pointwise intervals are retained
+for every completed grid cell, not just the primary. An interval spanning zero is not proof
 of equivalence. Use the placebo distribution as a diagnostic, not
 an exact randomization test. Preserve the difference between the
 training-fitted transition matrix and **realized** placebo timing,

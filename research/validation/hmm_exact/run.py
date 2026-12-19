@@ -353,6 +353,14 @@ def exact_replay(snapshot, manifest, publication, freeze_digest):
         daily_gross = {a: evaluate_key(a, 0, True) for a in strategies}
         net_primary = {key: report(r) for key, r in daily_net.items()}
         gross_primary = {key: report(r) for key, r in daily_gross.items()}
+        def matched(books):
+            return factorial_inference(
+                dates=observed_dates,
+                arms={k: {"dates": r["dates"], "returns": r["returns"]} for k, r in books.items()},
+            )
+
+        primary_inference = matched(daily_net)
+        primary_block = str(study["inference"]["primary_block_sessions"])
         for key in ("hmm_daily", "static_daily"):
             net_points.append(dict(arm_key=key, **report(daily_net[key])))
             gross_points.append(dict(arm_key=key, **report(daily_gross[key])))
@@ -373,6 +381,17 @@ def exact_replay(snapshot, manifest, publication, freeze_digest):
                     summary["clock"] = diag
                 summary.update(net={k: report(r) for k, r in net.items()},
                                gross={k: report(r) for k, r in gross.items()})
+                matched_grid = (primary_inference if key == lead else
+                                matched({k: daily_net[k] for k in ("hmm_daily", "static_daily")} | net))
+                # Publish the same registered block comparison for every completed trial,
+                # including poor results, rather than only the apparent winner.
+                summary["pointwise_matched_net_effects"] = {
+                    name: {"delta_annual_sharpe": value["delta_annual_sharpe"],
+                           "mean_net_bps_per_session": value["mean_net_bps_per_session"],
+                           "block_sessions": int(primary_block),
+                           **value["intervals_by_block_sessions"][primary_block]}
+                    for name, value in matched_grid["effects"].items()
+                }
                 registered_results[key] = (net["hmm_sparse"]["returns"], None)
                 for name in net:
                     net_points.append(dict(arm_key=key + "/" + name, **report(net[name])))
@@ -384,9 +403,6 @@ def exact_replay(snapshot, manifest, publication, freeze_digest):
                 registered_results[key] = (None, reason)
                 summary.update(status="failed", reason=reason)
             attempts.append(summary)
-
-        def paired_space(r):
-            return {k: row["returns"] for k, row in r.items()}
 
         base_gross, old_gross = (daily_gross[k]["net_sharpe"] for k in ("hmm_sparse", "hmm_daily"))
         eligible_turnover = daily_net["hmm_sparse"]["annual_turnover"]
@@ -449,8 +465,8 @@ def exact_replay(snapshot, manifest, publication, freeze_digest):
                                               and daily_net["hmm_sparse"]["net_cagr"] > 0),
             },
             "primary_factorial_net": net_primary, "primary_factorial_gross": gross_primary,
-            "paired_factorial_net": factorial_inference(dates=observed_dates, arms=paired_space(daily_net)),
-            "paired_factorial_gross": factorial_inference(dates=observed_dates, arms=paired_space(daily_gross)),
+            "paired_factorial_net": primary_inference,
+            "paired_factorial_gross": matched(daily_gross),
             "grid_attempts": attempts, "distinct_filter_specs_attempted": len(attempts),
             "account_execution_attempts_including_fee_stress_and_placebos": dict(execution_counts),
             "placebo_pairs_attempted": len(ghosts),
