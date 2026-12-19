@@ -18,6 +18,8 @@ Open **Correlation lab** to [compare implied and realized correlation](docs/monu
 
 Open **Direction study** to [test 19 predictions of the next close](docs/monument-chain.md#direction-study). Compare seven nested models with benchmarks and omitted inputs. Use **Variance study** to [compare 13 volatility forecasts](docs/monument-chain.md#variance-study). Both studies use fictional sessions. You can delay stock derivatives, inspect withheld estimates and export the full experiment for independent replay.
 
+In **Replay charts**, open [**Momentum & activity**](docs/monument-chain.md#momentum-and-activity) to compare index and futures moves, option premiums and synthetic volume. Switch between a volume surge, late receipt and counter reset while prices stay fixed. Export the study with its simulation for offline replay.
+
 At minute 30 choose **Spot forecast** to [compare three distribution forecasts](docs/monument-chain.md#spot-forecast) for the synthetic index. Reveal later closes to see which predictions matured. The chart stays at the original forecast time. You can save the forecasts and the scored review separately.
 
 Choose **Signal breakdown** inside the forecast to [inspect five-minute momentum](docs/monument-chain.md#signal-breakdown) and see why the replay abstains. In the separate manual example, changing the component weights shows how much opposing inputs cancel.

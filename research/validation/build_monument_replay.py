@@ -17,6 +17,7 @@ ENGINE = ROOT / "apps/engine"
 FILES = {
     "data": ("__init__.py", "features.py", "ingestion.py", "models.py", "validation.py",
              "index_members.py", "synthetic_breadth.py", "correlation_panel.py", "variance_sessions.py", "direction_panel.py",
+             "activity_path.py",
              "index_chain.py", "synthetic_chain.py", "chain_partitions.py", "nse_fo.py", "nse_identities.py"),
     "evidence": ("__init__.py", "storage.py"),
     "monument": ("__init__.py", "chain.py", "snapshots.py", "restore.py", "coverage.py", "receipts.py",
@@ -24,7 +25,8 @@ FILES = {
                  "smile.py", "surface.py", "forecast.py", "forecasts.py", "attribution.py",
                  "breadth.py", "participation.py", "correlation.py", "dependence.py", "implied_dependence.py",
                  "variance.py", "session_variance.py", "variance_scores.py", "variance-protocol-v1.json",
-                 "direction.py", "direction_model.py", "direction_scores.py", "direction-protocol-v1.json"),
+                 "direction.py", "direction_model.py", "direction_scores.py", "direction-protocol-v1.json",
+                 "momentum.py", "replay_flow.py", "price_momentum.py"),
     "qresearch": ("__init__.py", "options.py", "index_options.py", "econometrics.py", "modeling.py",
                   "research_validation.py", "coverage.py", "risk_simulation.py"),
 }
@@ -82,7 +84,7 @@ def build(base):
 
 
 def verify(base, package, pinned, snapshot, reports, tape=None, surface=None, forecasts=None, review=None,
-           attribution=None, breadth=None, correlation=None, variance=None, direction=None):
+           attribution=None, breadth=None, correlation=None, variance=None, direction=None, momentum=None):
     runtime = base / "runtime"
     with ZipFile(package) as bundle:
         check(json.loads(bundle.read("manifest.json")) == pinned, "Manifest mismatch")
@@ -165,6 +167,12 @@ def verify(base, package, pinned, snapshot, reports, tape=None, surface=None, fo
         check(study["verified"] and study["issues"] == 160 and study["signal"] == "NO SIGNAL",
               "Invalid direction study")
         proof["direction"] = study
+    if momentum:
+        check(tape is not None, "Supply the original tape with momentum evidence")
+        study = isolated("monument.momentum", momentum, tape)
+        check(study["verified"] and study["signal"] == "NO SIGNAL" and study["tape"] == proof["tape"]["id"],
+              "Momentum does not match the tape")
+        proof["momentum"] = study
     return proof
 
 
@@ -179,6 +187,7 @@ def main():
     parser.add_argument("--attribution", type=Path, help="Signal breakdown linked to the frozen book")
     parser.add_argument("--breadth", type=Path, help="Paired synthetic breadth for this snapshot")
     parser.add_argument("--correlation", type=Path, help="Synthetic correlation study for this snapshot")
+    parser.add_argument("--momentum", type=Path, help="Closed momentum prefix for the supplied tape")
     parser.add_argument("--direction", type=Path, help="Independent synthetic nested direction study")
     parser.add_argument("--variance", type=Path, help="Independent synthetic walk-forward study")
     parser.add_argument("--out", type=Path, required=True)
@@ -195,7 +204,8 @@ def main():
                        args.breadth.resolve(strict=True) if args.breadth else None,
                        args.correlation.resolve(strict=True) if args.correlation else None,
                        args.variance.resolve(strict=True) if args.variance else None,
-                       args.direction.resolve(strict=True) if args.direction else None)
+                       args.direction.resolve(strict=True) if args.direction else None,
+                       args.momentum.resolve(strict=True) if args.momentum else None)
         raw = package.read_bytes()
         with args.out.open("xb") as output:
             output.write(raw)

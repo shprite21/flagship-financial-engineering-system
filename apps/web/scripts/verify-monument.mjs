@@ -80,6 +80,9 @@ try{
   assert.equal((await post(origin,'/correlation',{extra:'x'.repeat(1024)})).status,413);
   assert.equal((await post('https://example.invalid','/correlation',{})).status,403);
   assert.equal((await post(origin,'/correlation',{provider:'live'})).status,422);
+  assert.equal((await post(origin,'/momentum',{extra:'x'.repeat(1024)})).status,413);
+  assert.equal((await post('https://example.invalid','/momentum',{})).status,403);
+  assert.equal((await post(origin,'/momentum',{scenario:'live',orders:true})).status,422);
   assert.equal((await post(origin,'/direction',{extra:'x'.repeat(1024)})).status,413);
   assert.equal((await post('https://example.invalid','/direction',{})).status,403);
   assert.equal((await post(origin,'/direction',{window:'rolling',scenario:'live'})).status,422);
@@ -522,6 +525,75 @@ try{
     await status('Missing at close');
     assert.equal(await charts.locator('.mn-plot:first-of-type .mn-gap').count(),0);
     await page.screenshot({path:path.join(output,width+'-late.png')});
+    const activity=page.getByRole('dialog',{name:'Momentum & activity',exact:true});
+    const volumes=activity.getByRole('table',{name:'Volume comparison'});
+    const activityID=()=>new URL(page.url()).searchParams.get('momentum');
+    const activityFile=label=>path.join(output,width+'-momentum-'+label+'.json');
+    const saveActivity=async(label,minute)=>{
+      const event=page.waitForEvent('download');
+      await activity.getByRole('link',{name:'Export momentum'}).click();
+      const file=await event;
+      assert.equal(file.suggestedFilename(),'monument-momentum-'+activityID()+'.json');
+      await file.saveAs(activityFile(label));
+      const saved=JSON.parse(await readFile(activityFile(label),'utf8'));
+      assert.equal(saved.id,activityID());
+      assert.equal(saved.body.study.request.tape,delayed);
+      assert.equal(saved.body.study.request.scenario,label==='full'?'normal':label);
+      assert.equal(saved.body.study.history.length,minute);
+      assert.equal(saved.body.study.execution,'disabled');
+      assert.equal(saved.body.study.signal,'NO SIGNAL');
+    };
+    if(width===recoveryWidth)await page.route('**/monument/momentum',
+      route=>route.fulfill({json:{classification:'invalid'}}),{times:1});
+    const startMomentum=performance.now();
+    await button('Momentum & activity').focus();
+    await page.keyboard.press('Enter');
+    if(width===recoveryWidth)await button('Retry momentum').click();
+    await volumes.getByText('1.096×').waitFor();
+    const momentum={ms:performance.now()-startMomentum,id:activityID()};
+    assert.match(momentum.id,/^[a-f0-9]{64}$/);
+    assert.equal(await activity.evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(0, 0, 0)');
+    await page.screenshot({path:path.join(output,width+'-momentum.png'),animations:'disabled'});
+    assert.ok(await activity.evaluate(el=>el.scrollWidth<=el.clientWidth+1&&el.scrollHeight<=el.clientHeight+1),
+      'Momentum exceeds viewport');
+    await saveActivity('normal',30);
+    const horizon=activity.getByRole('group',{name:'Price horizon'});
+    const windowSize=activity.getByRole('group',{name:'Volume window'});
+    await horizon.getByText('30 min').click();
+    await activity.getByText('Score starts after 51 closes').waitFor();
+    await horizon.getByText('5 min',{exact:true}).click();
+    await windowSize.getByText('1 min').click();
+    await volumes.getByText('66',{exact:true}).waitFor();
+    const minute=activity.getByLabel('Momentum minute');
+    for(const scenario of ['surge','late','reset']){
+      const prev=activityID();
+      await activity.getByLabel('Activity scenario').selectOption(scenario);
+      await page.waitForURL(url=>url.searchParams.has('momentum')&&url.searchParams.get('momentum')!==prev);
+      await saveActivity(scenario,30);
+      if(scenario==='surge'){
+        await volumes.getByText('528',{exact:true}).waitFor();
+      }else{
+        await minute.fill('17');
+        await activity.getByRole('table',{name:'Option moves'}).getByText('price gap').waitFor();
+        const first=volumes.locator('tbody tr').first();
+        assert.match(await first.innerText(),scenario==='late'?/missing counter/:/counter reset/);
+        await minute.press('ArrowRight');
+        assert.match(await first.innerText(),scenario==='late'?/missing counter/:/available/);
+      }
+    }
+    const reset=activityID();
+    await activity.getByText(/Session levels, price statistics/).click();
+    await activity.getByText('Equivalent index points').waitFor();
+    assert.ok(await activity.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+    await page.reload();
+    await volumes.waitFor();
+    assert.equal(await activity.getByLabel('Activity scenario').inputValue(),'reset');
+    assert.equal(activityID(),reset);
+    await page.keyboard.press('Escape');
+    await activity.waitFor({state:'hidden'});
+    assert.equal(activityID(),null);
+    assert.equal(tapeID(),delayed);
+    assert.equal(await field('Inspect closed bar').inputValue(),'17');
     const studyStart=performance.now();
     if(width===recoveryWidth)await page.route('**/monument/forecasts',
       route=>route.fulfill({json:{classification:'unexpected'}}),{times:1});
@@ -686,6 +758,9 @@ try{
     assert.equal(await field('Premium series').inputValue(),'PE');
     await button('Restart replay').click();
     await status('Waiting for the first five-minute close.');
+    await button('Momentum & activity').click();
+    await activity.getByText('Needs 26 closes').waitFor();
+    await button('Close momentum').click();
     await button('Spot forecast').click();
     await forecasts.getByText(/At least 21 consecutive spot closes/).waitFor();
     await button('Close forecast').click();
@@ -700,11 +775,22 @@ try{
     await field('Replay minute').fill('60');
     await page.waitForURL(url=>url.searchParams.get('minute')==='60');
     assert.ok(await button('Play replay').isDisabled());
+    await button('Momentum & activity').click();
+    await volumes.waitFor();
+    await horizon.getByText('30 min').click();
+    assert.equal(await activity.getByRole('table',{name:'Price moves'}).getByText('warmup').count(),0);
+    await saveActivity('full',60);
+    await button('Close momentum').click();
     const downloadTape=page.waitForEvent('download');
     await charts.getByRole('link',{name:'Export full simulation'}).click();
     const tapeFile=path.join(output,width+'-tape.json');
     await (await downloadTape).saveAs(tapeFile);
     const verifiedTape=JSON.parse(execFileSync(python,['-B','-m','monument.tape',tapeFile],{cwd:engineDir,windowsHide:true}));
+    if(width===1440){
+      const verified=JSON.parse(execFileSync(python,['-B','-m','monument.momentum',activityFile('full'),tapeFile],
+        {cwd:engineDir,windowsHide:true}));
+      assert.deepEqual(verified,{verified:true,tape:delayed,minute:60,scenario:'normal',execution:'disabled',signal:'NO SIGNAL'});
+    }
     assert.deepEqual(verifiedTape,{verified:true,id:delayed,anchor:original,samples:240,minutes:60,
       classification:'synthetic-model',execution:'disabled'});
     await button('Close charts').click();
@@ -918,7 +1004,7 @@ try{
     assert.deepEqual(Buffer.from(restored),bytes);
     results.push({width,initial_ms:elapsed,original,replay,restored:expected,archived_reports:91,
       verifiedReports,verifiedTape,study_ms,verifiedStudy,forecast_ms,verifiedForecast,verifiedReview,
-      attribution_ms,verifiedAttribution,breadth_ms,verifiedBreadth,lateBreadth,correlation_ms,verifiedCorrelation,variance,direction});
+      attribution_ms,verifiedAttribution,breadth_ms,verifiedBreadth,lateBreadth,correlation_ms,verifiedCorrelation,variance,direction,momentum});
   }
   const cli=['-m','monument.worker','--root',process.env.Q_FLAGSHIP_DATA];
   const capture=['-m','monument.supervisor','--root',process.env.Q_FLAGSHIP_DATA,'--synthetic','--interval-ms','1300'];

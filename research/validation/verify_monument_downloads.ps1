@@ -13,6 +13,7 @@ $routes = [ordered]@{
     "attributions/$key/export" = 'attribution-'
     "breadth/$key/export" = 'breadth-'
     "correlation/$key/export" = 'correlation-'
+    "momentum/$key/export" = 'momentum-'
     "direction/$key/export" = 'direction-'
     "variance/$key/export" = 'variance-'
     "monitor/export/$key" = 'capture-'

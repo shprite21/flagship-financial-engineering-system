@@ -583,3 +583,12 @@
   .mn-breadth .mn-b-case{padding:8px 12px}
   .mn-b-detail dl{gap:6px}
 }
+
+.mn-momentum .mn-log-title a{display:inline-flex;align-items:center;gap:6px;margin-right:10px}
+.mn-momentum .mn-c-tools>span{color:var(--muted);margin-right:20px}
+.mn-momentum .mn-b-name .mn-tabs{margin-left:auto}
+.mn-momentum .mn-v-panel table+.mn-b-name{margin-top:15px}
+.mn-momentum .mn-m-gap{color:var(--warn)}
+.mn-momentum .mn-v-panel rect[fill=transparent]{cursor:crosshair}
+.mn-momentum details:last-child :is(td,th){text-align:left;vertical-align:top}
+.mn-momentum details:last-child td:nth-child(5){max-width:360px}

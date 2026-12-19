@@ -14,7 +14,7 @@ from data.nse_fo import Coverage
 from data.nse_identities import Timeline
 from data.synthetic_chain import EXPIRIES, SyntheticChain
 from evidence.storage import Store, canonical
-from monument import attribution, capture_log, channel, correlation, coverage, direction, forecasts, participation, receipts, surface, tape, variance
+from monument import attribution, capture_log, channel, correlation, coverage, direction, forecasts, momentum, participation, receipts, surface, tape, variance
 from monument.intraday import Request as TapeRequest
 from monument.schedule import Status, inspect
 from monument.restore import Restore, restore
@@ -139,6 +139,20 @@ def routes(get_store):
             if str(exc) == "Artifact unavailable or wrong type":
                 raise HTTPException(404, "Snapshot unavailable in this profile.") from None
             raise HTTPException(409, "Snapshot integrity check failed.") from None
+
+    @router.post("/momentum", response_model=momentum.View)
+    def study_momentum(selection: momentum.Request, db: registry):
+        return retrieve(db, selection, momentum.create)
+
+    @router.get("/momentum/{key}", response_model=momentum.View)
+    def read_momentum(key: Digest, db: registry):
+        return retrieve(db, key, momentum.read)
+
+    @router.get("/momentum/{key}/export", response_class=Response)
+    def export_momentum(key: Digest, db: registry):
+        value = retrieve(db, key, momentum.export)
+        return Response(value, media_type="application/json",
+                        headers={"Content-Disposition": f'attachment; filename="monument-momentum-{key}.json"'})
 
     @router.post("/direction", response_model=direction.View)
     def study_direction(selection: direction.Request, db: registry):

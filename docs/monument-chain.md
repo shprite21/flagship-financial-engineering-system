@@ -140,6 +140,31 @@ Spot, futures and options normally arrive 40, 80 and 120 ms after each mark. Eac
 
 For an independent comparison, run `& $py -B research/validation/audit_monument_tape.py $developmentProfile $builtProfile` at the repository root after both browser checks. The audit requires byte-identical downloads at three widths, recomputes clocks, prices and indicators, and checks that only the selected option loses minute 17 and five-minute bar 4. It integrates discounted option payoffs against a normal density from −12 to +12 standard deviations, split at the strike. Its absolute tolerance is `1e-8` per price and indicator. This is an independent check on the delayed fixture within that integration range.
 
+## Momentum and activity
+
+Choose **Replay charts → Momentum & activity**. The replay pauses at the latest closed minute. The chart inspection cursor is independent. The activity slider moves through the saved prefix and never advances the tape. The price horizon changes both plotted series. The volume window changes the lots table. The five-minute agreement readout keeps a fixed horizon. Reload the URL in its original local profile to recover the tape, cutoff and scenario. Escape returns to the same chart.
+
+**Try a controlled comparison.** On the fresh weekly fixture, choose the 25,000 call and delay its minute 17 mark. At minute 30 inspect baseline one-minute futures lots and then choose **8× volume · 30**. The 66 lots become 528 and five-minute relative volume changes from 1.096× to 2.752×. The call gets the same multiplier. Put activity, prices and the five-minute index score of about 0.753 stay unchanged. The two price scores almost overlap because this fictional future follows the index with a decaying basis. This example demonstrates the arithmetic only. It supplies no evidence of predictive value or independent market confirmation.
+
+**Price measures.** The [engine](../apps/engine/monument/price_momentum.py) computes close-to-close simple and log returns over 1, 5, 15 and 30 minutes. Fit log levels to elapsed minutes with an intercept over h + 1 closes. The slope uses log points per minute. Squared correlation measures fit and is unavailable for a flat series. Divide the log move by the square root of h times the mean square of the previous 20 one-minute log returns, then apply tanh. The scale window ends at the start of the move. Scores first appear at closes 22, 26, 36 and 51. Suppress scores for mean square at or below 10⁻¹⁶ or any absolute one-minute log change above 0.05 in either window. The five-minute score follows the [attribution convention](#signal-breakdown).
+
+- Wilder RSI seeds with 14 close changes. Update gains and losses with weight 1/14. Flat, all-gain and all-loss samples give 50, 100 and 0. True range includes the previous close. ATR is the mean of 14 true ranges. Compare close to EMA20 and TWAP on the original chart clock.
+- Parkinson variance per minute uses 20 squared log high/low ranges divided by 80 log 2. The width ratio divides the latest ten squared ranges summed by the preceding ten summed. Small denominators suppress the ratio. Breakouts require a close strictly outside the previous 20 bars. For 20 log changes calculate lag-one correlation, population skew, excess kurtosis, same-sign share and opposite-sign count. Exclude zero pairs from sign statistics.
+- The synthetic hour starts at 05:05 UTC on 14 December 2026. Opening gap uses assumed 11 December highs, lows and closes of 25,070 / 24,870 / 24,980 for spot and 25,112 / 24,909 / 25,032 for futures. The first 15-minute range appears at 05:20. The classic floor pivots and session extrema are reference levels. They establish no resting liquidity. Annualized basis uses (F/S − 1) divided by remaining ACT/365F years from the last mark to the monthly futures expiry.
+
+**Activity assumptions.** The [generator](../apps/engine/data/activity_path.py) adds separate fictional 15-second prints, cumulative lot counters and open interest for the same future and the selected call and put pair. It treats each model mark as a print price and adds 40 ms to receipt time. Each contract has ten fictional prior weekday sessions. These serve as time-of-day references without adjustment for moneyness, expiry day or actual exchange holidays. The index has no traded volume. No positions, fills, signed trading flow or portfolio exposures are inferred.
+
+1. [Difference](../apps/engine/monument/replay_flow.py) consecutive counters for the same contract from a zero start. Reject a decrease and any interval with a missing endpoint. A reset at minute 17 invalidates that minute and five-minute windows ending through 21. A missed final counter at minute 17 also invalidates minute 18 and five-minute windows through 22. A late option mark affects only the selected leg. Each affected stream loses session VWAP for the rest of the hour. Unaffected prints use lot-weighted prices.
+2. Divide one or five minutes of lots by the mean of the ten matched windows. Calculate the z-score with population standard deviation and empirical rank as the fraction at or below the observation. Distinguish incomplete history, zero mean and zero variation. Five-minute agreement needs same-sign nonzero index and futures scores and futures relative volume at least one. A low ratio gives a thin-volume label. This status never authorizes a signal.
+3. Keep the one-minute lot difference, open-interest change, premium change and premium acceleration separate. Compute signed and absolute spot delta and gamma with the frozen European model. The residual subtracts previous delta times the spot move from the premium move. Divide the premium move by previous delta for an equivalent index move only when its absolute value is at least 0.01. Missing premium endpoints suppress the comparison.
+
+**Reproduce.** Use **Export momentum**, then close the panel and use **Export full simulation**. The [reader](../apps/engine/monument/momentum.py) verifies the original simulation, rebuilds the selected prefix and checks canonical bytes. From `apps/engine` run the first command below. From the repository root use the second to compare three desktop sizes in both browser profiles. The independent check uses NumPy and SciPy to reconstruct prices, sensitivities, counters, time boundaries and indicators. Add `--tape $tape --momentum $momentum` to the [offline package command](#offline-replay-package).
+
+```powershell
+& ./.venv/Scripts/python.exe -B -m monument.momentum $momentum $tape
+& $py -B research/validation/audit_monument_momentum.py $developmentProfile $builtProfile
+```
+
 ## Spot forecast
 
 Select a contract, open **Replay charts** and choose **Spot forecast** at minute 30. This pauses the replay. The issue time follows the replay clock even when you inspect an earlier candle. All three models use **synthetic index spot** regardless of which contract or price series you selected. Trading stays disabled and the decision stays **NO SIGNAL**.
@@ -273,6 +298,9 @@ The browser uses the same-origin prefix `/integrations/engine/api/research/monum
 | POST `/tapes` | A synthetic simulation from snapshot ID `anchor`, selected `contract` and `latency` of `regular` or `delayed`. Returns the first 30 completed minutes |
 | GET `/tapes/{id}/frames/{minute}` | Verified closed bars through virtual minute 1–60 |
 | GET `/tapes/{id}/export` | Canonical JSON for the entire synthetic hour and embedded chain |
+| POST `/momentum` | Freeze closed observations with `{"tape":"<tape ID>","minute":30,"scenario":"normal"}`. Use minute 1–60 and normal, surge, late or reset |
+| GET `/momentum/{id}` | Rebuild the saved price and activity study from its tape |
+| GET `/momentum/{id}/export` | Download the closed bars, activity inputs, feature definitions, per-minute digests and measures |
 | POST `/forecasts` | Freeze a book with `{"tape":"<tape ID>","minute":30,"gap":false}` at minute 1–60 |
 | POST `/forecasts/{book}/reviews` | Review a frozen book with `{"advance":60}`. Allowed advances are 0, 5, 15, 30 and 60 minutes |
 | GET `/forecasts/{id}` | Reconstruct a forecast or review by its saved ID |

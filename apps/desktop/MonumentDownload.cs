@@ -29,6 +29,7 @@ public static class MonumentDownload
             case "attributions": prefix = "attribution-"; break;
             case "breadth": prefix = "breadth-"; break;
             case "correlation": prefix = "correlation-"; break;
+            case "momentum": prefix = "momentum-"; break;
             case "direction": prefix = "direction-"; break;
             case "variance": prefix = "variance-"; break;
             default: return false;

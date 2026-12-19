@@ -6,6 +6,7 @@ import { chartLink, fetchFrame, tapeExport, type Bar, type Cursor, type Frame,
   type Latency, type Stream, type View } from "@/lib/monument-tape";
 import type { Snapshot } from "@/lib/monument";
 import { ForecastLab } from "./forecast-lab";
+import { MomentumLab } from "./momentum-lab";
 
 const value = (n?:number|null) => n == null ? "—" : n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
 const clock = (s:string) => s.slice(11,16);
@@ -96,6 +97,8 @@ export function ChartReplay({anchor, initial, close}:{
   const [focus,selectMinute]=useState(initial.focus);
   const [forecast,openForecast]=useState<string|null>(()=>initial.cursor?
     new URL(window.location.href).searchParams.get("forecast"):null);
+  const [momentum,openMomentum]=useState<string|null>(()=>initial.cursor&&forecast===null?
+    new URL(window.location.href).searchParams.get("momentum"):null);
   useEffect(()=>{
     const modal=dialog.current!;
     modal.showModal();
@@ -156,6 +159,10 @@ export function ChartReplay({anchor, initial, close}:{
   return <dialog ref={dialog} className="mn-log mn-chart" aria-labelledby="mn-chart-title" onCancel={close}>
     <div className="mn-log-title">
       <h2 id="mn-chart-title">Linked charts</h2><span>Simulated marks · No orders</span>
+      <button className="mn-forecast-open" disabled={busy||!visible} onClick={()=>{
+        play(false);
+        openMomentum("");
+      }}>Momentum &amp; activity</button>
       <button className="mn-forecast-open" disabled={busy||!visible} onClick={()=>{
         play(false);
         openForecast("");
@@ -221,6 +228,12 @@ export function ChartReplay({anchor, initial, close}:{
         </details>
         <a href={tapeExport(visible.id)} download><Download size={15}/> Export full simulation</a>
       </div>
+      {momentum!==null && <MomentumLab frame={visible} restore={momentum} close={()=>{
+        const url=new URL(window.location.href);
+        url.searchParams.delete("momentum");
+        window.history.replaceState(window.history.state,"",url);
+        openMomentum(null);
+      }}/>}
       {forecast!==null && <ForecastLab frame={visible} restore={forecast} close={()=>{
         const url=new URL(window.location.href);
         url.searchParams.delete("forecast");
