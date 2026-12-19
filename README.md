@@ -1,5 +1,7 @@
 # Flagship Financial Engineering System
 
+[![Windows verification](https://github.com/shprite21/flagship-financial-engineering-system/actions/workflows/research-verification.yml/badge.svg?branch=dot%2Ffes-review-reproducibility-20261219)](https://github.com/shprite21/flagship-financial-engineering-system/actions/workflows/research-verification.yml?query=branch%3Adot%2Ffes-review-reproducibility-20261219) [![Linux verification](https://github.com/shprite21/flagship-financial-engineering-system/actions/workflows/linux-verification.yml/badge.svg?branch=dot%2Ffes-review-reproducibility-20261219)](https://github.com/shprite21/flagship-financial-engineering-system/actions/workflows/linux-verification.yml?query=branch%3Adot%2Ffes-review-reproducibility-20261219)
+
 A financial engineering terminal for testing signals, valuing derivatives and bonds, and comparing portfolio policies after execution costs. A React workbench connects through a loopback gateway to bounded Python research and TypeScript backtesting services. The experiment registry stores exact model inputs, source fingerprints and results. The prospective paper simulator and private investment ledger use separate accounts. [Architecture and data flows](docs/implementation.md)
 
 ## Monument — Powered by FES
@@ -54,6 +56,14 @@ The two strategy studies use 1,255 historical sessions from January 4, 2021 thro
 
 **Forward trading evidence.** The November 16, 2026 audit found two demo registrations, zero forward signals or observations, and zero deployments in the two retained local paper stores. No broker receipt was available. The terminal has a prospective simulator and a read-only Alpaca paper receipt exporter. Future track-record claims require dated fills attributable to a frozen strategy. [Execution evidence](research/execution/README.md) · [Store audit](research/execution/paper-store-audit.json)
 
+### December research review
+
+[Evidence and interview derivations](docs/four-engine-review.md) · [Public-data replay input](research/public-replay/README.md) · [Review branch history](https://github.com/shprite21/flagship-financial-engineering-system/commits/dot/fes-review-reproducibility-20261219/)
+
+The public replay uses a pinned French industry-portfolio archive without private prices or broker credentials. It is a retrospective US research proxy, not an exact reproduction of the original private-data studies or a trading signal.
+
+The review adds a turnover sensitivity study, a stat-arb multiplicity and synthetic selection audit, a paired hedge risk-cost frontier and equivalent-input C++/Python timing comparison, and additional VaR/ES diagnostics. Read the linked results before quoting them. No default strategy was promoted.
+
 ## Run the terminal
 
 Use Windows, Node.js 24+ with npm, and Python 3.12. From a fresh checkout in PowerShell:
@@ -86,6 +96,15 @@ node --test research/execution/paper-receipt.test.mjs
 On Windows, verification selects one Node executable in PATH order and checks its
 version before running the suite (Node 24 in GitHub Actions, Node 24 or newer locally).
 To check duplicate Node paths directly, run `./research/validation/test_verification_node.ps1`.
+
+On Linux or WSL, with Python 3.12, Node 24, Make and a full, separate Linux checkout, use:
+
+```sh
+make setup-linux
+make verify-linux
+```
+
+This verifies the engine, web, gateway, production build and archived derived ledgers. It does not start the native Windows app, read private prices, or contact a broker. For the input download alone, follow the [public replay guide](research/public-replay/README.md).
 
 After building the web app, run `node scripts/verify-desktop-session.mjs` from `apps/web`
 with Playwright and Edge installed. It uses an isolated, synthetic-only desktop service,

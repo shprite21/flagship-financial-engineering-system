@@ -3,10 +3,10 @@
 PYTHON ?= python3.12
 NODE ?= node
 NPM ?= npm
-ENGINE_VENV ?= $(CURDIR)/apps/engine/.venv
+ENGINE_VENV ?= $(CURDIR)/.tools/fes-linux-venv
 ENGINE_PYTHON ?= $(ENGINE_VENV)/bin/python
 
-.PHONY: help check-linux-tools setup-linux verify-linux verify-ledgers verify-public-tools check-linux-engine test-linux-engine test-linux-web test-linux-gateway build-linux-web
+.PHONY: help check-linux-tools setup-linux verify-linux verify-ledgers verify-public-tools verify-review-research check-linux-engine test-linux-engine test-linux-web test-linux-gateway build-linux-web
 
 help:
 	@printf '%s\n' \
@@ -14,10 +14,14 @@ help:
 	  'make verify-linux        Run retained ledgers, offline fixture tests, engine, gateway, web and build.' \
 	  'make verify-ledgers      Check committed derived ledgers and source hashes (full Git history).' \
 	  'make verify-public-tools Test public-data tooling with offline fixtures; no downloads.' \
+	  'make verify-review-research Test offline risk diagnostics and paired hedge/pricer experiments.' \
+	  'Use a separate checkout on WSL; node_modules contains platform-specific packages.' \
 	  'Private raw-price replay, Windows native launch, and provider/broker access are not verified.'
 
 check-linux-tools:
 	@test "$$(uname -s)" = Linux || { echo 'Use Linux/WSL or verify-v2.ps1 on Windows.' >&2; exit 1; }
+	@test ! -e apps/web/node_modules/.bin/vinext.cmd || \
+	  { echo 'Windows web dependencies detected. Use a separate Linux/WSL checkout.' >&2; exit 1; }
 	@"$(PYTHON)" -c 'import sys; sys.exit(0 if sys.version_info[:2] == (3, 12) else "Linux verification requires Python 3.12.")'
 	@"$(NODE)" -e 'if (process.versions.node.split(".")[0] !== "24") { console.error("Linux verification requires Node 24."); process.exit(1); }'
 
@@ -37,7 +41,7 @@ verify-linux: check-linux-tools check-linux-engine
 	  OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONNOUSERSITE=1 \
 	  PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 \
 	  "$(MAKE)" PYTHON="$(PYTHON)" NODE="$(NODE)" ENGINE_PYTHON="$(ENGINE_PYTHON)" \
-	  verify-ledgers verify-public-tools test-linux-engine test-linux-web test-linux-gateway build-linux-web
+	  verify-ledgers verify-public-tools verify-review-research test-linux-engine test-linux-web test-linux-gateway build-linux-web
 
 check-linux-engine:
 	@test -x "$(ENGINE_PYTHON)" || { echo 'Missing engine environment: run make setup-linux.' >&2; exit 1; }
@@ -52,6 +56,10 @@ verify-ledgers:
 
 verify-public-tools:
 	"$(PYTHON)" -B -m unittest discover -s research/public-replay -v
+
+verify-review-research: check-linux-engine
+	"$(ENGINE_PYTHON)" -B -m unittest discover -v -s research/engine-improvements/risk
+	"$(ENGINE_PYTHON)" -B -m unittest discover -v -s research/engine-improvements/hedge-frontier
 
 test-linux-engine:
 	cd apps/engine && "$(ENGINE_PYTHON)" -B -m pytest --tb=short

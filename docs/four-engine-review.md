@@ -9,6 +9,15 @@ This change set responds to the December 19 review. The [historical ledger](../r
 | Did delta hedging create alpha? | The synthetic experiment reduced residual exposure. In the original study hedge fees/slippage are a large, measurable drag. | Delta reduction is not proof of a gain in expected P&L. Terminal mark risk, liquidation risk and cost must be reported separately. |
 | Was 95% tail risk accurate? | In the original private sample, 75 of 1,508 days breached VaR and the mean realized loss on a breach exceeded forecast ES. | The breach frequency does not show whether hits cluster, whether ES is calibrated, or whether another model improves tail forecasts. |
 
+## Results from this branch
+
+| Workstream | Observed result |
+| --- | --- |
+| [HMM turnover controls](hmm-turnover-study.md) | On the French portfolio proxy, the fixed combined control moved after-cost Sharpe from −0.113 to +0.470 and turnover from 25.03× to 9.98×. The paired 20-session block interval for the Sharpe change was [+0.170, +1.014]. This is an exploratory replay with unmatched exposures, not the original equity panel, a forward test, or a promotion. |
+| [Stat-arb selection](../research/validation/stat-arb-multiplicity/README.md) | Archived 36-pair family × ten folds: 23/360 raw passes, zero after correction, and no funded trades. The original nested optimizer completed seven trials on an invented fixed pair. A prespecified stress broke one of the nominally selected synthetic pairs; no live market edge follows. |
+| [Dealer hedge frontier and speed](../research/engine-improvements/hedge-frontier/README.md) | On 128 matched synthetic paths, a 40-share band reduced stock friction from $8.05 to $3.70 while terminal loss ES95 rose from $60.69 to $174.25. The identical 5,000-input contract produced matching prices and Greeks (max price error 5.68×10⁻¹⁴); warm compute was 0.98 ms C++ versus 37.61 ms Python in one Linux run, not an app-wide speed claim. |
+| [Tail diagnostics](../research/engine-improvements/risk/DIAGNOSTICS.md) | On the reused public panel, the older-period plain Gaussian hit count looked plausible (exact coverage p=.442) but clustered (first-order independence p≈.000061). In the 209-session later comparison, Student-t worsened the matched-filter joint VaR/ES score by +0.01387. No model was promoted. |
+
 ## Derive it live
 
 - **Regime:** For filtered probabilities, predict with last period's weights times the transition matrix, multiply by the current likelihood, then normalize. Don't use a smoothed state estimated after the decision date in a trade. A no-trade band suppresses reallocations when the target barely moves; an interval gate and a smoothed **allocation target** change rebalancing, not the observations. Compare one baseline and fixed alternatives on identical sessions and costs.
