@@ -7,15 +7,19 @@ From apps/engine:
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
+from contextlib import contextmanager
 from dataclasses import replace
 from functools import lru_cache
 from importlib.metadata import version
-from itertools import product
+from itertools import groupby, product
 import json
 import math
+from multiprocessing import get_context
 from pathlib import Path
 import platform
 import re
+import sqlite3
 from time import monotonic
 from typing import Annotated, Literal
 
@@ -33,6 +37,7 @@ from research.workspace import (
 CAMPAIGN = "strategy_factory_campaign_v1"
 TRIAL = "strategy_factory_trial_v1"
 MAX_CANDIDATES = 1024
+MAX_WORKERS = 6
 DEVELOPMENT = 720
 WARMUP = 252
 TICKERS = ("AAPL", "MSFT", "AMZN", "GOOGL", "META", "JPM", "XOM", "UNH")
@@ -125,7 +130,8 @@ def register(store, grid):
     start = monotonic()
     _, body, duplicates = plan(grid)
     key = store.put(CAMPAIGN, body)
-    return {"campaign": key, "registered": len(body["candidates"]), "deduplicated": duplicates,
+    return {"campaign": key, "generated": len(body["candidates"])+duplicates,
+            "registered": len(body["candidates"]), "deduplicated": duplicates,
             "registration_seconds": round(monotonic()-start, 6)}
 
 
@@ -189,6 +195,143 @@ def candidate_results(store, key, body):
     return results
 
 
+def scored_paths(row):
+    metrics = row["metrics"]
+    return metrics["base"]["daily_net_returns_hash"], metrics["double_cost"]["daily_net_returns_hash"]
+
+
+def distinct_counts(results):
+    hashes = [scored_paths(row) for row in results.values() if row["status"] == "completed"]
+    return {
+        "distinct_base_paths": len({pair[0] for pair in hashes}),
+        "distinct_double_cost_paths": len({pair[1] for pair in hashes}),
+        "distinct_paired_paths": len(set(hashes)),
+        "duplicate_paired_paths": len(hashes)-len(set(hashes)),
+    }
+
+
+def leaderboard(store, key, limit=20):
+    """Screen by doubled-cost net return; exact path duplicates count as one entry."""
+    if type(limit) is not int or not 1 <= limit <= 100:
+        raise ValueError("Leaderboard limit must be 1–100")
+    body = store.get(key, CAMPAIGN)
+    results = candidate_results(store, key, body)
+    by_id = {r["id"]: r for r in body["candidates"]}
+    groups = {}
+    excluded = dict(no_turnover=0, nonfinite_score=0)
+    for candidate, row in sorted(results.items()):
+        if row["status"] != "completed":
+            continue
+        base, stress = (row["metrics"][cost] for cost in ("base", "double_cost"))
+        if not base["turnover_sessions"] or not stress["turnover_sessions"]:
+            excluded["no_turnover"] += 1
+            continue
+        values = [m["net_metrics"].get("total_return") for m in (base, stress)]
+        if any(v is None or not math.isfinite(v) for v in values):
+            excluded["nonfinite_score"] += 1
+            continue
+        hashes = scored_paths(row)
+        if hashes in groups:
+            prior = groups[hashes]
+            if (prior["base_net_return"], prior["double_cost_net_return"]) != tuple(values):
+                raise ValueError("Candidates with identical scored paths have conflicting performance")
+            prior["equivalent_candidate_ids"].append(candidate)
+            continue
+        groups[hashes] = dict(
+            candidate=by_id[candidate], trial_id=row["id"], equivalent_candidate_ids=[candidate],
+            base_net_return=values[0], double_cost_net_return=values[1],
+            double_cost_max_drawdown=stress["net_metrics"].get("max_drawdown"),
+            base_turnover=base["turnover_sum"], observations=stress["observations"],
+        )
+    ranked = sorted(groups.values(), key=lambda g: (
+        -g["double_cost_net_return"], -g["base_net_return"], g["candidate"]["id"]
+    ))
+    return {
+        "campaign": key, "classification": "descriptive-synthetic-development-leaderboard",
+        "execution": "disabled", "promotion": "not_authorized", "validated_alpha": False,
+        "registered": len(by_id), "terminal": len(results), "partial": len(results) < len(by_id),
+        "distinct_eligible_paths": len(ranked), "excluded": excluded,
+        "rows": [dict(rank=i, **row) for i, row in enumerate(ranked[:limit], 1)],
+    }
+
+
+@contextmanager
+def profile_runner(store):
+    """Prevent concurrent mutations from this CLI without leaving stale pidfiles."""
+    connection = sqlite3.connect(store.root / "factory-runner.sqlite", timeout=0)
+    try:
+        try:
+            connection.execute("BEGIN EXCLUSIVE")
+        except sqlite3.OperationalError as error:
+            if getattr(error, "sqlite_errorcode", None) in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED):
+                raise ValueError("A factory runner already owns this profile") from None
+            raise
+        try:
+            yield
+        finally:
+            connection.rollback()
+    finally:
+        connection.close()
+
+def trial_entry(evaluate, key, row):
+    entry = dict(campaign=key, candidate=row["id"], status="completed")
+    try:
+        entry["metrics"] = evaluate(row)
+    except (ValueError, ArithmeticError) as error:
+        entry.update(status="failed", failure=type(error).__name__)
+    return entry
+
+
+_WORKER_EVAL = None
+_WORKER_THREADS = None
+
+
+def _initialize_worker(bundle):
+    from threadpoolctl import threadpool_limits
+
+    global _WORKER_EVAL, _WORKER_THREADS
+    _WORKER_THREADS = threadpool_limits(limits=1)
+    _WORKER_EVAL = evaluator(bundle)
+
+
+def _evaluate_group(key, candidate_rows):
+    return [trial_entry(_WORKER_EVAL, key, row) for row in candidate_rows]
+
+
+def _parallel(store, key, bundle, rows, workers, cap, boundary):
+    """Submit one small decision group per worker. Persist all receipts in the owner."""
+    def signal_key(row):
+        return row["strategy"], row["lookback"], row["regime_enabled"]
+
+    queue = iter(tuple(group) for _, group in groupby(rows[:cap], key=signal_key))
+    pending, completed = set(), []
+    admitted = 0
+    stop = None
+    with ProcessPoolExecutor(
+        max_workers=workers, mp_context=get_context("spawn"),
+        initializer=_initialize_worker, initargs=(bundle,),
+    ) as pool:
+        while pending or stop is None:
+            while stop is None and len(pending) < workers:
+                stop = boundary(admitted)
+                if stop:
+                    break
+                batch = next(queue, None)
+                if batch is None:
+                    stop = "exhausted"
+                    break
+                pending.add(pool.submit(_evaluate_group, key, batch))
+                admitted += len(batch)
+            if not pending:
+                break
+            done, pending = wait(pending, timeout=.1, return_when=FIRST_COMPLETED)
+            for future in done:
+                for entry in future.result():
+                    store.put(TRIAL, entry)
+                    completed.append(entry["status"] == "completed")
+    return completed, stop
+
+
 def status(store, key, *, include_results=False):
     body = store.get(key, CAMPAIGN)
     completed = candidate_results(store, key, body)
@@ -196,6 +339,7 @@ def status(store, key, *, include_results=False):
     return {
         "campaign": key, "registered": len(body["candidates"]), "completed": count,
         "failed": len(completed)-count, "remaining": len(body["candidates"])-len(completed),
+        **distinct_counts(completed),
         "classification": body["classification"], "execution": body["execution"],
         "promotion": body["promotion"],
         **({"plan": body, "results": [
@@ -204,47 +348,55 @@ def status(store, key, *, include_results=False):
     }
 
 
-def run(store, key, limit=16, seconds=600., cancelled=lambda: False):
+def run(store, key, limit=16, seconds=600., cancelled=lambda: False, *, workers=1):
     if (type(limit) is not int or not 1 <= limit <= MAX_CANDIDATES or
             not math.isfinite(seconds) or not 0 < seconds <= 600):
         raise ValueError("Use 1–1024 trials and a scheduling budget in (0, 600] seconds")
+    if type(workers) is not int or not 1 <= workers <= MAX_WORKERS:
+        raise ValueError("Use 1–6 workers")
     began = monotonic()
-    saved = store.get(key, CAMPAIGN)
-    bundle, body, _ = plan(Grid.model_validate(saved["spec"]))
-    if canonical(saved) != canonical(body):
-        raise ValueError("Campaign data, engine or runtime changed; register a new campaign")
-    existing = candidate_results(store, key, body)
-    evaluate = evaluator(bundle)
-    attempted = []
-    finished = 0
-    # Bound admissions at each trial boundary; an already started trial may finish after deadline.
-    reason = "exhausted"
-    for row in body["candidates"]:
-        if row["id"] in existing:
-            continue
-        if cancelled():
-            reason = "cancelled"
-            break
-        if len(attempted) >= limit:
-            reason = "trial_limit"
-            break
-        if monotonic() - began >= seconds:
-            reason = "time_budget"
-            break
-        entry = dict(campaign=key, candidate=row["id"], status="completed")
-        try:
-            entry["metrics"] = evaluate(row)
-        except (ValueError, ArithmeticError) as error:
-            entry.update(status="failed", failure=type(error).__name__)
-        result_id = store.put(TRIAL, entry)
-        attempted.append(result_id)
-        finished += entry["status"] == "completed"
+    with profile_runner(store):
+        saved = store.get(key, CAMPAIGN)
+        bundle, body, _ = plan(Grid.model_validate(saved["spec"]))
+        if canonical(saved) != canonical(body):
+            raise ValueError("Campaign data, engine or runtime changed; register a new campaign")
+        existing = candidate_results(store, key, body)
+        rows = [row for row in body["candidates"] if row["id"] not in existing]
+        cap = min(len(rows), limit)
+
+        def boundary(admitted):
+            if admitted >= cap:
+                return "exhausted" if admitted == len(rows) else "trial_limit"
+            if cancelled():
+                return "cancelled"
+            if monotonic()-began >= seconds:
+                return "time_budget"
+            return None
+
+        stop = boundary(0)
+        if stop:
+            completed = []
+        elif workers > 1:
+            completed, stop = _parallel(store, key, bundle, rows, workers, cap, boundary)
+        else:
+            completed = []
+            evaluate = evaluator(bundle)
+            for row in rows:
+                stop = boundary(len(completed))
+                if stop:
+                    break
+                entry = trial_entry(evaluate, key, row)
+                store.put(TRIAL, entry)
+                completed.append(entry["status"] == "completed")
+            stop = stop or boundary(len(completed))
+        summary = status(store, key)
     spent = monotonic()-began
+    finished = sum(completed)
     return {
-        **status(store, key), "computed_now": finished, "attempts_now": len(attempted),
+        **summary, "computed_now": finished, "attempts_now": len(completed), "workers": workers,
         "elapsed_seconds": round(spent, 6),
         "completed_per_minute_this_run": round(finished*60/spent, 3),
-        "stop": reason,
+        "stop": stop,
     }
 
 
@@ -256,12 +408,15 @@ def main():
     choices = planning.add_mutually_exclusive_group()
     choices.add_argument("--preset", choices=["starter", "throughput"])
     choices.add_argument("--grid", type=Path)
-    for action in ("run", "status"):
+    for action in ("run", "status", "leaderboard"):
         command = sub.add_parser(action)
         command.add_argument("campaign")
         if action == "run":
             command.add_argument("--limit", type=int, default=16)
             command.add_argument("--seconds", type=float, default=600.)
+            command.add_argument("--workers", type=int, default=1)
+        elif action == "leaderboard":
+            command.add_argument("--limit", type=int, default=20)
         else:
             command.add_argument("--export", action="store_true")
     args = parser.parse_args()
@@ -280,7 +435,9 @@ def main():
                 grid = preset(args.preset or "starter")
             result = register(store, grid)
         elif args.action == "run":
-            result = run(store, args.campaign, args.limit, args.seconds)
+            result = run(store, args.campaign, args.limit, args.seconds, workers=args.workers)
+        elif args.action == "leaderboard":
+            result = leaderboard(store, args.campaign, args.limit)
         else:
             result = status(store, args.campaign, include_results=args.export)
     except KeyboardInterrupt:

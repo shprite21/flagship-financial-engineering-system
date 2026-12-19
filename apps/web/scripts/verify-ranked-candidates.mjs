@@ -22,6 +22,12 @@ try {
   const decision=page.getByRole('dialog',{name:'CE / PE decision replay',exact:true});
   const ranking=decision.getByRole('region',{name:'Ranked alternatives',exact:true});
   const table=ranking.getByRole('table',{name:'Ranked CE PE alternatives',exact:true});
+  const inspector=ranking.getByRole('region',{name:'Contract quote evidence',exact:true});
+  const references=inspector.getByRole('region',{name:'Frozen quote input',exact:true});
+  const receipts=inspector.getByRole('table',{name:'Recorded quote receipts',exact:true});
+  const inspect=contract=>table.getByRole('button',{name:'Inspect '+contract,exact:true}).click();
+  const inspected=()=>new URL(page.url()).searchParams.get('rankedContract');
+  const times=locator=>locator.locator('time').evaluateAll(xs=>xs.map(e=>e.dateTime));
   const candidateRows=()=>table.locator('tbody tr');
   const rankID=()=>new URL(page.url()).searchParams.get('candidateRank');
   const openDecision=()=>chart.getByRole('button',{name:'CE / PE decision replay',exact:true}).click();
@@ -74,6 +80,15 @@ try {
   assert.equal(frozen.book.candidates.length,12);
   assert.equal(await table.getByRole('columnheader',{name:'Quote-side result'}).count(),0);
   await checkRows(frozen);
+  const inspectedContract=frozen.book.pairs[0].contracts[0];
+  const frozenQuote=frozen.book.pairs[0].issue.legs[0].quote;
+  await inspect(inspectedContract);
+  await inspector.waitFor();
+  assert.equal(inspected(),inspectedContract);
+  assert.deepEqual(await times(references.locator('dd')),[frozenQuote.event,frozenQuote.received]);
+  assert.equal(await inspector.getByRole('list',{name:'Six stressed scenarios',exact:true}).locator('li').count(),6);
+  assert.equal(await receipts.count(),0);
+  await inspector.getByText('Outcomes and later receipts stay hidden until the ranked review is revealed.',{exact:true}).waitFor();
 
   const revealed=rankResponse('POST','/'+issue+'/review');
   await ranking.getByRole('button',{name:'Reveal ranked quote outcomes',exact:true}).click();
@@ -86,6 +101,28 @@ try {
   assert.equal(outcome.review.issue_id,issue);
   assert.equal(outcome.review.no_trade_net_inr,0);
   await checkRows(outcome);
+  const pair=outcome.review.pairs[0];
+  const scored=pair.outcomes[0];
+  assert.equal(scored.status,'matured');
+  async function checkQuoteEvidence(){
+    assert.equal(inspected(),inspectedContract);
+    await receipts.waitFor();
+    const rows=receipts.locator('tbody tr');
+    const ordered=[...pair.receipts[0]].sort((a,b)=>Date.parse(a.received)-Date.parse(b.received)||a.sequence-b.sequence);
+    assert.equal(await rows.count(),ordered.length);
+    for(const [i,q] of ordered.entries()){
+      const row=rows.nth(i);
+      assert.equal(await row.getAttribute('data-sequence'),String(q.sequence));
+      assert.deepEqual(await times(row),[q.event,q.received]);
+      const used=q.sequence===scored.entry.sequence?'Entry ask used for pricing':
+        q.sequence===scored.exit.sequence?'Exit bid used for pricing':'Observed only';
+      await row.getByText(used,{exact:true}).waitFor();
+    }
+    assert.equal(await receipts.getByText('Entry ask used for pricing',{exact:true}).count(),1);
+    assert.equal(await receipts.getByText('Exit bid used for pricing',{exact:true}).count(),1);
+  }
+  await checkQuoteEvidence();
+  const reviewedUrl=page.url();
   const restored=rankResponse('GET','/'+review);
   await page.reload();
   assert.ok((await restored).ok());
@@ -93,6 +130,10 @@ try {
   assert.equal(rankID(),review);
   await checkRows(outcome);
   assert.deepEqual(await download(review),outcome);
+  await checkQuoteEvidence();
+  await inspector.getByRole('button',{name:'Close contract quote evidence',exact:true}).click();
+  await inspector.waitFor({state:'hidden'});
+  assert.equal(inspected(),null);
 
   await decision.getByRole('button',{name:'Hide ranked alternatives',exact:true}).click();
   await ranking.waitFor({state:'hidden'});
@@ -106,16 +147,35 @@ try {
   assert.equal(await candidateRows().first().getAttribute('data-selected'),'true');
   assert.equal(await table.locator('[data-rank]').count(),0);
   assert.equal(await table.getByText('Rejected',{exact:true}).count(),12);
+  const warmup=await download(rankID());
+  await inspect(warmup.book.pairs[0].contracts[0]);
+  await inspector.waitFor();
+  await inspector.getByText('No stress values were produced for this candidate.',{exact:true}).waitFor();
+  await ranking.getByRole('button',{name:'Reveal ranked quote outcomes',exact:true}).click();
+  await table.getByRole('columnheader',{name:'Quote-side result'}).waitFor();
+  await receipts.waitFor();
+  assert.ok(await receipts.getByText('Observed only',{exact:true}).count()>0);
+  assert.equal(await receipts.getByText(/used for pricing/).count(),0);
   await decision.getByRole('button',{name:'Close decision replay',exact:true}).click();
   assert.equal(rankID(),null);
+  assert.equal(inspected(),null);
 
   const refused=await fetch(app.origin+route+'/'+issue+'/orders',{
     method:'POST',headers:{Origin:app.origin,'Content-Type':'application/json'},body:'{}',
   });
   assert.equal(refused.status,404);
+
+  // A claimed pricing quote must exactly match a received observation in the same review.
+  const altered=structuredClone(outcome);
+  altered.review.pairs[0].outcomes[0].entry.sequence+=1_000_000;
+  await page.route(app.origin+route+'/'+review,r=>r.fulfill({json:altered}),{times:1});
+  await page.goto(reviewedUrl);
+  await ranking.getByRole('alert').getByText('Couldn’t open ranked alternatives.').waitFor();
+  assert.equal(await inspector.count(),0);
+  assert.equal(await receipts.count(),0);
   assert.deepEqual(errors,[]);
   console.log(JSON.stringify({verified:true,build:app.build,issue,review,alternatives:12,ranked:frozen.book.candidates.filter(c=>c.illustrative_rank!==null).length,
-    rejectedWarmup:12,exportAndRestore:true,signal:'NO SIGNAL',execution:'disabled'}));
+    rejectedWarmup:12,exportAndRestore:true,contractQuoteTrace:true,tamperedReceiptRejected:true,signal:'NO SIGNAL',execution:'disabled'}));
 } finally {
   await browser?.close();
   await app.close();

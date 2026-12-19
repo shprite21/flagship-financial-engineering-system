@@ -45,10 +45,12 @@ def test_crossed_and_duplicates_fail():
         m.Request(**(req.model_dump()|{"horizon":req.horizon+m.timedelta(days=1)}))
 
 
-def test_content_verified_cli(tmp_path):
+@pytest.mark.parametrize("terminator", (b"", b"\n", b"\r\n"))
+def test_content_verified_cli(tmp_path, terminator):
     cmd=[sys.executable,"-B","-m","qresearch.multileg_scenarios"]
     path=tmp_path/"scenario.json"
     raw=subprocess.check_output([*cmd,"--example","calendar"])
+    raw = raw.rstrip(b"\r\n") + terminator
     path.write_bytes(raw)
     verified=json.loads(subprocess.check_output([*cmd,"--verify",str(path)]))
     assert verified==dict(id=json.loads(raw)["id"],verified=True,execution="disabled")

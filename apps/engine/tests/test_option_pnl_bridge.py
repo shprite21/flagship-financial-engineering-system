@@ -36,10 +36,12 @@ def test_put_lambda_signed_and_invalid_clocks_fail():
         b.Request(**(req.model_dump()|{"exit":req.exit.model_dump()|{"bid":162.001}}))
 
 
-def test_cli_exact_verification_and_mutation_rejected(tmp_path):
+@pytest.mark.parametrize("terminator", (b"", b"\n", b"\r\n"))
+def test_cli_exact_verification_and_mutation_rejected(tmp_path, terminator):
     command=[sys.executable,"-B","-m","qresearch.option_pnl_bridge"]
     raw=subprocess.check_output([*command,"--example"])
     path=tmp_path/"evidence.json"
+    raw = raw.rstrip(b"\r\n") + terminator
     path.write_bytes(raw)
     assert json.loads(subprocess.check_output([*command,"--verify",str(path)]))["id"]==json.loads(raw)["id"]
     path.write_bytes(raw.replace(b'"net_inr":675.0',b'"net_inr":675.1',1))

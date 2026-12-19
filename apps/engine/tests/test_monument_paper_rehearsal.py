@@ -186,7 +186,8 @@ def test_future_changes_cannot_change_entry_and_resume_rejects_revisions(exports
         p.advance_drill(plan.model_copy(update={"id": "f"*64}), "issue")
 
 
-def test_cli_new_process_can_resume_and_export_byte_identical_result(exports, tmp_path):
+@pytest.mark.parametrize("terminator", (b"\n", b"\r\n"))
+def test_cli_new_process_can_resume_and_export_byte_identical_result(exports, tmp_path, terminator):
     import json
     import subprocess
     import sys
@@ -206,9 +207,11 @@ def test_cli_new_process_can_resume_and_export_byte_identical_result(exports, tm
         command = [sys.executable, "-B", "-m", "monument.paper_rehearsal", *(str(a) for a in args)]
         return subprocess.check_output(command, cwd=engine)
 
-    plan_file.write_bytes(cli("plan-drill", risk_file, issue_file, "--scenario", "exit_bid_recovers"))
+    plan_file.write_bytes(cli("plan-drill", risk_file, issue_file, "--scenario", "exit_bid_recovers")
+                          .rstrip(b"\r\n") + terminator)
     assert json.loads(plan_file.read_bytes())["id"] == plan.id
-    receipt.write_bytes(cli("advance-drill", plan_file, "--stage", "entry", "--review", review_file))
+    receipt.write_bytes(cli("advance-drill", plan_file, "--stage", "entry", "--review", review_file)
+                        .rstrip(b"\r\n") + terminator)
     with_resume = cli("advance-drill", plan_file, "--stage", "exit", "--review", review_file, "--resume", receipt)
     assert cli("advance-drill", plan_file, "--stage", "exit", "--review", review_file) == with_resume
     body = json.loads(with_resume)["body"]

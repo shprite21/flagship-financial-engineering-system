@@ -190,6 +190,7 @@ export function DecisionReplay({frame,restore,close}:{frame:Frame;restore:string
         else{
           const url=new URL(window.location.href);
           url.searchParams.delete("candidateRank");
+          url.searchParams.delete("rankedContract");
           window.history.replaceState(window.history.state,"",url);
           openRanking(null);
         }

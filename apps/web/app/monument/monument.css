@@ -597,3 +597,21 @@
 .mn-rank-proof code{overflow-wrap:anywhere}
 .mn-rank-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:8px 0}
 .mn-rank-actions a{display:inline-flex;align-items:center;gap:6px;color:var(--gold)}
+
+
+/* Rank drill-through: contracts link to their frozen inputs and their recorded review only. */
+.mn-rank .mn-rank-contract{padding:0;text-align:left;color:var(--gold);background:transparent;border:none}
+.mn-rank-contract:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.mn-rank-table [data-inspected=true]{outline:1px dashed var(--gold);outline-offset:-1px}
+.mn-rank-inspect{margin:9px 0;padding:9px 12px;background:var(--raised);border:1px solid var(--line);border-radius:6px}
+.mn-rank-inspect-title{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.mn-rank-inspect h4,.mn-rank-inspect h5{margin:5px 0}
+.mn-rank-inspect-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px}
+.mn-rank-inspect dl{display:grid;gap:4px;margin:7px 0}
+.mn-rank-inspect dd{margin:0;overflow-wrap:anywhere}
+.mn-rank-inspect dt,.mn-rank-inspect small{color:var(--muted)}
+.mn-rank-inspect small{display:block}
+.mn-rank table.mn-rank-receipts{min-width:535px}
+.mn-rank-receipts time,.mn-rank-quote-times time{white-space:nowrap;font-variant-numeric:tabular-nums}
+.mn-rank-inspect [data-pnl=up]{color:var(--ok)}
+.mn-rank-inspect [data-pnl=down]{color:var(--down)}

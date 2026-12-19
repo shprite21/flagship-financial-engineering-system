@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "name": "monument-nifty-common-origin-intraday-v1",
+  "registered_policy": "Planning only. Freeze one protocol/manifest before viewing sealed labels. No outcome input, model fitting, scoring, promotion or order submission.",
+  "venue": "XNSE",
+  "timezone": "Asia/Kolkata",
+  "origin_minutes": 15,
+  "warmup_minutes": 30,
+  "horizons_minutes": [5, 15, 30, 60],
+  "direction_band_bps": 5,
+  "label_policy": "Simple spot return from decision mark to scheduled target close. Below minus 5 bp down, above 5 bp up, otherwise flat. Sessions never bridged. Retain only targets whose maximum stressed exit receipt deadline is strictly before the session close. No imputation.",
+  "partition": {
+    "train": 126,
+    "validation": 42,
+    "test": 21,
+    "label_guard": 1,
+    "embargo": 5,
+    "minimum_development_folds": 3,
+    "sealed": 63,
+    "forward_shadow": 20
+  },
+  "feature_arms": {
+    "M0": ["spot"],
+    "M1": ["spot", "index_futures"],
+    "M2": ["spot", "index_futures", "index_options"],
+    "M3": ["spot", "index_futures", "index_options", "constituents"],
+    "M4": ["spot", "index_futures", "index_options", "constituents", "constituent_futures"],
+    "M5": ["spot", "index_futures", "index_options", "constituents", "constituent_futures", "constituent_options"],
+    "M6": ["spot", "index_futures", "index_options", "constituents", "constituent_futures", "constituent_options", "filtered_regime"]
+  },
+  "forecast_controls": ["deterministic_zero_return", "training_only_class_frequency", "fixed_spot_momentum"],
+  "variance_controls": ["training_historical_variance", "ewma_094", "garch", "har_rv", "index_iv"],
+  "option_arms": {
+    "no_trade": [],
+    "locked_atm_momentum": ["spot", "execution_book"],
+    "volatility_filtered_atm": ["spot", "index_options", "execution_book"],
+    "regime_filtered_atm": ["spot", "filtered_regime", "execution_book"],
+    "full_contract_rank": ["spot", "index_futures", "index_options", "constituents", "constituent_futures", "constituent_options", "filtered_regime", "execution_book"]
+  },
+  "controls_and_ablations": "Compare every M arm on their intersection plus identical-denominator spot-only/M2/M6. Compare each nested addition and the paired leave-one-family-out ablations of the full arm. Test breadth, positioning, liquidity, macro and microstructure separately in future protocol versions. No final-period tuning, dropped trials or requirement for a complex arm to beat its control.",
+  "accounting": {
+    "capital_inr": 100000,
+    "lot_count": 1,
+    "long_premium_only": true,
+    "entry": "First eligible quote after the lag, at the ask plus adverse slippage, against recorded displayed size. Missing entry is reported, not a fill.",
+    "exit_max_wait_seconds": 5,
+    "exit": "First eligible quote received at or after the scheduled horizon plus scenario receipt lag, and no later than five seconds after that. Use the bid minus adverse slippage against recorded displayed size. An exposed trade without a qualifying mark is unpriced, not flat or zero P&L.",
+    "fees": "Require dated brokerage, statutory and exchange schedules and actual tick/lot/quantity identifiers. Include both legs. No generic fee schedule represents historical fact.",
+    "primary_endpoint": "Paired net INR per common opportunity. Explicit abstention contributes zero; no-entry and unpriced counts remain separate. A missing exit blocks a point estimate for the affected comparison.",
+    "stress": [
+      {"case": "reference", "receipt_lag_seconds": 1, "extra_adverse_bps_each_side": 0, "scheduled_fee_multiplier": 1},
+      {"case": "slippage", "receipt_lag_seconds": 1, "extra_adverse_bps_each_side": 10, "scheduled_fee_multiplier": 1},
+      {"case": "latency_and_cost", "receipt_lag_seconds": 5, "extra_adverse_bps_each_side": 20, "scheduled_fee_multiplier": 2}
+    ]
+  },
+  "evidence_thresholds": {
+    "sealed_min_common_sessions": 60,
+    "sealed_min_common_fraction": 0.8,
+    "sealed_min_funded_trades": 30,
+    "forecast_min_observed_classes": 2,
+    "forward_min_observed_sessions": 20,
+    "max_unpriced_eligible_exits": 0,
+    "paired_block_sessions": 5,
+    "confidence": 0.95,
+    "paired_resamples": 3999,
+    "seed": 41976,
+    "minimum_result": "Require the prespecified paired lower net-INR bound strictly above zero versus no-trade and the matched locked-ATM control after costs and adverse stress, plus held-out forecast diagnostics and independent prospective shadow confirmation. Preserve every attempted comparison and use correction for the full pairwise family."
+  }
+}

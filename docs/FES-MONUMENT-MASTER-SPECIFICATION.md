@@ -902,3 +902,69 @@ fast-forward commits.
 
 These additions supplement the dated tranche in §T; exact verification,
 remaining work and source limitations are recorded in the progress checkpoint.
+
+## V. Roadmap execution: release gates, not completion by feature count
+
+This tranche advances the same branch after `49f34195d1553d09fa442400dcc77569efe0f631`.
+It does not change any provider, order route, strategy promotion state, default
+allocation, or production trading permission. Code, synthetic verification,
+authorized market evidence and live approval are separate statuses.
+
+| Requirements | Runnable result and owning tests | Remaining acceptance |
+| --- | --- | --- |
+| 5, 14, 19 and 24: local options source and decision clock | [Private NIFTY quote preflight](nifty-private-quote-admission.md), `tests/test_nifty_quote_admission.py`: bounded immutable input, time/lot/tick/session validation and explicit bad-book reasons | [Real-data readiness](monument-nifty-data-readiness.md). Caller claims cannot unlock the gate. No broker activation, authorized replay sample, native exchange-order decoder, or synthetic-to-live substitution. |
+| 11–13, 19 and 21: rank, provenance and paper risk | Existing Ranked Alternatives drawer now identifies frozen input and later received quote events by clock and sequence. `verify-ranked-candidates.mjs` checks scope, restore, fail-closed receipt labels and an inaccessible order route. [Durable rehearsal](../research/engine-improvements/paper-rehearsal/DURABLE-JOURNAL.md) persists the one-lot study across restarts and rejects duplicate/conflicting advances. `verify-decision-replay.mjs` takes the production browser export through the local journal. | Continuous live scanner or automated entry management is not enabled; a modeled exit is not an order, market fill, or guaranteed stop. Real broker partial fills, clearing and external reconciliation remain unverified. |
+| 8–11, 17, 22 and 25: probabilistic economics and model review | [Frozen scenario risk](monument-scenario-risk.md) applies the shared European model to paired CE/PE horizons, verifies immutable replay and distinguishes modeled probabilities/ES from observed outcomes. [Registered NIFTY experimental plan](../research/validation/nifty-empirical/README.md) defines arms, quote-side cost and latency stress, purged development splits, sealed and forward clocks. [Synthetic outcome reconciliation](../research/validation/nifty-empirical/SYNTHETIC-OUTCOMES.md) verifies the plan identity, compares paired INR on complete common origins, and suppresses estimates when outcomes are missing or unpriced. | No candidate clearance or performance claim. Real matched origins, venue/broker fee data, chronological evaluation, independently verified calibration, and approved shadow scoring must follow written source rights. |
+| 12 and 18: multi-leg comparison and capital exposure | [Shared-risk envelope](monument-portfolio-risk.md) combines long CE/PE debit reservations, sleeve caps, gross and net delta, gamma, vega and joint spot/volatility stress. It checks the convex interior loss minimum rather than assuming supplied grid points cover it. | No short options margin, live capital/position integration, portfolio optimizer promotion, or cross-account netting. Calendar and ratio tools remain theoretical valuations. |
+| 15–16, 23 and 26: strategy discovery and validation | [Strategy Factory](strategy-factory.md) uses bounded spawned workers for the existing chronological, costed evaluator. Receipts resume without overwriting; the descriptive leaderboard reports duplicate scored paths separately. | Registered/evaluated/economically distinct counts are not interchangeable. Single local campaign evidence does not establish a valid strategy, an unrestricted DSL, remote compute or an approved local LLM runtime. |
+| 1–4, 6–7, 20 and 23: system scope and broader research | Sections T/U describe the retained architecture, macro vintage work, existing engines, regime/Survival scaffolding and primary reference audit. These are not new signal claims. | Advanced models, live breadth/flow, custom model promotion, remote compute and additional macro/equity work remain separately scoped. They do not bypass the dependency chain. |
+
+### V1. Portable artifact verification
+
+The previous Windows Actions run failed after 1,000 Python tests passed: three
+CLI artifact checks rejected CRLF produced by Windows stdout. The updated
+readers remove at most one LF or CRLF record terminator, then compare the exact
+canonical JSON bytes. Spaces, extra blank lines, mutations and mismatched
+source IDs are not normalized. This does not bypass any content integrity
+check. Reuse the original source revision to verify older content-addressed
+exports whose policy deliberately binds calculation-source bytes; generate any
+new drill plan from its unchanged frozen decision.
+
+### V2. What closes the next gate
+
+1. Secure written permission for a small, timestamped NIFTY derivatives
+   order/book sample; for prospective replay or paper, explicitly establish
+   retention and actual client-receipt collection rights. Preserve data and
+   broker credentials outside Git and cloud workers. A source-metadata claim
+   never grants these rights.
+2. Run documented quote acceptance and spot/option alignment against that
+   sample, then freeze a protocol with paired opportunity counts, independent
+   cost stress, a sealed holdout and a separate shadow period.
+3. Report rejection, abstention, missing and unpriced exposures alongside net
+   after-cost uncertainty. Negative and insufficient observations remain
+   publishable research findings, not reasons to tune on the holdout.
+4. Verify paper recovery and broker reconciliation on an authorized environment,
+   then complete installed Windows and compliance checks. Keep live disabled
+   until independently evidenced and explicitly authorized.
+
+### V3. Release evidence
+
+- 93 distinct focused Python tests passed, with additional parameterized
+  planner subtests. The previous Windows failure modes now have explicit CRLF
+  regressions exercising the legacy artifact readers and the new empirical
+  planner/scorer. The full Windows workflow is a separate GitHub Actions gate.
+- TypeScript and the production web build passed. Production Chromium build
+  `946e6b24-c3c8-467a-82bd-d837d34011f1` verified 12 ranked synthetic alternatives,
+  frozen/revealed receipt evidence, hidden outcomes before reveal, all 12 warm-up
+  rejections, maliciously altered receipt rejection, and portable replay.
+  A separate browser workflow registered its deliberately selected synthetic
+  CE rehearsal before revealing the result. Independent CLI invocations
+  persisted entry, rejected a missing bid, closed on the later eligible bid
+  exactly once, and verified the resulting journal. This did not pick or route
+  any executable trade. Crash rollback and changed-input rejection were tested
+  separately in the Python journal suite.
+- No empirical validation target was declared met. The [six-worker benchmark](strategy-factory.md)
+  executed 1,008 synthetic costed configurations in about 8 minutes, with 633
+  distinct scored paths. That demonstrates throughput on the documented cloud
+  fixture; it does not validate positive expectancy, independent hypotheses or
+  user-workstation performance.

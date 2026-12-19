@@ -1,7 +1,7 @@
 // Verify the production preview, local gateway and real research engine through the browser.
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
-import {readFile} from 'node:fs/promises';
+import {readFile,writeFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -61,6 +61,25 @@ try {
   }
   const issue=await download(frozen);
   assert.equal(issue.review,null);
+  const issueFile=join(profile,'monument-decision-'+frozen+'.json');
+  const registrationFile=join(profile,'synthetic-registration.json');
+  const planFile=join(profile,'synthetic-plan.json');
+  const journalFile=join(profile,'synthetic-rehearsal.sqlite');
+  const intent='verified-browser-fixture';
+  const journal=(action,...args)=>execFileSync(python,['-B','-m','monument.paper_rehearsal_journal',
+    action,'--db',journalFile,'--intent',intent,...args],
+    {cwd:engineDir,timeout:40_000,windowsHide:true});
+  const rehearsal=(...args)=>execFileSync(python,['-B','-m','monument.paper_rehearsal',...args],
+    {cwd:engineDir,timeout:40_000,windowsHide:true});
+  const ce=issue.issue.legs.find(x=>x.side==='CE');
+  assert.ok(ce.quote && !ce.reasons.length);
+  const limit=(ce.quote.ask+10).toFixed(2); // Declared synthetic fixture limit, not a live order.
+  await writeFile(registrationFile,rehearsal('register',issueFile,'--side','CE','--cash-paise',
+    '10000000','--risk-paise','10000000','--limit-inr',limit),{flag:'wx'});
+  await writeFile(planFile,rehearsal('plan-drill',registrationFile,issueFile,'--scenario',
+    'exit_bid_recovers'),{flag:'wx'});
+  const registered=JSON.parse(journal('register',planFile));
+  assert.equal(registered.body.status,'entry_pending');
   await modal.getByRole('button',{name:'Reveal synthetic outcome'}).click();
   const outcomes=modal.getByRole('table',{name:'Quote-side outcome'});
   await outcomes.waitFor();
@@ -71,6 +90,33 @@ try {
   assert.deepEqual(issue.issue,review.issue);
   assert.equal(review.review.issue_id,frozen);
   assert.ok(review.review.outcomes.every(x=>x.status==='matured'));
+  const reviewFile=join(profile,'monument-decision-'+revealed+'.json');
+  const entered=JSON.parse(journal('advance','--stage','entry',reviewFile));
+  assert.equal(entered.body.status,'exit_pending');
+  assert.equal(entered.body.events.length,1);
+  const closed=journal('advance','--stage','exit',reviewFile);
+  const final=JSON.parse(closed);
+  assert.equal(final.body.status,'closed');
+  assert.equal(final.body.events.length,2);
+  assert.equal(final.body.execution,'disabled');
+  const usedExit=final.body.receipts.find(q=>q.sequence===final.body.events[1].quote_sequence);
+  const missingBid=final.body.receipts.find(q=>q.window==='exit' && q.fault==='exit_bid_lost');
+  assert.ok(missingBid && !missingBid.passes_book_checks);
+  assert.ok(usedExit?.passes_book_checks && Date.parse(usedExit.source_received)>Date.parse(missingBid.source_received));
+  assert.deepEqual(journal('advance','--stage','exit',reviewFile),closed);
+  const bundle=join(profile,'synthetic-rehearsal.json');
+  const journalExport=journal('export');
+  const recordedEntry=JSON.parse(journalExport).body.steps[1];
+  assert.equal(recordedEntry.evidence.review.outcomes[0].exit,null);
+  assert.ok(recordedEntry.evidence.review.receipts.flat().every(quote=>
+    Date.parse(quote.received)<=Date.parse(entered.body.cutoff)));
+  await writeFile(bundle,journalExport,{flag:'wx'});
+  const readback=execFileSync(python,['-B','-m','monument.paper_rehearsal_journal','verify',bundle],
+    {cwd:engineDir,timeout:40_000,windowsHide:true});
+  const verified=JSON.parse(readback);
+  assert.equal(verified.latest_checkpoint,final.id);
+  assert.equal(verified.verified,true);
+  assert.equal(verified.execution,'disabled');
   async function verifyMarkers(){
     const rows=timeline.locator('tbody tr');
     for(const [i,leg] of review.review.outcomes.entries()){
@@ -110,7 +156,7 @@ try {
   assert.equal((await post('/'+frozen+'/orders',{})).status,404);
   assert.deepEqual(errors,[]);
   console.log(JSON.stringify({verified:true,build:app.build,issue:frozen,review:revealed,outcomes:2,
-    exportAndReload:true,typedMarkersAndBlockedIssue:true,signal:'NO SIGNAL',execution:'disabled'}));
+    exportAndReload:true,offlinePaperRestartAndVerify:true,typedMarkersAndBlockedIssue:true,signal:'NO SIGNAL',execution:'disabled'}));
 } finally {
   await browser?.close();
   await app.close();

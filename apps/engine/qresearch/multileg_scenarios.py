@@ -9,6 +9,7 @@ from typing import Literal
 from pydantic import Field, model_validator
 
 from data.index_chain import Identifier, Instant, Price, Record
+from evidence.json_cli import remove_record_terminator
 from evidence.storage import canonical, digest
 from qresearch.index_options import european
 
@@ -176,7 +177,7 @@ def main():
             raw = read(args.verify,1_000_000)
             saved = json.loads(raw)
             req = Request.model_validate_json(canonical(saved["body"]["input"]))
-            if canonical(evaluate(req)).encode() != raw.removesuffix(b"\n"):
+            if canonical(evaluate(req)).encode() != remove_record_terminator(raw):
                 raise ValueError("Artifact or source no longer matches")
             print(canonical(dict(id=saved["id"],verified=True,execution="disabled")))
         else:

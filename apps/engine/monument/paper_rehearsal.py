@@ -8,6 +8,7 @@ from typing import Literal
 from pydantic import Field
 
 from data.index_chain import Digest, Instant, Record
+from evidence.json_cli import remove_record_terminator
 from evidence.storage import canonical, digest
 from monument import decisions as d
 
@@ -290,7 +291,7 @@ def load(path):
         raw=f.read(128_001)
     if len(raw)>128000:
         raise ValueError("Oversized paper rehearsal input")
-    return raw.removesuffix(b"\n")
+    return remove_record_terminator(raw)
 
 
 def main():

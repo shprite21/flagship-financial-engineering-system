@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "classification": "measured on synthetic development data only",
+  "environment": {
+    "computer": "shared Linux cloud computer, not the user workstation",
+    "concurrency": "six spawned workers; other project verification active",
+    "base_commit": "49f34195d1553d09fa442400dcc77569efe0f631",
+    "engine_fingerprint": "7e6dc7ef56f9d5f2ac234526e44fe7ebd278e7c7c30df910bf072ca9870c3c7e",
+    "python": "3.12.16",
+    "numpy": "2.5.2",
+    "pandas": "3.0.5",
+    "pydantic": "2.13.5",
+    "scipy": "1.18.1"
+  },
+  "development": {
+    "dataset_sha256": "e328864a282357bf80c593db066fb0f8b96a96bca0ad9feda104e294c239b059",
+    "fixture_seed": 7,
+    "development_sessions": 720,
+    "scored_sessions": 468,
+    "reserved_excluded": 180,
+    "execution_cost_multiples": [
+      1,
+      2
+    ]
+  },
+  "measurements": {
+    "breadth-plan": {
+      "campaign": "cc341a6e5976fa560680fd2d388685cbd87cb36359f7368b5691bab441403221",
+      "generated": 144,
+      "registered": 144,
+      "deduplicated": 0,
+      "registration_seconds": 0.227526
+    },
+    "breadth-first": {
+      "campaign": "cc341a6e5976fa560680fd2d388685cbd87cb36359f7368b5691bab441403221",
+      "registered": 144,
+      "completed": 72,
+      "failed": 0,
+      "remaining": 72,
+      "distinct_base_paths": 45,
+      "distinct_double_cost_paths": 45,
+      "distinct_paired_paths": 45,
+      "duplicate_paired_paths": 27,
+      "classification": "synthetic-development-screen-only",
+      "execution": "disabled",
+      "promotion": "not_authorized",
+      "computed_now": 72,
+      "attempts_now": 72,
+      "workers": 6,
+      "elapsed_seconds": 61.526543,
+      "completed_per_minute_this_run": 70.214,
+      "stop": "trial_limit"
+    },
+    "breadth-resume": {
+      "campaign": "cc341a6e5976fa560680fd2d388685cbd87cb36359f7368b5691bab441403221",
+      "registered": 144,
+      "completed": 144,
+      "failed": 0,
+      "remaining": 0,
+      "distinct_base_paths": 97,
+      "distinct_double_cost_paths": 97,
+      "distinct_paired_paths": 97,
+      "duplicate_paired_paths": 47,
+      "classification": "synthetic-development-screen-only",
+      "execution": "disabled",
+      "promotion": "not_authorized",
+      "computed_now": 72,
+      "attempts_now": 72,
+      "workers": 6,
+      "elapsed_seconds": 47.898836,
+      "completed_per_minute_this_run": 90.19,
+      "stop": "exhausted"
+    },
+    "full-plan": {
+      "campaign": "abeca360c4aac46f1662b415071154dc9e9211b26b4c452e9b8bf49c019c5945",
+      "generated": 1008,
+      "registered": 1008,
+      "deduplicated": 0,
+      "registration_seconds": 0.212264
+    },
+    "full-run": {
+      "campaign": "abeca360c4aac46f1662b415071154dc9e9211b26b4c452e9b8bf49c019c5945",
+      "registered": 1008,
+      "completed": 1008,
+      "failed": 0,
+      "remaining": 0,
+      "distinct_base_paths": 633,
+      "distinct_double_cost_paths": 633,
+      "distinct_paired_paths": 633,
+      "duplicate_paired_paths": 375,
+      "classification": "synthetic-development-screen-only",
+      "execution": "disabled",
+      "promotion": "not_authorized",
+      "computed_now": 1008,
+      "attempts_now": 1008,
+      "workers": 6,
+      "elapsed_seconds": 480.672768,
+      "completed_per_minute_this_run": 125.824,
+      "stop": "exhausted"
+    }
+  },
+  "full_leaderboard_summary": {
+    "campaign": "abeca360c4aac46f1662b415071154dc9e9211b26b4c452e9b8bf49c019c5945",
+    "classification": "descriptive-synthetic-development-leaderboard",
+    "execution": "disabled",
+    "promotion": "not_authorized",
+    "validated_alpha": false,
+    "registered": 1008,
+    "terminal": 1008,
+    "partial": false,
+    "distinct_eligible_paths": 632,
+    "excluded": {
+      "no_turnover": 54,
+      "nonfinite_score": 0
+    }
+  },
+  "full_checks": {
+    "independent_count_of_committed_unique_candidate_ids": 1008,
+    "run_launch_to_completed_receipt_wall_seconds_approx": 484.677433197,
+    "run_receipt_sha256": "9f8d4c307e0dcb5b4e17a333ce57604a3abcb9a1ed43e1c8da596a74b6a9c7fa",
+    "factory_tests_passed": 7,
+    "real_data_or_validated_alpha": false
+  }
+}

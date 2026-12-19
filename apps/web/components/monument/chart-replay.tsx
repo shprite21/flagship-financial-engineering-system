@@ -231,6 +231,7 @@ export function ChartReplay({anchor, initial, close}:{
         const url=new URL(window.location.href);
         url.searchParams.delete("decision");
         url.searchParams.delete("candidateRank");
+        url.searchParams.delete("rankedContract");
         window.history.replaceState(window.history.state,"",url);
         openDecision(null);
       }}/>}
