@@ -45,14 +45,18 @@ Use **Capture log** to inspect or reopen a snapshot from a [scheduled offline re
 
 **Regime-conditioned allocation under a tail-risk budget.** On the same six US equities, seven long-only policies used identical next-close execution and costs across 1,255 out-of-sample sessions. Regime conditioning increased net Sharpe from 0.870 to 0.927 relative to a pooled tail-budget control. The paired 95% interval for the difference was −0.135 to +0.235, and equal weighting earned 1.461. The published wealth and risk ledgers can be checked offline. [Technical research report and reproduction](research/allocation/README.md) · [Repository integration assessment](docs/repository_integration_assessment.md)
 
+### Four-system research results
+
+[Branch review, limitations and next experiments](docs/four-system-results.md) · [Original study protocols](research/validation/README.md)
+
 | Module | Comparison | Measured finding |
 | --- | --- | --- |
-| [Regime-Switching Trading System](docs/modules/regime.md) | Filtered three-state HMM against equal strategy budgets, 2021–2025 | Net Sharpe −0.14 vs −0.50. HMM CAGR −0.85%, maximum drawdown −11.99%, annual traded notional 25.99× equity. |
-| [Cointegration-Based Statistical Arbitrage](docs/modules/stat-arb.md) | Nested spread selection against fixed thresholds, 2021–2025 | KO/PEP failed the formation screen in all ten folds. Both policies stayed in cash. Sharpe is undefined. |
-| [Derivatives Pricing & Market Making](docs/modules/derivatives.md) | Delta hedge against unhedged inventory across 64 paired synthetic paths | Mean residual delta RMSE fell from 482.57 to 219.99 shares. Mean marked net P&L fell from −$1,458 to −$2,836. |
-| [Multi-Asset Risk Simulation](docs/modules/risk.md) | Trailing one-day 95% VaR against 1,508 subsequent sessions, 2020–2025 | 75 breaches (4.97%). On breach days, realized losses averaged $2,461 vs forecast ES of $1,779 per $100,000. |
+| [Regime-Switching Trading System](docs/modules/regime.md) | [21-session HMM vs static budgets](research/performance/REPORT-v1.md), 2021–2025 | Net Sharpe **0.592 vs 0.516**, CAGR **+3.03%**, maximum drawdown −6.87%, annual turnover 8.06× equity. The paired return interval includes zero. |
+| [Cointegration-Based Statistical Arbitrage](docs/modules/stat-arb.md) | [Standalone six-stock Johansen basket](research/performance/results/controls-v1/results.json), 2021–2025 | **+0.73% cumulative** after costs, +0.15% CAGR, Sharpe 0.082, maximum drawdown −2.80%. The separate KO/PEP study stayed in cash. |
+| [Derivatives Pricing & Market Making](docs/modules/derivatives.md) | [Cost-aware quotes vs fixed hedged quotes](https://github.com/shprite21/flagship-financial-engineering-system/tree/4ae0f8b415c9f557e1a4a733963e9f0d5bf9799d/research/engine-improvements/market-making), two synthetic groups of 48 paths | Mean cash P&L after close-out **+$1,734 and +$1,641** vs −$8,559 and −$8,590. Adverse flow with jumps lost $1,346 on average. |
+| [Multi-Asset Risk Simulation](docs/modules/risk.md) | [Filtered historical vs Gaussian forecasts](research/performance/REPORT-v1.md), 1,508 sessions, 2020–2025 | **13.8% lower 95% quantile loss**. At 99%, VaR breaches fell from 38 to 17 against 15.08 expected. The 99% joint score comparison remains inconclusive. |
 
-The two strategy studies use 1,255 historical sessions from January 4, 2021 through December 31, 2025. The HMM Sharpe difference was +0.36 with a paired 97.5% block-bootstrap interval of [−0.15, +0.86]. The 5 bp case includes 2 bp commission and 3 bp slippage per traded dollar. Rerunning at zero execution cost raised HMM Sharpe to +0.12. Doubling execution cost reduced it to −0.39. Borrow remained 3% annually. These retrospective experiments leave a tradable edge unconfirmed. [Methods, cost reruns and daily ledgers](research/validation/README.md)
+The equity studies cover 1,255 historical sessions on a previously examined survivor panel. Costs include 2 bp commission, 3 bp slippage per traded dollar and 3% annual borrow. The [original daily HMM](research/validation/README.md) earned −0.14 Sharpe against −0.50 for static budgets. The slower schedule improved both policies. Neither trading study establishes a prospective edge.
 
 **Forward trading evidence.** The November 16, 2026 audit found two demo registrations, zero forward signals or observations, and zero deployments in the two retained local paper stores. No broker receipt was available. The terminal has a prospective simulator and a read-only Alpaca paper receipt exporter. Future track-record claims require dated fills attributable to a frozen strategy. [Execution evidence](research/execution/README.md) · [Store audit](research/execution/paper-store-audit.json)
 

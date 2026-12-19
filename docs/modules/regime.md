@@ -1,5 +1,7 @@
 # Regime-Switching Trading System
 
+See the [four-system review](../four-system-results.md#regime) for the later comparison and its limits. The original experiment follows.
+
 Does a three-state Gaussian hidden Markov model improve allocation across momentum, mean reversion and statistical arbitrage? The control assigns equal budgets to the same sleeves. The candidate fits on past observations, filters state probabilities forward and sends targets to the next eligible close. Both policies start with $100,000 and use the same cash, borrow, collateral and integer-share rules. [HMM implementation](../../apps/engine/qresearch/regimes.py) · [Account accounting](../../apps/engine/qresearch/equity_account.py)
 
 | January 4, 2021 through December 31, 2025 | Static budgets | HMM allocation |
