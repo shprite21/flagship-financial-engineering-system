@@ -1,0 +1,2310 @@
+{
+    "accounts": [
+        {
+            "accepted_rebalances": 1386,
+            "annualized_gross_traded_notional_over_prior_nav": 25.05600893031694,
+            "annualized_return": 0.0038747201365942896,
+            "average_gross_exposure": 0.5303323447655056,
+            "borrow": 3399.8634903795814,
+            "budget": "hmm",
+            "calmar": 0.023698957089370584,
+            "commission": 0.0,
+            "cost_multiple": 0,
+            "effective_decisions": 1508,
+            "insolvent": false,
+            "max_drawdown_percent": -16.34974957751273,
+            "net_pnl": 2341.1865802720567,
+            "observations": 1508,
+            "policy": "daily",
+            "rejected_rebalances": 0,
+            "sharpe": 0.094430472159867,
+            "slippage": 0.0,
+            "sortino": 0.12871169966280263,
+            "total_return": 0.023411865802720477,
+            "trade_cost_paid": 0.0
+        },
+        {
+            "accepted_rebalances": 1296,
+            "annualized_gross_traded_notional_over_prior_nav": 23.44753032791419,
+            "annualized_return": -0.024952175854479175,
+            "average_gross_exposure": 0.5044409515217835,
+            "borrow": 4005.050999894543,
+            "budget": "static",
+            "calmar": -0.11639355868116101,
+            "commission": 0.0,
+            "cost_multiple": 0,
+            "effective_decisions": 1508,
+            "insolvent": false,
+            "max_drawdown_percent": -21.437763513040377,
+            "net_pnl": -14033.41066127998,
+            "observations": 1508,
+            "policy": "daily",
+            "rejected_rebalances": 0,
+            "sharpe": -0.46248722639404244,
+            "slippage": 0.0,
+            "sortino": -0.6139811865659566,
+            "total_return": -0.14033410661279977,
+            "trade_cost_paid": 0.0
+        },
+        {
+            "accepted_rebalances": 669,
+            "annualized_gross_traded_notional_over_prior_nav": 24.394963605343126,
+            "annualized_return": 0.003690369666333515,
+            "average_gross_exposure": 0.530952339441088,
+            "borrow": 3396.75307849011,
+            "budget": "hmm",
+            "calmar": 0.022715086188955465,
+            "commission": 0.0,
+            "cost_multiple": 0,
+            "effective_decisions": 669,
+            "insolvent": false,
+            "max_drawdown_percent": -16.246337943141278,
+            "net_pnl": 2228.7734003399673,
+            "observations": 1508,
+            "policy": "band-5pct",
+            "rejected_rebalances": 0,
+            "sharpe": 0.09116325567911998,
+            "slippage": 0.0,
+            "sortino": 0.1242364577005456,
+            "total_return": 0.022287734003399784,
+            "trade_cost_paid": 0.0
+        },
+        {
+            "accepted_rebalances": 642,
+            "annualized_gross_traded_notional_over_prior_nav": 22.956194741859324,
+            "annualized_return": -0.024758986449385456,
+            "average_gross_exposure": 0.5043859095157593,
+            "borrow": 4013.029795475385,
+            "budget": "static",
+            "calmar": -0.11547500687592695,
+            "commission": 0.0,
+            "cost_multiple": 0,
+            "effective_decisions": 642,
+            "insolvent": false,
+            "max_drawdown_percent": -21.440991535066935,
+            "net_pnl": -13931.433639069146,
+            "observations": 1508,
+            "policy": "band-5pct",
+            "rejected_rebalances": 0,
+            "sharpe": -0.4594065137735689,
+            "slippage": 0.0,
+            "sortino": -0.6104264384892639,
+            "total_return": -0.13931433639069146,
+            "trade_cost_paid": 0.0
+        },
+        {
+            "accepted_rebalances": 301,
+            "annualized_gross_traded_notional_over_prior_nav": 14.963231727733143,
+            "annualized_return": 0.018687439354172275,
+            "average_gross_exposure": 0.5294635465820352,
+            "borrow": 3509.896385152402,
+            "budget": "hmm",
+            "calmar": 0.16162419980717807,
+            "commission": 0.0,
+            "cost_multiple": 0,
+            "effective_decisions": 302,
+            "insolvent": false,
+            "max_drawdown_percent": -11.562278035385098,
+            "net_pnl": 11716.693496003063,
+            "observations": 1508,
+            "policy": "interval-5",
+            "rejected_rebalances": 0,
+            "sharpe": 0.34695126449658054,
+            "slippage": 0.0,
+            "sortino": 0.4882675424245572,
+            "total_return": 0.11716693496003061,
+            "trade_cost_paid": 0.0
+        },
+        {
+            "accepted_rebalances": 299,
+            "annualized_gross_traded_notional_over_prior_nav": 15.476098309506565,
+            "annualized_return": -0.018357493769349587,
+            "average_gross_exposure": 0.5060781230688615,
+            "borrow": 3957.177343050572,
+            "budget": "static",
+            "calmar": -0.11275907539169167,
+            "commission": 0.0,
+            "cost_multiple": 0,
+            "effective_decisions": 302,
+            "insolvent": false,
+            "max_drawdown_percent": -16.280280505654275,
+            "net_pnl": -10494.88437668982,
+            "observations": 1508,
+            "policy": "interval-5",
+            "rejected_rebalances": 0,
+            "sharpe": -0.32536429887109086,
+            "slippage": 0.0,
+            "sortino": -0.43008993655084654,
+            "total_return": -0.10494884376689817,
+            "trade_cost_paid": 0.0
+        },
+        {
+            "accepted_rebalances": 1507,
+            "annualized_gross_traded_notional_over_prior_nav": 12.559656386577114,
+            "annualized_return": 0.02169389577877978,
+            "average_gross_exposure": 0.4917434344902614,
+            "borrow": 3218.4908493561734,
+            "budget": "hmm",
+            "calmar": 0.22399325117838814,
+            "commission": 0.0,
+            "cost_multiple": 0,
+            "effective_decisions": 1508,
+            "insolvent": false,
+            "max_drawdown_percent": -9.685066699399247,
+            "net_pnl": 13704.28791141494,
+            "observations": 1508,
+            "policy": "smoothing-25pct",
+            "rejected_rebalances": 0,
+            "sharpe": 0.42852918607336,
+            "slippage": 0.0,
+            "sortino": 0.6056527027501504,
+            "total_return": 0.13704287911414936,
+            "trade_cost_paid": 0.0
+        },
+        {
+            "accepted_rebalances": 1507,
+            "annualized_gross_traded_notional_over_prior_nav": 13.310414484699391,
+            "annualized_return": -0.016623858719113316,
+            "average_gross_exposure": 0.46300871981382,
+            "borrow": 3700.9149986228226,
+            "budget": "static",
+            "calmar": -0.11686076077976014,
+            "commission": 0.0,
+            "cost_multiple": 0,
+            "effective_decisions": 1508,
+            "insolvent": false,
+            "max_drawdown_percent": -14.225355549792473,
+            "net_pnl": -9544.794609931152,
+            "observations": 1508,
+            "policy": "smoothing-25pct",
+            "rejected_rebalances": 0,
+            "sharpe": -0.35060973031142495,
+            "slippage": 0.0,
+            "sortino": -0.4671783398347299,
+            "total_return": -0.09544794609931151,
+            "trade_cost_paid": 0.0
+        },
+        {
+            "accepted_rebalances": 290,
+            "annualized_gross_traded_notional_over_prior_nav": 9.981791022117584,
+            "annualized_return": 0.02854618663658237,
+            "average_gross_exposure": 0.491023339134715,
+            "borrow": 3270.6996522972872,
+            "budget": "hmm",
+            "calmar": 0.3788861081263607,
+            "commission": 0.0,
+            "cost_multiple": 0,
+            "effective_decisions": 290,
+            "insolvent": false,
+            "max_drawdown_percent": -7.5342394519943845,
+            "net_pnl": 18344.68598714781,
+            "observations": 1508,
+            "policy": "combined",
+            "rejected_rebalances": 0,
+            "sharpe": 0.5651941504503762,
+            "slippage": 0.0,
+            "sortino": 0.8049669366438426,
+            "total_return": 0.18344685987147802,
+            "trade_cost_paid": 0.0
+        },
+        {
+            "accepted_rebalances": 299,
+            "annualized_gross_traded_notional_over_prior_nav": 10.595378366722157,
+            "annualized_return": -0.010581010711682715,
+            "average_gross_exposure": 0.46238715879837516,
+            "borrow": 3707.3875800275273,
+            "budget": "static",
+            "calmar": -0.09484534837081321,
+            "commission": 0.0,
+            "cost_multiple": 0,
+            "effective_decisions": 299,
+            "insolvent": false,
+            "max_drawdown_percent": -11.156067106543322,
+            "net_pnl": -6167.178183547774,
+            "observations": 1508,
+            "policy": "combined",
+            "rejected_rebalances": 0,
+            "sharpe": -0.20385050515635275,
+            "slippage": 0.0,
+            "sortino": -0.2698220714128264,
+            "total_return": -0.061671781835477724,
+            "trade_cost_paid": 0.0
+        },
+        {
+            "accepted_rebalances": 1358,
+            "annualized_gross_traded_notional_over_prior_nav": 25.034086842063157,
+            "annualized_return": -0.008566278716296005,
+            "average_gross_exposure": 0.5299350020142908,
+            "borrow": 3254.5220543341966,
+            "budget": "hmm",
+            "calmar": -0.042606432425802816,
+            "commission": 2957.4687977195567,
+            "cost_multiple": 1,
+            "effective_decisions": 1508,
+            "insolvent": false,
+            "max_drawdown_percent": -20.10559962093469,
+            "net_pnl": -5017.974980854546,
+            "observations": 1508,
+            "policy": "daily",
+            "rejected_rebalances": 0,
+            "sharpe": -0.11309079326735909,
+            "slippage": 4436.200315375208,
+            "sortino": -0.15276738506063015,
+            "total_return": -0.05017974980854545,
+            "trade_cost_paid": 7393.669113094766
+        },
+        {
+            "accepted_rebalances": 1280,
+            "annualized_gross_traded_notional_over_prior_nav": 23.468357953834694,
+            "annualized_return": -0.03621106087051307,
+            "average_gross_exposure": 0.5040130183041212,
+            "borrow": 3868.6214580641463,
+            "budget": "static",
+            "calmar": -0.14610270171061954,
+            "commission": 2521.76875618272,
+            "cost_multiple": 1,
+            "effective_decisions": 1508,
+            "insolvent": false,
+            "max_drawdown_percent": -24.784662053844176,
+            "net_pnl": -19805.26031743508,
+            "observations": 1508,
+            "policy": "daily",
+            "rejected_rebalances": 0,
+            "sharpe": -0.6870474726547682,
+            "slippage": 3782.6523079604854,
+            "sortino": -0.9045780594329303,
+            "total_return": -0.1980526031743508,
+            "trade_cost_paid": 6304.4210641432055
+        },
+        {
+            "accepted_rebalances": 669,
+            "annualized_gross_traded_notional_over_prior_nav": 24.391786656670682,
+            "annualized_return": -0.008297833899328921,
+            "average_gross_exposure": 0.5305957910917442,
+            "borrow": 3257.855110711202,
+            "budget": "hmm",
+            "calmar": -0.04166562632448115,
+            "commission": 2881.082365991258,
+            "cost_multiple": 1,
+            "effective_decisions": 669,
+            "insolvent": false,
+            "max_drawdown_percent": -19.915298607796107,
+            "net_pnl": -4863.972891163867,
+            "observations": 1508,
+            "policy": "band-5pct",
+            "rejected_rebalances": 0,
+            "sharpe": -0.10721624128176205,
+            "slippage": 4321.620664755978,
+            "sortino": -0.14490381526900314,
+            "total_return": -0.0486397289116387,
+            "trade_cost_paid": 7202.703030747236
+        },
+        {
+            "accepted_rebalances": 642,
+            "annualized_gross_traded_notional_over_prior_nav": 22.95154865396859,
+            "annualized_return": -0.03573187838193437,
+            "average_gross_exposure": 0.5041684437500306,
+            "borrow": 3881.3707128234764,
+            "budget": "static",
+            "calmar": -0.14486130574055342,
+            "commission": 2471.001835336477,
+            "cost_multiple": 1,
+            "effective_decisions": 642,
+            "insolvent": false,
+            "max_drawdown_percent": -24.666268331123675,
+            "net_pnl": -19566.367108175415,
+            "observations": 1508,
+            "policy": "band-5pct",
+            "rejected_rebalances": 0,
+            "sharpe": -0.6779290863234004,
+            "slippage": 3706.501957843049,
+            "sortino": -0.8936486060775772,
+            "total_return": -0.1956636710817542,
+            "trade_cost_paid": 6177.503793179526
+        },
+        {
+            "accepted_rebalances": 301,
+            "annualized_gross_traded_notional_over_prior_nav": 14.967244284143636,
+            "annualized_return": 0.010632001324430096,
+            "average_gross_exposure": 0.5291919857455972,
+            "borrow": 3421.170887482371,
+            "budget": "hmm",
+            "calmar": 0.08270262768161411,
+            "commission": 1850.8808369575106,
+            "cost_multiple": 1,
+            "effective_decisions": 302,
+            "insolvent": false,
+            "max_drawdown_percent": -12.85569953757797,
+            "net_pnl": 6533.2975300627,
+            "observations": 1508,
+            "policy": "interval-5",
+            "rejected_rebalances": 0,
+            "sharpe": 0.21043608671124733,
+            "slippage": 2776.3187886725345,
+            "sortino": 0.294213593318513,
+            "total_return": 0.0653329753006271,
+            "trade_cost_paid": 4627.199625630045
+        },
+        {
+            "accepted_rebalances": 301,
+            "annualized_gross_traded_notional_over_prior_nav": 15.480735861040953,
+            "annualized_return": -0.025607529644983806,
+            "average_gross_exposure": 0.5057117182881677,
+            "borrow": 3867.366075610886,
+            "budget": "static",
+            "calmar": -0.1388715837336227,
+            "commission": 1650.7960397677427,
+            "cost_multiple": 1,
+            "effective_decisions": 302,
+            "insolvent": false,
+            "max_drawdown_percent": -18.439718880216006,
+            "net_pnl": -14378.596525376342,
+            "observations": 1508,
+            "policy": "interval-5",
+            "rejected_rebalances": 0,
+            "sharpe": -0.46651666486440546,
+            "slippage": 2476.1934979635553,
+            "sortino": -0.6138150116506528,
+            "total_return": -0.14378596525376341,
+            "trade_cost_paid": 4126.989537731298
+        },
+        {
+            "accepted_rebalances": 1506,
+            "annualized_gross_traded_notional_over_prior_nav": 12.562286775425559,
+            "annualized_return": 0.015119948678363526,
+            "average_gross_exposure": 0.4914270502621179,
+            "borrow": 3149.5154098720795,
+            "budget": "hmm",
+            "calmar": 0.14798593612109145,
+            "commission": 1590.5511111614758,
+            "cost_multiple": 1,
+            "effective_decisions": 1508,
+            "insolvent": false,
+            "max_drawdown_percent": -10.217152436696031,
+            "net_pnl": 9395.819076020736,
+            "observations": 1508,
+            "policy": "smoothing-25pct",
+            "rejected_rebalances": 0,
+            "sharpe": 0.3073889545105234,
+            "slippage": 2385.8244047191306,
+            "sortino": 0.43232623362156486,
+            "total_return": 0.0939581907602074,
+            "trade_cost_paid": 3976.375515880606
+        },
+        {
+            "accepted_rebalances": 1507,
+            "annualized_gross_traded_notional_over_prior_nav": 13.307974194437913,
+            "annualized_return": -0.023401927334257944,
+            "average_gross_exposure": 0.46287138085913127,
+            "borrow": 3625.4183474509127,
+            "budget": "static",
+            "calmar": -0.1414178466665852,
+            "commission": 1466.6579699198426,
+            "cost_multiple": 1,
+            "effective_decisions": 1508,
+            "insolvent": false,
+            "max_drawdown_percent": -16.548072174675145,
+            "net_pnl": -13212.252368910325,
+            "observations": 1508,
+            "policy": "smoothing-25pct",
+            "rejected_rebalances": 0,
+            "sharpe": -0.5040934869053567,
+            "slippage": 2199.9864611752546,
+            "sortino": -0.66795220079102,
+            "total_return": -0.13212252368910327,
+            "trade_cost_paid": 3666.6444310950974
+        },
+        {
+            "accepted_rebalances": 290,
+            "annualized_gross_traded_notional_over_prior_nav": 9.974509651999925,
+            "annualized_return": 0.02345216293054686,
+            "average_gross_exposure": 0.49098873837675483,
+            "borrow": 3219.75445338175,
+            "budget": "hmm",
+            "calmar": 0.2947661934630239,
+            "commission": 1298.556827782492,
+            "cost_multiple": 1,
+            "effective_decisions": 290,
+            "insolvent": false,
+            "max_drawdown_percent": -7.956191534389356,
+            "net_pnl": 14880.280316512275,
+            "observations": 1508,
+            "policy": "combined",
+            "rejected_rebalances": 0,
+            "sharpe": 0.469893984261571,
+            "slippage": 1947.8332691352518,
+            "sortino": 0.6668291312138801,
+            "total_return": 0.14880280316512273,
+            "trade_cost_paid": 3246.390096917744
+        },
+        {
+            "accepted_rebalances": 299,
+            "annualized_gross_traded_notional_over_prior_nav": 10.58838350524421,
+            "annualized_return": -0.016022357700075984,
+            "average_gross_exposure": 0.46220132155471527,
+            "borrow": 3645.5604638526825,
+            "budget": "static",
+            "calmar": -0.133197907799123,
+            "commission": 1176.9724330376032,
+            "cost_multiple": 1,
+            "effective_decisions": 299,
+            "insolvent": false,
+            "max_drawdown_percent": -12.028986013984133,
+            "net_pnl": -9213.195694473165,
+            "observations": 1508,
+            "policy": "combined",
+            "rejected_rebalances": 0,
+            "sharpe": -0.3216681126123766,
+            "slippage": 1765.4585389835206,
+            "sortino": -0.42395425106748386,
+            "total_return": -0.09213195694473164,
+            "trade_cost_paid": 2942.430972021124
+        },
+        {
+            "accepted_rebalances": 1327,
+            "annualized_gross_traded_notional_over_prior_nav": 25.01574334185827,
+            "annualized_return": -0.032884924280452754,
+            "average_gross_exposure": 0.5293093149464082,
+            "borrow": 2987.588886317843,
+            "budget": "hmm",
+            "calmar": -0.12114292266691626,
+            "commission": 8251.740165222689,
+            "cost_multiple": 3,
+            "effective_decisions": 1508,
+            "insolvent": false,
+            "max_drawdown_percent": -27.145559605549717,
+            "net_pnl": -18134.781530469307,
+            "observations": 1508,
+            "policy": "daily",
+            "rejected_rebalances": 0,
+            "sharpe": -0.5248289312365851,
+            "slippage": 12377.588544603503,
+            "sortino": -0.6963277114821792,
+            "total_return": -0.18134781530469302,
+            "trade_cost_paid": 20629.328709826194
+        },
+        {
+            "accepted_rebalances": 1261,
+            "annualized_gross_traded_notional_over_prior_nav": 23.447574048552866,
+            "annualized_return": -0.058407828607291434,
+            "average_gross_exposure": 0.5034396528266925,
+            "borrow": 3620.4048796291095,
+            "budget": "static",
+            "calmar": -0.18166408708791415,
+            "commission": 7080.256772458386,
+            "cost_multiple": 3,
+            "effective_decisions": 1508,
+            "insolvent": false,
+            "max_drawdown_percent": -32.15155485246001,
+            "net_pnl": -30242.33905924583,
+            "observations": 1508,
+            "policy": "daily",
+            "rejected_rebalances": 0,
+            "sharpe": -1.1358949233457298,
+            "slippage": 10620.378226758237,
+            "sortino": -1.4708285169007607,
+            "total_return": -0.30242339059245826,
+            "trade_cost_paid": 17700.63499921662
+        },
+        {
+            "accepted_rebalances": 669,
+            "annualized_gross_traded_notional_over_prior_nav": 24.370093087376702,
+            "annualized_return": -0.03200207348494544,
+            "average_gross_exposure": 0.5299815355490455,
+            "borrow": 2994.9887649472585,
+            "budget": "hmm",
+            "calmar": -0.1196933127107718,
+            "commission": 8049.578072090027,
+            "cost_multiple": 3,
+            "effective_decisions": 669,
+            "insolvent": false,
+            "max_drawdown_percent": -26.736726355193785,
+            "net_pnl": -17686.55511319448,
+            "observations": 1508,
+            "policy": "band-5pct",
+            "rejected_rebalances": 0,
+            "sharpe": -0.5053688424826869,
+            "slippage": 12074.345573761695,
+            "sortino": -0.6710764868695391,
+            "total_return": -0.1768655511319448,
+            "trade_cost_paid": 20123.923645851723
+        },
+        {
+            "accepted_rebalances": 642,
+            "annualized_gross_traded_notional_over_prior_nav": 22.932826700459646,
+            "annualized_return": -0.05772328310779151,
+            "average_gross_exposure": 0.5037647161943337,
+            "borrow": 3636.8389130686955,
+            "budget": "static",
+            "calmar": -0.18114257027151928,
+            "commission": 6942.436721574342,
+            "cost_multiple": 3,
+            "effective_decisions": 642,
+            "insolvent": false,
+            "max_drawdown_percent": -31.866216219229194,
+            "net_pnl": -29938.307216741247,
+            "observations": 1508,
+            "policy": "band-5pct",
+            "rejected_rebalances": 0,
+            "sharpe": -1.1220769935340342,
+            "slippage": 10413.648130923943,
+            "sortino": -1.4551140427019769,
+            "total_return": -0.29938307216741245,
+            "trade_cost_paid": 17356.084852498287
+        },
+        {
+            "accepted_rebalances": 302,
+            "annualized_gross_traded_notional_over_prior_nav": 14.964044949179305,
+            "annualized_return": -0.004342075809263268,
+            "average_gross_exposure": 0.5290776796682323,
+            "borrow": 3265.435603450059,
+            "budget": "hmm",
+            "calmar": -0.027669982287075755,
+            "commission": 5311.863529962092,
+            "cost_multiple": 3,
+            "effective_decisions": 302,
+            "insolvent": false,
+            "max_drawdown_percent": -15.692369312760235,
+            "net_pnl": -2570.398831789935,
+            "observations": 1508,
+            "policy": "interval-5",
+            "rejected_rebalances": 0,
+            "sharpe": -0.045269090820662966,
+            "slippage": 7967.775782156692,
+            "sortino": -0.0625393789864723,
+            "total_return": -0.02570398831789933,
+            "trade_cost_paid": 13279.639312118783
+        },
+        {
+            "accepted_rebalances": 301,
+            "annualized_gross_traded_notional_over_prior_nav": 15.469739063449811,
+            "annualized_return": -0.04050337777418844,
+            "average_gross_exposure": 0.5056959564734249,
+            "borrow": 3697.5538999032474,
+            "budget": "static",
+            "calmar": -0.16787607670048493,
+            "commission": 4738.354039709636,
+            "cost_multiple": 3,
+            "effective_decisions": 302,
+            "insolvent": false,
+            "max_drawdown_percent": -24.126950409052206,
+            "net_pnl": -21918.935454311504,
+            "observations": 1508,
+            "policy": "interval-5",
+            "rejected_rebalances": 0,
+            "sharpe": -0.7595308853393302,
+            "slippage": 7107.526306672347,
+            "sortino": -0.9888378117532995,
+            "total_return": -0.21918935454311506,
+            "trade_cost_paid": 11845.880346381982
+        },
+        {
+            "accepted_rebalances": 1508,
+            "annualized_gross_traded_notional_over_prior_nav": 12.575544421035481,
+            "annualized_return": 0.00226587453155358,
+            "average_gross_exposure": 0.49107369790781535,
+            "borrow": 3024.8663840459308,
+            "budget": "hmm",
+            "calmar": 0.016841844098235942,
+            "commission": 4600.72295607428,
+            "cost_multiple": 3,
+            "effective_decisions": 1508,
+            "insolvent": false,
+            "max_drawdown_percent": -13.453838655298522,
+            "net_pnl": 1363.60769500694,
+            "observations": 1508,
+            "policy": "smoothing-25pct",
+            "rejected_rebalances": 0,
+            "sharpe": 0.06905814923736024,
+            "slippage": 6901.066150520313,
+            "sortino": 0.0961403425428477,
+            "total_return": 0.013636076950069409,
+            "trade_cost_paid": 11501.789106594593
+        },
+        {
+            "accepted_rebalances": 1507,
+            "annualized_gross_traded_notional_over_prior_nav": 13.28968939184371,
+            "annualized_return": -0.03615825934835215,
+            "average_gross_exposure": 0.4622838347789115,
+            "borrow": 3483.885063136468,
+            "budget": "static",
+            "calmar": -0.16392565687324717,
+            "commission": 4228.469156695692,
+            "cost_multiple": 3,
+            "effective_decisions": 1508,
+            "insolvent": false,
+            "max_drawdown_percent": -22.057718137625603,
+            "net_pnl": -19778.965480536644,
+            "observations": 1508,
+            "policy": "smoothing-25pct",
+            "rejected_rebalances": 0,
+            "sharpe": -0.7968908285310531,
+            "slippage": 6342.699417939372,
+            "sortino": -1.0452625806511866,
+            "total_return": -0.19778965480536648,
+            "trade_cost_paid": 10571.168574635063
+        },
+        {
+            "accepted_rebalances": 290,
+            "annualized_gross_traded_notional_over_prior_nav": 9.969817722772447,
+            "annualized_return": 0.013053627371781618,
+            "average_gross_exposure": 0.4905403250372233,
+            "borrow": 3116.8079754900928,
+            "budget": "hmm",
+            "calmar": 0.14474313000662586,
+            "commission": 3776.297617259426,
+            "cost_multiple": 3,
+            "effective_decisions": 290,
+            "insolvent": false,
+            "max_drawdown_percent": -9.018478024610953,
+            "net_pnl": 8070.015033653937,
+            "observations": 1508,
+            "policy": "combined",
+            "rejected_rebalances": 0,
+            "sharpe": 0.2739739411869534,
+            "slippage": 5664.430107861812,
+            "sortino": 0.38545429118001745,
+            "total_return": 0.08070015033653943,
+            "trade_cost_paid": 9440.727725121238
+        },
+        {
+            "accepted_rebalances": 299,
+            "annualized_gross_traded_notional_over_prior_nav": 10.585003878246917,
+            "annualized_return": -0.026260992433789432,
+            "average_gross_exposure": 0.46198574711989054,
+            "borrow": 3532.4550543882356,
+            "budget": "static",
+            "calmar": -0.15765446494522828,
+            "commission": 3424.4289135845866,
+            "cost_multiple": 3,
+            "effective_decisions": 299,
+            "insolvent": false,
+            "max_drawdown_percent": -16.65730966954404,
+            "net_pnl": -14721.63616175628,
+            "observations": 1508,
+            "policy": "combined",
+            "rejected_rebalances": 0,
+            "sharpe": -0.5459876850978995,
+            "slippage": 5136.6418853471805,
+            "sortino": -0.7138755037810045,
+            "total_return": -0.1472163616175628,
+            "trade_cost_paid": 8561.070798931767
+        }
+    ],
+    "base_costs": {
+        "borrow_annual_rate": 0.03,
+        "commission_bps": 2.0,
+        "slippage_bps": 3.0
+    },
+    "bootstrap_seed": 6932,
+    "classification": "public historical proxy",
+    "code_sha256": {
+        "cointegration.py": "160f8496b9bf829b162e9e74ab189a523c269d09b68fc68cffce3e99b675a01c",
+        "equity_account.py": "6f24290538a14416e20ad9474898bc85d440b61ca6eb8f08ea7fa0ae19066d3a",
+        "origins/arbitrage/signals.py": "a3744b1cb1d7870c0eb3cf34b76e1d79f31a14f528cb16683ef58ff277e2e527",
+        "origins/arbitrage/spread_builder.py": "df5e9b54850683028abc4c2ddb6fcaf18f5b1a7e95750570e22a2e207500ac18",
+        "origins/regime/strategies/mean_reversion.py": "4d27b8f88ba29660fe19d90f8ae7dac1c6f8f1070fef272a1bbf383875ace92d",
+        "origins/regime/strategies/momentum.py": "711ade4aca78e29edc8938603a2039dfb962efccd4a1531ca90c9f3ce9617a94",
+        "regime_turnover.py": "dbc79938a4d5141cecc8bd2a753aa0b37ce0d35505b68b9bd49c39440f07f52b",
+        "regimes.py": "f68a69ba77ebb4456505ba69031d3a077add4c1724a7a2c7aea9267dfe9ff7be"
+    },
+    "controls": [
+        {
+            "band": 0.0,
+            "min_interval": 1,
+            "name": "daily",
+            "smoothing": 1.0
+        },
+        {
+            "band": 0.05,
+            "min_interval": 1,
+            "name": "band-5pct",
+            "smoothing": 1.0
+        },
+        {
+            "band": 0.0,
+            "min_interval": 5,
+            "name": "interval-5",
+            "smoothing": 1.0
+        },
+        {
+            "band": 0.0,
+            "min_interval": 1,
+            "name": "smoothing-25pct",
+            "smoothing": 0.25
+        },
+        {
+            "band": 0.05,
+            "min_interval": 5,
+            "name": "combined",
+            "smoothing": 0.25
+        }
+    ],
+    "cost_multiples": [
+        0,
+        1,
+        3
+    ],
+    "dependencies": {
+        "hmmlearn": "0.3.3",
+        "numpy": "2.5.2",
+        "pandas": "3.0.5",
+        "scikit-learn": "1.9.0",
+        "scipy": "1.18.1",
+        "statsmodels": "0.15.0",
+        "threadpoolctl": "3.6.0"
+    },
+    "eligibility": "exploratory-only",
+    "first_date": "2019-01-02",
+    "first_decision_date": "2019-12-31",
+    "first_execution_eligible_date": "2020-01-02",
+    "fit_converged": 12,
+    "fit_count": 12,
+    "fit_iterations": 100,
+    "forecast": {
+        "baseline_brier": 0.24875319006825325,
+        "baseline_minus_hmm_brier": -0.0008218210421268024,
+        "hmm_brier": 0.24957501111038005,
+        "scored_observations": 1508
+    },
+    "kind": "hmm-turnover-paired-v1",
+    "last_date": "2025-12-31",
+    "limitations": [
+        "Total-return industry portfolios are revised research proxies, not tradable shares or the original equity dataset.",
+        "Decide at known close; simulated fills at next observed close; model costs and short borrow are not quote or fill evidence.",
+        "Zero multiplier removes commission and adverse slippage only; modeled borrow remains constant under every stress.",
+        "Band threshold uses sleeve L1 target change; interval is between decisions, not guaranteed holding duration.",
+        "Sharpe uses 252-session annualization and zero cash benchmark; risk and gross exposure are not matched across policies.",
+        "Paired percentile circular-block intervals are conditional on fitted historical paths, not a t statistic or refitted sampling distribution.",
+        "Intervals are not multiplicity-adjusted; all prespecified variants and sensitivity blocks are disclosed, no promotion decision.",
+        "No raw returns, synthetic NAV paths, or per-date trade records are included in the report."
+    ],
+    "observations": 1760,
+    "paired_contrasts": [
+        {
+            "comparison": "versus_static_same_control",
+            "cost_multiple": 0,
+            "intervals": [
+                {
+                    "block_sessions": 10,
+                    "delta_sharpe": 0.5569176985539077,
+                    "delta_sharpe_95": [
+                        0.12609133090250257,
+                        1.0264899878725664
+                    ],
+                    "mean_net_excess_95": [
+                        0.16157937869418076,
+                        2.202410003628033
+                    ],
+                    "mean_net_excess_bps_per_session": 1.1746430097145768,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                },
+                {
+                    "block_sessions": 20,
+                    "delta_sharpe": 0.5569176985539077,
+                    "delta_sharpe_95": [
+                        0.13805571974739445,
+                        0.9720894634091624
+                    ],
+                    "mean_net_excess_95": [
+                        0.2502026615102214,
+                        2.1102285643244127
+                    ],
+                    "mean_net_excess_bps_per_session": 1.1746430097145768,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                },
+                {
+                    "block_sessions": 40,
+                    "delta_sharpe": 0.5569176985539077,
+                    "delta_sharpe_95": [
+                        0.16690397617875427,
+                        0.9118590392416122
+                    ],
+                    "mean_net_excess_95": [
+                        0.2708594487706235,
+                        2.0182631430820783
+                    ],
+                    "mean_net_excess_bps_per_session": 1.1746430097145768,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                }
+            ],
+            "policy": "daily",
+            "status": "exploratory"
+        },
+        {
+            "comparison": "versus_static_same_control",
+            "cost_multiple": 0,
+            "intervals": [
+                {
+                    "block_sessions": 10,
+                    "delta_sharpe": 0.5505697694526783,
+                    "delta_sharpe_95": [
+                        0.1185313799577813,
+                        1.0297734231932891
+                    ],
+                    "mean_net_excess_95": [
+                        0.1310880867059486,
+                        2.204091262418639
+                    ],
+                    "mean_net_excess_bps_per_session": 1.160632885280463,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                },
+                {
+                    "block_sessions": 20,
+                    "delta_sharpe": 0.5505697694526783,
+                    "delta_sharpe_95": [
+                        0.1380082160731687,
+                        0.9582825601571217
+                    ],
+                    "mean_net_excess_95": [
+                        0.24706922755482746,
+                        2.081391751588195
+                    ],
+                    "mean_net_excess_bps_per_session": 1.160632885280463,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                },
+                {
+                    "block_sessions": 40,
+                    "delta_sharpe": 0.5505697694526783,
+                    "delta_sharpe_95": [
+                        0.16292511529510673,
+                        0.9044486439504429
+                    ],
+                    "mean_net_excess_95": [
+                        0.27443479320408876,
+                        1.9790364304720363
+                    ],
+                    "mean_net_excess_bps_per_session": 1.160632885280463,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                }
+            ],
+            "policy": "band-5pct",
+            "status": "exploratory"
+        },
+        {
+            "comparison": "versus_hmm_daily",
+            "cost_multiple": 0,
+            "intervals": [
+                {
+                    "block_sessions": 10,
+                    "delta_sharpe": -0.003267216480745981,
+                    "delta_sharpe_95": [
+                        -0.03963498801308418,
+                        0.026241030764368827
+                    ],
+                    "mean_net_excess_95": [
+                        -0.09273877430021882,
+                        0.06479452542612317
+                    ],
+                    "mean_net_excess_bps_per_session": -0.006306132135633984,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                },
+                {
+                    "block_sessions": 20,
+                    "delta_sharpe": -0.003267216480745981,
+                    "delta_sharpe_95": [
+                        -0.034645855885399715,
+                        0.025956654814041656
+                    ],
+                    "mean_net_excess_95": [
+                        -0.07924908034308373,
+                        0.06200979489565446
+                    ],
+                    "mean_net_excess_bps_per_session": -0.006306132135633984,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                },
+                {
+                    "block_sessions": 40,
+                    "delta_sharpe": -0.003267216480745981,
+                    "delta_sharpe_95": [
+                        -0.029963211160816055,
+                        0.023066387930061646
+                    ],
+                    "mean_net_excess_95": [
+                        -0.07230923086186582,
+                        0.05572320298983116
+                    ],
+                    "mean_net_excess_bps_per_session": -0.006306132135633984,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                }
+            ],
+            "policy": "band-5pct",
+            "status": "exploratory"
+        },
+        {
+            "comparison": "versus_static_same_control",
+            "cost_multiple": 0,
+            "intervals": [
+                {
+                    "block_sessions": 10,
+                    "delta_sharpe": 0.6723155633676642,
+                    "delta_sharpe_95": [
+                        0.14283416789386394,
+                        1.184348643390462
+                    ],
+                    "mean_net_excess_95": [
+                        0.3196130702756072,
+                        2.679157246269189
+                    ],
+                    "mean_net_excess_bps_per_session": 1.4821392302438332,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                },
+                {
+                    "block_sessions": 20,
+                    "delta_sharpe": 0.6723155633676642,
+                    "delta_sharpe_95": [
+                        0.14714687896542122,
+                        1.1711346232123916
+                    ],
+                    "mean_net_excess_95": [
+                        0.371393840077144,
+                        2.653987301154407
+                    ],
+                    "mean_net_excess_bps_per_session": 1.4821392302438332,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                },
+                {
+                    "block_sessions": 40,
+                    "delta_sharpe": 0.6723155633676642,
+                    "delta_sharpe_95": [
+                        0.14688938186205286,
+                        1.135238888833787
+                    ],
+                    "mean_net_excess_95": [
+                        0.40800360052087564,
+                        2.6807707622837817
+                    ],
+                    "mean_net_excess_bps_per_session": 1.4821392302438332,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                }
+            ],
+            "policy": "interval-5",
+            "status": "exploratory"
+        },
+        {
+            "comparison": "versus_hmm_daily",
+            "cost_multiple": 0,
+            "intervals": [
+                {
+                    "block_sessions": 10,
+                    "delta_sharpe": 0.25252079233671043,
+                    "delta_sharpe_95": [
+                        -0.09243165460620609,
+                        0.5896770990475119
+                    ],
+                    "mean_net_excess_95": [
+                        -0.21089299335519576,
+                        1.3774054328329048
+                    ],
+                    "mean_net_excess_bps_per_session": 0.5769497426077937,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                },
+                {
+                    "block_sessions": 20,
+                    "delta_sharpe": 0.25252079233671043,
+                    "delta_sharpe_95": [
+                        -0.06919478749192784,
+                        0.5686888306077621
+                    ],
+                    "mean_net_excess_95": [
+                        -0.16939477026895183,
+                        1.3214995042470417
+                    ],
+                    "mean_net_excess_bps_per_session": 0.5769497426077937,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                },
+                {
+                    "block_sessions": 40,
+                    "delta_sharpe": 0.25252079233671043,
+                    "delta_sharpe_95": [
+                        -0.02351295146653603,
+                        0.5547953185721983
+                    ],
+                    "mean_net_excess_95": [
+                        -0.06993147122129802,
+                        1.301452847203659
+                    ],
+                    "mean_net_excess_bps_per_session": 0.5769497426077937,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                }
+            ],
+            "policy": "interval-5",
+            "status": "exploratory"
+        },
+        {
+            "comparison": "versus_static_same_control",
+            "cost_multiple": 0,
+            "intervals": [
+                {
+                    "block_sessions": 10,
+                    "delta_sharpe": 0.7791389163847832,
+                    "delta_sharpe_95": [
+                        0.2835019714512303,
+                        1.2916892745932833
+                    ],
+                    "mean_net_excess_95": [
+                        0.6059192717640784,
+                        2.5326277622457845
+                    ],
+                    "mean_net_excess_bps_per_session": 1.5334051971799194,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                },
+                {
+                    "block_sessions": 20,
+                    "delta_sharpe": 0.7791389163847832,
+                    "delta_sharpe_95": [
+                        0.29527690032895365,
+                        1.2415280377324052
+                    ],
+                    "mean_net_excess_95": [
+                        0.5938805723085272,
+                        2.450297822442678
+                    ],
+                    "mean_net_excess_bps_per_session": 1.5334051971799194,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                },
+                {
+                    "block_sessions": 40,
+                    "delta_sharpe": 0.7791389163847832,
+                    "delta_sharpe_95": [
+                        0.2951685553649012,
+                        1.2011076317389213
+                    ],
+                    "mean_net_excess_95": [
+                        0.6358068822617724,
+                        2.4573388406926497
+                    ],
+                    "mean_net_excess_bps_per_session": 1.5334051971799194,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                }
+            ],
+            "policy": "smoothing-25pct",
+            "status": "exploratory"
+        },
+        {
+            "comparison": "versus_hmm_daily",
+            "cost_multiple": 0,
+            "intervals": [
+                {
+                    "block_sessions": 10,
+                    "delta_sharpe": 0.33409871391349105,
+                    "delta_sharpe_95": [
+                        0.05817860361807709,
+                        0.6182139033810279
+                    ],
+                    "mean_net_excess_95": [
+                        0.03874037812310859,
+                        1.3547692398084712
+                    ],
+                    "mean_net_excess_bps_per_session": 0.6831670000761696,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                },
+                {
+                    "block_sessions": 20,
+                    "delta_sharpe": 0.33409871391349105,
+                    "delta_sharpe_95": [
+                        0.0790992012126112,
+                        0.591459795890209
+                    ],
+                    "mean_net_excess_95": [
+                        0.06655548716845472,
+                        1.297560252917867
+                    ],
+                    "mean_net_excess_bps_per_session": 0.6831670000761696,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                },
+                {
+                    "block_sessions": 40,
+                    "delta_sharpe": 0.33409871391349105,
+                    "delta_sharpe_95": [
+                        0.12464593126290772,
+                        0.5429588807290128
+                    ],
+                    "mean_net_excess_95": [
+                        0.16917071251174073,
+                        1.252568636242587
+                    ],
+                    "mean_net_excess_bps_per_session": 0.6831670000761696,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                }
+            ],
+            "policy": "smoothing-25pct",
+            "status": "exploratory"
+        },
+        {
+            "comparison": "versus_static_same_control",
+            "cost_multiple": 0,
+            "intervals": [
+                {
+                    "block_sessions": 10,
+                    "delta_sharpe": 0.76904465560672,
+                    "delta_sharpe_95": [
+                        0.18276193177379876,
+                        1.3317220990140781
+                    ],
+                    "mean_net_excess_95": [
+                        0.44677281715322115,
+                        2.7005425237841134
+                    ],
+                    "mean_net_excess_bps_per_session": 1.549632965935591,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                },
+                {
+                    "block_sessions": 20,
+                    "delta_sharpe": 0.76904465560672,
+                    "delta_sharpe_95": [
+                        0.19420754172482033,
+                        1.3144590779709546
+                    ],
+                    "mean_net_excess_95": [
+                        0.44677401186073196,
+                        2.655374483422799
+                    ],
+                    "mean_net_excess_bps_per_session": 1.549632965935591,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                },
+                {
+                    "block_sessions": 40,
+                    "delta_sharpe": 0.76904465560672,
+                    "delta_sharpe_95": [
+                        0.1979678423825587,
+                        1.2917190358601571
+                    ],
+                    "mean_net_excess_95": [
+                        0.495133513957985,
+                        2.740411402794331
+                    ],
+                    "mean_net_excess_bps_per_session": 1.549632965935591,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                }
+            ],
+            "policy": "combined",
+            "status": "exploratory"
+        },
+        {
+            "comparison": "versus_hmm_daily",
+            "cost_multiple": 0,
+            "intervals": [
+                {
+                    "block_sessions": 10,
+                    "delta_sharpe": 0.47076367829050925,
+                    "delta_sharpe_95": [
+                        0.043340377014356425,
+                        0.9153237318114266
+                    ],
+                    "mean_net_excess_95": [
+                        -0.05766033521886568,
+                        1.9954061886477232
+                    ],
+                    "mean_net_excess_bps_per_session": 0.9459299495340514,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                },
+                {
+                    "block_sessions": 20,
+                    "delta_sharpe": 0.47076367829050925,
+                    "delta_sharpe_95": [
+                        0.05653888816205125,
+                        0.9021154991511303
+                    ],
+                    "mean_net_excess_95": [
+                        0.010969556587951238,
+                        1.8929377606579871
+                    ],
+                    "mean_net_excess_bps_per_session": 0.9459299495340514,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                },
+                {
+                    "block_sessions": 40,
+                    "delta_sharpe": 0.47076367829050925,
+                    "delta_sharpe_95": [
+                        0.12608449010406836,
+                        0.8340620620823359
+                    ],
+                    "mean_net_excess_95": [
+                        0.11516984763358136,
+                        1.8504810889442682
+                    ],
+                    "mean_net_excess_bps_per_session": 0.9459299495340514,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                }
+            ],
+            "policy": "combined",
+            "status": "exploratory"
+        },
+        {
+            "comparison": "versus_static_same_control",
+            "cost_multiple": 1,
+            "intervals": [
+                {
+                    "block_sessions": 10,
+                    "delta_sharpe": 0.5739566793874007,
+                    "delta_sharpe_95": [
+                        0.14181705144986098,
+                        1.059229301641837
+                    ],
+                    "mean_net_excess_95": [
+                        0.13445597801173445,
+                        2.1856793992720855
+                    ],
+                    "mean_net_excess_bps_per_session": 1.1406691223431416,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                },
+                {
+                    "block_sessions": 20,
+                    "delta_sharpe": 0.5739566793874007,
+                    "delta_sharpe_95": [
+                        0.1667030445204761,
+                        0.9900814674141903
+                    ],
+                    "mean_net_excess_95": [
+                        0.19193230513142684,
+                        2.076529885629657
+                    ],
+                    "mean_net_excess_bps_per_session": 1.1406691223431416,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                },
+                {
+                    "block_sessions": 40,
+                    "delta_sharpe": 0.5739566793874007,
+                    "delta_sharpe_95": [
+                        0.1859112337016753,
+                        0.9262287184357426
+                    ],
+                    "mean_net_excess_95": [
+                        0.24945205546302054,
+                        1.9900180185338905
+                    ],
+                    "mean_net_excess_bps_per_session": 1.1406691223431416,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                }
+            ],
+            "policy": "daily",
+            "status": "exploratory"
+        },
+        {
+            "comparison": "versus_static_same_control",
+            "cost_multiple": 1,
+            "intervals": [
+                {
+                    "block_sessions": 10,
+                    "delta_sharpe": 0.5707128450416409,
+                    "delta_sharpe_95": [
+                        0.1420570502178005,
+                        1.0543754858983314
+                    ],
+                    "mean_net_excess_95": [
+                        0.1352362836800342,
+                        2.1908210602178793
+                    ],
+                    "mean_net_excess_bps_per_session": 1.1329397438994333,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                },
+                {
+                    "block_sessions": 20,
+                    "delta_sharpe": 0.5707128450416409,
+                    "delta_sharpe_95": [
+                        0.17167562324696187,
+                        0.9807168796883212
+                    ],
+                    "mean_net_excess_95": [
+                        0.20959184310459433,
+                        2.06291840179345
+                    ],
+                    "mean_net_excess_bps_per_session": 1.1329397438994333,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                },
+                {
+                    "block_sessions": 40,
+                    "delta_sharpe": 0.5707128450416409,
+                    "delta_sharpe_95": [
+                        0.19056485272762771,
+                        0.9134283127126553
+                    ],
+                    "mean_net_excess_95": [
+                        0.2553711584195326,
+                        1.963172359428004
+                    ],
+                    "mean_net_excess_bps_per_session": 1.1329397438994333,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                }
+            ],
+            "policy": "band-5pct",
+            "status": "exploratory"
+        },
+        {
+            "comparison": "versus_hmm_daily",
+            "cost_multiple": 1,
+            "intervals": [
+                {
+                    "block_sessions": 10,
+                    "delta_sharpe": 0.005874551985602375,
+                    "delta_sharpe_95": [
+                        -0.028059947346487243,
+                        0.03369954863258825
+                    ],
+                    "mean_net_excess_95": [
+                        -0.06979525977631183,
+                        0.07900461932938804
+                    ],
+                    "mean_net_excess_bps_per_session": 0.011919407757494518,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                },
+                {
+                    "block_sessions": 20,
+                    "delta_sharpe": 0.005874551985602375,
+                    "delta_sharpe_95": [
+                        -0.02350803587700056,
+                        0.03401313522600818
+                    ],
+                    "mean_net_excess_95": [
+                        -0.059000576638455246,
+                        0.07624153865043792
+                    ],
+                    "mean_net_excess_bps_per_session": 0.011919407757494518,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                },
+                {
+                    "block_sessions": 40,
+                    "delta_sharpe": 0.005874551985602375,
+                    "delta_sharpe_95": [
+                        -0.019561866347064864,
+                        0.031457637080415796
+                    ],
+                    "mean_net_excess_95": [
+                        -0.05055875405173707,
+                        0.07126940791633783
+                    ],
+                    "mean_net_excess_bps_per_session": 0.011919407757494518,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                }
+            ],
+            "policy": "band-5pct",
+            "status": "exploratory"
+        },
+        {
+            "comparison": "versus_static_same_control",
+            "cost_multiple": 1,
+            "intervals": [
+                {
+                    "block_sessions": 10,
+                    "delta_sharpe": 0.6769527515756484,
+                    "delta_sharpe_95": [
+                        0.1610867777932473,
+                        1.184452094552339
+                    ],
+                    "mean_net_excess_95": [
+                        0.28205182973197485,
+                        2.6535790546152875
+                    ],
+                    "mean_net_excess_bps_per_session": 1.461514972891654,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                },
+                {
+                    "block_sessions": 20,
+                    "delta_sharpe": 0.6769527515756484,
+                    "delta_sharpe_95": [
+                        0.1663271861049751,
+                        1.1735832184684976
+                    ],
+                    "mean_net_excess_95": [
+                        0.33075900521250684,
+                        2.6466613207514045
+                    ],
+                    "mean_net_excess_bps_per_session": 1.461514972891654,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                },
+                {
+                    "block_sessions": 40,
+                    "delta_sharpe": 0.6769527515756484,
+                    "delta_sharpe_95": [
+                        0.171534964512617,
+                        1.1234197021364813
+                    ],
+                    "mean_net_excess_95": [
+                        0.38060367997992983,
+                        2.6568210290899543
+                    ],
+                    "mean_net_excess_bps_per_session": 1.461514972891654,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                }
+            ],
+            "policy": "interval-5",
+            "status": "exploratory"
+        },
+        {
+            "comparison": "versus_hmm_daily",
+            "cost_multiple": 1,
+            "intervals": [
+                {
+                    "block_sessions": 10,
+                    "delta_sharpe": 0.3235268799786045,
+                    "delta_sharpe_95": [
+                        -0.0189697315683406,
+                        0.6562212008323197
+                    ],
+                    "mean_net_excess_95": [
+                        -0.04381562194014377,
+                        1.5597196740402202
+                    ],
+                    "mean_net_excess_bps_per_session": 0.7569050020073764,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                },
+                {
+                    "block_sessions": 20,
+                    "delta_sharpe": 0.3235268799786045,
+                    "delta_sharpe_95": [
+                        0.005076391047268798,
+                        0.6433062385252538
+                    ],
+                    "mean_net_excess_95": [
+                        -0.002996136889801523,
+                        1.52062178409382
+                    ],
+                    "mean_net_excess_bps_per_session": 0.7569050020073764,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                },
+                {
+                    "block_sessions": 40,
+                    "delta_sharpe": 0.3235268799786045,
+                    "delta_sharpe_95": [
+                        0.055299142806779986,
+                        0.6149007145024072
+                    ],
+                    "mean_net_excess_95": [
+                        0.10844536316845821,
+                        1.475428081269874
+                    ],
+                    "mean_net_excess_bps_per_session": 0.7569050020073764,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                }
+            ],
+            "policy": "interval-5",
+            "status": "exploratory"
+        },
+        {
+            "comparison": "versus_static_same_control",
+            "cost_multiple": 1,
+            "intervals": [
+                {
+                    "block_sessions": 10,
+                    "delta_sharpe": 0.8114824414158787,
+                    "delta_sharpe_95": [
+                        0.32887349600793975,
+                        1.3110134486787508
+                    ],
+                    "mean_net_excess_95": [
+                        0.6090460966051656,
+                        2.543279850859455
+                    ],
+                    "mean_net_excess_bps_per_session": 1.5517314920820648,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                },
+                {
+                    "block_sessions": 20,
+                    "delta_sharpe": 0.8114824414158787,
+                    "delta_sharpe_95": [
+                        0.3345624250579353,
+                        1.2673049090871562
+                    ],
+                    "mean_net_excess_95": [
+                        0.6179052812002094,
+                        2.472553771407076
+                    ],
+                    "mean_net_excess_bps_per_session": 1.5517314920820648,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                },
+                {
+                    "block_sessions": 40,
+                    "delta_sharpe": 0.8114824414158787,
+                    "delta_sharpe_95": [
+                        0.34021684358929183,
+                        1.2297069946135688
+                    ],
+                    "mean_net_excess_95": [
+                        0.6499774726143129,
+                        2.473159891040142
+                    ],
+                    "mean_net_excess_bps_per_session": 1.5517314920820648,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                }
+            ],
+            "policy": "smoothing-25pct",
+            "status": "exploratory"
+        },
+        {
+            "comparison": "versus_hmm_daily",
+            "cost_multiple": 1,
+            "intervals": [
+                {
+                    "block_sessions": 10,
+                    "delta_sharpe": 0.42047974777788316,
+                    "delta_sharpe_95": [
+                        0.14637258597005168,
+                        0.7043988204836225
+                    ],
+                    "mean_net_excess_95": [
+                        0.27279037938458034,
+                        1.6157255814717209
+                    ],
+                    "mean_net_excess_bps_per_session": 0.9219266136518925,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                },
+                {
+                    "block_sessions": 20,
+                    "delta_sharpe": 0.42047974777788316,
+                    "delta_sharpe_95": [
+                        0.1661575374320403,
+                        0.680146581860303
+                    ],
+                    "mean_net_excess_95": [
+                        0.31241770420721043,
+                        1.5372470023741986
+                    ],
+                    "mean_net_excess_bps_per_session": 0.9219266136518925,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                },
+                {
+                    "block_sessions": 40,
+                    "delta_sharpe": 0.42047974777788316,
+                    "delta_sharpe_95": [
+                        0.22015701515812622,
+                        0.6278333948560314
+                    ],
+                    "mean_net_excess_95": [
+                        0.4130719557547696,
+                        1.4994999767522001
+                    ],
+                    "mean_net_excess_bps_per_session": 0.9219266136518925,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                }
+            ],
+            "policy": "smoothing-25pct",
+            "status": "exploratory"
+        },
+        {
+            "comparison": "versus_static_same_control",
+            "cost_multiple": 1,
+            "intervals": [
+                {
+                    "block_sessions": 10,
+                    "delta_sharpe": 0.791562096873961,
+                    "delta_sharpe_95": [
+                        0.21856172329001247,
+                        1.3434142720714515
+                    ],
+                    "mean_net_excess_95": [
+                        0.463423817719838,
+                        2.733273997136172
+                    ],
+                    "mean_net_excess_bps_per_session": 1.5714648354918836,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                },
+                {
+                    "block_sessions": 20,
+                    "delta_sharpe": 0.791562096873961,
+                    "delta_sharpe_95": [
+                        0.2337787577425906,
+                        1.3268757533387392
+                    ],
+                    "mean_net_excess_95": [
+                        0.4609572769059338,
+                        2.6881423566750358
+                    ],
+                    "mean_net_excess_bps_per_session": 1.5714648354918836,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                },
+                {
+                    "block_sessions": 40,
+                    "delta_sharpe": 0.791562096873961,
+                    "delta_sharpe_95": [
+                        0.2342488193895139,
+                        1.302897633665974
+                    ],
+                    "mean_net_excess_95": [
+                        0.5063325939445462,
+                        2.7764140180248087
+                    ],
+                    "mean_net_excess_bps_per_session": 1.5714648354918836,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                }
+            ],
+            "policy": "combined",
+            "status": "exploratory"
+        },
+        {
+            "comparison": "versus_hmm_daily",
+            "cost_multiple": 1,
+            "intervals": [
+                {
+                    "block_sessions": 10,
+                    "delta_sharpe": 0.5829847775289368,
+                    "delta_sharpe_95": [
+                        0.1441473895575556,
+                        1.0250698771145537
+                    ],
+                    "mean_net_excess_95": [
+                        0.22622067520037062,
+                        2.2868960095371924
+                    ],
+                    "mean_net_excess_bps_per_session": 1.2437501403390891,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                },
+                {
+                    "block_sessions": 20,
+                    "delta_sharpe": 0.5829847775289368,
+                    "delta_sharpe_95": [
+                        0.1697039007912914,
+                        1.014434783485824
+                    ],
+                    "mean_net_excess_95": [
+                        0.3123913668241585,
+                        2.2154207396521315
+                    ],
+                    "mean_net_excess_bps_per_session": 1.2437501403390891,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                },
+                {
+                    "block_sessions": 40,
+                    "delta_sharpe": 0.5829847775289368,
+                    "delta_sharpe_95": [
+                        0.24342043237033886,
+                        0.9377275681066819
+                    ],
+                    "mean_net_excess_95": [
+                        0.4173725381773283,
+                        2.1625490666122014
+                    ],
+                    "mean_net_excess_bps_per_session": 1.2437501403390891,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                }
+            ],
+            "policy": "combined",
+            "status": "exploratory"
+        },
+        {
+            "comparison": "versus_static_same_control",
+            "cost_multiple": 3,
+            "intervals": [
+                {
+                    "block_sessions": 10,
+                    "delta_sharpe": 0.6110659921091356,
+                    "delta_sharpe_95": [
+                        0.173619176644498,
+                        1.1086525444249677
+                    ],
+                    "mean_net_excess_95": [
+                        0.05015810273233083,
+                        2.1636476507556375
+                    ],
+                    "mean_net_excess_bps_per_session": 1.079916638349977,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                },
+                {
+                    "block_sessions": 20,
+                    "delta_sharpe": 0.6110659921091356,
+                    "delta_sharpe_95": [
+                        0.1965447418956078,
+                        1.0479746991747658
+                    ],
+                    "mean_net_excess_95": [
+                        0.11862261653687932,
+                        2.071318345546343
+                    ],
+                    "mean_net_excess_bps_per_session": 1.079916638349977,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                },
+                {
+                    "block_sessions": 40,
+                    "delta_sharpe": 0.6110659921091356,
+                    "delta_sharpe_95": [
+                        0.20520027384368555,
+                        0.9936549173040256
+                    ],
+                    "mean_net_excess_95": [
+                        0.1550998862456567,
+                        1.9813848212850806
+                    ],
+                    "mean_net_excess_bps_per_session": 1.079916638349977,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                }
+            ],
+            "policy": "daily",
+            "status": "exploratory"
+        },
+        {
+            "comparison": "versus_static_same_control",
+            "cost_multiple": 3,
+            "intervals": [
+                {
+                    "block_sessions": 10,
+                    "delta_sharpe": 0.6167081510513571,
+                    "delta_sharpe_95": [
+                        0.18314677559063172,
+                        1.1105400418742009
+                    ],
+                    "mean_net_excess_95": [
+                        0.048682626665834894,
+                        2.1735573099710677
+                    ],
+                    "mean_net_excess_bps_per_session": 1.088414052940234,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                },
+                {
+                    "block_sessions": 20,
+                    "delta_sharpe": 0.6167081510513571,
+                    "delta_sharpe_95": [
+                        0.20887626221827854,
+                        1.0566953936711423
+                    ],
+                    "mean_net_excess_95": [
+                        0.13290607796437676,
+                        2.060459362269702
+                    ],
+                    "mean_net_excess_bps_per_session": 1.088414052940234,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                },
+                {
+                    "block_sessions": 40,
+                    "delta_sharpe": 0.6167081510513571,
+                    "delta_sharpe_95": [
+                        0.21684605250369654,
+                        1.006361035910329
+                    ],
+                    "mean_net_excess_95": [
+                        0.18029994350046444,
+                        1.9684856010946752
+                    ],
+                    "mean_net_excess_bps_per_session": 1.088414052940234,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                }
+            ],
+            "policy": "band-5pct",
+            "status": "exploratory"
+        },
+        {
+            "comparison": "versus_hmm_daily",
+            "cost_multiple": 3,
+            "intervals": [
+                {
+                    "block_sessions": 10,
+                    "delta_sharpe": 0.019460088753907083,
+                    "delta_sharpe_95": [
+                        -0.01638496623932503,
+                        0.04886465230260052
+                    ],
+                    "mean_net_excess_95": [
+                        -0.04802105568748253,
+                        0.10836839091920458
+                    ],
+                    "mean_net_excess_bps_per_session": 0.037307961111321224,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                },
+                {
+                    "block_sessions": 20,
+                    "delta_sharpe": 0.019460088753907083,
+                    "delta_sharpe_95": [
+                        -0.011436749638830894,
+                        0.05022953880325182
+                    ],
+                    "mean_net_excess_95": [
+                        -0.036875789820610703,
+                        0.1053905884725017
+                    ],
+                    "mean_net_excess_bps_per_session": 0.037307961111321224,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                },
+                {
+                    "block_sessions": 40,
+                    "delta_sharpe": 0.019460088753907083,
+                    "delta_sharpe_95": [
+                        -0.007199438751859303,
+                        0.04626382783702405
+                    ],
+                    "mean_net_excess_95": [
+                        -0.02876516321287622,
+                        0.09920192281173157
+                    ],
+                    "mean_net_excess_bps_per_session": 0.037307961111321224,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                }
+            ],
+            "policy": "band-5pct",
+            "status": "exploratory"
+        },
+        {
+            "comparison": "versus_static_same_control",
+            "cost_multiple": 3,
+            "intervals": [
+                {
+                    "block_sessions": 10,
+                    "delta_sharpe": 0.7142617945186589,
+                    "delta_sharpe_95": [
+                        0.2141851732596941,
+                        1.2152620074123817
+                    ],
+                    "mean_net_excess_95": [
+                        0.3223361049142253,
+                        2.673668631097042
+                    ],
+                    "mean_net_excess_bps_per_session": 1.480624935262956,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                },
+                {
+                    "block_sessions": 20,
+                    "delta_sharpe": 0.7142617945186589,
+                    "delta_sharpe_95": [
+                        0.23083910049745532,
+                        1.1909944697916943
+                    ],
+                    "mean_net_excess_95": [
+                        0.33325681094622955,
+                        2.667944583396251
+                    ],
+                    "mean_net_excess_bps_per_session": 1.480624935262956,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                },
+                {
+                    "block_sessions": 40,
+                    "delta_sharpe": 0.7142617945186589,
+                    "delta_sharpe_95": [
+                        0.2442190766378954,
+                        1.1352715280404764
+                    ],
+                    "mean_net_excess_95": [
+                        0.38318033283102826,
+                        2.681586548410371
+                    ],
+                    "mean_net_excess_bps_per_session": 1.480624935262956,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                }
+            ],
+            "policy": "interval-5",
+            "status": "exploratory"
+        },
+        {
+            "comparison": "versus_hmm_daily",
+            "cost_multiple": 3,
+            "intervals": [
+                {
+                    "block_sessions": 10,
+                    "delta_sharpe": 0.47955984041592753,
+                    "delta_sharpe_95": [
+                        0.13052377355678854,
+                        0.8149507180846579
+                    ],
+                    "mean_net_excess_95": [
+                        0.32785542443234456,
+                        1.9749253180337243
+                    ],
+                    "mean_net_excess_bps_per_session": 1.1497720011528727,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                },
+                {
+                    "block_sessions": 20,
+                    "delta_sharpe": 0.47955984041592753,
+                    "delta_sharpe_95": [
+                        0.15292343243903114,
+                        0.8038487975989046
+                    ],
+                    "mean_net_excess_95": [
+                        0.3710539781048217,
+                        1.9304347534850608
+                    ],
+                    "mean_net_excess_bps_per_session": 1.1497720011528727,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                },
+                {
+                    "block_sessions": 40,
+                    "delta_sharpe": 0.47955984041592753,
+                    "delta_sharpe_95": [
+                        0.19954449151772327,
+                        0.7782633264437252
+                    ],
+                    "mean_net_excess_95": [
+                        0.48591816553002276,
+                        1.8825753348520895
+                    ],
+                    "mean_net_excess_bps_per_session": 1.1497720011528727,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                }
+            ],
+            "policy": "interval-5",
+            "status": "exploratory"
+        },
+        {
+            "comparison": "versus_static_same_control",
+            "cost_multiple": 3,
+            "intervals": [
+                {
+                    "block_sessions": 10,
+                    "delta_sharpe": 0.8659489777684093,
+                    "delta_sharpe_95": [
+                        0.3974210913004475,
+                        1.361356789171467
+                    ],
+                    "mean_net_excess_95": [
+                        0.6249047422349148,
+                        2.560761358139678
+                    ],
+                    "mean_net_excess_bps_per_session": 1.5677591376512232,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                },
+                {
+                    "block_sessions": 20,
+                    "delta_sharpe": 0.8659489777684093,
+                    "delta_sharpe_95": [
+                        0.419296330733424,
+                        1.323136637629101
+                    ],
+                    "mean_net_excess_95": [
+                        0.6216790742742582,
+                        2.504813516078716
+                    ],
+                    "mean_net_excess_bps_per_session": 1.5677591376512232,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                },
+                {
+                    "block_sessions": 40,
+                    "delta_sharpe": 0.8659489777684093,
+                    "delta_sharpe_95": [
+                        0.4229500455854221,
+                        1.2730043156674922
+                    ],
+                    "mean_net_excess_95": [
+                        0.6619425953255198,
+                        2.4956760983547257
+                    ],
+                    "mean_net_excess_bps_per_session": 1.5677591376512232,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                }
+            ],
+            "policy": "smoothing-25pct",
+            "status": "exploratory"
+        },
+        {
+            "comparison": "versus_hmm_daily",
+            "cost_multiple": 3,
+            "intervals": [
+                {
+                    "block_sessions": 10,
+                    "delta_sharpe": 0.5938870804739442,
+                    "delta_sharpe_95": [
+                        0.3206201331708078,
+                        0.8838592978851985
+                    ],
+                    "mean_net_excess_95": [
+                        0.7172122723645299,
+                        2.101098488740855
+                    ],
+                    "mean_net_excess_bps_per_session": 1.4012710078381019,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                },
+                {
+                    "block_sessions": 20,
+                    "delta_sharpe": 0.5938870804739442,
+                    "delta_sharpe_95": [
+                        0.33911474771042527,
+                        0.8713657311782136
+                    ],
+                    "mean_net_excess_95": [
+                        0.7641714871087749,
+                        2.0848772489049185
+                    ],
+                    "mean_net_excess_bps_per_session": 1.4012710078381019,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                },
+                {
+                    "block_sessions": 40,
+                    "delta_sharpe": 0.5938870804739442,
+                    "delta_sharpe_95": [
+                        0.3783409484662101,
+                        0.8091191526742558
+                    ],
+                    "mean_net_excess_95": [
+                        0.8467026629035992,
+                        2.026190543027418
+                    ],
+                    "mean_net_excess_bps_per_session": 1.4012710078381019,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                }
+            ],
+            "policy": "smoothing-25pct",
+            "status": "exploratory"
+        },
+        {
+            "comparison": "versus_static_same_control",
+            "cost_multiple": 3,
+            "intervals": [
+                {
+                    "block_sessions": 10,
+                    "delta_sharpe": 0.819961626284865,
+                    "delta_sharpe_95": [
+                        0.27091611956313205,
+                        1.363269750250317
+                    ],
+                    "mean_net_excess_95": [
+                        0.48183652526198845,
+                        2.7359027625301726
+                    ],
+                    "mean_net_excess_bps_per_session": 1.5815537035087244,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                },
+                {
+                    "block_sessions": 20,
+                    "delta_sharpe": 0.819961626284865,
+                    "delta_sharpe_95": [
+                        0.28039178823498295,
+                        1.3450304832009077
+                    ],
+                    "mean_net_excess_95": [
+                        0.47784197104587894,
+                        2.6870898881952696
+                    ],
+                    "mean_net_excess_bps_per_session": 1.5815537035087244,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                },
+                {
+                    "block_sessions": 40,
+                    "delta_sharpe": 0.819961626284865,
+                    "delta_sharpe_95": [
+                        0.2974215153134271,
+                        1.3118495583378553
+                    ],
+                    "mean_net_excess_95": [
+                        0.5287492357534764,
+                        2.793168107436122
+                    ],
+                    "mean_net_excess_bps_per_session": 1.5815537035087244,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                }
+            ],
+            "policy": "combined",
+            "status": "exploratory"
+        },
+        {
+            "comparison": "versus_hmm_daily",
+            "cost_multiple": 3,
+            "intervals": [
+                {
+                    "block_sessions": 10,
+                    "delta_sharpe": 0.7988028724235517,
+                    "delta_sharpe_95": [
+                        0.37096746758324306,
+                        1.2394966332496031
+                    ],
+                    "mean_net_excess_95": [
+                        0.7899596535107656,
+                        2.8928106891868652
+                    ],
+                    "mean_net_excess_bps_per_session": 1.8237209405072992,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                },
+                {
+                    "block_sessions": 20,
+                    "delta_sharpe": 0.7988028724235517,
+                    "delta_sharpe_95": [
+                        0.3963883163703924,
+                        1.2493426024820586
+                    ],
+                    "mean_net_excess_95": [
+                        0.876074727468424,
+                        2.8536839210471134
+                    ],
+                    "mean_net_excess_bps_per_session": 1.8237209405072992,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                },
+                {
+                    "block_sessions": 40,
+                    "delta_sharpe": 0.7988028724235517,
+                    "delta_sharpe_95": [
+                        0.45913611347739847,
+                        1.159089272596776
+                    ],
+                    "mean_net_excess_95": [
+                        0.9665047936585732,
+                        2.7926445220862104
+                    ],
+                    "mean_net_excess_bps_per_session": 1.8237209405072992,
+                    "paired_return_observations": 1508,
+                    "trials": 1999,
+                    "valid_delta_sharpe_draws": 1999
+                }
+            ],
+            "policy": "combined",
+            "status": "exploratory"
+        }
+    ],
+    "primary_block_sessions": 20,
+    "primary_comparison": {
+        "against": "hmm daily",
+        "cost_multiple": 1,
+        "outcome": "delta_sharpe",
+        "policy": "combined"
+    },
+    "python": "3.12.16",
+    "refit_sessions": 126,
+    "shares_assumed_in_proxy_units": true,
+    "source": "https://mba.tuck.dartmouth.edu/pages/faculty/Ken.French/data_library.html",
+    "source_sha256": "5c06d24b3212e57f38428a2abf2869fcf61f674026b76faeba5f3c8ac8c3afa9",
+    "train_sessions": 252
+}

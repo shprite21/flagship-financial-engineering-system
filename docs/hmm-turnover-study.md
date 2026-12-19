@@ -55,3 +55,30 @@ correlated positions, time dependence and different volatility estimates. The in
 are conditional on fixed fitted paths, are not multiplicity adjusted, and can be sensitive
 to dependence and historical revisions. No claim of independent validation or deployment
 readiness follows from this experiment.
+
+## Observed public proxy (2020–2025 evaluation only)
+
+[Aggregate replay receipt](../research/validation/results/regime-turnover-french5.json).
+The 2019 inputs initialize the accounts. The first decision close was 2019-12-31 and the
+first eligible execution was 2020-01-02; there are 1,508 paired evaluation returns through
+2025-12-31. All 12 model fits reached likelihood tolerance. Two local CLI executions
+with different outer thread limits produced identical account and inference metrics;
+only two related forecast aggregates differed by approximately 2.2e-16.
+
+| Cost (per side) | Budget/control | Net total return | Net Sharpe | Annual gross turnover |
+| --- | --- | ---: | ---: | ---: |
+| 5 bp | HMM daily | -5.02% | -0.113 | 25.03x |
+| 5 bp | HMM combined | +14.88% | +0.470 | 9.97x |
+| 5 bp | Static combined | -9.21% | -0.322 | 10.59x |
+| 15 bp | HMM daily | -18.13% | -0.525 | 25.02x |
+| 15 bp | HMM combined | +8.07% | +0.274 | 9.97x |
+
+At 5 bp, combined minus daily HMM gained 0.583 Sharpe (paired conditional 20-session
+95% interval [0.170, 1.014]) and 1.244 bp/session ([0.312, 2.215]). The 10- and 40-session
+Sharpe intervals also excluded zero on this proxy, as did the compared 20-session interval
+at 15 bp ([0.396, 1.249]). Gross exposure is not matched. The HMM downside forecast was
+slightly worse than the training-frequency control (Brier 0.24958 vs 0.24875); the allocation
+result should not be interpreted as an improvement in probability forecasts. In the synthetic
+mechanics run the combined account still lost money after costs and its paired interval
+crossed zero. Positive public-proxy evidence is exploratory, not the original six-equity
+study, a preregistered forward result, tradable net performance, or a policy promotion.
