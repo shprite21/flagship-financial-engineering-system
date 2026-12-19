@@ -1,0 +1,647 @@
+{
+  "study": "costed-making-v1",
+  "synthetic": true,
+  "execution": "disabled",
+  "freeze_sha256": "67b8bdad64b08085e0c256886e9e5a3331c67d1fe7df16c144b21a45fd12f5f1",
+  "policy": {
+    "id": "band-90-width-1.5",
+    "move_width": 1.5,
+    "hedge_trigger": 90,
+    "residual_target": 40,
+    "size": 3
+  },
+  "assumptions": [
+    {
+      "id": "matched",
+      "realized_vol_mult": 1.0,
+      "hedge_cost_mult": 1.0,
+      "willingness_mult": 1.0,
+      "selection_strength": 0.25,
+      "jump": 0.0
+    },
+    {
+      "id": "wide-underlying-cost",
+      "realized_vol_mult": 1.0,
+      "hedge_cost_mult": 3.0,
+      "willingness_mult": 1.0,
+      "selection_strength": 0.25,
+      "jump": 0.0
+    },
+    {
+      "id": "thin-customer-budget",
+      "realized_vol_mult": 1.0,
+      "hedge_cost_mult": 1.0,
+      "willingness_mult": 0.5,
+      "selection_strength": 0.25,
+      "jump": 0.0
+    },
+    {
+      "id": "toxic-fast",
+      "realized_vol_mult": 1.6,
+      "hedge_cost_mult": 1.0,
+      "willingness_mult": 0.7,
+      "selection_strength": 1.0,
+      "jump": 0.045
+    },
+    {
+      "id": "optimistic",
+      "realized_vol_mult": 0.8,
+      "hedge_cost_mult": 0.5,
+      "willingness_mult": 1.5,
+      "selection_strength": 0.1,
+      "jump": 0.0
+    }
+  ],
+  "fixed_cfg": {
+    "spot": 100.0,
+    "strike": 100.0,
+    "maturity_years": 0.11904761904761904,
+    "rate": 0.02,
+    "volatility": 0.22,
+    "option_type": "call",
+    "initial_cash": 100000.0,
+    "seed": 0,
+    "steps": 780,
+    "steps_per_day": 78,
+    "drift": 0.04,
+    "multiplier": 100,
+    "max_contracts": 25,
+    "spread_bps": 35.0,
+    "min_spread": 0.03,
+    "tick_size": 0.01,
+    "inventory_skew": 0.12,
+    "arrival_probability": 0.62,
+    "mean_quantity": 4.0,
+    "option_fee_per_contract": 0.02,
+    "hedge_threshold_shares": 15.0,
+    "hedge_cost_bps": 0.5,
+    "hedge_slippage_bps": 1.0,
+    "hedge_policy": "fixed_threshold",
+    "hedge_every": 10,
+    "hedge_risk_aversion": 0.01
+  },
+  "matched_families": {
+    "A": {
+      "fixed_unhedged": {
+        "paths": 48,
+        "mean_cash_pnl": -7272.0483333333605,
+        "mean_cash_pnl_ci95": [
+          -8230.442875000048,
+          -6393.3337916667015
+        ],
+        "positive_cash_paths": 0,
+        "mean_delta_rmse": 303.34684497607634,
+        "p95_path_delta_rmse": 370.1392272898542,
+        "max_absolute_delta": 1407.1026617858872,
+        "min_contracts": 1459,
+        "mean_contracts": 1735.4166666666667,
+        "worst_5pct_mean_loss": 15481.893333333419,
+        "worst_path_cash_pnl": -16182.680000000066,
+        "defaults": 0,
+        "mean_marked_pnl": -7256.330089046652,
+        "mean_closeout_cost": 15.71824428670819,
+        "mean_option_fees": 34.70833333333329,
+        "mean_hedge_fees": 0.0,
+        "mean_hedge_slippage": 0.0,
+        "mean_immediate_option_markout": -7394.636991110354,
+        "mean_collateral_breach_events": 0.1875
+      },
+      "fixed_hedged": {
+        "paths": 48,
+        "mean_cash_pnl": -8558.60976758224,
+        "mean_cash_pnl_ci95": [
+          -9678.650425257387,
+          -7526.35615861327
+        ],
+        "positive_cash_paths": 0,
+        "mean_delta_rmse": 197.56065776267323,
+        "p95_path_delta_rmse": 274.2655731908216,
+        "max_absolute_delta": 1030.620772125893,
+        "min_contracts": 1409,
+        "mean_contracts": 1706.4583333333333,
+        "worst_5pct_mean_loss": 17512.742996255343,
+        "worst_path_cash_pnl": -19248.550410892145,
+        "defaults": 0,
+        "mean_marked_pnl": -8537.753981188062,
+        "mean_closeout_cost": 20.855786394178114,
+        "mean_option_fees": 34.12916666666663,
+        "mean_hedge_fees": 387.93513510735585,
+        "mean_hedge_slippage": 775.8704271024862,
+        "mean_immediate_option_markout": -7294.299610200495,
+        "mean_collateral_breach_events": 0.6458333333333334
+      },
+      "candidate": {
+        "paths": 48,
+        "mean_cash_pnl": 1733.5276807125367,
+        "mean_cash_pnl_ci95": [
+          1475.025084607703,
+          1981.5882398476808
+        ],
+        "positive_cash_paths": 48,
+        "mean_delta_rmse": 72.0420740036884,
+        "p95_path_delta_rmse": 76.678881285189,
+        "max_absolute_delta": 242.22690993838665,
+        "min_contracts": 225,
+        "mean_contracts": 528.7291666666666,
+        "worst_5pct_mean_loss": -165.12278242098304,
+        "worst_path_cash_pnl": 92.95453228073893,
+        "defaults": 0,
+        "mean_marked_pnl": 1743.6155422200097,
+        "mean_closeout_cost": 10.087861507472857,
+        "mean_option_fees": 10.574583333333322,
+        "mean_hedge_fees": 66.23213982293986,
+        "mean_hedge_slippage": 132.46428236191915,
+        "mean_immediate_option_markout": 1869.8205683357967,
+        "mean_collateral_breach_events": 0.020833333333333332
+      },
+      "paired_cash_vs_fixed_unhedged": {
+        "mean": 9005.576014045897,
+        "ci95": [
+          8300.280521322415,
+          9760.452930565873
+        ]
+      },
+      "paired_cash_vs_fixed_hedged": {
+        "mean": 10292.137448294778,
+        "ci95": [
+          9433.4677913425,
+          11204.393201888472
+        ]
+      },
+      "candidate_risk_pass": true,
+      "candidate_activity_pass": true,
+      "candidate_cash_evidence": true
+    },
+    "B": {
+      "fixed_unhedged": {
+        "paths": 48,
+        "mean_cash_pnl": -7587.468333333335,
+        "mean_cash_pnl_ci95": [
+          -8355.162770833334,
+          -6811.437520833326
+        ],
+        "positive_cash_paths": 0,
+        "mean_delta_rmse": 308.38766472239854,
+        "p95_path_delta_rmse": 381.328929762616,
+        "max_absolute_delta": 1103.565947634604,
+        "min_contracts": 1477,
+        "mean_contracts": 1726.7083333333333,
+        "worst_5pct_mean_loss": 13307.439999999993,
+        "worst_path_cash_pnl": -14089.919999999925,
+        "defaults": 0,
+        "mean_marked_pnl": -7566.31526061217,
+        "mean_closeout_cost": 21.15307272116479,
+        "mean_option_fees": 34.53416666666663,
+        "mean_hedge_fees": 0.0,
+        "mean_hedge_slippage": 0.0,
+        "mean_immediate_option_markout": -7574.94186484205,
+        "mean_collateral_breach_events": 0.14583333333333334
+      },
+      "fixed_hedged": {
+        "paths": 48,
+        "mean_cash_pnl": -8589.790787859309,
+        "mean_cash_pnl_ci95": [
+          -9407.300591480469,
+          -7782.217023826407
+        ],
+        "positive_cash_paths": 0,
+        "mean_delta_rmse": 205.25088442253937,
+        "p95_path_delta_rmse": 266.33574476881097,
+        "max_absolute_delta": 959.765603170553,
+        "min_contracts": 1422,
+        "mean_contracts": 1687.5625,
+        "worst_5pct_mean_loss": 14644.244430784709,
+        "worst_path_cash_pnl": -16269.022648358427,
+        "defaults": 0,
+        "mean_marked_pnl": -8564.808064519402,
+        "mean_closeout_cost": 24.98272333990523,
+        "mean_option_fees": 33.75124999999996,
+        "mean_hedge_fees": 397.6557027848209,
+        "mean_hedge_slippage": 795.311554025874,
+        "mean_immediate_option_markout": -7402.586446137094,
+        "mean_collateral_breach_events": 0.2708333333333333
+      },
+      "candidate": {
+        "paths": 48,
+        "mean_cash_pnl": 1640.503989680106,
+        "mean_cash_pnl_ci95": [
+          1430.2455995309217,
+          1855.9884968120425
+        ],
+        "positive_cash_paths": 48,
+        "mean_delta_rmse": 72.62626111363146,
+        "p95_path_delta_rmse": 76.87063459865851,
+        "max_absolute_delta": 249.59112364791883,
+        "min_contracts": 211,
+        "mean_contracts": 496.5833333333333,
+        "worst_5pct_mean_loss": -252.4675998037225,
+        "worst_path_cash_pnl": 23.845516617846442,
+        "defaults": 0,
+        "mean_marked_pnl": 1651.2234186085996,
+        "mean_closeout_cost": 10.719428928493471,
+        "mean_option_fees": 9.931666666666654,
+        "mean_hedge_fees": 68.49226932011835,
+        "mean_hedge_slippage": 136.9845520574781,
+        "mean_immediate_option_markout": 1861.4514241604957,
+        "mean_collateral_breach_events": 0.0
+      },
+      "paired_cash_vs_fixed_unhedged": {
+        "mean": 9227.97232301344,
+        "ci95": [
+          8640.27024279674,
+          9834.586142780723
+        ]
+      },
+      "paired_cash_vs_fixed_hedged": {
+        "mean": 10230.294777539413,
+        "ci95": [
+          9595.26825718325,
+          10875.227225737737
+        ]
+      },
+      "candidate_risk_pass": true,
+      "candidate_activity_pass": true,
+      "candidate_cash_evidence": true
+    }
+  },
+  "adverse": {
+    "wide-underlying-cost": {
+      "fixed_unhedged": {
+        "paths": 96,
+        "mean_cash_pnl": -7429.758333333349,
+        "mean_cash_pnl_ci95": [
+          -8020.518822916692,
+          -6835.54803125001
+        ],
+        "positive_cash_paths": 0,
+        "mean_delta_rmse": 305.86725484923744,
+        "p95_path_delta_rmse": 377.39512755426506,
+        "max_absolute_delta": 1407.1026617858872,
+        "min_contracts": 1459,
+        "mean_contracts": 1731.0625,
+        "worst_5pct_mean_loss": 14819.800000000032,
+        "worst_path_cash_pnl": -16182.680000000066,
+        "defaults": 0,
+        "mean_marked_pnl": -7411.322674829411,
+        "mean_closeout_cost": 18.43565850393649,
+        "mean_option_fees": 34.62124999999996,
+        "mean_hedge_fees": 0.0,
+        "mean_hedge_slippage": 0.0,
+        "mean_immediate_option_markout": -7484.789427976201,
+        "mean_collateral_breach_events": 0.16666666666666666
+      },
+      "fixed_hedged": {
+        "paths": 96,
+        "mean_cash_pnl": -10928.158412384413,
+        "mean_cash_pnl_ci95": [
+          -11663.600404881236,
+          -10173.72281593195
+        ],
+        "positive_cash_paths": 0,
+        "mean_delta_rmse": 201.13541827484497,
+        "p95_path_delta_rmse": 268.4087160269464,
+        "max_absolute_delta": 1030.620772125893,
+        "min_contracts": 1385,
+        "mean_contracts": 1693.9270833333333,
+        "worst_5pct_mean_loss": 19606.38990558397,
+        "worst_path_cash_pnl": -22349.45087056342,
+        "defaults": 0,
+        "mean_marked_pnl": -10897.844717577967,
+        "mean_closeout_cost": 30.313694806445255,
+        "mean_option_fees": 33.87854166666663,
+        "mean_hedge_fees": 1174.553450709913,
+        "mean_hedge_slippage": 2349.108357318304,
+        "mean_immediate_option_markout": -7336.50549973465,
+        "mean_collateral_breach_events": 0.19791666666666666
+      },
+      "candidate": {
+        "paths": 96,
+        "mean_cash_pnl": 1279.0229745581962,
+        "mean_cash_pnl_ci95": [
+          1114.014374371328,
+          1454.756779843912
+        ],
+        "positive_cash_paths": 91,
+        "mean_delta_rmse": 72.33956469114348,
+        "p95_path_delta_rmse": 76.98019324553101,
+        "max_absolute_delta": 249.59112364791883,
+        "min_contracts": 211,
+        "mean_contracts": 512.65625,
+        "worst_5pct_mean_loss": 215.24281832335402,
+        "worst_path_cash_pnl": -322.6886191415688,
+        "defaults": 0,
+        "mean_marked_pnl": 1292.377869589567,
+        "mean_closeout_cost": 13.354895031370688,
+        "mean_option_fees": 10.253124999999988,
+        "mean_hedge_fees": 202.1161844526332,
+        "mean_hedge_slippage": 404.2324414124578,
+        "mean_immediate_option_markout": 1865.728887104636,
+        "mean_collateral_breach_events": 0.010416666666666666
+      },
+      "paired_cash_vs_fixed_unhedged": {
+        "mean": 8708.781307891544,
+        "ci95": [
+          8255.069186041523,
+          9173.48002161405
+        ]
+      },
+      "paired_cash_vs_fixed_hedged": {
+        "mean": 12207.181386942606,
+        "ci95": [
+          11593.399723820772,
+          12808.16127133127
+        ]
+      },
+      "candidate_risk_pass": true,
+      "candidate_activity_pass": true,
+      "candidate_cash_evidence": true
+    },
+    "thin-customer-budget": {
+      "fixed_unhedged": {
+        "paths": 96,
+        "mean_cash_pnl": -8476.067916666674,
+        "mean_cash_pnl_ci95": [
+          -9058.513927083346,
+          -7891.465229166678
+        ],
+        "positive_cash_paths": 0,
+        "mean_delta_rmse": 276.53058315182506,
+        "p95_path_delta_rmse": 349.91729657063087,
+        "max_absolute_delta": 1324.3319169749525,
+        "min_contracts": 1246,
+        "mean_contracts": 1523.6458333333333,
+        "worst_5pct_mean_loss": 15431.904000000004,
+        "worst_path_cash_pnl": -16250.040000000066,
+        "defaults": 0,
+        "mean_marked_pnl": -8461.238016165253,
+        "mean_closeout_cost": 14.829900501421434,
+        "mean_option_fees": 30.472916666666638,
+        "mean_hedge_fees": 0.0,
+        "mean_hedge_slippage": 0.0,
+        "mean_immediate_option_markout": -8555.478161951118,
+        "mean_collateral_breach_events": 0.08333333333333333
+      },
+      "fixed_hedged": {
+        "paths": 96,
+        "mean_cash_pnl": -9521.579363346927,
+        "mean_cash_pnl_ci95": [
+          -10166.076624453463,
+          -8878.632522048325
+        ],
+        "positive_cash_paths": 0,
+        "mean_delta_rmse": 191.25332554804336,
+        "p95_path_delta_rmse": 258.4670550547008,
+        "max_absolute_delta": 1030.620772125893,
+        "min_contracts": 1178,
+        "mean_contracts": 1484.7395833333333,
+        "worst_5pct_mean_loss": 17192.08463896433,
+        "worst_path_cash_pnl": -19189.392183521617,
+        "defaults": 0,
+        "mean_marked_pnl": -9503.125736370292,
+        "mean_closeout_cost": 18.453626976634798,
+        "mean_option_fees": 29.694791666666635,
+        "mean_hedge_fees": 342.7445539104469,
+        "mean_hedge_slippage": 685.4892238067054,
+        "mean_immediate_option_markout": -8370.33756465622,
+        "mean_collateral_breach_events": 0.4583333333333333
+      },
+      "candidate": {
+        "paths": 96,
+        "mean_cash_pnl": 101.51483112892113,
+        "mean_cash_pnl_ci95": [
+          14.912309997942366,
+          191.54311272634334
+        ],
+        "positive_cash_paths": 55,
+        "mean_delta_rmse": 61.345393777308175,
+        "p95_path_delta_rmse": 65.70917166361751,
+        "max_absolute_delta": 249.59112364791883,
+        "min_contracts": 131,
+        "mean_contracts": 296.4583333333333,
+        "worst_5pct_mean_loss": 660.7453883815499,
+        "worst_path_cash_pnl": -805.2172989211249,
+        "defaults": 0,
+        "mean_marked_pnl": 109.47145990971558,
+        "mean_closeout_cost": 7.956628780794442,
+        "mean_option_fees": 5.929166666666663,
+        "mean_hedge_fees": 37.77014968564933,
+        "mean_hedge_slippage": 75.54028893138832,
+        "mean_immediate_option_markout": 163.42093306310338,
+        "mean_collateral_breach_events": 0.0
+      },
+      "paired_cash_vs_fixed_unhedged": {
+        "mean": 8577.582747795595,
+        "ci95": [
+          8058.21054395522,
+          9091.35387198326
+        ]
+      },
+      "paired_cash_vs_fixed_hedged": {
+        "mean": 9623.094194475849,
+        "ci95": [
+          9044.253254139907,
+          10198.88073114087
+        ]
+      },
+      "candidate_risk_pass": true,
+      "candidate_activity_pass": true,
+      "candidate_cash_evidence": true
+    },
+    "toxic-fast": {
+      "fixed_unhedged": {
+        "paths": 96,
+        "mean_cash_pnl": -16083.960833333345,
+        "mean_cash_pnl_ci95": [
+          -17605.571010416694,
+          -14664.17769791668
+        ],
+        "positive_cash_paths": 0,
+        "mean_delta_rmse": 329.5627832758407,
+        "p95_path_delta_rmse": 429.3284758500295,
+        "max_absolute_delta": 1626.6736271556215,
+        "min_contracts": 1350,
+        "mean_contracts": 1667.8229166666667,
+        "worst_5pct_mean_loss": 33908.53600000003,
+        "worst_path_cash_pnl": -37804.24000000001,
+        "defaults": 0,
+        "mean_marked_pnl": -16062.02056577315,
+        "mean_closeout_cost": 21.94026756019707,
+        "mean_option_fees": 33.3564583333333,
+        "mean_hedge_fees": 0.0,
+        "mean_hedge_slippage": 0.0,
+        "mean_immediate_option_markout": -17039.46493387919,
+        "mean_collateral_breach_events": 0.84375
+      },
+      "fixed_hedged": {
+        "paths": 96,
+        "mean_cash_pnl": -17457.03077663825,
+        "mean_cash_pnl_ci95": [
+          -19213.28624659419,
+          -15807.161926849069
+        ],
+        "positive_cash_paths": 0,
+        "mean_delta_rmse": 200.05747148266718,
+        "p95_path_delta_rmse": 308.7792781844387,
+        "max_absolute_delta": 1188.018235593992,
+        "min_contracts": 1306,
+        "mean_contracts": 1631.6458333333333,
+        "worst_5pct_mean_loss": 38788.55240072253,
+        "worst_path_cash_pnl": -43411.159968569365,
+        "defaults": 0,
+        "mean_marked_pnl": -17431.960629665162,
+        "mean_closeout_cost": 25.070146973089095,
+        "mean_option_fees": 32.63291666666663,
+        "mean_hedge_fees": 358.4167534871851,
+        "mean_hedge_slippage": 716.8336618895937,
+        "mean_immediate_option_markout": -16584.58687845217,
+        "mean_collateral_breach_events": 0.96875
+      },
+      "candidate": {
+        "paths": 96,
+        "mean_cash_pnl": -1346.0838318722265,
+        "mean_cash_pnl_ci95": [
+          -1632.7019038982455,
+          -1073.155366223731
+        ],
+        "positive_cash_paths": 15,
+        "mean_delta_rmse": 75.13639537791707,
+        "p95_path_delta_rmse": 83.37163210195476,
+        "max_absolute_delta": 369.8017336082098,
+        "min_contracts": 310,
+        "mean_contracts": 615.8854166666666,
+        "worst_5pct_mean_loss": 4159.002716346408,
+        "worst_path_cash_pnl": -4440.846310173831,
+        "defaults": 0,
+        "mean_marked_pnl": -1330.6930426798751,
+        "mean_closeout_cost": 15.3907891923515,
+        "mean_option_fees": 12.317708333333321,
+        "mean_hedge_fees": 73.18691365501486,
+        "mean_hedge_slippage": 146.3738412043336,
+        "mean_immediate_option_markout": -1236.111373037492,
+        "mean_collateral_breach_events": 0.5729166666666666
+      },
+      "paired_cash_vs_fixed_unhedged": {
+        "mean": 14737.877001461116,
+        "ci95": [
+          13546.544607322116,
+          15995.270038141764
+        ]
+      },
+      "paired_cash_vs_fixed_hedged": {
+        "mean": 16110.946944766025,
+        "ci95": [
+          14690.467903383438,
+          17627.062313591367
+        ]
+      },
+      "candidate_risk_pass": false,
+      "candidate_activity_pass": true,
+      "candidate_cash_evidence": false
+    }
+  },
+  "optimistic_not_a_gate": {
+    "fixed_unhedged": {
+      "paths": 96,
+      "mean_cash_pnl": -3937.205833333337,
+      "mean_cash_pnl_ci95": [
+        -4307.949979166658,
+        -3573.0388541666657
+      ],
+      "positive_cash_paths": 0,
+      "mean_delta_rmse": 327.8791824684145,
+      "p95_path_delta_rmse": 388.1362542778132,
+      "max_absolute_delta": 1404.5527969523007,
+      "min_contracts": 1623,
+      "mean_contracts": 1870.4895833333333,
+      "worst_5pct_mean_loss": 8515.424000000037,
+      "worst_path_cash_pnl": -10298.559999999983,
+      "defaults": 0,
+      "mean_marked_pnl": -3918.1192861683107,
+      "mean_closeout_cost": 19.08654716502618,
+      "mean_option_fees": 37.40979166666662,
+      "mean_hedge_fees": 0.0,
+      "mean_hedge_slippage": 0.0,
+      "mean_immediate_option_markout": -3917.6924754296742,
+      "mean_collateral_breach_events": 0.052083333333333336
+    },
+    "fixed_hedged": {
+      "paths": 96,
+      "mean_cash_pnl": -4608.205786754712,
+      "mean_cash_pnl_ci95": [
+        -5040.065006109681,
+        -4176.268489504796
+      ],
+      "positive_cash_paths": 0,
+      "mean_delta_rmse": 206.0606748047926,
+      "p95_path_delta_rmse": 275.6393916857954,
+      "max_absolute_delta": 972.2897058833051,
+      "min_contracts": 1539,
+      "mean_contracts": 1825.1145833333333,
+      "worst_5pct_mean_loss": 9687.413463824769,
+      "worst_path_cash_pnl": -12211.996752525592,
+      "defaults": 0,
+      "mean_marked_pnl": -4586.001074688912,
+      "mean_closeout_cost": 22.204712065800475,
+      "mean_option_fees": 36.50229166666662,
+      "mean_hedge_fees": 215.85259911298283,
+      "mean_hedge_slippage": 431.7052452083606,
+      "mean_immediate_option_markout": -3896.36441786817,
+      "mean_collateral_breach_events": 0.13541666666666666
+    },
+    "candidate": {
+      "paths": 96,
+      "mean_cash_pnl": 4475.651652651722,
+      "mean_cash_pnl_ci95": [
+        4297.6584661979205,
+        4657.052715076403
+      ],
+      "positive_cash_paths": 96,
+      "mean_delta_rmse": 79.05654038580747,
+      "p95_path_delta_rmse": 83.6475560814344,
+      "max_absolute_delta": 244.16418576994147,
+      "min_contracts": 282,
+      "mean_contracts": 626.9375,
+      "worst_5pct_mean_loss": -2548.168504603932,
+      "worst_path_cash_pnl": 2321.4534687924024,
+      "defaults": 0,
+      "mean_marked_pnl": 4487.686224697752,
+      "mean_closeout_cost": 12.034572046030311,
+      "mean_option_fees": 12.53874999999998,
+      "mean_hedge_fees": 44.02105063743249,
+      "mean_hedge_slippage": 88.04210747206287,
+      "mean_immediate_option_markout": 4631.286071726093,
+      "mean_collateral_breach_events": 0.052083333333333336
+    },
+    "paired_cash_vs_fixed_unhedged": {
+      "mean": 8412.857485985058,
+      "ci95": [
+        8149.861818233699,
+        8687.186089434608
+      ]
+    },
+    "paired_cash_vs_fixed_hedged": {
+      "mean": 9083.857439406434,
+      "ci95": [
+        8773.19441326078,
+        9389.58866647745
+      ]
+    },
+    "candidate_risk_pass": true,
+    "candidate_activity_pass": true,
+    "candidate_cash_evidence": true
+  },
+  "matched_pass": true,
+  "adverse_pass": false,
+  "disposition": "not_validated",
+  "original_freeze_sha256": "f7c2ef22a948580b70be4eb11073b55823d435779df2a3e3c82d92964567773b",
+  "original_runtime": {
+    "numpy": "2.3.5",
+    "python": "3.12.16"
+  },
+  "execution_runtime": {
+    "numpy": "2.5.2",
+    "python": "3.12.16",
+    "pydantic": "2.13.5"
+  },
+  "development_reselected": false
+}

@@ -1,0 +1,19 @@
+{
+  "seed_first": 0,
+  "seed_last": 63,
+  "terminal": "marked_not_closed",
+  "legacy": {
+    "unhedged": {
+      "net_pnl": -1457.68879518939,
+      "delta_rmse_shares": 482.5670769519792,
+      "hedge_fees": 0.0,
+      "hedge_slippage": 0.0
+    },
+    "delta_hedged": {
+      "net_pnl": -2836.3034757468686,
+      "delta_rmse_shares": 219.98686588592835,
+      "hedge_fees": 508.6458970195785,
+      "hedge_slippage": 1017.2920434482849
+    }
+  }
+}
