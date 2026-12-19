@@ -83,6 +83,18 @@ node --test research/execution/paper-receipt.test.mjs
 .\verify-v2.ps1
 ```
 
+On Windows, verification selects one Node executable in PATH order and checks its
+version before running the suite (Node 24 in GitHub Actions, Node 24 or newer locally).
+To check duplicate Node paths directly, run `./research/validation/test_verification_node.ps1`.
+
+After building the web app, run `node scripts/verify-desktop-session.mjs` from `apps/web`
+with Playwright and Edge installed. It uses an isolated, synthetic-only desktop service,
+downloads all four variance-study presets, replays the exports in fresh Python
+processes, and audits their scores independently. Its evidence is browser and service
+verification, not a native WebView2 launch or evidence of executable trading signals.
+Use `Q_PLAYWRIGHT_MODULE`, `Q_E2E_BROWSER_EXECUTABLE`, and `Q_ENGINE_PYTHON` to point
+the check at explicit local test runtimes if needed.
+
 The first command independently recomputes the published historical metrics from the included derived daily ledger and checks the source fingerprints. Full price-to-result replay requires the exact private adjusted-close panel. The model studies include the data hash, parameters, code and independent checks. [Strategy replay](research/validation/README.md#reproduction) · [Derivatives and risk replay](research/execution/README.md#reproduce-the-measurements)
 
 Read the [source map](docs/source-map.md) for the migration from the original GitHub projects and the [supplemental labs](research/labs/README.md) for the factor, forecasting, derivatives, stress and company-research tools. Historical migration records use the earlier product name. Compatibility identifiers keep saved artifacts and replay tools readable.
