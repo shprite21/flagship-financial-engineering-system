@@ -1,6 +1,8 @@
 // Open an isolated stopped paper account through the normal terminal, gateway and engine.
 import assert from 'node:assert/strict';
 import {verifyDailyRoutes} from './verify-daily-routes.mjs';
+import {readEnvelope} from '../../gateway/paper-feed.mjs';
+import {verifyPersistence} from './verify-persistence.mjs';
 import {execFileSync,spawn} from 'node:child_process';
 import {once} from 'node:events';
 import {copyFile,mkdir,mkdtemp,readdir,readFile,writeFile} from 'node:fs/promises';
@@ -52,7 +54,8 @@ const {MarketDataService}=await import('../../gateway/market-data.mjs');
 const engine=new EngineBridge();
 const market=new MarketDataService({root:path.join(output,'market'),request:async()=>{throw new Error('Offline paper fixture');}});
 const paperDirectory=path.join(output,'feeds');
-const gateway=createGateway({engine,market,paperDirectory,codex:{stop(){}}});
+// This verification process writes only synthetic fixtures in its own temporary profile.
+const gateway=createGateway({engine,market,paperDirectory,readFeed:readEnvelope,codex:{stop(){}}});
 gateway.listen(0,'127.0.0.1');await once(gateway,'listening');
 process.env.Q21_GATEWAY_PORT=String(gateway.address().port);
 const origin='http://127.0.0.1:'+port;
@@ -144,12 +147,38 @@ try{
       assert.equal(await history.getByRole('link',{name:'Company report'}).count(),0);
       await cutoff.selectOption('2');
       await history.getByText(expected,{exact:false}).waitFor();
+      const admission=history.getByRole('region',{name:'Bonus admission evidence'});
+      assert.equal(await admission.count(),i===1?1:0);
+      if(i===1){
+        const selector=admission.getByLabel('Admission cutoff');
+        await admission.getByText(/No matching evidence/).waitFor();
+        await selector.selectOption('1');
+        await admission.getByText(/Original annexure INE296A01024/).waitFor();
+        assert.equal(await admission.getByRole('link',{name:'ISIN correction'}).count(),0);
+        await selector.selectOption('2');
+        await admission.getByText(/Corrected ISIN INE296A01032/).waitFor();
+        assert.equal(await admission.getByText(/Exchange admission effective/).count(),0);
+        await selector.selectOption('5');
+        await admission.getByText(/Exchange admission effective 2025-06-18/).waitFor();
+        assert.equal(await admission.getByText(/EQ file 2025-06-18/).count(),0);
+        await selector.selectOption('7');
+        await admission.getByText(/No matching evidence/).waitFor();
+        assert.equal(await admission.getByRole('link').count(),0);
+        await selector.selectOption('8');
+        await admission.getByText(/EQ file 2025-06-18 · INE296A01032/).waitFor();
+        await admission.getByText(/Inventory stays locked/).waitFor();
+        assert.equal(await admission.getByRole('link').count(),6);
+        await admission.scrollIntoViewIfNeeded();
+        await admission.screenshot({path:path.join(output,'admission-'+width+'.png')});
+      }
       assert.ok(await history.evaluate(el=>el.scrollWidth<=el.clientWidth+1&&el.getBoundingClientRect().right<=innerWidth+1));
       await history.screenshot({path:path.join(output,'identity-'+width+'-'+i+'.png')});
     }
   }
+  await verifyPersistence(page,output);
   await windowSelect.selectOption('recent');
   await page.reload({waitUntil:'commit'});
+  await page.getByRole('button',{name:'Inspect synthetic decisions'}).waitFor();
   await history.getByText(/Report withheld/).waitFor();
   assert.equal(await windowSelect.inputValue(),'full');
   assert.equal(await auditedDate.locator('option').count(),135);

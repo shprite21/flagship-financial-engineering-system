@@ -324,6 +324,7 @@ def research_source_hash(archive: zipfile.ZipFile | None = None, *, files: dict[
         "analytics",
         "evidence",
         "execution",
+        "monument",
         "paper",
         "qresearch",
         "backtesting",

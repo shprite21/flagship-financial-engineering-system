@@ -84,6 +84,8 @@ def capture(reference, client, store, clock):
 
 
 def load_archive(symbols, benchmark, period, archive_id, store=None):
+    from data.fyers_policy import require_research_rights
+    require_research_rights()
     stored = (store or archive_store()).get(archive_id,"fyers_history")
     reference = HistoryReference.model_validate(stored["reference"])
     if not set([*symbols,benchmark]).issubset(reference.instruments):

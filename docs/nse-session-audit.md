@@ -124,18 +124,7 @@ $output = 'outputs/verification/nse-paper-reference'
 & $py research/validation/nse-paper-reference/run.py $sources --output $output
 ```
 
-The generated `history-reference.json` is accepted by the existing FYERS historical capture command. With a configured data-only entitlement, capture the study window and compare its immutable archive ID. The verifier requires the same sessions and instruments, compares every field, saves the individual discrepancies and exits unsuccessfully if any differ. Its report filename includes a content hash. [FYERS archive implementation](../apps/engine/data/fyers_archive.py)
-
-```powershell
-$reference = (Resolve-Path "$output/history-reference.json").Path
-Push-Location apps/engine
-$archiveId = & $py -m scripts.fyers_daily_feed --capture-history --reference $reference
-$captureExit = $LASTEXITCODE
-Pop-Location
-if ($captureExit -eq 0) {
-    & $py research/validation/nse-paper-reference/run.py $sources --output $output --fyers-archive $archiveId
-}
-```
+The generated `history-reference.json` retains the historical study contract. The [17 December 2026 provider review](monument-chain.md#provider-review-on-17-december-2026) supersedes the earlier FYERS capture procedure. The publisher and research loader refuse the reviewed provider for this use. The historical verifier compares sessions, instruments and each OHLCV field with the exchange baseline and records discrepancies. Keep earlier records for audit. Use the synthetic comparison tests in the [engine test suite](../apps/engine/tests/test_fyers_daily_feed.py).
 
 Pass `--paper-reference <path>` to the audit to check a proposed paper file against the elapsed slice. The check covers the selected instruments’ identifiers, all 66 session dates, opening and closing times, clearing dates, the two special payout bounds and the dividend. The current daily feed contract uses one close across its symbols. The ten stocks can share the auction close. The ETF needs its own daily session convention. Readiness also requires current corporate-action coverage, independently established executable units, a qualifying frozen strategy and timely provider observations. [Paper account requirements](paper-trading.md) · [Historical strategy result](nse-momentum-reference.md)
 
@@ -172,10 +161,35 @@ The final command uses the research manifest from the original pinned receipts. 
 
 ### Existing 66-session baseline
 
-A paper reference can set `raw_price_baseline_sha256` to the digest in the audit result. Start the FYERS publisher with that reference and `--nse-source-directory` pointing to the original capture directory. Before replacing the feed, it verifies the manifest and every referenced file, then compares all five fields for each selected symbol and date in the pinned window. An existing deployment retains its original feed identity. Changing the pinned baseline requires a reviewed identity change. Coverage after December 7 still depends on later evidence. [Publisher](../apps/engine/scripts/fyers_daily_feed.py)
+A test reference can set `raw_price_baseline_sha256` to the digest in the audit result. Before replacement the [offline publisher exercise](../apps/engine/tests/test_fyers_daily_feed.py) verifies the manifest and referenced files and compares the five fields for each selected symbol and date in the pinned window. A deployment retains its feed identity. Later coverage needs separate evidence. The production FYERS path is restricted.
 
 The December 12 offline replay passed all 3,630 field comparisons using daily NSE press reports as publisher input. Increasing the December 7 NIFTYBEES close by ₹0.01 caused the publisher check to reject that specific instrument, date and field. A separate publication test verified that failed checks preserve the previous feed. The 33 focused tests covered 52 of 52 branch exits in the NSE reader and 76 of 80 in the FYERS publisher. A later price outside the pinned window receives no baseline verification. [Replay result](../outputs/verification/nse-paper-reference/publisher-replay.json) · [Coverage report](../outputs/verification/nse-paper-reference/publisher-coverage.json) · [Replay implementation](../research/validation/nse-paper-reference/replay.py)
 
 ```powershell
 & $py research/validation/nse-paper-reference/replay.py $sources --audit "$output/audit.json" --output "$output/publisher-replay.json"
 ```
+
+### Bajaj Finance bonus admission on 18 June 2025
+
+A [separate six-source audit](../research/validation/nse-paper-reference/bonus-admission-2025.json) resolves the listing question left open by the July issuer report. The [10 June notice](https://archives.nseindia.com/content/circulars/CML68455.pdf) schedules 18 June admission but names the earlier ISIN in its annexure. The [11 June correction](https://archives.nseindia.com/content/circulars/CML68469.pdf) connects that notice to the [subdivision and ISIN change](https://archives.nseindia.com/content/circulars/CML68472.pdf). The corrected identifier is INE296A01032.
+
+The [issuer filing](https://archives.nseindia.com/corporate/BAJFINANCE_17062025163606_SEIntimation_Bonus_Allotment_June2025.pdf) reports allotment of 4,971,429,216 units on 17 June. The size reconciles to both the original exchange range and the four-for-one ratio. The [17 June](https://archives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20250617_F_0000.csv.zip) and [18 June](https://archives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20250618_F_0000.csv.zip) EQ rows use the corrected identifier. Neither establishes a particular account’s credit or authority to sell. The original five-session study and disclosure views remain intact.
+
+In Research evidence, choose **BAJFINANCE** and **After archive capture** under identifier evidence. Use **Admission cutoff** to compare the original notice, correction, filing, effective listing and dated cash reports. Date-only reconstruction makes each document visible the following Indian calendar day. Actual local receipts first occurred in December 2026. On the June 2025 local view the archive is empty. None of these views creates a bonus release.
+
+From the repository root with the original private cache, run the following commands.
+
+```powershell
+$py = (Resolve-Path apps/engine/.venv/Scripts/python.exe).Path
+$study = 'research/validation/nse-paper-reference'
+& $py "$study/bonus_admission.py"
+& $py -m pytest -q "$study/test_identity.py" "$study/test_reference.py" "$study/test_admission.py"
+```
+
+For an authorized new acquisition use `--capture --store FRESH_DIRECTORY`. Replay checks the pinned URLs, sizes, hashes and event terms. Pass `--output NEW_FILE` to retain the new receipt clock separately. The original-byte test requires the pinned private input directory `.data/nse-identity/bonus-2025-06-18-v1`. The other controls can use the published derived record alone.
+
+### Closing-auction field validation on 14 December 2026
+
+The [field check](../research/validation/nse-paper-reference/auction_field.py) verified Annexure A in the [NSE file-format circular](https://archives.nseindia.com/content/circulars/CMTR73845.zip). The revised MII security file uses column 24, `ElgbltyClsgAuctnSsn`, for the auction flag. Its predecessor referred to a different market. Zero and one only have their intended meaning with the revised field identity. [Definition and receipt](../research/validation/nse-paper-reference/auction-field.json)
+
+The three archive hosts timed out on `NSE_CM_security_03082026.csv.gz`. The local check `apps/engine/.venv/Scripts/python.exe research/validation/nse-paper-reference/auction_field.py` verifies the field definition alone. It does not change the 44 earlier normal closes or establish the eligibility of any individual security. The next proof requires a permitted dated copy, per-symbol and ISIN reconciliation against the original cohort and ETF, and a comparison with the futures-based inference.

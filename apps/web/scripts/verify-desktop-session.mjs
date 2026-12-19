@@ -1,0 +1,121 @@
+// Exercise the real desktop-service process and isolated profile in Edge. This is not a WebView2 test.
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {createHash,randomBytes} from 'node:crypto';
+import {once} from 'node:events';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
+import {createRequire} from 'node:module';
+import {createInterface} from 'node:readline';
+import {fileURLToPath} from 'node:url';
+import {join} from 'node:path';
+
+const {chromium}=createRequire(import.meta.url)(process.env.Q_PLAYWRIGHT_MODULE||'playwright');
+const service=fileURLToPath(new URL('./desktop-service.mjs',import.meta.url));
+const build=(await readFile(new URL('../dist/server/BUILD_ID',import.meta.url),'utf8')).trim();
+const nonce=randomBytes(16).toString('hex');
+const t0=performance.now();
+const child=spawn(process.execPath,[service],{windowsHide:true,stdio:['pipe','pipe','inherit']});
+const exited=once(child,'exit');
+const output=createInterface({input:child.stdout});
+const timings={};
+const errors=[], refused=new Set();
+let browser,folder,origin;
+const elapsed=()=>Math.round(performance.now()-t0);
+try{
+  child.stdin.write(JSON.stringify({protocol:1,build,nonce})+'\n');
+  const [line]=await Promise.race([once(output,'line'),exited.then(()=>{throw Error('No owner receipt');})]);
+  const {nonce:echo,...info}=JSON.parse(line);
+  assert.equal(echo,nonce);
+  assert.equal(info.build,build);
+  assert.equal(info.pid,child.pid);
+  assert.equal(info.mode,'synthetic');
+  assert.equal(info.execution,'disabled');
+  assert.match(info.profile,/^monument-preview-[a-zA-Z0-9]{6}$/);
+  origin='http://127.0.0.1:'+info.port;
+  folder=fileURLToPath(new URL('../../../outputs/verification/'+info.profile+'/browser',import.meta.url));
+  await mkdir(folder);
+  console.log(folder);
+  timings.ready=elapsed();
+  browser=await chromium.launch({channel:'msedge'});
+  const context=await browser.newContext({viewport:{width:1440,height:900}});
+  await context.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():route.abort());
+  context.on('page',tab=>tab.on('pageerror',e=>errors.push(e.name)));
+  context.on('response',r=>{
+    if (r.status()>=400)refused.add(r.status()+' '+new URL(r.url()).pathname);
+  });
+  const page=await context.newPage();
+  timings.browser=elapsed();
+  if(process.argv.includes('--fes-first')){
+    await page.goto(origin+'/');
+    await page.locator('.plot-panel path.recharts-line-curve').first().waitFor();
+    await page.waitForFunction(()=>document.querySelectorAll('.plot-panel path.recharts-line-curve').length===3);
+    timings.firstFes=elapsed();
+    assert.equal(page.url(),origin+'/');
+    await page.screenshot({path:join(folder,'direct-fes.png')});
+    await page.locator('.fes-monument-link').click();
+  }else await page.goto(origin+'/monument');
+  const ready=tab=>tab.locator('.mn-status[data-good=true] strong').filter({hasText:'Analysis ready'}).waitFor();
+  await ready(page);
+  timings.monument=elapsed();
+  const id=new URL(page.url()).searchParams.get('snapshot');
+  assert.match(id,/^[0-9a-f]{64}$/);
+  const check=await page.evaluate(()=>[
+    getComputedStyle(document.querySelector('.mn')).backgroundColor,
+    getComputedStyle(document.querySelector('.mn-logo')).backgroundImage.includes('/monument.png'),
+    document.querySelector('.mn-status').innerText.includes('42/42 usable'),
+  ]);
+  assert.deepEqual(check,['rgb(0, 0, 0)',true,true]);
+  const mark=await (await fetch(origin+'/monument.png')).arrayBuffer();
+  const logo=createHash('sha256').update(new Uint8Array(mark)).digest('hex');
+  assert.equal(logo,'b20e76d3d56ec1b914850fcd9088b51f00a09e2f5f32f771fdf6318e44d8799a');
+  await page.screenshot({path:join(folder,'monument.png')});
+  const opened=context.waitForEvent('page');
+  await page.getByRole('link',{name:'FES Research'}).click();
+  const fes=await opened;
+  await fes.locator('.fes-monument-link').waitFor();
+  await fes.waitForFunction(()=>{
+    const lab=document.querySelector('.learning-lab'), metrics=lab?.querySelector('.learn-metrics');
+    return lab && metrics && getComputedStyle(metrics).display==='grid' &&
+      getComputedStyle(lab).getPropertyValue('--learn-text').trim() && lab.scrollWidth<=lab.clientWidth+1 &&
+      lab.querySelectorAll('.plot-panel path.recharts-line-curve').length===3;
+  },undefined,{timeout:9000});
+  await fes.evaluate(()=>document.fonts.ready.then(()=>true));
+  timings.fes=elapsed();
+  assert.equal(new URL(fes.url()).origin,origin);
+  await fes.screenshot({path:join(folder,'fes.png')});
+  await fes.locator('.fes-monument-link').click();
+  await ready(fes);
+  assert.equal(new URL(fes.url()).searchParams.get('snapshot'),id);
+  await fes.close();
+  const socket=page.waitForEvent('websocket',{predicate:s=>s.url().endsWith('/monitor/stream')});
+  await page.getByRole('button',{name:'Capture log'}).click();
+  const ws=await socket;
+  const disconnected=ws.waitForEvent('close',{timeout:15000});
+  await page.getByText('Capture stream connected',{exact:true}).waitFor();
+  timings.connected=elapsed();
+  assert.equal((await fetch(origin+'/integrations/engine/api/paper/deployments')).status,403);
+  assert.equal((await fetch(origin+'/integrations/internal/paper-feed')).status,403);
+  const beforeClose=elapsed();
+  child.stdin.end();
+  await disconnected;
+  assert.equal((await exited)[0],0);
+  timings.shutdown=elapsed()-beforeClose;
+  const close=JSON.parse(await readFile(join(folder,'..','desktop-closed.json'),'utf8'));
+  assert.equal(close.pid,info.pid);
+  assert.equal(close.outcome,'owner-stopped');
+  assert.deepEqual(errors,[]);
+  for(const port of [info.port,info.callback,info.enginePort])
+    await assert.rejects(fetch('http://127.0.0.1:'+port+'/',{signal:AbortSignal.timeout(3000)}),
+      e=>['ECONNREFUSED','UND_ERR_SOCKET','ECONNRESET'].includes(e.cause?.code));
+  const proof={...info,browser:browser.version(),timings,close,errors,refused:[...refused],id,logo,streamClosed:true,portsClosed:true};
+  await writeFile(join(folder,'verification.json'),JSON.stringify(proof),{flag:'wx'});
+  console.log(JSON.stringify(proof));
+} catch(error){
+  if(folder)await browser?.contexts()[0]?.pages()[0]?.screenshot({path:join(folder,'failure.png')}).catch(()=>{});
+  throw error;
+}finally{
+  child.stdin.end();
+  output.close();
+  await browser?.close();
+  await exited;
+}

@@ -20,6 +20,7 @@ from fastapi.exceptions import RequestValidationError
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from apps import research_api
+from monument.api import routes as monument_routes
 from paper import api as paper_api
 from research.projects import api as project_api
 from india import api as india_api
@@ -73,6 +74,7 @@ async def lifespan(app):
 
 app = FastAPI(title='Flagship Financial Engineering System', lifespan=lifespan)
 app.include_router(research_api.router)
+app.include_router(monument_routes(store))
 app.include_router(paper_api.router)
 app.include_router(project_api.router)
 app.include_router(india_api.router)

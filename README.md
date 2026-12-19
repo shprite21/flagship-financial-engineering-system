@@ -2,6 +2,26 @@
 
 A financial engineering terminal for testing signals, valuing derivatives and bonds, and comparing portfolio policies after execution costs. A React workbench connects through a loopback gateway to bounded Python research and TypeScript backtesting services. The experiment registry stores exact model inputs, source fingerprints and results. The prospective paper simulator and private investment ledger use separate accounts. [Architecture and data flows](docs/implementation.md)
 
+## Monument — Powered by FES
+
+The [Windows developer host](apps/desktop/README.md) builds against the same local frontend. Windows Application Control blocked native launch of the unsigned preview. The [browser preview](docs/monument-chain.md#local-preview-of-the-production-build) remains available for synthetic replay.
+
+Use **Data access** in the black Monument workspace to restore an unchanged synthetic snapshot or preview NIFTY strike coverage offline. FYERS exchange data is restricted for these workflows under [API terms §11](https://fyers.in/terms-and-conditions-api). [Reviewed scope and next checks](docs/monument-chain.md#provider-review-on-17-december-2026)
+
+Open [Monument](http://127.0.0.1:5273/monument) after starting the terminal. The **synthetic NIFTY 50 replay** lets you select contracts, inspect two-sided IV and Greeks, interrupt and restore a quote, compare saved observations and export a reproducible snapshot. Execution is disabled. [Setup, assumptions, API and replay](docs/monument-chain.md)
+
+Select a call or put and choose **Replay charts** to [compare a synthetic hour](docs/monument-chain.md#linked-chart-replay) of index or futures marks with its premium. Try the late receipt at minute 17, then export the hour for offline verification.
+
+Choose **Market breadth** on a complete chain to [compare two fictional +0.5% index moves](docs/monument-chain.md#market-breadth). In one, 42 stocks rise. In the other, only eight do. Select a heatmap cell to inspect the trades behind a contribution or delay the largest member’s closing trade to see what remains unexplained.
+
+At minute 30 choose **Spot forecast** to [compare three distribution forecasts](docs/monument-chain.md#spot-forecast) for the synthetic index. Reveal later closes to see which predictions matured. The chart stays at the original forecast time. You can save the forecasts and the scored review separately.
+
+Choose **Signal breakdown** inside the forecast to [inspect five-minute momentum](docs/monument-chain.md#signal-breakdown) and see why the replay abstains. In the separate manual example, changing the component weights shows how much opposing inputs cancel.
+
+Open **Volatility lab** from the same inspector to [compare two expiries](docs/monument-chain.md#volatility-lab), inspect implied volatility between them and check fitted premiums against bid and ask. The desktop study uses simulated quotes and reserves five strike pairs per expiry to measure fitting error.
+
+Use **Capture log** to inspect or reopen a snapshot from a [scheduled offline replay](docs/monument-chain.md#scheduled-offline-replay). **NSE reports** shows [historical coverage](docs/monument-chain.md#historical-derivatives-coverage) from 91 archived derivatives reports, including expiry counts, unpaired strikes and actual acquisition times. No exchange quotes enter the synthetic grid.
+
 ## Research capabilities
 
 **Learning lab** opens with a worked European put–call parity experiment. Derive the identity, vary the contract terms, compare pricing methods and test your own expiry ledger. Saved jobs export their calculation source and replay inputs. [Use the lab and inspect verification](docs/learning-workstation.md)

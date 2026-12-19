@@ -6,9 +6,10 @@ import { AngelOneAdapter, IbkrAdapter } from './brokers.mjs';
 import { MarketDataService } from './market-data.mjs';
 import { EngineBridge } from './engine.mjs';
 import { quantPool } from './quant-pool.mjs';
-import {paperFeed} from './paper-feed.mjs';
+import {paperFeed,RestrictedFeed} from './paper-feed.mjs';
 import {AlpacaPaperAdapter} from './alpaca-paper.mjs';
 import {timingSafeEqual} from 'node:crypto';
+import {captureRelay, sameBrowser} from './capture-stream.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
 const port=Number(process.env.Q21_GATEWAY_PORT||5274),webPort=Number(process.env.Q21_WEB_PORT||5273);
@@ -24,18 +25,21 @@ export function allowedRequest(req,configuredWebPort=webPort,configuredPort=port
 }
 async function readBody(req,limit=40000){let text='';for await(const chunk of req){text+=chunk;if(text.length>limit)throw new Error('Request is too large.');}return JSON.parse(text||'{}');}
 function json(res,status,data){res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(JSON.stringify(data));}
-export function createGateway({codex=new CodexGateway({cwd:root}),angel=new AngelOneAdapter(),ibkr=new IbkrAdapter(),market=new MarketDataService(),engine=new EngineBridge(),alpaca=new AlpacaPaperAdapter(),paperDirectory}={}) {
+export function createGateway({codex=new CodexGateway({cwd:root}),angel=new AngelOneAdapter(),ibkr=new IbkrAdapter(),market=new MarketDataService(),engine=new EngineBridge(),alpaca=new AlpacaPaperAdapter(),paperDirectory,readFeed=paperFeed,privateCallbacks=false}={}) {
   market.alternateHistory=(symbol,source)=>engine.history(symbol,source);
-  const server=createServer(async(req,res)=>{
-    if(!allowedRequest(req,webPort,server.address()?.port||port))return json(res,403,{error:'Q21 integrations accept only same-origin local requests.'});
+  const relay=captureRelay(engine,{vite:!privateCallbacks});
+  async function dispatch(req,res,browserPort) {
+    if(!allowedRequest(req,browserPort,server.address()?.port||port))return json(res,403,{error:'Q21 integrations accept only same-origin local requests.'});
     const route=new URL(req.url,'http://localhost').pathname.replace(/^\/integrations/,'');
     const params=new URL(req.url,'http://localhost').searchParams;
     try{
       engine.marketGatewayUrl=`http://127.0.0.1:${server.address()?.port||port}`;
+      if(route==='/engine/api/research/monument/monitor/subscription' && !sameBrowser(req,browserPort))
+        return json(res,403,{error:'Local capture origin required.'});
       if(req.method==='GET'&&route==='/internal/paper-feed'){
         const supplied=Buffer.from(req.headers['x-q-engine-token']||''),expected=Buffer.from(engine.token||'');
         if(!expected.length||supplied.length!==expected.length||!timingSafeEqual(supplied,expected))return json(res,403,{error:'Internal paper access only.'});
-        return json(res,200,await paperFeed(params.get('provider'),params.get('market'),params.get('interval'),paperDirectory,params.getAll('symbol')));
+        return json(res,200,await readFeed(params.get('provider'),params.get('market'),params.get('interval'),paperDirectory,params.getAll('symbol')));
       }
       if(req.method==='GET'&&route==='/internal/market-history'){
         const supplied=Buffer.from(req.headers['x-q-engine-token']||''),expected=Buffer.from(engine.token||'');
@@ -80,8 +84,22 @@ export function createGateway({codex=new CodexGateway({cwd:root}),angel=new Ange
       if(req.method==='GET'&&route==='/angel/account')return json(res,200,await angel.snapshot());
       if(req.method==='GET'&&route==='/ibkr/account')return json(res,200,await ibkr.snapshot());
       return json(res,404,{error:'Integration endpoint not available. Live order submission is disabled.'});
-    }catch(e){if(res.headersSent){res.destroy();return;}return json(res,400,{error:e.message||'Connection failed.'});}
+    }catch(e){if(res.headersSent){res.destroy();return;}return json(res,e instanceof RestrictedFeed?409:400,{error:e.message||'Connection failed.'});}
+  }
+  const server=createServer((req,res)=>{
+    if(privateCallbacks && (req.method!=='GET' || !['/internal/paper-feed','/internal/market-history'].includes(req.url.split('?')[0])))
+      return json(res,403,{error:'Private callbacks only.'});
+    return dispatch(req,res,webPort);
   });
+  if(privateCallbacks){
+    server.handleBrowser=(req,res)=>dispatch(req,res,req.socket.localPort);
+    server.upgradeBrowser=(req,socket,head)=>relay.upgrade(req,socket,head,req.socket.localPort);
+  }else{
+    server.on('upgrade',(req,socket,head)=>relay.upgrade(req,socket,head,webPort));
+  }
+  server.closeStreams=relay.close;
+  const close=server.close.bind(server);
+  server.close=(...args)=>{relay.close();return close(...args);};
   // The launcher can start the paper runner without opening a browser tab.
   server.startPaperRunner=async()=>{engine.marketGatewayUrl=`http://127.0.0.1:${server.address()?.port||port}`;await engine.start();};
   server.on('close',()=>{codex.stop();engine.stop();quantPool.close();});return server;

@@ -54,6 +54,19 @@ def order(a, cfg, **changes):
               '2026-09-01T20:01:00+00:00', '2026-09-01T20:00:00+00:00', '2026-09-02', 'signal')
 
 
+def test_midday_receipt_cannot_finance_second_symbols_opening_gap():
+    cfg = config(universe=['A', 'B'])
+    a = working_account()
+    a['marks']['B'] = 10
+    a['receivables'].append({'amount': 500, 'pay_at': '2026-09-02T16:00:00+00:00'})
+    order(a, cfg, symbol='B', quantity=100)
+    for b in [bar(), bar(symbol='B', open=15, high=15)]:
+        ac.process_bar(a, b, 1000, session(), cfg, b.received_at, mark_close=False)
+    assert a['fills'][0]['quantity'] == 66 and a['cash'] == 10
+    ac.settle(a, session().close)
+    assert a['cash'] == 510 and not a['receivables']
+
+
 def test_cash_fees_next_open_and_no_same_bar():
     a, cfg = working_account(), config(commission_bps=10, slippage_bps=10)
     order(a, cfg)

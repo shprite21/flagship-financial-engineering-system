@@ -3,7 +3,7 @@ import json
 import os
 from pathlib import Path
 from urllib.request import Request, urlopen
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from fastapi import APIRouter
 from pydantic import Field
@@ -26,7 +26,10 @@ def gateway_feed(cfg):
             data = response.read(32_000_001)
             if len(data) > 32_000_000: raise ValueError('Paper feed exceeds 32 MB')
             return json.loads(data)
-    except (URLError, json.JSONDecodeError):
+    except (URLError, json.JSONDecodeError) as exc:
+        if cfg.provider.lower() == 'fyers' and isinstance(exc, HTTPError) and exc.code == 409:
+            from data.fyers_policy import RESTRICTION
+            raise ValueError(RESTRICTION) from None
         if cfg.provider == 'fyers':
             raise ValueError('FYERS feed unavailable. Check that one configured daily feed covers the entire account.') from None
         raise ValueError('Paper feed unavailable. Configure a compatible provider adapter in the gateway.') from None

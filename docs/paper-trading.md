@@ -40,11 +40,15 @@ On December 12, 2026, a 1440 and 390 pixel browser check used a copy of the ten-
 
 ### FYERS NSE daily publisher
 
+**Restricted since the 17 December 2026 review.** The [provider review](monument-chain.md#provider-review-on-17-december-2026) supersedes the earlier deployment procedure. FES will not consume FYERS exchange data for technical research or simulated trading under the reviewed terms. The CLI stops before requesting credentials or connecting. Neither a token nor a pre-existing feed on disk clears the gate. Historical evidence remains intact.
+
+The following routing and reference contracts describe isolated tests on artificial observations. No provider account, login or subscription is required.
+
 For separate stock and ETF closing schedules, keep separate reference files and output directories. Each directory holds one feed identity. The [historical timing check](nse-session-audit.md#when-the-closing-auction-started) distinguishes normal trading from the August and December auction rules. The publisher rejects a capture starting before the previous publication, a generation timestamp earlier than the start or a bar receipt, and a request spanning a closing boundary. Fixture tests preserve the last published bytes in each case, then retry with complete inputs and retain first receipts.
 
 #### Routing separate daily schedules
 
-The existing single-file configuration still works when no split feed or route map exists. For two schedules, place a private `.data/paper-feeds/fyers-IN-1d.routes.json` at the gateway root. The example illustrates symbol membership only. Use the complete, independently verified roster from each publisher reference.
+The decoder accepts one legacy fixture if no split feed or routing map exists. The two-schedule fixture writes a private `fyers-IN-1d.routes.json` file with disjoint memberships. A shortened example follows.
 
 ```json
 {
@@ -53,29 +57,17 @@ The existing single-file configuration still works when no split feed or route m
 }
 ```
 
-Run the two publisher processes with their respective references and `--directory ../../.data/paper-feeds/stocks` or `--directory ../../.data/paper-feeds/etf` from apps/engine. Each writes its own `fyers-IN-1d.json`. The map and both directories belong on the backend. No credentials belong in the map. Keep each group disjoint, with one to thirty symbols. The assignment to a closing schedule needs external review. Routing does not infer eligibility from a ticker.
+The test process generates independent stock and ETF folders under a temporary root. The fixture reader is injected only into that gateway instance. Production applies [the source restriction](../apps/gateway/paper-feed.mjs) before reading any file. A label in a saved feed cannot authorize it.
 
-Use **Deployments → Check readiness** on each daily INR account with provider `fyers`. The gateway receives the frozen universe through the authenticated engine request. An account may use a subset of one group. Mixed, unlisted or duplicate symbols block selection. Each completed session must contain the whole mapped group. The presence of scoped feeds without a map blocks fallback to the root feed. Preserve source, calendar, rules and prior receipts when moving an existing publisher. A changed identity requires a new deployment. The engine also refuses a publication older than the last accepted one. Existing engine-version checks still apply to deployments frozen before a code change.
+In `apps/web`, `node scripts/verify-paper-costs.mjs --bonus` runs the [offline routing exercise](../apps/web/scripts/verify-daily-routes.mjs). It verifies the two test clocks in Deployments, activates isolated accounts, rejects mixed groups, restarts, detects a rollback, a stale heartbeat and missing observations, and recovers without switching providers. This tests the decoder, gateway and simulator. It establishes no real quote coverage.
 
-Check the displayed UTC publication time, next session and scheduled close in IST before activation. An unavailable feed should be restored through its publisher and checked again. The [offline browser exercise](../apps/web/scripts/verify-daily-routes.mjs), run by `node scripts/verify-paper-costs.mjs --bonus` in apps/web, uses invented bars, calendars and identities. It activates both test accounts, rejects a mixed draft, restarts the engine, tests rollback, stale and missing stock data, and recovers without using the ETF feed for stocks. It performs no authenticated market capture.
+#### Historical and prospective fixture fields
 
-The backend publisher captures explicitly mapped NSE cash equities using the FYERS V3 History API. A separate historical capture produces a content-addressed research dataset for **Portfolio engineering** or **Research projects**. Prospective mode polls for newly completed exchange sessions and supplies the existing internal simulator. Each bar retains its actual first receipt time. The publisher refuses incomplete batches, changed previously checked bars, changed session definitions and expired action coverage. A failed refresh leaves the previous complete envelope in place. Its heartbeat expires after five minutes. The current publisher polls daily candles. WebSocket quotes, depth, options, OAuth refresh and broker order routing remain open.
+The historical reference maps terminal symbols to ISINs in `instruments`. It includes ordered `sessions`, `calendar_source`, `instrument_source`, `selection_note` and `adjustment_note`. Declare the benchmark, universe selection date and adjustment uncertainty. The last session anchors the research period. Invalid dates and incomplete candles fail validation.
 
-1. In FYERS, create an app with the Market Data permission, register its redirect URL and complete the account owner's authorization flow. Place `FYERS_APP_ID` and the authorized `FYERS_ACCESS_TOKEN` in the publisher process's environment using your local secret configuration. Renew expired authorization through FYERS. Never paste tokens into a research specification. FYERS documents daily batches of up to 366 days, five years of Standard daily history and plan-specific quotas. Each local historical batch uses at most 200 declared sessions. The watch loop polls every three minutes and checks an existing completed bar between sessions. A 429 response aborts the batch. The publisher does not verify the account's plan or remaining daily allowance. [Authentication](https://fyers.in/api-docs/v3/getting-started/authentication/) · [Plans](https://fyers.in/api-docs/v3/getting-started/plans-and-limits/) · [Daily bars](https://fyers.in/api-docs/v3/api/market-data/historical-data/)
-2. Prepare private historical reference JSON with `instruments` mapping terminal symbols such as `RELIANCE.NS` to their verified ISINs, a chronologically ordered `sessions` array of exchange dates, and strings for `calendar_source`, `instrument_source`, `selection_note` and `adjustment_note`. Include a cash-equity or ETF benchmark, name the universe selection date, and describe action adjustment uncertainty. Calendar mismatches invalidate the capture. Research periods are anchored to the last session in the archive. The project dataset records actual coverage.
-3. Prepare the prospective reference separately. Supply the same `instruments` mapping, `calendar_version`, `rules_version`, `calendar_source`, `settlement_source`, `actions_source`, `raw_price_source`, `price_basis` of `raw`, `actions_complete_through`, a `sessions` array and an `actions` array. Each session needs `date`, `open`, `close` and `settlement` in the feed schema below. Supply the actual exchange calendar, settlement schedule, source-backed raw unit convention and corporate actions through the current time. Use an empty actions array only for a verified event-free interval. A calendar guess or an unknown adjustment basis is insufficient. Include the strategy's warmup and at least the next eligible session. Extend source attestations as time progresses. Start with a separate publisher shell.
+The completed-bar contract separately requires the instrument mapping, calendar and rule versions, calendar and settlement sources, action and raw-price sources, raw price basis and the action coverage horizon. It needs explicit openings, closes and settlement instants, actions, warm-up and at least the next eligible session. First receipt times survive restart. Historical project calculations use fractional allocations. Paper fills apply their own whole-share, fee and settlement accounting.
 
-```powershell
-Push-Location apps/engine
-$py = (Resolve-Path '.venv/Scripts/python.exe').Path
-& $py -m scripts.fyers_daily_feed --reference '../../.data/fyers/history-reference.json' --capture-history
-# In a separate shell from the terminal, with the same engine working directory
-& $py -m scripts.fyers_daily_feed --reference '../../.data/fyers/paper-reference.json' --watch
-Pop-Location
-```
-
-4. Open **Research projects**, select **IN**, **FYERS frozen NSE archive** and enter the printed historical archive ID. Select a time-series momentum sleeve, inverse-volatility weighting, daily rebalance, ₹100,000 starting virtual capital, long-only and gross limit 1. Choose the actual covered benchmark and predeclared 10–20 names and record explicit cost assumptions. Capture the project dataset, run its development trial, complete Strategy Survival, review any failed gates and freeze only an approved candidate. The project research engine uses its recorded fractional account conventions. Next-open paper fills have separate share, fee and settlement accounting.
-5. Create the automated paper draft with provider `fyers`. Verify readiness in Deployments. Activate only against current verified feed coverage. The runner accepts decisions after activation and can stay in cash. Keep the publisher and the flagship gateway running. Restarting uses the existing paper ledger and first receipt times. Use the deployment export to inspect signal, fill, rejection and reconciliation records. A successful historical import or contract test alone cannot establish a prospective result.
+Run `python -m pytest tests/test_fyers_daily_feed.py tests/test_monument_access.py` from the engine environment for synthetic regression, including disabled production access. A genuine new source would require separately verified rights, fresh contract validation and a qualifying frozen strategy.
 
 ### Selected US integration: Massive data and Alpaca paper execution
 

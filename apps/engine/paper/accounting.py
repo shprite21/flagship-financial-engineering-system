@@ -235,6 +235,8 @@ def process_bar(a, bar, previous_volume, session, cfg, received_at, mark_close=T
         for o in pending(a):
             if o['symbol'] == bar.symbol and o['tif'] == 'DAY' and o['eligible_session'] <= bar.session:
                 o.update(status='expired', reserve=0)
-    settle(a, bar.end)
-    if mark_close: mark(a)
+    if mark_close:
+        # A grouped caller must finish every opening fill before releasing intrabar cash.
+        settle(a, bar.end)
+        mark(a)
     return initial_capacity - capacity

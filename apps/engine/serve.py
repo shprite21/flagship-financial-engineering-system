@@ -21,7 +21,8 @@ if __name__ == '__main__':
             if self.started:
                 print(json.dumps({'q_engine_port':sock.getsockname()[1], 'q_engine_pid':os.getpid()}),flush=True)
 
-    server = OwnedServer(uvicorn.Config(app,host='127.0.0.1',access_log=False,log_level='warning'))
+    server = OwnedServer(uvicorn.Config(app,host='127.0.0.1',access_log=False,log_level='warning',
+                                       ws_max_size=2048,ws_max_queue=4,ws_per_message_deflate=False))
     def watch_owner():
         # EOF also arrives when Windows terminates the owning Node process.
         # Avoid holding Python's buffered stdin lock while subprocesses inspect it.

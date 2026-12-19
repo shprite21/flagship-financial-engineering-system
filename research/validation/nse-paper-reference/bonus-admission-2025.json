@@ -1,0 +1,243 @@
+{
+  "admission": "2025-06-18",
+  "allotment": "2025-06-17",
+  "allotted_units": 4971429216,
+  "corrected_isin": "INE296A01032",
+  "original_isin": "INE296A01024",
+  "published": {
+    "2025-06-17": "2025-06-17",
+    "2025-06-18": "2025-06-18",
+    "CML68455": "2025-06-10",
+    "CML68469": "2025-06-11",
+    "CML68472": "2025-06-11",
+    "allotment": "2025-06-17"
+  },
+  "record_date": "2025-06-16",
+  "reports": {
+    "2025-06-17": "INE296A01032",
+    "2025-06-18": "INE296A01032"
+  },
+  "sources": {
+    "2025-06-17": {
+      "captured_utc": "2026-12-14T12:46:22.463163+00:00",
+      "last_modified": "Tue, 17 Jun 2025 11:02:02 GMT",
+      "sha256": "b8153256388d63c0665fe3cf5d025bed6dca6a473169156ca84c55353194f890",
+      "size": 167921,
+      "url": "https://archives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20250617_F_0000.csv.zip"
+    },
+    "2025-06-18": {
+      "captured_utc": "2026-12-14T12:46:22.606356+00:00",
+      "last_modified": "Wed, 18 Jun 2025 11:03:02 GMT",
+      "sha256": "816ba29ff95fc68583234eda2df07b911d1f12fbef25c87359971fe0f299d0a7",
+      "size": 168134,
+      "url": "https://archives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20250618_F_0000.csv.zip"
+    },
+    "CML68455": {
+      "captured_utc": "2026-12-14T12:46:22.256822+00:00",
+      "last_modified": "Tue, 10 Jun 2025 12:45:09 GMT",
+      "sha256": "8403f8659917bcf5ccf5a216ac907505c46fcc6c3a6dababcf25248b57ac0962",
+      "size": 479203,
+      "url": "https://archives.nseindia.com/content/circulars/CML68455.pdf"
+    },
+    "CML68469": {
+      "captured_utc": "2026-12-14T12:46:22.527007+00:00",
+      "last_modified": "Wed, 11 Jun 2025 12:00:39 GMT",
+      "sha256": "72ff615d05c7f7e32227f290a2a059834ef9699323c82d8dfd19a132cabae196",
+      "size": 477281,
+      "url": "https://archives.nseindia.com/content/circulars/CML68469.pdf"
+    },
+    "CML68472": {
+      "captured_utc": "2026-12-14T12:46:22.225239+00:00",
+      "last_modified": "Wed, 11 Jun 2025 11:45:38 GMT",
+      "sha256": "0513f355122e2af95a87ed9ccad859d7aca03625c59eaa5cf7795d8da7b7cb56",
+      "size": 170693,
+      "url": "https://archives.nseindia.com/content/circulars/CML68472.pdf"
+    },
+    "allotment": {
+      "captured_utc": "2026-12-14T12:46:22.590704+00:00",
+      "last_modified": "Tue, 17 Jun 2025 11:07:27 GMT",
+      "sha256": "fcdd27958b012b355e3d1864b7c772a8423e2b15bf8ae353d39fd08711b2359a",
+      "size": 180042,
+      "url": "https://archives.nseindia.com/corporate/BAJFINANCE_17062025163606_SEIntimation_Bonus_Allotment_June2025.pdf"
+    }
+  },
+  "views": [
+    {
+      "account_credit": null,
+      "allotment": null,
+      "allotted_units": null,
+      "annexure_isin": null,
+      "announced_admission": null,
+      "cash_file_isins": {},
+      "corrected_isin": null,
+      "cutoff": "2025-06-10T00:00:00+05:30",
+      "effective_admission": null,
+      "mode": "date_reconstruction",
+      "record_date": null,
+      "sellable_from": null,
+      "visible": []
+    },
+    {
+      "account_credit": null,
+      "allotment": null,
+      "allotted_units": null,
+      "annexure_isin": "INE296A01024",
+      "announced_admission": "2025-06-18",
+      "cash_file_isins": {},
+      "corrected_isin": null,
+      "cutoff": "2025-06-11T00:00:00+05:30",
+      "effective_admission": null,
+      "mode": "date_reconstruction",
+      "record_date": "2025-06-16",
+      "sellable_from": null,
+      "visible": [
+        "CML68455"
+      ]
+    },
+    {
+      "account_credit": null,
+      "allotment": null,
+      "allotted_units": null,
+      "annexure_isin": "INE296A01024",
+      "announced_admission": "2025-06-18",
+      "cash_file_isins": {},
+      "corrected_isin": "INE296A01032",
+      "cutoff": "2025-06-12T00:00:00+05:30",
+      "effective_admission": null,
+      "mode": "date_reconstruction",
+      "record_date": "2025-06-16",
+      "sellable_from": null,
+      "visible": [
+        "CML68455",
+        "CML68469",
+        "CML68472"
+      ]
+    },
+    {
+      "account_credit": null,
+      "allotment": null,
+      "allotted_units": null,
+      "annexure_isin": "INE296A01024",
+      "announced_admission": "2025-06-18",
+      "cash_file_isins": {},
+      "corrected_isin": "INE296A01032",
+      "cutoff": "2025-06-16T00:00:00+05:30",
+      "effective_admission": null,
+      "mode": "date_reconstruction",
+      "record_date": "2025-06-16",
+      "sellable_from": null,
+      "visible": [
+        "CML68455",
+        "CML68469",
+        "CML68472"
+      ]
+    },
+    {
+      "account_credit": null,
+      "allotment": null,
+      "allotted_units": null,
+      "annexure_isin": "INE296A01024",
+      "announced_admission": "2025-06-18",
+      "cash_file_isins": {},
+      "corrected_isin": "INE296A01032",
+      "cutoff": "2025-06-17T00:00:00+05:30",
+      "effective_admission": null,
+      "mode": "date_reconstruction",
+      "record_date": "2025-06-16",
+      "sellable_from": null,
+      "visible": [
+        "CML68455",
+        "CML68469",
+        "CML68472"
+      ]
+    },
+    {
+      "account_credit": null,
+      "allotment": "2025-06-17",
+      "allotted_units": 4971429216,
+      "annexure_isin": "INE296A01024",
+      "announced_admission": "2025-06-18",
+      "cash_file_isins": {
+        "2025-06-17": "INE296A01032"
+      },
+      "corrected_isin": "INE296A01032",
+      "cutoff": "2025-06-18T00:00:00+05:30",
+      "effective_admission": "2025-06-18",
+      "mode": "date_reconstruction",
+      "record_date": "2025-06-16",
+      "sellable_from": null,
+      "visible": [
+        "2025-06-17",
+        "CML68455",
+        "CML68469",
+        "CML68472",
+        "allotment"
+      ]
+    },
+    {
+      "account_credit": null,
+      "allotment": "2025-06-17",
+      "allotted_units": 4971429216,
+      "annexure_isin": "INE296A01024",
+      "announced_admission": "2025-06-18",
+      "cash_file_isins": {
+        "2025-06-17": "INE296A01032",
+        "2025-06-18": "INE296A01032"
+      },
+      "corrected_isin": "INE296A01032",
+      "cutoff": "2025-06-19T00:00:00+05:30",
+      "effective_admission": "2025-06-18",
+      "mode": "date_reconstruction",
+      "record_date": "2025-06-16",
+      "sellable_from": null,
+      "visible": [
+        "2025-06-17",
+        "2025-06-18",
+        "CML68455",
+        "CML68469",
+        "CML68472",
+        "allotment"
+      ]
+    },
+    {
+      "account_credit": null,
+      "allotment": null,
+      "allotted_units": null,
+      "annexure_isin": null,
+      "announced_admission": null,
+      "cash_file_isins": {},
+      "corrected_isin": null,
+      "cutoff": "2025-06-19T00:00:00+05:30",
+      "effective_admission": null,
+      "mode": "local_receipt",
+      "record_date": null,
+      "sellable_from": null,
+      "visible": []
+    },
+    {
+      "account_credit": null,
+      "allotment": "2025-06-17",
+      "allotted_units": 4971429216,
+      "annexure_isin": "INE296A01024",
+      "announced_admission": "2025-06-18",
+      "cash_file_isins": {
+        "2025-06-17": "INE296A01032",
+        "2025-06-18": "INE296A01032"
+      },
+      "corrected_isin": "INE296A01032",
+      "cutoff": "2026-12-14T12:46:22.606356+00:00",
+      "effective_admission": "2025-06-18",
+      "mode": "local_receipt",
+      "record_date": "2025-06-16",
+      "sellable_from": null,
+      "visible": [
+        "2025-06-17",
+        "2025-06-18",
+        "CML68455",
+        "CML68469",
+        "CML68472",
+        "allotment"
+      ]
+    }
+  ]
+}

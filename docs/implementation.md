@@ -1,8 +1,26 @@
 # Flagship Financial Engineering System architecture
 
+The [Windows developer host](../apps/desktop/README.md) starts the existing built frontend and private synthetic service. The service has independent browser and engine-loss checks. Native WebView2 launch, instance activation and operating-system integration await a trusted build. This is an isolated checkout path with no installed-profile writes.
+
 The [engine roadmap](engine-roadmap.md) maps 45 capabilities to their source code, external references and acceptance criteria. The [macro and regime validation report](macro-regime-validation.md) records the two implemented research workflows and their measured results.
 
-The [unified implementation directive](unified-implementation-prompt.md) orders the next releases. The [dated allocation study](dated-allocation.md) documents the implemented membership queries, survivorship laboratory, historical policy comparison and first FYERS publisher contract.
+The [FES and Monument specification](FES-MONUMENT-MASTER-SPECIFICATION.md) orders current work. The [dated allocation study](dated-allocation.md) documents the implemented membership queries, survivorship laboratory, historical policy comparison and first FYERS publisher contract.
+
+The [17 December 2026 provider review](monument-chain.md#provider-review-on-17-december-2026) supersedes earlier FYERS setup instructions. A shared Python policy blocks the history transport before credentials and refuses new research loads of FYERS archives. The gateway rejects FYERS paper envelopes before reading files. The historical readers and paper calculations remain testable with artificial inputs. Monument discovery is a local preview. Snapshot import sends only a validated fixture selection and digests for exact reconstruction.
+
+The [offline worker](monument-chain.md#scheduled-offline-replay) owns the synthetic schedule. The optional [supervisor](monument-chain.md#supervised-recovery) manages one isolated child, waits for lease expiry after an unexpected exit, then verifies the journal before resuming. The browser reads both journals via the private engine. The independent [NSE report audit](monument-chain.md#historical-derivatives-coverage) uses `data/nse_fo.py`, the pinned aggregate package and a separate read-only endpoint. Historical end-of-day observations cannot refresh a chain, enter a model or unlock simulated execution through that endpoint.
+
+[Monument](monument-chain.md) mounts independently at `/monument` and shares the gateway and Python service. The read-only synthetic chain uses typed instrument versions in `data/index_chain.py`, Parquet partitions and DuckDB history in `data/chain_partitions.py`, the European pricing kernel through `qresearch/index_options.py`, and immutable evidence under `monument/`. It has no link to an order service. Update the pinned engine environment before starting the gateway.
+
+[Linked charts](monument-chain.md#linked-chart-replay) use a separate simulation record referencing the complete versioned chain. Python owns the path, European marks, receipt deadlines, aggregation and indicators in `monument/intraday.py`. The evidence interface in `monument/tape.py` verifies and projects each requested cutoff. The web client validates identity and time ranges before rendering. Simulation never updates quote history, capture schedules or account state.
+
+[Market breadth](monument-chain.md#market-breadth) reuses only the cutoff and ending spot of an eligible synthetic snapshot for a paired counterfactual exercise. The [member contract](../apps/engine/data/index_members.py) checks effective dates, knowledge time and print sequences. The [generator](../apps/engine/data/synthetic_breadth.py) omits receipts beyond the deadline. [Attribution](../apps/engine/monument/breadth.py) calculates both groups with opening free float weights. The [service](../apps/engine/monument/participation.py) stores both inputs, outputs, original snapshot and calculation hashes in one immutable `monument_breadth_v1` record. Restoring a study recomputes the pair. Older versions can ignore this type. No database migration is required. The hypothetical trades never enter quote storage, the replay chart, the five-term composite or a strategy.
+
+The [signal breakdown](monument-chain.md#signal-breakdown) reads the verified frozen forecast book, including when opened from an outcome review. Only its spot history enters the feature calculations. The [Python owner](../apps/engine/monument/attribution.py) stores a separate versioned study with the catalogue, time series, per-window digests, weights, manual inputs and both contributions tables. Every apply action verifies the book and saves a content-addressed result. There are no writes to forecast records or strategy settings. Preserve the book, tape, snapshot, profile and version for recovery. No schema migration is required.
+
+The desktop [spot forecast](monument-chain.md#spot-forecast) takes its issue time from that projection. The service in `monument/forecasts.py` validates the full synthetic tape, passes each available prefix of index closes to `monument/forecast.py` and stores the resulting book before scoring. A separate request binds a later cutoff and matched errors to the original book. The client checks both clocks and the link to the open chart. Both record kinds use the existing immutable evidence store with no schema change. Preserve the matching versions and local profile for rollback. Older readers can ignore these records. No strategy consumes them.
+
+[Volatility lab](monument-chain.md#volatility-lab) pairs a verified local snapshot with a second synthetic expiry at the same cutoff. The Python fit in `monument/smile.py` consumes the existing chain inversions and European pricing kernel. `monument/surface.py` keeps both source packages, calculation identity and result together. Only the study is added to the evidence store. The generated companion never enters quote history. The gateway permits one snapshot ID in the study request and a separate read-only export. There is no strategy, account, broker or execution consumer.
 
 Research evidence includes an NSE session inspector and a 70-session raw-price comparison for the ten-stock momentum cohort and its ETF benchmark through December 11, 2026. The offline audit can compare a captured FYERS archive or a proposed paper reference with the exchange records. [NSE session audit](nse-session-audit.md)
 
@@ -98,3 +116,69 @@ The separate systematic paper service accepts explicitly configured raw-data fee
 Use Node.js 24+ and Python 3.12+. Install web dependencies through `npm run install:ci` in `apps/web`, and Python dependencies through `setup-flagship.ps1` at the root. Keep both dependency locks, test fixtures, third-party license files, the Sites hosting manifest and Vite Sites plugin.
 
 Run the web quant/contract tests, TypeScript checking, production build, Python tests and gateway tests as documented in the [README](../README.md). Quantitative changes require independent numerical invariants and edge cases, including future-data perturbations, costs, cash and corporate actions.
+
+## Reproduce the isolated native test split
+
+Windows Application Control can prevent the native economy and C++ pricing tests from starting. Record any original failure first. Leave system policy intact. The following separate check uses an existing Ubuntu 24.04 WSL environment with x86-64 Python 3.12. The [verification helper](../research/validation/verify_native_linux.py) copies the tested sources into a temporary folder, checks Linux package versions against the engine lock and retains input hashes and JUnit XML. This verifies those five tests on Linux only.
+
+From the checkout root in PowerShell, create a fresh output folder and prepare the pinned Linux wheels there. Internet access is needed for a cold wheel cache.
+
+```powershell
+$py = (Resolve-Path apps/engine/.venv/Scripts/python.exe).Path
+$out = 'outputs/verification/native-' + [guid]::NewGuid().ToString('N')
+New-Item -ItemType Directory -Path $out | Out-Null
+Get-Content apps/engine/requirements.lock.txt | Where-Object {$_ -match '^(ziglang|pypdf|PyYAML|Pygments|annotated-doc|annotated-types|anyio|certifi|click|fastapi|h11|httpcore|httpx|idna|iniconfig|numpy|packaging|pandas|pluggy|pydantic|pydantic_core|pytest|python-dateutil|six|starlette|typing-inspection|typing_extensions|tzdata)==' } | Set-Content -LiteralPath "$out/native-linux.txt" -Encoding ascii
+& $py -m pip install --disable-pip-version-check --no-compile --no-deps --only-binary=:all: --platform manylinux_2_28_x86_64 --platform manylinux_2_27_x86_64 --platform manylinux_2_17_x86_64 --platform manylinux2014_x86_64 --platform manylinux_2_12_x86_64 --platform manylinux2010_x86_64 --target "$out/linux" -r "$out/native-linux.txt" *> "$out/linux-deps.log"
+if ($LASTEXITCODE -ne 0) { throw 'Check linux-deps.log' }
+wsl.exe --distribution Ubuntu-24.04 --exec python3 research/validation/verify_native_linux.py "$out/linux" "$out/linux-check"
+if ($LASTEXITCODE -ne 0) { throw 'Check the Linux verification result' }
+```
+
+For a separate Windows regression after the original failure, explicitly select all remaining cases in an isolated R1 profile.
+
+```powershell
+$xml = Join-Path (Resolve-Path $out) 'portable.xml'
+Push-Location apps/engine
+try {
+  $cases = & $py -c "import runpy; print(' '.join('--deselect='+case for case in runpy.run_path('../../research/validation/verify_native_linux.py')['TESTS']))"
+  if ($LASTEXITCODE -ne 0) { throw 'Cannot identify the native split' }
+  $opts = @('-m','pytest','--tb=short',"--junitxml=$xml") + $cases.Split(' ')
+  & $py @opts
+  if ($LASTEXITCODE -ne 0) { throw 'Check the Windows verification result' }
+} finally { Pop-Location }
+```
+
+Keep both reports. A passing split run leaves the native Windows failure open.
+
+### Additional ARIMA checks on Linux
+
+If the Windows regression reports an Application Control error while importing the statsmodels simulation smoother, retain the Windows traceback and XML. The same helper can run just the two forecasting tests against a fresh copy of the unmodified sources in Ubuntu. Use the pinned base directory from the preceding procedure and new output paths. The extra packages include those required to load the research service and verify its dependency versions. They are confined to the verification folder. This check gives no assurance that ARIMA works in the Windows app.
+
+```powershell
+$pins=Get-Content apps/engine/requirements.lock.txt | Where-Object {$_ -match '^(patsy|scipy|statsmodels|requests|charset-normalizer|urllib3|threadpoolctl|optuna|alembic|colorlog|sqlalchemy|mako|markupsafe|greenlet|tqdm)=='}
+$pins | Set-Content "$out/linux-models.txt" -Encoding ascii
+& $py -m pip --isolated --disable-pip-version-check install --target "$out/linux-models" --no-compile --no-deps --only-binary=:all: --platform manylinux_2_28_x86_64 --platform manylinux_2_27_x86_64 --platform manylinux_2_17_x86_64 --platform manylinux2014_x86_64 --implementation cp --python-version 3.12 --abi cp312 --report "$out/wheels.json" -r "$out/linux-models.txt" *> "$out/wheels.log"
+if ($LASTEXITCODE -ne 0) { throw 'Check wheels.log' }
+$pins=Get-Content apps/engine/requirements.lock.txt | Where-Object {$_ -match '^(hmmlearn|scikit-learn|cvxpy|clarabel|joblib|cffi|pycparser)=='}
+$pins | Set-Content "$out/linux-extra.txt" -Encoding ascii
+& $py -m pip --isolated --disable-pip-version-check install --target "$out/linux-extra" --no-compile --no-deps --only-binary=:all: --platform manylinux_2_35_x86_64 --platform manylinux_2_34_x86_64 --platform manylinux_2_31_x86_64 --platform manylinux_2_28_x86_64 --platform manylinux_2_27_x86_64 --platform manylinux_2_17_x86_64 --platform manylinux2014_x86_64 --implementation cp --python-version 3.12 --abi cp312 --report "$out/extra-wheels.json" -r "$out/linux-extra.txt" *> "$out/extra-wheels.log"
+if ($LASTEXITCODE -ne 0) { throw 'Check extra-wheels.log' }
+wsl.exe --distribution Ubuntu-24.04 --exec python3 research/validation/verify_native_linux.py "$out/linux" "$out/arima-check" --arima-only --extra "$out/linux-models" --extra "$out/linux-extra"
+if ($LASTEXITCODE -ne 0) { throw 'Check ARIMA verification' }
+```
+
+Compare the case names in `arima-check/native.xml` with the Windows failures. Count each test once across environments. The command leaves the original Windows reports and installed Python packages unchanged.
+
+## Synthetic cash decisions
+
+See [Daily persistence mechanism](../research/validation/nse-persistence/README.md) for the registered rule, causal clocks, account conventions, reconstruction commands and remaining gates. In Research evidence, use Momentum decision replay to inspect a frozen synthetic excerpt. It has no connection to activation. The normal paper service now completes all opening fills for a timestamp before settling any receipts that arrive during that bar.
+
+## Built HTTP entry for desktop integration
+
+[Production build preview and checks](monument-chain.md#local-preview-of-the-production-build) run the Sites output with the existing private gateway. Use an isolated preview when testing the built chain without development tooling in the serving process. This increment has no installed-profile selection or live trading permission.
+
+Monument's [capture log](monument-chain.md#capture-stream-and-offline-log) uses an origin-bound subscription, WebSocket acknowledgements and an offline replay command. The gateway relays just that upgrade to the engine process it owns. A separate session journal and transactional checkpoint in the evidence registry track connections without advancing the worker's schedule. Preserve the entire profile when rolling back. The export reader requires the matching source version. The read-only HTTP monitor remains available to diagnostic clients.
+
+The [engine bridge](../apps/gateway/engine.mjs) passes explicit runtime and profile settings to the private engine, sets its own callback and token, and disables Python user-site imports. The normal launcher also preserves the named settings for the existing Python data adapters, local models, GPU interpreter, paper images and outbound networking. The synthetic preview omits those extra settings. FYERS and Alpaca credentials stay outside both Python launch modes. This boundary covers environment inheritance at startup. It provides no isolation from files or other resources available to the same Windows user.
+
+The [NSE report timeline](monument-chain.md#dated-instrument-ids-and-report-exports) binds the original coverage release to aggregates computed in order of actual receipt. The private [resolver](../apps/engine/data/nse_identities.py) needs the exact report, eligible session and matching ID. The public local route returns aggregate records only. Preserve the original parser, identity reader and both packaged JSON files for replay. Changing any of them requires a separately verified release and a matching browser digest.

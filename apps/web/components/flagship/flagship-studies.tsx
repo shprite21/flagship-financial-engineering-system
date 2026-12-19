@@ -13,8 +13,47 @@ import warmup from '../../../../research/validation/nse-paper-reference/warmup-r
 import identities from '../../../../research/validation/nse-paper-reference/identity.json';
 import identityViews from '../../../../research/validation/nse-paper-reference/identity-views.json';
 import bonus from '../../../../research/validation/nse-paper-reference/bonus.json';
+import admission from '../../../../research/validation/nse-paper-reference/bonus-admission-2025.json';
 import views from '../../../../research/validation/nse-paper-reference/disclosure-views.json';
 import PerformanceEvidence from './performance-evidence';
+import PersistenceEvidence from './persistence-evidence';
+
+function BonusAdmission(){
+  const [index,setIndex]=useState(0);
+  const view=admission.views[index];
+  const labels={
+    CML68455:'Admission notice', CML68469:'ISIN correction', CML68472:'ISIN change',
+    allotment:'Allotment filing', '2025-06-17':'June 17 EQ report', '2025-06-18':'June 18 EQ report',
+  };
+  return <section aria-label="Bonus admission evidence" className="min-w-0 space-y-2 rounded border p-3">
+    <h3>When were the bonus shares admitted to trading?</h3>
+    <p className="text-sm">Separate exchange and issuer evidence. Date-only reconstruction uses the next
+      Indian calendar day. Local evidence uses the actual archive receipts.</p>
+    <label className="flex flex-wrap items-center gap-2">Admission cutoff
+      <select className="min-w-0 max-w-full rounded border bg-background p-2" value={index}
+        onChange={e=>setIndex(Number(e.target.value))}>
+        {admission.views.map((row,i)=><option key={row.mode+row.cutoff} value={i}>
+          {row.cutoff.slice(0,10)} · {row.mode==='local_receipt'?'Local receipts':'Reconstructed'}
+        </option>)}
+      </select>
+    </label>
+    <div aria-live="polite" className="space-y-1 text-sm">
+      <p>Cutoff {view.cutoff}</p>
+      {!view.visible.length&&<p>No matching evidence available at this cutoff.</p>}
+      {view.announced_admission&&<p>Scheduled admission {view.announced_admission} · Record date {view.record_date}.</p>}
+      {view.annexure_isin&&<p>Original annexure {view.annexure_isin}.
+        {view.corrected_isin?' Corrected ISIN '+view.corrected_isin+'.':' No correction visible yet.'}</p>}
+      {view.allotted_units!==null&&<p>Issuer allotment {view.allotment} · {view.allotted_units.toLocaleString('en-IN')} shares across the issue.</p>}
+      {view.effective_admission&&<p>Exchange admission effective {view.effective_admission}.</p>}
+      {Object.entries(view.cash_file_isins).map(([day,isin])=><p key={day}>EQ file {day} · {isin}</p>)}
+      <p>Account credit and sale permission are unknown. Inventory stays locked.</p>
+    </div>
+    <div className="flex flex-wrap gap-3">{view.visible.map(name=>{
+      const key=name as keyof typeof labels;
+      return <a key={name} className="underline" href={admission.sources[key].url}>{labels[key]}</a>;
+    })}</div>
+  </section>;
+}
 
 function IdentityAudit(){
   const [index,setIndex]=useState(0);
@@ -63,6 +102,7 @@ function IdentityAudit(){
     </div>
     <div className="flex flex-wrap gap-3">{basis!==1&&<a className="underline" href={listing.url}>NSE listing notice</a>}
       {'disclosure' in facts&&<a className="underline" href={bonus.sources[symbol].url}>Company report</a>}</div>
+    {symbol==='BAJFINANCE'&&basis===2&&<BonusAdmission/>}
   </section>;
 }
 
@@ -99,13 +139,13 @@ export default function ResearchEvidence({ navigate }: { navigate: (page: string
   const paper = audit.terminal_v2['flagship/survival/registry.sqlite'];
 
   function section(index: number, children: ReactNode) {
-    const module = flagshipModules[index];
+    const workbench = flagshipModules[index];
     return <section className="flagship-panel space-y-3">
-      <h2>{module.name}</h2>
+      <h2>{workbench.name}</h2>
       {children}
       <div className="flex flex-wrap items-center gap-4">
-        <button className="button secondary" onClick={() => navigate(module.name)}>Open workbench</button>
-        <a className="underline" href={project + 'docs/modules/' + module.document + '.md'}>Methods and source</a>
+        <button className="button secondary" onClick={() => navigate(workbench.name)}>Open workbench</button>
+        <a className="underline" href={project + 'docs/modules/' + workbench.document + '.md'}>Methods and source</a>
       </div>
     </section>;
   }
@@ -137,6 +177,7 @@ export default function ResearchEvidence({ navigate }: { navigate: (page: string
       Mean marked net P&amp;L moved from <span className={performanceTone('pnl', paths.unhedged.net_pnl)}>{dollars(paths.unhedged.net_pnl)}</span> to <span className={performanceTone('pnl', paths.delta_hedged.net_pnl)}>{dollars(paths.delta_hedged.net_pnl)}</span>.</p>)}
     {section(3, <p>From {risk.first} to {risk.last}, realized one-day losses exceeded 95% VaR on {risk.var_exceedances} of {risk.observations.toLocaleString('en-US')} sessions ({percent(risk.exceedance_rate)}).
       On breach days, losses averaged {dollars(risk.mean_loss_on_var_breaches_usd)} against forecast ES of {dollars(risk.mean_forecast_es_on_var_breaches_usd)} per $100,000.</p>)}
+    <PersistenceEvidence/>
     <section aria-labelledby="nse-reference-heading" className="flagship-panel space-y-3">
       <h2 id="nse-reference-heading">NSE session and price audit</h2>
       <label className="flex flex-wrap items-center gap-2">Audit window

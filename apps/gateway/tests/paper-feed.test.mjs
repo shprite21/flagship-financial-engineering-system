@@ -3,13 +3,29 @@ import assert from 'node:assert/strict';
 import {mkdtemp,writeFile,rm,mkdir} from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import {paperFeed} from '../paper-feed.mjs';
+import {paperFeed,readEnvelope,RestrictedFeed} from '../paper-feed.mjs';
+import {createGateway} from '../server.mjs';
+import {once} from 'node:events';
+
+test('private paper callback enforces FYERS purpose limits even with a valid token',async t=>{
+  const token='local-fixture';
+  const gateway=createGateway({engine:{token,stop(){}},codex:{stop(){}},privateCallbacks:true});
+  gateway.listen(0,'127.0.0.1');
+  await once(gateway,'listening');
+  t.after(()=>gateway.close());
+  const url='http://127.0.0.1:'+gateway.address().port+'/internal/paper-feed?provider=fYeRs&market=IN&interval=1d&symbol=ABC.NS';
+  assert.equal((await fetch(url)).status,403);
+  const response=await fetch(url,{headers:{'x-q-engine-token':token}});
+  assert.equal(response.status,409);
+  assert.match((await response.json()).error,/section 11/);
+});
 
 test('daily routing requires complete disjoint groups and preserves unsplit legacy feeds',async t=>{
   const root=await mkdtemp(path.join(os.tmpdir(),'daily-route-'));
   t.after(()=>rm(root,{recursive:true,force:true}));
   const file='fyers-IN-1d.json';
-  const read=(...symbols)=>paperFeed('fyers','IN','1d',root,symbols);
+  const read=(...symbols)=>readEnvelope('fyers','IN','1d',root,symbols);
+  await assert.rejects(()=>paperFeed('fyers','IN','1d',root,['M&M.NS']),RestrictedFeed);
   const write=(name,data)=>writeFile(path.join(root,name),JSON.stringify(data));
   const config='fyers-IN-1d.routes.json';
   const groups={stocks:['M&M.NS','BBB.NS'],etf:['ETF.NS']};

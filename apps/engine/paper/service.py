@@ -371,6 +371,7 @@ class PaperService:
                         used = ac.process_bar(a, b, prior_volumes[b.symbol], session, cfg, at, mark_close=False, capacity_limit=remaining_capacity[b.symbol])
                         remaining_capacity[b.symbol] -= used
                     for b in group: a['marks'][b.symbol] = b.close
+                    ac.settle(a, end)
                     ac.mark(a)
                 state['last_bar'] = end
                 state['action_history_through'] = end

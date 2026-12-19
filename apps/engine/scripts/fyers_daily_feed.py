@@ -1,4 +1,4 @@
-"""Publish completed FYERS daily cash-equity observations to the FES paper runner."""
+"""FYERS daily adapter. Provider access disabled under the reviewed API terms."""
 import argparse
 from contextlib import closing
 from datetime import date, datetime, timezone
@@ -16,6 +16,7 @@ import requests
 from pydantic import Field, ValidationError, model_validator
 
 from data.fyers_archive import daily_batches
+from data.fyers_policy import require_research_rights
 from data.nse_bhavcopy import verify_paper_baseline
 from evidence.storage import atomic_json, digest
 from paper.models import Action, Bar, Feed, Session, Strict, utc
@@ -55,6 +56,7 @@ class Reference(Strict):
 
 class HistoryClient:
     def __init__(self):
+        require_research_rights()
         app = os.environ.get("FYERS_APP_ID", "")
         token = os.environ.get("FYERS_ACCESS_TOKEN", "")
         if not app or not token:
@@ -209,14 +211,15 @@ def main():
     parser.add_argument("--watch",action="store_true",help="Poll every three minutes while this process is running")
     parser.add_argument("--nse-source-directory", type=Path, help="Directory of hash-pinned NSE files for a paper reference with a raw-price baseline")
     args = parser.parse_args()
-    client = HistoryClient()
     if args.capture_history:
         if args.watch or args.nse_source_directory:
             raise ValueError("Historical capture runs once. Compare the resulting archive with the NSE audit.")
         from data.fyers_archive import HistoryReference, archive_store, capture
         reference = HistoryReference.model_validate_json(args.reference.read_bytes())
+        client = HistoryClient()
         print(capture(reference,client,archive_store(),lambda:datetime.now(timezone.utc)))
         return 0
+    client = HistoryClient()
     while True:
         try:
             count = publish(args.reference,args.directory,client,nse_source_directory=args.nse_source_directory)

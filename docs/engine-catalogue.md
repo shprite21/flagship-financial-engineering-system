@@ -1,5 +1,11 @@
 # External implementation catalogue
 
+## 14 December 2026 storage decision
+
+The [NSE report verifier](../research/validation/nse-derivatives/audit.py) also uses DuckDB as a second parser for pinned CSV members. It checks 91 report files with one thread and a 192 MB database memory limit. Only the historical coverage aggregates are packaged. This audit does not measure concurrent ingestion or establish suitability for tick storage.
+
+Keep the 44 historical adoption decisions below. [DuckDB 2.0.1](https://pypi.org/project/duckdb/2.0.1/) is a new infrastructure dependency of the [chain history reader](../apps/engine/data/chain_partitions.py). The reviewed Windows CPython 3.12 wheel includes the Stichting DuckDB Foundation MIT license. Keep the license with packaged distributions. The engine uses [built-in Parquet support](https://duckdb.org/docs/stable/data/parquet/overview) with one thread per query, a memory limit, extension auto-install and autoload disabled, parameterized local paths and bounded reads. SQLite remains the publication authority. No database server is needed. The initial audit covers small synthetic partitions only. Stress, recovery on other filesystems, and distribution verification remain open.
+
 The 44 entries below support the [domain comparisons](engine-references.md). Each decision applies to a specific use in this checkout. “Adopt” retains a dependency behind a local contract, “adapt” implements a design pattern with local tests, “study” uses a separate reference or independent oracle, and “defer” requires a stated data or workflow prerequisite. The terminal owns its release-time, accounting, scoring and learning contracts.
 
 Package dates are the stable releases found on or before 5 December 2026 in the inspected distribution histories. A linked Git reference identifies a separate retrievable revision and can correspond to a different release or development branch. Source links point to the inspected file, official documentation or repository. Where a file could not be independently retrieved, the repository and a search path are provided. No upstream runtime was measured on a common machine in this review. License labels are triage for the linked component and version. Data licenses and bundled notices also apply.

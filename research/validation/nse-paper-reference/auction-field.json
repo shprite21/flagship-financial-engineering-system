@@ -1,0 +1,23 @@
+{
+  "definition": {
+    "column": 24,
+    "filename": "NSE_CM_security_ddmmyyyy.csv.gz",
+    "name": "ElgbltyClsgAuctnSsn",
+    "previous": "ElgbltyRETDBTMkt",
+    "values": {
+      "0": false,
+      "1": true
+    }
+  },
+  "master_received": false,
+  "required_master": "NSE_CM_security_03082026.csv.gz",
+  "sources": {
+    "format": {
+      "captured_utc": "2026-12-14T12:50:25.823373+00:00",
+      "last_modified": "Wed, 22 Apr 2026 13:18:07 GMT",
+      "sha256": "94f9288a24e815265feb03023f997ecc3a4993cbc1445b0b20383beb7c4c7239",
+      "size": 120265,
+      "url": "https://archives.nseindia.com/content/circulars/CMTR73845.zip"
+    }
+  }
+}

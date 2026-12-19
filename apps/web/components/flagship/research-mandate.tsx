@@ -120,7 +120,7 @@ export function Mandate({
                 Yahoo · market observations
               </NativeSelectOption>
               <NativeSelectOption value="massive">Massive · US daily · up to 2 years</NativeSelectOption>
-              <NativeSelectOption value="fyers">FYERS · frozen NSE daily archive</NativeSelectOption>
+              <NativeSelectOption value="fyers" disabled>FYERS · restricted by API terms §11</NativeSelectOption>
               <NativeSelectOption value="synthetic">Synthetic · selected symbols · seed 42</NativeSelectOption>
               <NativeSelectOption value="demo">
                 Legacy synthetic fixture · workflow demonstration

@@ -6,6 +6,14 @@ The primary evidence is this working tree, including the uncommitted learning la
 
 The 134 entries in the migration manifest describe file lineage. The five local financial-engineering source families and the supplemental factor, Nifty, CUDA and stress labs are historical or secondary implementations. Terminal daily accounting, Evidence bar execution, the shared Python whole-share account and the separate prospective paper account have different fill conventions. Preserve those contracts and expose their names in comparisons. The React frontend reads frozen studies through the gateway and worker queue. SQLite/evidence artifacts, private accounting and browser-local journals have different owners. The service packages all calculation source with each quant artifact, which strengthens replay but increases transfer size.
 
+## 14 December 2026 review
+
+**Market data and recovery.** The [bounded local worker](monument-chain.md#scheduled-offline-replay) is functional for synthetic observations only. A separate [retrospective NIFTY audit](monument-chain.md#historical-derivatives-coverage) independently reconciles counts for 91 archived dates in Python and SQL. The dated ID mapping is partial. The next check requires authorized session-specific contract masters. No approved ingestion of intraday market quotes or executable paper lifecycle is established.
+
+The original 45 rows below retain their dated ratings. The [Monument chain](monument-chain.md) extends 9, 24, 25, 28, 30, 35, 36, 40 and 44 with a single-cutoff synthetic book, two-sided implied volatility, carry, independent Greek checks, timestamped observations and content-addressed replay. The additional [component interventions](../apps/engine/tests/test_component_interventions.py) cover the fractional daily convention in 1, 10, 11, 14, 16 and 41. Their evidence does not establish fills, broker access, live freshness, continuous historical coverage or independent strategy performance. No other domain was rerated.
+
+The current source owners, commands and unresolved gates are in the [dated ledger](goal-checkpoint-2026-12-12.md). The next proofs for these rows are a rights-checked single-expiry capture, an independently matched option reference, and source interventions on the remaining execution paths.
+
 ## Reading the matrix
 
 Of the 45 areas, the evidence supports 16 bounded research implementations at Level 4, 17 functional workflows at Level 3, 11 partial implementations at Level 2 and one planned capability at Level 1 (credit risk). None received the full operational rating. The biggest gap for a systematic portfolio study is reconstructing the securities, prices and releases available on each historical decision date.
@@ -91,3 +99,61 @@ Each row names the code or gap, the next user-visible deliverable, an external r
 | Derivative lifecycle and collateral | Exercise, expiry, assignment, borrowing and settlement require their own audited events before operational use. Current dated option analytics and modeled fills cannot establish this capability. |
 
 The retained [portfolio study](../research/allocation/README.md) already reports a conditional-versus-pooled Sharpe difference of +0.057 and a paired interval crossing zero. Its six surviving equities and revised prices constrain interpretation. The [historical strategy protocol](../research/validation/protocol.json) provides an identified panel for the new downside-forecast comparison. Paper observations and learning attempts use separate evidence streams.
+
+## 15 December 2026 recovery check
+
+The [synthetic replay supervisor](monument-chain.md#supervised-recovery) now supports independent worker restart, budget continuity, interruption receipts and inspection through the gateway. The existing foreground worker remains supported. The proof covers process death and automatic recovery for the bounded replay. An installed user-session service and a provider-backed feed remain open.
+
+## 15 December 2026 daily cash mechanism
+
+| Capability | Owner and evidence | Limits and next proof |
+| --- | --- | --- |
+| Frozen persistence signal, sizing and risk | Extend the existing Python research pipeline with the [registered rule and replay](../research/validation/nse-persistence/README.md). Implemented and tested on the synthetic calendar, including prefix, zero-risk and missing-input cases. | Experimental. Confirm dated identities, inputs and benchmark before any historical evaluation. |
+| Cash book and settlement | Retain shared paper accounting. Grouped openings now defer intrabar payments until every opening has been processed. Offline next-open reconstruction and stale-input checks passed. | Reconcile independent intent generation, authenticated event receipts and prospective accounting. |
+| Research evidence | Read-only verified excerpts, two cost settings, twelve dates, ten instruments, recovery and exact JSON download. The CLI checks all 235 artificial sessions against the stored source, input and run. | The small local file needs a secure browser context for Web Crypto. No external dependencies or per-run fee. The UI exposes excerpts only. No strategy promotion or real-market conclusion. |
+
+## Built local HTTP entry
+
+The [built web preview](monument-chain.md#local-preview-of-the-production-build) is functional in the checkout for synthetic Monument. The Node web entry reuses the built Sites fetch handler, vinext asset handling, gateway dispatch and existing Python ownership. Tests cover distinct loopback listeners, rejected port reuse, callback isolation, real browser deep links, interrupted capture and shutdown. No new package or subscription. Installed lifecycle, signed profile ownership, versioned migration and WebView2 are incomplete. Keep the existing developer and Sites paths.
+
+The [capture stream](monument-chain.md#capture-stream-and-offline-log) is implemented and tested on synthetic research profiles. The gateway owns the browser upgrade and the private Python engine checks grants, cursors and capture evidence. Both checkout entry points recovered missed events after a forced disconnect. A fresh process rebuilt the schedule from an exported log. This proves the read-only local workflow. Provider quotes, account streams, long-duration load and installed recovery remain open.
+
+## 17 December 2026 · Historical contract identity
+
+The [NIFTY report reader](monument-chain.md#dated-instrument-ids-and-report-exports) supports exact dated ID lookup from retained local archives and receipt-time filtering and export of aggregates from both Monument entry points. Implemented and tested with 91 retrospective reports and synthetic ambiguity cases. Python and DuckDB agreed on 169,801 rows and 91 cutoffs. Coverage remains partial. A final report alone cannot establish the full listed universe, intraday validity, tradable quotes or prospective receipt. Next compare against authorized dated security masters and actual provider observations. This extension reuses the existing local dependencies.
+
+## Monument source review and replay
+
+The [FYERS source review](monument-chain.md#provider-review-on-17-december-2026) covers publicly documented discovery fields and purpose restrictions on 17 December 2026. Local previews use artificial expiries and no network. The real publisher, fresh research archive loads and FYERS paper feed are intentionally disabled for the reviewed terms. Separate permission, account coverage and a dated response remain unverified. No paid dependency was added.
+
+The [synthetic import](monument-chain.md#restore-a-snapshot) is implemented and tested for ten version-matched selections. Restore rejects edited bytes before publication. The offline replay ZIP preserves the versioned lock file alongside the packaged code. It requires the matching installed environment. Transfer of a genuine market capture, support for old runtime versions and a Windows application installer remain open.
+
+## Desktop preview and owner lifecycle
+
+[Windows host](../apps/desktop/README.md), O1 and O2. The existing checkout service and synthetic-only entry points run locally with independent tests for incompatible owner messages, private callbacks, direct entry in either direction, browser-visible rendering, socket closure, shutdown and engine loss. The x64 WebView2 host compiles with the existing Visual Studio compiler and a hash-pinned Microsoft SDK. No installation or account is required for the browser checks. The two native builds were byte-identical against the same frontend. Windows blocked the first unsigned executable before startup. Native rendering, taskbar behavior, IPC, service continuity, signing, persistent profiles, actual monitoring and installation remain open. The next native check requires an authorized trusted build.
+
+## Intraday replay in Monument
+
+[Linked charts](monument-chain.md#linked-chart-replay) implement a one-hour synthetic exercise with one- and five-minute bars, fixed-volatility model premiums, receipt deadlines, EMA20 and time-weighted marks. The [independent audit](../research/validation/audit_monument_tape.py) compares downloads from the development and built sites. It uses the engine environment's SciPy normal quantile and numerical integration of both discounted European payoffs. The audit tests the delayed fixture and has no engine import. It does not determine forecast quality, execution, market liquidity or the suitability of the volatility choice. Keep the domain ratings and prospective gates unchanged. A future ledger overlay needs independent event and fill IDs and a replay check for exact event times across bar widths.
+
+## Monument volatility lab
+
+[The two-expiry study](monument-chain.md#volatility-lab) extends the index chain in the desktop terminal. The user-supplied zero-dividend book in `qresearch/option_book.py` remains separate and keeps its own dates and conventions. The new study uses the time-stamped carry-aware IVs from `monument/chain.py`, together with the existing European pricing kernel and short-lived synthetic companion book. No new third-party dependency or subscription. The [fit](../apps/engine/monument/smile.py) is an experimental weighted total-variance approximation. The [independent reference](../research/validation/audit_monument_surface.py) inverts the raw premiums, checks the reserved strike pairs, fits a polynomial by a separate numerical path and compares the exported grid.
+
+This is cross-sectional validation on fictional quotes. The time interpolator covers only the overlap between two synthetic maturities. It omits uncovered wings and exposes the original spread and finite-grid checks. Price errors do not establish arbitrage, a predictive advantage or the ability to trade. The next market comparison requires permission, truly simultaneous books, dated terms, dependable depth and explicit treatment of carry and settlement. No change to deployment ratings.
+
+## Monument spot forecasts
+
+The [desktop experiment](monument-chain.md#spot-forecast) is functional for synthetic spot replay. Keep the [minute-based distribution code](../apps/engine/monument/forecast.py) separate from daily portfolio volatility, the European option pricer and the two-expiry fit. The [evidence service](../apps/engine/monument/forecasts.py) freezes up to 240 timestamped forecast records and accepts a separate outcome cutoff. The [independent audit](../research/validation/audit_monument_forecasts.py) reconstructs the 90-minute fixture from its seed and compares probabilities, quantiles, scores and class frequencies. It requires only existing local packages.
+
+These models are experimental. Overlapping observations, a fixed simulated volatility, the illustrative flat band and a previously inspected path prevent claims about performance on markets. The next comparison needs authorized point-in-time inputs, frozen thresholds, chronological evaluation and explicit uncertainty by regime. The six-engine composite, multi-session forecasts and candidate, risk and fill decisions remain unverified. No daily paper, market access, calibration or live-execution status changes.
+
+## Monument signal breakdown
+
+The [feature catalogue and attribution](../apps/engine/monument/attribution.py) are functional for a synthetic five-minute spot move and a separate hypothetical sensitivity exercise. The desktop [controls](monument-chain.md#signal-breakdown) support weight normalization, signed decomposition, contradiction, missing terms, failure recovery and replay. The [independent reference](../research/validation/audit_monument_attribution.py) uses NumPy regression, the prior return vector norm and hand examples. No extra runtime dependency. This experimental composite requires all five terms and always abstains on the replay. Agreement and the illustrative bands have no empirical calibration. Keep daily cross-sectional momentum and forecast distributions separate. The next missing inputs include aligned, point-in-time member weights, prices and sector classifications. Test breadth under concentrated and broad moves, price gaps and coverage loss before combining it with a momentum score.
+
+## Monument market breadth
+
+The [paired experiment](monument-chain.md#market-breadth) is implemented and independently tested on fictional member prints only. [Attribution](../apps/engine/monument/breadth.py) requires dated start weights, a complete interval and receipt clocks. It retains partial contributions and identifies the uncovered share. The existing [daily breadth regime detector](../apps/engine/regime_detection/volatility.py) measures participation relative to moving averages on a different clock. Retain it for its existing research consumers. The new scenario does not populate a regime label, prediction or portfolio.
+
+The [independent calculation](../research/validation/audit_monument_breadth.py) uses the existing NumPy environment without a paid service. To extend to market observations, verify rights, historical membership, security IDs, free float and sector changes, trade completeness and corporate actions. Chain-link subintervals across rebalances before admitting a changed universe. No live or historical constituent coverage follows from synthetic controls. The next offline exercise needs matched member covariance and dispersion checks using a common time grid with explicit missing data behavior.

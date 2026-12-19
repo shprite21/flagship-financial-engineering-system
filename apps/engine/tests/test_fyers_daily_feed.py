@@ -130,6 +130,7 @@ def test_rejects_bad_provider_data(bad):
 
 
 def test_auth_and_provider_error_redaction(monkeypatch):
+    monkeypatch.setattr(fyers, "require_research_rights", lambda: None)  # isolated mock transport below
     monkeypatch.delenv("FYERS_APP_ID",raising=False)
     with pytest.raises(ValueError,match="Configure"):
         fyers.HistoryClient()
@@ -312,6 +313,7 @@ def test_capture_must_finish_before_the_next_boundary():
 
 
 def test_bounded_transport_and_sanitized_failure(monkeypatch):
+    monkeypatch.setattr(fyers, "require_research_rights", lambda: None)
     monkeypatch.setenv("FYERS_APP_ID","fixture")
     monkeypatch.setenv("FYERS_ACCESS_TOKEN","private-fixture")
     class Response:
@@ -387,7 +389,8 @@ def test_publisher_cli_atomic_failure_and_watch_retry(tmp_path,monkeypatch,capsy
     assert fyers.main()==0
 
 
-def test_archived_history_joins_shared_research_and_rejects_missing_days(tmp_path):
+def test_archived_history_joins_shared_research_and_rejects_missing_days(tmp_path, monkeypatch):
+    monkeypatch.setattr("data.fyers_policy.require_research_rights", lambda: None)  # artificial store
     from data.fyers_archive import HistoryReference,capture,load_archive
     from evidence.storage import Store
     days = [(NOW-timedelta(days=i)).date() for i in range(43,1,-1) if (NOW-timedelta(days=i)).weekday()<5]
@@ -434,7 +437,8 @@ def test_archived_history_joins_shared_research_and_rejects_missing_days(tmp_pat
         capture(config,Client(),store,lambda:NOW)
 
 
-def test_published_envelope_drives_frozen_momentum_and_replays_next_open(tmp_path):
+def test_published_envelope_drives_frozen_momentum_and_replays_next_open(tmp_path, monkeypatch):
+    monkeypatch.setattr("data.fyers_policy.require_research_rights", lambda: None)  # artificial store
     """All ten symbols, sessions and prices are invented. No vendor or broker is contacted."""
     import math
     from data.fyers_archive import HistoryReference, capture, load_archive

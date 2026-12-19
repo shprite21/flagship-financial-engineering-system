@@ -39,7 +39,15 @@ async function dailyScope(base,symbols){
   return {directory:expected,members:new Set(routes[scope])};
 }
 
-export async function paperFeed(provider,market,interval,directory=root,symbols=[]){
+export class RestrictedFeed extends Error {}
+
+export async function paperFeed(provider,...args){
+  if(/^fyers$/i.test(provider))throw new RestrictedFeed('FYERS API terms section 11 restrict paper trading.');
+  return readEnvelope(provider,...args);
+}
+
+// Decode legacy envelopes for integrity checks and isolated artificial routing tests.
+export async function readEnvelope(provider,market,interval,directory=root,symbols=[]){
   if(!/^[a-zA-Z0-9_-]{1,64}$/.test(provider||'')||!['US','IN'].includes(market)||!['1d','1m'].includes(interval))throw new Error('Invalid paper feed selection.');
   let base,file,scope;
   try{

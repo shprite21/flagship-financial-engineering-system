@@ -55,6 +55,11 @@ export default defineConfig(async () => {
       strictPort: true,
       ...(isCodexSeatbeltSandbox ? { watch: { useFsEvents: false, usePolling: true } } : {}),
       proxy: {
+        "^/integrations/engine/api/research/monument/monitor/stream$": {
+          target: `http://127.0.0.1:${process.env.Q21_GATEWAY_PORT || 5274}`,
+          changeOrigin: false,
+          ws: true,
+        },
         "/integrations": { target: `http://127.0.0.1:${process.env.Q21_GATEWAY_PORT || 5274}`, changeOrigin: false },
       },
     },
