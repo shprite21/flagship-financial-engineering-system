@@ -1,6 +1,6 @@
 # Public replay input
 
-The [Kenneth R. French Data Library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html) publishes daily returns for five US industry portfolios. The provider [describes how the portfolios are formed](https://mba.tuck.dartmouth.edu/PAGES/FACULTY/KEN.FRENCH/Data_Library/det_5_ind_port.html). These are research portfolio returns, not individual equity prices, historical fills, an NSE dataset, or a license to redistribute the source.
+The [Kenneth R. French Data Library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html) publishes daily returns for five US industry portfolios. The provider [describes how the portfolios are formed](https://mba.tuck.dartmouth.edu/PAGES/FACULTY/KEN.FRENCH/Data_Library/det_5_ind_port.html). The Data Library allows academic-style summaries, charts and figures and forbids redistribution of its underlying data. These are research portfolio returns, not individual equity prices, historical fills, or an NSE dataset.
 
 Install Python 3.12; the input utility has no third-party dependency. From the repository root, choose a fresh directory **outside** this checkout and run:
 
