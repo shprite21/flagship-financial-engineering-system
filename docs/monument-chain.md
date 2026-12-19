@@ -165,6 +165,26 @@ Choose **Replay charts → Momentum & activity**. The replay pauses at the lates
 & $py -B research/validation/audit_monument_momentum.py $developmentProfile $builtProfile
 ```
 
+## CE / PE decision replay
+
+Open **Replay charts → CE / PE decision replay**. The clock pauses at the latest closed minute, independently of the inspected bar. Minutes 1–44 leave time for the full exit window. The [engine](../apps/engine/monument/decisions.py) saves an immutable issue with only the observations available at that close. Export it before revealing, or use **Export original issue** in the review details. Choose **Reveal synthetic outcome** to request a separate record. The link restores the selected issue or review in that local profile. Escape returns to the same chart. A failed review leaves the frozen issue available for retry.
+
+The call and put use the same strike, expiry and lot. The simulated book uses the anchor implied volatility and half-spread rounded up in ticks. Event and receipt times are UTC. A late receipt is absent at the issue deadline. The first 20 closes lack sufficient history. Quotes must pass instrument, tick, spread, time and one-lot liquidity checks.
+
+The six hypothetical 15-minute moves pair EWMA spot shocks of −2, −1, 0, 0, +1 and +2 standard deviations with IV changes of −1.5, 0, −0.5, +0.5, 0 and +1.5 percentage points. Each reprices a synthetic exit bid against the issue ask. The fixed rule requires a positive mean and a worst loss within 25% of premium. It ranks passing legs by mean, then worst case, then side, or abstains. The spot comparison uses the sign of the average log return when the selected leg passes issue checks. No trade is the zero baseline. These scenarios do not estimate calibrated probabilities.
+
+Each entry and exit window starts 250 ms after the close or the 15-minute target and runs for 30 seconds. Select the first eligible receipt by time and sequence with transport age at most three seconds. Net P&L buys one lot at ask and sells at bid, charging an illustrative ₹20 per side. Stress adds one adverse tick per side. The midpoint comparison excludes fees. A missing entry has no exposure. A missing exit leaves net P&L unknown and reports a zero-recovery loss floor. There are no orders, broker fills or live recommendations.
+
+**Offline verification.** Export the full simulation from the chart. From `apps/engine` use the first two commands. A standalone replay checks internal consistency. The paired replay reconstructs the prefix and optional receipt windows against the supplied tape. Two tapes with identical observations in those intervals can match. This design keeps future data out of the issue identity. From the repository root run the third command for an independent calculation on a mature, liquid fixture.
+
+```powershell
+& .venv/Scripts/python.exe -B -m monument.decisions $issue
+& .venv/Scripts/python.exe -B -m monument.decision_pair $issue $tape --review $review
+& apps/engine/.venv/Scripts/python.exe -B research/validation/audit_monument_decisions.py $tape $issue $review
+```
+
+Add `--tape $tape --decision $issue --decision-review $review` to the [offline package command](#offline-replay-package), supplying the tape only once. Omit the decision review to verify only the original issue.
+
 ## Spot forecast
 
 Select a contract, open **Replay charts** and choose **Spot forecast** at minute 30. This pauses the replay. The issue time follows the replay clock even when you inspect an earlier candle. All three models use **synthetic index spot** regardless of which contract or price series you selected. Trading stays disabled and the decision stays **NO SIGNAL**.
@@ -298,6 +318,10 @@ The browser uses the same-origin prefix `/integrations/engine/api/research/monum
 | POST `/tapes` | A synthetic simulation from snapshot ID `anchor`, selected `contract` and `latency` of `regular` or `delayed`. Returns the first 30 completed minutes |
 | GET `/tapes/{id}/frames/{minute}` | Verified closed bars through virtual minute 1–60 |
 | GET `/tapes/{id}/export` | Canonical JSON for the entire synthetic hour and embedded chain |
+| POST `/decisions` | Freeze a synthetic issue with `{"tape":"<tape ID>","minute":30}` for minutes 1–44. |
+| POST `/decisions/{id}/reviews` | Supply `{"tape":"<tape ID>"}` to review a matching issue. |
+| GET `/decisions/{id}` | Read the saved issue or review from this profile. |
+| GET `/decisions/{id}/export` | Download canonical JSON with the record ID in its filename. |
 | POST `/momentum` | Freeze closed observations with `{"tape":"<tape ID>","minute":30,"scenario":"normal"}`. Use minute 1–60 and normal, surge, late or reset |
 | GET `/momentum/{id}` | Rebuild the saved price and activity study from its tape |
 | GET `/momentum/{id}/export` | Download the closed bars, activity inputs, feature definitions, per-minute digests and measures |

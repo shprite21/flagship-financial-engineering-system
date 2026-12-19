@@ -43,9 +43,17 @@ export function bookmark(url:URL):View | undefined {
     underlying:q.get("ref")==="future"?"future":"spot", side:q.get("side")==="PE"?"PE":"CE" };
 }
 
+const studies=["forecast","momentum","decision"] as const;
+export function chartStudy(url:URL,cursor?:Cursor) {
+  if(!cursor)return;
+  return studies.find(key=>url.searchParams.has(key)&&(key!=="decision"||cursor.minute<=44));
+}
+
 export function chartLink(url:URL, view?:View) {
   const q=url.searchParams;
-  if(!view?.cursor){q.delete("forecast");q.delete("attribution");q.delete("momentum");}
+  const active=chartStudy(url,view?.cursor);
+  for(const key of studies)if(key!==active)q.delete(key);
+  if(active!=="forecast")q.delete("attribution");
   for (const key of ["tape","leg","minute","bar","zoom","ref","side","inspect"]) q.delete(key);
   if (view?.cursor) {
     if(view.focus)q.set("inspect",String(view.focus));

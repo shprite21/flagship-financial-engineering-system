@@ -26,7 +26,7 @@ FILES = {
                  "breadth.py", "participation.py", "correlation.py", "dependence.py", "implied_dependence.py",
                  "variance.py", "session_variance.py", "variance_scores.py", "variance-protocol-v1.json",
                  "direction.py", "direction_model.py", "direction_scores.py", "direction-protocol-v1.json",
-                 "momentum.py", "replay_flow.py", "price_momentum.py"),
+                 "momentum.py", "replay_flow.py", "price_momentum.py", "decisions.py", "decision_pair.py"),
     "qresearch": ("__init__.py", "options.py", "index_options.py", "econometrics.py", "modeling.py",
                   "research_validation.py", "coverage.py", "risk_simulation.py"),
 }
@@ -84,7 +84,8 @@ def build(base):
 
 
 def verify(base, package, pinned, snapshot, reports, tape=None, surface=None, forecasts=None, review=None,
-           attribution=None, breadth=None, correlation=None, variance=None, direction=None, momentum=None):
+           attribution=None, breadth=None, correlation=None, variance=None, direction=None, momentum=None,
+           decision=None, decision_review=None):
     runtime = base / "runtime"
     with ZipFile(package) as bundle:
         check(json.loads(bundle.read("manifest.json")) == pinned, "Manifest mismatch")
@@ -173,6 +174,13 @@ def verify(base, package, pinned, snapshot, reports, tape=None, surface=None, fo
         check(study["verified"] and study["signal"] == "NO SIGNAL" and study["tape"] == proof["tape"]["id"],
               "Momentum does not match the tape")
         proof["momentum"] = study
+    if decision or decision_review:
+        check(decision and tape, "Supply the decision issue and tape together")
+        args = ["--review", decision_review] if decision_review else []
+        study = isolated("monument.decision_pair", decision, tape, *args)
+        check(study["verified"] and study["signal"] == "NO SIGNAL" and study["tape"] == proof["tape"]["id"]
+              and bool(study["review"]) == bool(decision_review), "Decision replay mismatch")
+        proof["decision"] = study
     return proof
 
 
@@ -190,6 +198,8 @@ def main():
     parser.add_argument("--momentum", type=Path, help="Closed momentum prefix for the supplied tape")
     parser.add_argument("--direction", type=Path, help="Independent synthetic nested direction study")
     parser.add_argument("--variance", type=Path, help="Independent synthetic walk-forward study")
+    parser.add_argument("--decision", type=Path, help="Frozen synthetic issue for the supplied tape")
+    parser.add_argument("--decision-review", type=Path, help="Quote review for that frozen issue")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     with TemporaryDirectory(prefix="monument-replay-") as tmp:
@@ -205,7 +215,9 @@ def main():
                        args.correlation.resolve(strict=True) if args.correlation else None,
                        args.variance.resolve(strict=True) if args.variance else None,
                        args.direction.resolve(strict=True) if args.direction else None,
-                       args.momentum.resolve(strict=True) if args.momentum else None)
+                       args.momentum.resolve(strict=True) if args.momentum else None,
+                       args.decision.resolve(strict=True) if args.decision else None,
+                       args.decision_review.resolve(strict=True) if args.decision_review else None)
         raw = package.read_bytes()
         with args.out.open("xb") as output:
             output.write(raw)

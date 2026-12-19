@@ -12,7 +12,7 @@ const name=z.enum(names);
 const steps=[5,15,30,60];
 const horizon=count.refine(n=>steps.includes(n));
 const triple=z.tuple([unit,unit,unit]).refine(xs=>Math.abs(xs[0]+xs[1]+xs[2]-1)<1e-12);
-const observation=z.object({
+export const observation=z.object({
   end:instant,event:instant.nullable(),received:instant.nullable(),spot:positive.nullable(),
 }).strict();
 const estimate=z.object({
@@ -20,7 +20,7 @@ const estimate=z.object({
   variance:positive, sigma:positive, probabilities:triple, quantiles:z.tuple([positive,positive,positive]),
 }).strict().refine(m=>m.quantiles[0]<=m.quantiles[1] && m.quantiles[1]<=m.quantiles[2] &&
   Math.abs(m.sigma**2-m.variance)<=1e-12);
-const forecast=z.object({
+export const forecast=z.object({
   id:hash,inputs:hash,origin:count,issued:instant,horizon,due:instant,available:count.max(21),
   reason:z.enum(["warmup","missing_close","zero_variance","outside_domain"]).nullable(),
   estimates:z.array(estimate).max(3),

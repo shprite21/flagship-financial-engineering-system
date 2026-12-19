@@ -592,3 +592,15 @@
 .mn-momentum .mn-v-panel rect[fill=transparent]{cursor:crosshair}
 .mn-momentum details:last-child :is(td,th){text-align:left;vertical-align:top}
 .mn-momentum details:last-child td:nth-child(5){max-width:360px}
+
+.mn-decision{width:min(1220px,96vw)}
+.mn-decision a{display:inline-flex;align-items:center;gap:6px;color:var(--gold)}
+.mn-decision .mn-b-name{padding-top:7px}
+.mn-decision .mn-b-action{margin-top:10px;color:var(--muted)}
+.mn-decision td small{display:block;font-size:11px;margin:0;white-space:nowrap}
+.mn-decision th[scope=row]{color:var(--ce)}
+.mn-decision tr+tr th[scope=row]{color:var(--pe)}
+.mn-decision [data-pnl=gain]{color:var(--ok)}
+.mn-decision [data-pnl=loss]{color:var(--down)}
+.mn-decision [role=alert]{color:var(--warn);padding:12px 0}
+.mn-decision [role=alert] button{margin-left:8px}

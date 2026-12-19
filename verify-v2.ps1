@@ -2,7 +2,11 @@ param([switch]$SkipBuild)
 $ErrorActionPreference = 'Stop'
 $repoRoot = $PSScriptRoot
 $pythonRuntime = Join-Path $repoRoot 'apps\engine\.venv\Scripts\python.exe'
-$nodeRuntime = (Get-Command node -CommandType Application -ErrorAction Stop).Source
+$ci = $env:GITHUB_ACTIONS -eq 'true'
+$nodeRuntime = & (Join-Path $repoRoot 'research/validation/resolve_verification_node.ps1') -ExactMajor:$ci
+if ($ci) {
+    & (Join-Path $repoRoot 'research/validation/test_verification_node.ps1')
+}
 $verificationDir = Join-Path $repoRoot 'outputs\verification'
 $verificationTemp = Join-Path $verificationDir 'temp'
 New-Item -ItemType Directory -Path $verificationTemp -Force | Out-Null

@@ -1,6 +1,6 @@
 // Exercise the real desktop-service process and isolated profile in Edge. This is not a WebView2 test.
 import assert from 'node:assert/strict';
-import {spawn} from 'node:child_process';
+import {execFileSync,spawn} from 'node:child_process';
 import {createHash,randomBytes} from 'node:crypto';
 import {once} from 'node:events';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
@@ -36,7 +36,9 @@ try{
   await mkdir(folder);
   console.log(folder);
   timings.ready=elapsed();
-  browser=await chromium.launch({channel:'msedge'});
+  browser=await chromium.launch(process.env.Q_E2E_BROWSER_EXECUTABLE
+    ?{executablePath:process.env.Q_E2E_BROWSER_EXECUTABLE}
+    :{channel:process.env.Q_E2E_BROWSER_CHANNEL||'msedge'});
   const context=await browser.newContext({viewport:{width:1440,height:900}});
   await context.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():route.abort());
   context.on('page',tab=>tab.on('pageerror',e=>errors.push(e.name)));
@@ -87,28 +89,7 @@ try{
   await page.keyboard.press('Escape');
   await lab.waitFor({state:'hidden'});
   timings.correlation=elapsed();
-  await page.getByRole('button',{name:'Variance study',exact:true}).click();
-  const variance=page.getByRole('dialog',{name:'Variance study',exact:true});
-  await variance.getByLabel('Evaluation sample').getByText('77 / 80').waitFor();
-  const varianceId=new URL(page.url()).searchParams.get('variance');
-  assert.match(varianceId,/^[a-f0-9]{64}$/);
-  assert.equal(new URL(page.url()).searchParams.get('snapshot'),id);
-  const exporting=page.waitForEvent('download');
-  await variance.getByRole('link',{name:'Export forecasts',exact:true}).click();
-  const forecasts=await exporting;
-  assert.equal(forecasts.suggestedFilename(),'monument-variance-'+varianceId+'.json');
-  const data=join(folder,forecasts.suggestedFilename());
-  await forecasts.saveAs(data);
-  const record=JSON.parse(await readFile(data,'utf8'));
-  assert.equal(record.id,varianceId);
-  assert.deepEqual(record.body.study.request,{window:'rolling',scenario:'complete'});
-  assert.equal(record.body.study.matches.length,160);
-  assert.deepEqual(record.body.study.summary.map(s=>s.common),[80,77]);
-  assert.equal(record.body.study.execution,'disabled');
-  assert.equal(record.body.study.signal,'NO SIGNAL');
-  await page.keyboard.press('Escape');
-  await variance.waitFor({state:'hidden'});
-  assert.equal(new URL(page.url()).searchParams.has('variance'),false);
+  const variance=await verifyVariance(page,folder,id);
   timings.variance=elapsed();
   await page.getByRole('button',{name:'Direction study',exact:true}).click();
   const direction=page.getByRole('dialog',{name:'Direction study',exact:true});
@@ -191,7 +172,7 @@ try{
   for(const port of [info.port,info.callback,info.enginePort])
     await assert.rejects(fetch('http://127.0.0.1:'+port+'/',{signal:AbortSignal.timeout(3000)}),
       e=>['ECONNREFUSED','UND_ERR_SOCKET','ECONNRESET'].includes(e.cause?.code));
-  const proof={...info,browser:browser.version(),timings,close,errors,refused:[...refused],id,logo,streamClosed:true,portsClosed:true};
+  const proof={...info,browser:browser.version(),timings,close,errors,refused:[...refused],id,logo,variance,streamClosed:true,portsClosed:true};
   await writeFile(join(folder,'verification.json'),JSON.stringify(proof),{flag:'wx'});
   console.log(JSON.stringify(proof));
 } catch(error){
@@ -202,4 +183,88 @@ try{
   output.close();
   await browser?.close();
   await exited;
+}
+
+async function verifyVariance(page,folder,snapshot){
+  const panel=page.getByRole('dialog',{name:'Variance study',exact:true});
+  const table=panel.getByRole('table',{name:'Forecast comparison',exact:true});
+  const setting=name=>panel.getByLabel(name,{exact:true});
+  const cases=[['rolling','complete',[80,77]],['rolling','late',[70,64]],
+    ['expanding','late',[70,64]],['expanding','complete',[80,73]]];
+  const ids=new Set(), proof=[], files=[];
+  const current=()=>new URL(page.url()).searchParams.get('variance');
+  const engineDir=fileURLToPath(new URL('../../engine/',import.meta.url));
+  const auditDir=fileURLToPath(new URL('../../../research/validation/',import.meta.url));
+  const python=process.env.Q_ENGINE_PYTHON||join(engineDir,'.venv',
+    process.platform==='win32'?'Scripts/python.exe':'bin/python');
+  // Match serve.py before importing NumPy. BLAS reduction order affects the saved GARCH fit.
+  const env={...process.env};
+  for(const key of ['OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','NUMEXPR_NUM_THREADS'])
+    env[key]??='1';
+  const run=(args,cwd)=>JSON.parse(execFileSync(python,['-B',...args],
+    {cwd,env,encoding:'utf8',timeout:60_000,windowsHide:true}));
+  await page.getByRole('button',{name:'Variance study',exact:true}).click();
+  await panel.getByText('Synthetic walk-forward · Independent of chain · No signal · Execution disabled',{exact:true}).waitFor();
+  for(const [window,scenario,common] of cases){
+    const prior=proof.at(-1)?.id??null;
+    if(prior){
+      if(await setting('Variance training').inputValue()!==window)
+        await setting('Variance training').selectOption(window);
+      else await setting('Variance coverage').selectOption(scenario);
+    }
+    await page.waitForFunction(previous=>{
+      const key=new URL(location.href).searchParams.get('variance');
+      return /^[0-9a-f]{64}$/.test(key||'') && key!==previous;
+    },prior,{timeout:45_000});
+    await table.waitFor();
+    const key=current();
+    assert.ok(!ids.has(key),'Distinct presets must not share a study ID');
+    ids.add(key);
+    assert.equal(await setting('Variance training').inputValue(),window);
+    assert.equal(await setting('Variance coverage').inputValue(),scenario);
+    assert.equal(await table.locator('tbody tr').count(),13);
+    for(const [i,split] of ['Validation','Reserved test'].entries()){
+      await panel.getByRole('button',{name:split,exact:true}).click();
+      await setting('Evaluation sample').getByText(common[i]+' / 80',{exact:true}).waitFor();
+    }
+    const saving=page.waitForEvent('download');
+    await panel.getByRole('link',{name:'Export forecasts',exact:true}).click();
+    const download=await saving;
+    const filename='monument-variance-'+key+'.json';
+    assert.equal(download.suggestedFilename(),filename);
+    const file=join(folder,filename);
+    await download.saveAs(file);
+    files.push(file);
+    const raw=await readFile(file);
+    const saved=JSON.parse(raw);
+    assert.equal(saved.id,key);
+    assert.deepEqual(saved.body.study.request,{window,scenario});
+    const verified=run(['-m','monument.variance',file],engineDir);
+    assert.deepEqual(verified,{id:key,verified:true,execution:'disabled',signal:'NO SIGNAL',
+      protocol:saved.body.study.protocol,scenario,window,common,issues:160});
+    proof.push({...verified,filename,sha256:createHash('sha256').update(raw).digest('hex')});
+  }
+  const audits=run(['-c',[
+    'import json, sys','from pathlib import Path','from audit_monument_variance import audit',
+    'print(json.dumps([audit(json.loads(Path(p).read_bytes())) for p in sys.argv[1:]]))',
+  ].join('\n'),...files],auditDir);
+  assert.equal(audits.length,cases.length);
+  for(const [i,row] of proof.entries()){
+    assert.equal(audits[i].id,row.id);
+    assert.deepEqual(audits[i].common,row.common);
+    assert.ok(audits[i].comparisons>0);
+    row.audit=audits[i];
+  }
+  const last=current();
+  await page.reload();
+  await table.waitFor({timeout:45_000});
+  assert.equal(current(),last);
+  assert.equal(await setting('Variance training').inputValue(),'expanding');
+  assert.equal(await setting('Variance coverage').inputValue(),'complete');
+  await page.screenshot({path:join(folder,'variance.png')});
+  await page.keyboard.press('Escape');
+  await panel.waitFor({state:'hidden'});
+  assert.equal(current(),null);
+  assert.equal(new URL(page.url()).searchParams.get('snapshot'),snapshot);
+  return proof;
 }

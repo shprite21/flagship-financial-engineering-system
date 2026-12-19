@@ -33,6 +33,7 @@ const leg = z.object({
   moneyness: z.enum(["ITM","OTM","ATM"]).nullable(), oi_change: nullable,
   spread: nullable, mid: nullable, bid_fit: inversion, mid_fit: inversion, ask_fit: inversion,
 }).strict();
+export const instrumentSchema = leg.shape.instrument;
 const chain = z.object({
   cutoff: time, expiry: time, future_expiry: time, cycle, scenario, underlying: z.literal("NIFTY50"),
   provider: z.literal("synthetic-v1"), rights: z.literal("synthetic-local-export"),

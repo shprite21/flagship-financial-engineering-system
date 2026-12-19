@@ -112,3 +112,20 @@ for(const study of ['breadth','correlation','variance','direction','momentum'])t
     assert.equal(response.status,413);
   }
 });
+
+test('Decision replay review accepts bounded synthetic references, never order paths',async()=>{
+  const bridge=new EngineBridge();
+  bridge.start=()=>assert.fail('unexpected engine request');
+  const path='/api/research/monument/decisions', id='d'.repeat(64);
+  const response={once(){},writeHead(status){this.status=status;},end(){}};
+  for(const [method,suffix] of [['GET',''],['POST','/'+id],['POST','/'+id+'/orders'],
+    ['POST','/bad/reviews'],['POST','/'+id+'/reviews?provider=live'],['GET','/'+id+'/export?raw=1'],
+    ['DELETE','/'+id],['POST','/import']]){
+    await bridge.forward({method},response,path+suffix);
+    assert.equal(response.status,404);
+  }
+  for(const suffix of ['', '/'+id+'/reviews']){
+    await bridge.forward({method:'POST',headers:{'content-length':'1025'}},response,path+suffix);
+    assert.equal(response.status,413);
+  }
+});

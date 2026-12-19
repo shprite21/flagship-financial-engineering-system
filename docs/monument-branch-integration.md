@@ -1,6 +1,6 @@
 # FES and Monument branch integration
 
-This inventory implements [the master goal, C1](FES-MONUMENT-MASTER-SPECIFICATION.md#c1-integrate-upgrades-across-branches). Review date 19 December 2026. The integration target is `research/performance-enhancement-20261208`. The incoming work below was inspected at source level. Integration and test execution on a combined tree remain open. No branch supplies trading authority or permission to retain provider data.
+This inventory implements [the master goal, C1](FES-MONUMENT-MASTER-SPECIFICATION.md#c1-integrate-upgrades-across-branches). Initial review 19 December 2026. Reconciled 20 December 2026. The integration target is `research/performance-enhancement-20261208`. The incoming work below was inspected at source level. Integration and test execution on a combined tree remain open. No branch supplies trading authority or permission to retain provider data.
 
 ## Repository inventory
 
@@ -18,6 +18,21 @@ The first review found seven heads. A fresh GitHub check found eight, including 
 | `codex/four-system-results` | `766d4ef80d1a9aa8f20362ac280e0f148eece431` | 2 / 1 | 8 files. Forked from Direction at `2b1d747`. Reconcile the results guides and controls with the separate research studies. |
 
 All five `dot/` heads fork from `bdbf431b52dfe305c5cc2bae76c3f4f7bad0208b`. The Windows and four-engine diffs have no paths in common. The results branch also edits the top-level README. The union of incoming changes contains 172 distinct paths across eleven commits. Do not sum the overlapping rows above. The [incoming master additions T–V](https://github.com/shprite21/flagship-financial-engineering-system/blob/09f54f9dc6f98bb0be5c023f28f1876a0ef93f3e/docs/FES-MONUMENT-MASTER-SPECIFICATION.md#t-media-brief-expansion-and-current-work-map) add 216 lines to the common A–S document. Apply the substantive upgrades below. Preserve the current branch, scope, phase numbering, permissions and original evidence boundaries. Historical reports and branch-specific workflow directions do not override the user's active instructions.
+
+## 20 December 2026 reconciliation
+
+GitHub advertised ten heads. Seven non-target heads in the original table were unchanged. The target moved to the requested inventory checkpoint `49d3f5d432f094955bbc185269986c6acf7a9f6c`. Two additional heads descend from the Windows line. Both diverge from the target at `bdbf431`. Against `49d3f5d` the union is 35 incoming commits covering 214 distinct paths. This is the input inventory before porting, so subtract reviewed implementations when estimating remaining work.
+
+| New head | Verified SHA | Ahead / behind | Scope against common base |
+| --- | --- | --- | --- |
+| `dot/fes-review-reproducibility-20261219` | `3958f0a5b5daa479d44fd7484b2ac980e8321fd6` | 20 / 3 | 182 files. Adds 12 commits to the Windows line. |
+| `dot/fes-hmm-factorial-20261219` | `5faa384bd274da3bb9decfb379e634bcd0cf65f6` | 32 / 3 | 195 files. Adds 12 commits to the review line. |
+
+**Implemented in the combined desktop checkpoint.** The first two incoming commits supply the Node resolver, desktop checks and frozen issue engine. The chart keeps Direction and Momentum evidence intact, adds a separate review, and checks the quotes against the supplied tape. See the [checkpoint ledger](goal-checkpoint-2026-12-12.md) for the exercised scope. Keep the remaining changes pending until their own tests pass.
+
+**Review and reproducibility · P0, P4–6, P8, P10–11.** The [review branch](https://github.com/shprite21/flagship-financial-engineering-system/tree/3958f0a5b5daa479d44fd7484b2ac980e8321fd6) touches shared risk research, the four module guides and README. Reconcile these with `4ae0f8b`, `766d4ef` and the local edits by subject. Preserve separate experiments and adverse results. Run the pinned Linux and offline checks, including rejection of changed French five-industry inputs. The public series are proxies. Keep the input cache outside the tree and check usage rights separately. The research owners must reproduce the matched hedge risk and cost frontier and pricer timing, volatility-scaled VaR clustering and ES calibration, stat-arb multiplicity and known-truth controls, and causal turnover controls with paired date blocks. The paper owner must test private NAV and benchmark chronology, failed joins, duplicate days and restart against fixtures before any separately authorized observation. No private run or CI success is inferred from the branch.
+
+**Exact HMM factorial · P4–5, P8, P11.** The [factorial branch](https://github.com/shprite21/flagship-financial-engineering-system/tree/5faa384bd274da3bb9decfb379e634bcd0cf65f6/research/validation/hmm_exact) changes the equity account and shared Makefile. First reconcile the archived daily versus 21-session cadence paths and paired intervals. Keep the original-window study **frozen and unscored**. Verify its published source tree and protocol separately from its local manifest. Preserve the six input histories, formation dates, costs and both original 5 bp paths. Before interpreting any authorized replay, check the fixed 27-setting grid, matched confirmation clock, full pre-band target and 50% signed whole-share move after admission. Report raw and controlled sizing differences, within-rule changes, interaction, paired intervals, placebos, cost drag, Sharpe deflation, break-even and failed cells separately. Test with fixtures before touching any owner data. Do not refreeze or infer out-of-sample status from the archive.
 
 ## Integration order and acceptance
 

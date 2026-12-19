@@ -33,7 +33,7 @@ Each output is under `outputs/verification/<name>`. Keep its DLLs, license and m
 
 ## Independent checks
 
-At the repository root run `& ./research/validation/verify_monument_downloads.ps1` in a fresh PowerShell process. It compiles the standalone [filename check](MonumentDownload.cs) and tests the twelve local JSON download routes, including attribution, breadth, correlation, direction, momentum and variance exports. The host separately requires the active loopback origin. A digest in a route must match the suggested filename. Dated report URLs carry a timestamp, so only the report filename format can be checked before download.
+At the repository root run `& ./research/validation/verify_monument_downloads.ps1` in a fresh PowerShell process. It compiles the standalone [filename check](MonumentDownload.cs) and tests the thirteen local JSON download routes, including attribution, breadth, correlation, direction, momentum, variance and decision exports. The host separately requires the active loopback origin. A digest in a route must match the suggested filename. Dated report URLs carry a timestamp, so only the report filename format can be checked before download.
 
 From `apps/web` use the existing local Playwright module and Edge for the browser steps. The tests never need an account.
 
@@ -41,13 +41,16 @@ From `apps/web` use the existing local Playwright module and Edge for the browse
 node --test scripts/verify-desktop-service.mjs scripts/verify-local-build.mjs
 node scripts/verify-desktop-session.mjs
 node scripts/verify-desktop-session.mjs --fes-first
+node scripts/verify-decision-replay.mjs
 ```
 
-The browser commands print a fresh profile's `browser` directory. Each run downloads the synthetic correlation, direction, variance and momentum studies. It verifies filenames, the correlation snapshot, direction and variance issue counts, and the momentum study’s tape ID, closed minute count and disabled execution. Its parent directory contains the readiness and shutdown receipts. Use those two parent paths as `$one` and `$two`. From the checkout root run the independent reader against both builds.
+The two desktop session commands print each fresh profile’s `browser` directory. Each run downloads the synthetic correlation, direction, variance and momentum studies. It verifies filenames, the correlation snapshot, direction and variance issue counts, and the momentum study’s tape ID, closed minute count and disabled execution. Its parent directory contains the readiness and shutdown receipts. Use those two parent paths as `$one` and `$two`. From the checkout root run the independent reader against both builds.
 
 ```powershell
 & apps/engine/.venv/Scripts/python.exe -B research/validation/verify_desktop_build.py "outputs/verification/$first" "outputs/verification/$second" --sessions $one $two
 ```
+
+The variance check replays all rolling and expanding presets under both delivery scenarios. Its Python subprocess matches the thread-count defaults in `serve.py` before importing numerical libraries. Different reduction order can change the fitted coefficients and cause exact replay to fail. Preserve any explicit thread settings across both processes. The decision check runs separately, prints its profile directory and saves the tape, issue, review and desktop screenshots. See [CE / PE decision replay](../../docs/monument-chain.md#ce--pe-decision-replay).
 
 The reader compares the binaries, checks PE headers and manifest binding, rehashes the local inputs and compares browser receipts. It never runs an executable. The service measurements cover process start through the stated event and a separate shutdown duration. Node peak resident memory excludes Python and Edge.
 

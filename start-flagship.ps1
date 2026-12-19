@@ -8,7 +8,7 @@ foreach ($candidatePort in @($Port, $GatewayPort)) {
   }
 }
 $appPath = Join-Path $PSScriptRoot 'apps\web'
-$nodeExecutable = (Get-Command node -CommandType Application -ErrorAction SilentlyContinue).Source
+$nodeExecutable = (Get-Command node.exe -CommandType Application -All -ErrorAction SilentlyContinue | Select-Object -First 1).Source
 if (-not $nodeExecutable) {
   $bundledNode = Join-Path $env:USERPROFILE '.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin\node.exe'
   if (Test-Path -LiteralPath $bundledNode -PathType Leaf) {

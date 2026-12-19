@@ -2,10 +2,11 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Download, Pause, Play, RotateCcw, X } from "lucide-react";
-import { chartLink, fetchFrame, tapeExport, type Bar, type Cursor, type Frame,
+import { chartLink, chartStudy, fetchFrame, tapeExport, type Bar, type Cursor, type Frame,
   type Latency, type Stream, type View } from "@/lib/monument-tape";
 import type { Snapshot } from "@/lib/monument";
 import { ForecastLab } from "./forecast-lab";
+import { DecisionReplay } from "./decision-replay";
 import { MomentumLab } from "./momentum-lab";
 
 const value = (n?:number|null) => n == null ? "—" : n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -95,10 +96,18 @@ export function ChartReplay({anchor, initial, close}:{
   const [playing,play]=useState(false);
   const [averages,overlay]=useState(true);
   const [focus,selectMinute]=useState(initial.focus);
-  const [forecast,openForecast]=useState<string|null>(()=>initial.cursor?
-    new URL(window.location.href).searchParams.get("forecast"):null);
-  const [momentum,openMomentum]=useState<string|null>(()=>initial.cursor&&forecast===null?
-    new URL(window.location.href).searchParams.get("momentum"):null);
+  const [study,openStudy]=useState(()=>{
+    if(!initial.cursor)return;
+    const url=new URL(window.location.href), name=chartStudy(url,initial.cursor);
+    return name?{name,id:url.searchParams.get(name)!}:undefined;
+  });
+  function closeStudy(){
+    const url=new URL(window.location.href);
+    if(study)url.searchParams.delete(study.name);
+    url.searchParams.delete("attribution");
+    window.history.replaceState(window.history.state,"",url);
+    openStudy(undefined);
+  }
   useEffect(()=>{
     const modal=dialog.current!;
     modal.showModal();
@@ -161,12 +170,15 @@ export function ChartReplay({anchor, initial, close}:{
       <h2 id="mn-chart-title">Linked charts</h2><span>Simulated marks · No orders</span>
       <button className="mn-forecast-open" disabled={busy||!visible} onClick={()=>{
         play(false);
-        openMomentum("");
+        openStudy({name:"momentum",id:""});
       }}>Momentum &amp; activity</button>
       <button className="mn-forecast-open" disabled={busy||!visible} onClick={()=>{
         play(false);
-        openForecast("");
+        openStudy({name:"forecast",id:""});
       }}>Spot forecast</button>
+      <button className="mn-forecast-open" disabled={busy||!visible||visible.minute>44}
+        title="Minutes 1–44 leave room for a 15-minute horizon and the exit window."
+        onClick={()=>{play(false);openStudy({name:"decision",id:""});}}>CE / PE decision replay</button>
       <button aria-label="Close charts" onClick={close}><X size={17}/></button>
     </div>
     {problem && <p role="alert">{problem} <button onClick={()=>go(pending.target)}>Retry chart</button>
@@ -228,19 +240,11 @@ export function ChartReplay({anchor, initial, close}:{
         </details>
         <a href={tapeExport(visible.id)} download><Download size={15}/> Export full simulation</a>
       </div>
-      {momentum!==null && <MomentumLab frame={visible} restore={momentum} close={()=>{
-        const url=new URL(window.location.href);
-        url.searchParams.delete("momentum");
-        window.history.replaceState(window.history.state,"",url);
-        openMomentum(null);
-      }}/>}
-      {forecast!==null && <ForecastLab frame={visible} restore={forecast} close={()=>{
-        const url=new URL(window.location.href);
-        url.searchParams.delete("forecast");
-        url.searchParams.delete("attribution");
-        window.history.replaceState(window.history.state,"",url);
-        openForecast(null);
-      }}/>}
+      {study?.name==="momentum" && <MomentumLab frame={visible} restore={study.id} close={closeStudy}/>}
+      {study?.name==="forecast" && <ForecastLab frame={visible} restore={study.id} close={closeStudy}/>}
+      {study?.name==="decision" && visible.minute<=44 &&
+        <DecisionReplay frame={visible} anchor={anchor} restore={study.id} close={closeStudy}/>}
+
     </>}
   </dialog>;
 }

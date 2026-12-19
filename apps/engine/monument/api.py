@@ -14,7 +14,7 @@ from data.nse_fo import Coverage
 from data.nse_identities import Timeline
 from data.synthetic_chain import EXPIRIES, SyntheticChain
 from evidence.storage import Store, canonical
-from monument import attribution, capture_log, channel, correlation, coverage, direction, forecasts, momentum, participation, receipts, surface, tape, variance
+from monument import attribution, capture_log, channel, correlation, coverage, decisions, direction, forecasts, momentum, participation, receipts, surface, tape, variance
 from monument.intraday import Request as TapeRequest
 from monument.schedule import Status, inspect
 from monument.restore import Restore, restore
@@ -139,6 +139,24 @@ def routes(get_store):
             if str(exc) == "Artifact unavailable or wrong type":
                 raise HTTPException(404, "Snapshot unavailable in this profile.") from None
             raise HTTPException(409, "Snapshot integrity check failed.") from None
+
+    @router.post("/decisions", response_model=decisions.Package)
+    def issue_decision(selection: decisions.Request, db: registry):
+        return retrieve(db, selection, decisions.create)
+
+    @router.post("/decisions/{key}/reviews", response_model=decisions.Package)
+    def review_decision(key: Digest, selection: decisions.Reveal, db: registry):
+        return retrieve(db, key, lambda registry, value: decisions.review(registry, value, selection))
+
+    @router.get("/decisions/{key}", response_model=decisions.Package)
+    def read_decision(key: Digest, db: registry):
+        return retrieve(db, key, decisions.read)
+
+    @router.get("/decisions/{key}/export", response_class=Response)
+    def export_decision(key: Digest, db: registry):
+        value = retrieve(db, key, decisions.export)
+        return Response(value, media_type="application/json",
+                        headers={"Content-Disposition": f'attachment; filename="monument-decision-{key}.json"'})
 
     @router.post("/momentum", response_model=momentum.View)
     def study_momentum(selection: momentum.Request, db: registry):
