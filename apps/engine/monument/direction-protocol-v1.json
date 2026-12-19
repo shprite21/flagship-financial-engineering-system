@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "name": "monument-direction-v1",
+  "scope": "Independent synthetic NIFTY-style research. All options, marks, membership, fees and trading clocks are fictional. Execution disabled. No account or promotion. NO SIGNAL.",
+  "question": "Can carry, relative option activity and stock participation improve the next-close three-class Brier loss of a spot-only model? Expect limited incremental direction information under conditionally symmetric shocks. Cross-sectional inputs may proxy volatility and affect the frequency of small moves.",
+  "design": "Seed 73483. 320 Monday-to-Friday sessions from 2025-09-01, no holidays. One overnight and six intraday Gaussian log increments, common and idiosyncratic shocks, persistent volatility, daily weight resets. No directional drift parameter. SIM-01 … SIM-50 known before session 1 through session 320. Prices and OHLCV in synthetic points and units. Forward ATM call mids per spot, zero carry, expiry next 10:00 UTC. Same maturity basis from a separate noisy futures proxy. Matched CE/PE open interest in contracts.",
+  "timing": "Panel as of 10:00 UTC, final mark 1 s earlier, received before issue. First issue 160 before generating session 161. Labels are down below −20 bp, up above +20 bp, flat inside or on either boundary, using simple close returns. Illustrative dead band, no economic calibration. Non-overlapping next close. Validation targets 161–240 and reserved 241–320. Refit every 20 issues on 160 rolling or expanding sessions ending at fit. Only matured pairs. Full 22-session feature warmup inside each fit. No tuning, embargo 0 because labels mature by issue. Conditional regime is above prior 20-session median log high/low range.",
+  "coverage": "Complete or delayed SIM-01. Withhold first stock future every 13th close and first stock option every eighth. No reweighting. Fail affected predictions and keep the target for unaffected arms. Use all eligible dates by model, and dates common to all models separately.",
+  "models": [
+    "zero",
+    "frequency",
+    "mean",
+    "momentum",
+    "historical",
+    "ewma",
+    "iv",
+    "M0",
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6",
+    "IO",
+    "no_future",
+    "no_option",
+    "no_equity",
+    "no_stock_future"
+  ],
+  "features": {
+    "spot": [
+      "gap",
+      "intraday",
+      "range",
+      "five"
+    ],
+    "future": [
+      "basis"
+    ],
+    "option": [
+      "iv",
+      "pcr"
+    ],
+    "equity": [
+      "breadth",
+      "activity"
+    ],
+    "stock_future": [
+      "stock_basis"
+    ],
+    "stock_option": [
+      "stock_iv"
+    ],
+    "regime": [
+      "wide_five",
+      "wide_breadth"
+    ]
+  },
+  "ablations": "M0 through M6 cumulative in listed order. IO uses spot and index options. Leave one group out of M5 with M4 already omitting member options. M5 removes M6 interactions. One common target and option comparison per date.",
+  "controls": "Zero always flat. Empirical class frequencies from fit labels. Mean and momentum use mean 22 and 5 daily log changes as drift with 22-day RMS volatility. Historical is zero log drift with that RMS. EWMA is zero drift with 0.94 decay on the same 22 squared returns initialized with first five mean. IV is zero log drift with index total sigma. Gaussian controls integrate the simple return boundaries.",
+  "estimator": "Multinomial logistic regression. Training-only population scaling. Minimize sum of negative log probabilities + 0.5 times sum of squared intercepts + 4 times sum of squared slopes. Symmetric three logits. Deterministic Newton with backtracking. At least 60 labels and each class, minimum scale 1e-12. Failed fits or missing features withheld. Explain up minus down log odds as intercept plus signed standardized feature contributions. Report strongest absolute training correlation.",
+  "endpoint": "Three-class Brier sum, lower better. Primary contrast M6 minus M0. Retain all 18 non-reference paired contrasts per split and setting. HAC Bartlett lag 5, circular bootstrap lengths 5 and 10 with 1000 draws seed 41973, 95% intervals only with at least 60 contiguous nonconstant pairs. Conservative BY upper bound across 144 comparisons by padding with ones. Exploratory weak dependence only. Report predicted and observed shares, up reliability bins [0,1/3), [1/3,2/3), [2/3,1], common high and low and first and second half, eligible counts, trade abstention and costs. No model selection.",
+  "markout": "Hypothetical independent one-lot long index call for p(up)≥0.50 and edge over down≥0.10 or put symmetrically. Otherwise abstain. Strike at issue spot, next close cash intrinsic. Next open only 03:45 UTC after issue, European fair using opening spot and prior index implied total sigma scaled by sqrt(0.8) as remaining total sigma. Add 1% half spread and round ask up to 0.05, 20 INR flat friction per case. Stress both spread and fee at 2× and 3×. Quantity 50, depth 25 every 17th target otherwise 100. One independent 100000 INR envelope per target, no reinvestment, require affordability. Round total payoff to nearest paise half up. Report separate gross and net matched sums including zero for abstentions and ineligible marks. Illustrative model comparison only. No fill, order, historical fees, margin, operational P&L or deployment."
+}

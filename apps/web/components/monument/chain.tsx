@@ -8,6 +8,7 @@ import { ChartReplay } from "./chart-replay";
 import { VolatilityLab } from "./volatility-lab";
 import { BreadthLab } from "./breadth-lab";
 import { CorrelationLab } from "./correlation-lab";
+import { DirectionStudy } from "./direction-study";
 import { VarianceStudy } from "./variance-study";
 import { downloadCaptureLog, exportUrl, loadChain, loadHistory, loadCoverage, reportsThrough, reportUrl,
   previewAccess, restoreExport, watching, type Access, type Coverage,
@@ -493,6 +494,7 @@ export default function Monument() {
   const [chart, setChart] = useState<View>();
   const [breadth,setBreadth] = useState<string|null>(null);
   const [correlation,setCorrelation] = useState<string|null>(null);
+  const [direction,setDirection] = useState<string|null>(null);
   const [variance,setVariance] = useState<string|null>(null);
   const [panel, setPanel] = useState<"archive" | "log" | "access" | "surface" | null>(null);
   const [data, setData] = useState<{ snapshot: Snapshot; profile: Profile }>();
@@ -532,6 +534,10 @@ export default function Monument() {
         url.searchParams.get("snapshot")===snapshot.id ? url.searchParams.get("variance") : null;
       setVariance(varianceKey);
       if(varianceKey===null)url.searchParams.delete("variance");
+      const directionKey=!resumed && paired===null && study===null && varianceKey===null && "id" in req &&
+        url.searchParams.get("snapshot")===snapshot.id ? url.searchParams.get("direction") : null;
+      setDirection(directionKey);
+      if(directionKey===null)url.searchParams.delete("direction");
       setChart(resumed ? view : undefined);
       if (!resumed) chartLink(url);
       setData(next);
@@ -609,6 +615,7 @@ export default function Monument() {
             </label>
             <button className="mn-b-open" disabled={!c.analysis_ready} onClick={()=>setBreadth("")}>Market breadth</button>
             <button className="mn-b-open" disabled={!c.analysis_ready} onClick={()=>setCorrelation("")}>Correlation lab</button>
+            <button className="mn-b-open" onClick={()=>setDirection("")}>Direction study</button>
             <button className="mn-b-open" onClick={()=>setVariance("")}>Variance study</button>
             <div className="mn-tabs">{["Market","Greeks"].map((item,i) =>
               <button key={item} aria-pressed={greeks === !!i} onClick={() => setGreeks(!!i)}>{item}</button>)}</div>
@@ -669,6 +676,12 @@ export default function Monument() {
         window.history.replaceState(window.history.state,"",url);
         setCorrelation(null);
       }}/>}
+    {direction!==null && data && !blocked && <DirectionStudy restore={direction||undefined} close={()=>{
+      const url=new URL(window.location.href);
+      url.searchParams.delete("direction");
+      window.history.replaceState(window.history.state,"",url);
+      setDirection(null);
+    }}/>}
     {variance!==null && data && !blocked && <VarianceStudy restore={variance||undefined} close={()=>{
       const url=new URL(window.location.href);
       url.searchParams.delete("variance");

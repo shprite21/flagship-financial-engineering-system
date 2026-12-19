@@ -64,6 +64,65 @@ Use **Export study**. From `apps/engine`, run `& ./.venv/Scripts/python.exe -B -
 
 Add `--correlation $file` to the [offline replay command](#offline-replay-package) with its matching snapshot. After running the development and built browser checks, run `& $py -B research/validation/audit_monument_correlation.py $developmentProfile $builtProfile` from the repository root. This independent reader solves discounted call prices by root finding and checks the matrices, interpolated IVs, coverage, stresses and simulator against the exported inputs. The forward IV proxy and the trailing return window have different horizons. No claim of predictive skill follows from this comparison.
 
+## Direction study
+
+From the chain toolbar choose **Direction study**. The desktop opens the reserved test for a rolling regression with complete stock derivatives. The study asks whether adding futures, options, breadth and a range regime improves next-close probabilities over a spot-only model. Use **Benchmarks** to compare simple predictions. Use **Omissions** to remove one input group from M5. The active chain supplies no study inputs. This is a separate, deterministic simulation with execution disabled.
+
+1. Select a model. The chart traces down, flat and up probabilities. Select a target by clicking the chart or using the slider with arrow keys, Home or End. The forecast was issued at the previous close. The displayed outcome belongs to the selected target close.
+2. Expand **Inputs and contributions**. Training means and population scales use eligible training rows. The intercept and signed terms sum to the log of the predicted up probability divided by the down probability. The strongest training correlation identifies a potentially redundant pair.
+3. Choose **Delay SIM-01** and **First gap** on M6. Missing stock futures every thirteenth session and missing stock options every eighth reduce the common sample. Rows which require either absent input show a gap. Other models retain their own eligible predictions. Compare the all-model dates with the eligible column before interpreting an apparent improvement.
+4. Use **First option** and expand **Calibration, hypothetical options and cost stress**. Compare the selected model’s three probability bins with observed up frequencies and counts. The option table shows both sides for the selected date. The summary includes only the side selected by the fixed probability rule on dates shared by all models.
+
+### Direction inputs and tests
+
+The [registered design](../apps/engine/monument/direction-protocol-v1.json) fixes seed 73483 and a [fictional panel](../apps/engine/data/direction_panel.py) with a common shock, stock-specific shocks and persistent volatility. No directional drift parameter is fitted to observations from a market. Index and member OHLC use the opening level and six subsequent intraday marks. Prices are in index or share points. Each synthetic basket resets daily to the same 50 weights, with no corporate actions or changes in membership. The panel is released together before 10:00 UTC. Stock derivative gaps represent unavailable inputs at that cutoff.
+
+| Arm | Inputs added |
+| --- | --- |
+| M0 | Log open over previous close, log close over open, log high over low and five-session close log change |
+| M1 | Index future divided by spot less one |
+| M2 | Index total implied standard deviation and matched put over call open interest at one strike |
+| M3 | Sign of each stock’s close return weighted separately by opening float weight and by share volume. Unchanged contributes zero |
+| M4 | Float-weighted stock futures relative basis |
+| M5 | Float-weighted stock implied standard deviation |
+| M6 | Five-session change and weighted breadth each multiplied by the wide-range indicator. Wide requires a log range strictly above the median of the prior 20 ranges |
+
+The index-plus-options arm combines M0 with M2’s extra inputs. M4 also serves as the M5 comparison without stock options. The futures are noisy same-maturity proxies. The call proxy assumes zero carry and a forward-ATM strike. For normalized premium `c`, total standard deviation is `2 Φ⁻¹((1+c)/2)`. There is no inference about option trade direction or dealer exposure. Open interest and volume are fictional counts.
+
+[Estimation](../apps/engine/monument/direction_model.py) uses three symmetric logits. Minimize summed negative log likelihood plus half the sum of squared intercepts and four times the sum of squared slopes. Newton updates use backtracking. The first training origin is the 22nd close in the fit window. Below 60 pairs, an absent class, scale below 10⁻¹² or failed convergence withhold that fit. Benchmarks include always flat, training frequencies and five Gaussian controls. Mean and momentum shift the mean log return by the trailing 22- or five-session average. Both use the last 22 log returns’ root mean square. The remaining controls center at zero log change with the same RMS, EWMA or option-implied scale.
+
+[Scoring](../apps/engine/monument/direction_scores.py) assigns simple close returns strictly below −20 bp to down and strictly above +20 bp to up. Both boundaries count as flat. This band is illustrative. Brier loss sums squared differences between the three probabilities and the observed class indicators. Lower is better. Paired differences subtract M0 on each model’s shared dates. The first and second halves use fixed blocks of 40 target dates, even when some forecasts are missing. Calibration bins use lower-inclusive thirds of the up probability and include 1 in the last bin.
+
+**Option comparison.** Select the higher-probability direction only at 50% or higher and a margin of at least ten percentage points over the other direction. Otherwise abstain. Fix the synthetic cash-settled index strike at issue spot. At the following 03:45 UTC open, use the European model at opening spot and 80% of the prior implied total variance for the remaining 375 minutes. Add a 1% half spread, round the per-unit ask up to ₹0.05 and charge ₹20 per example. Double and triple both frictions. Require 50 units of depth and affordability under all three costs within an independent ₹100,000 budget. Every 17th target has only 25 units. Gross uses fair premium and expiry intrinsic value. Net subtracts the rounded ask and fee from intrinsic proceeds. Totals are integer paise, with half-up rounding. Abstentions and exclusions contribute zero. These sums compare hypothetical cases. They provide no account history, order fills or live fee estimates.
+
+## Variance study
+
+Open **Variance study** to compare 13 forecasts of next-session realized variance. The [design](../apps/engine/monument/variance-protocol-v1.json) uses seed 41972. Each [fictional session](../apps/engine/data/variance_sessions.py) includes an overnight move and 25 fifteen-minute intraday moves. The realized target sums all 26 squared log changes. The plot, bias and error magnitudes use variance × 10⁴. QLIKE uses unscaled variance and equals `log(forecast) + realized / forecast`. Lower is better. Use **First gap** on the joint model to inspect a withheld prediction. Expand the training record for fitted coefficients, GARCH persistence, residual error and input coverage.
+
+[Models](../apps/engine/monument/session_variance.py) include last session, a 22-day mean, EWMA with decay 0.94, variance-targeted GARCH(1,1), HAR-RV using one-, five- and 22-session averages and next-close index implied variance. Compare HAR plus index IV with the additional dispersion and regime terms. High means current variance exceeds its prior 60-session median. The final five arms test implied correlation, its spread over a 20-session realized estimate using the same exposures, weighted member less index total standard deviation, their joint effect and an interpolated joint model. The last uses total variances at half and 1.5 times the target maturity. Pricing uses zero carry and normalized ATM calls. An unavailable SIM-01 option every eighth session in the delayed setting suppresses affected estimates. The index quote stays available.
+
+[Paired losses](../apps/engine/monument/variance_scores.py) use EWMA as the reference for the first eight models and HAR plus index IV for the final five. Forecasts at or below 10⁻¹⁶ or above one, nonfinite estimates and failed fits are unavailable. A small positive forecast can incur a very large loss. In the rolling complete synthetic test on 27 October 2026, the interpolated joint estimate was about 4.92 × 10⁻⁸ against 3.09 × 10⁻⁵ realized. Its QLIKE of 611.76 remains in the comparison.
+
+### Shared study clocks and reproduction
+
+Both studies use 320 fictional weekdays from 1 September 2025 through 20 November 2026, without exchange holidays. The two seeds produce different scenarios. Outcomes do not overlap. Each local evidence registry records the protocol first. Predictions are saved before generating the next panel. After 160 initial sessions, targets 161–240 are validation and 241–320 are reserved. Refit every 20 issues using 160 rolling sessions or an expanding history. Only labels matured by issue can train the model. Later fits may use earlier matured outcomes. The fixed models receive no validation-based tuning.
+
+Reported 95% intervals require at least 60 consecutive pairs with variation. HAC uses five Bartlett lags. Circular resampling uses 1,000 draws at each of five and ten sessions with seed 41973. The conservative Benjamini–Yekutieli bound uses p = 1 for all other contrasts in the prespecified family of 144 direction or 96 variance comparisons. Short samples and dependence limit interpretation. Neither study establishes prospective skill.
+
+**Reopen and verify.** Reload a saved link in its original profile, or retry a failed load. **Run default study** regenerates the default case. Save **Export direction** or **Export forecasts** and use its absolute path below from `apps/engine`. The verifier rebuilds all issues and scores with the original registered source and package versions. A changed export, mismatched version or different experiment fails.
+
+```powershell
+& ./.venv/Scripts/python.exe -B -m monument.direction $direction
+& ./.venv/Scripts/python.exe -B -m monument.variance $variance
+```
+
+Add `--direction $direction --variance $variance` to the [offline replay command](#offline-replay-package) as needed. The studies are independent of the required snapshot. After running the development and built desktop checks, use the two full profile paths at the repository root. The [direction audit](../research/validation/audit_monument_direction.py) refits with BFGS and checks probabilities, attribution, calibration, uncertainty, membership, clocks and option arithmetic. The [variance audit](../research/validation/audit_monument_variance.py) reconstructs the inputs, fits and losses. Each compares all four selections across six copies.
+
+```powershell
+& $py -B research/validation/audit_monument_direction.py $developmentProfile $builtProfile
+& $py -B research/validation/audit_monument_variance.py $developmentProfile $builtProfile
+```
+
 ## Linked chart replay
 
 Select a contract in a complete synthetic expiry and choose **Replay charts**. For a blocked book, use **Restore quotes** first. The chart opens at minute 30 of a simulated hour. The original chain stays frozen at its own cutoff. No authenticated feed, historical intraday series or execution is involved.
@@ -226,6 +285,12 @@ The browser uses the same-origin prefix `/integrations/engine/api/research/monum
 | POST `/correlation` | Save an ATM study with `{"anchor":"<snapshot ID>","shape":"broad","stress":"base","shrink":false,"simulation":{"names":50,"volatility_pct":25,"rho_bp":4000}}`. Alternate shape `concentrated`. Alternate stresses `stale`, `late`, `high_index`. Use null for the exact negative bound or the single-stock case |
 | GET `/correlation/{id}` | Verify and reopen an immutable study |
 | GET `/correlation/{id}/export` | Download the canonical study with the original chain, members and experimental books |
+| POST `/direction` | Record a synthetic study using `{"window":"rolling","scenario":"complete"}`. Alternatives are `expanding` and `late` |
+| GET `/direction/{id}` | Reconstruct a direction study and check every stored forecast |
+| GET `/direction/{id}/export` | Download the registered design, raw panels, training records, predictions and matched outcomes |
+| POST `/variance` | Same two selection fields as direction. Runs the separate variance experiment |
+| GET `/variance/{id}` | Reconstruct a variance study and verify the original predictions |
+| GET `/variance/{id}/export` | Download the registered design, sessions, estimates and matched losses |
 | POST `/surfaces` | JSON with only `anchor` set to a complete synthetic snapshot ID. Returns the study ID, quoted nodes, fit diagnostics and nine term slices |
 | GET `/surfaces/{id}/export` | Canonical study, complete weekly and monthly packages and calculation identity |
 

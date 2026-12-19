@@ -96,7 +96,7 @@ test('Monument exposes no orders, mutations of retained chains or unknown paths'
   }
 });
 
-for(const study of ['breadth','correlation','variance'])test(study+' accepts only bounded study selections and scoped reads',async()=>{
+for(const study of ['breadth','correlation','variance','direction'])test(study+' accepts only bounded study selections and scoped reads',async()=>{
   const bridge=new EngineBridge();
   bridge.start=()=>assert.fail('unexpected engine request');
   const path='/api/research/monument/'+study, stored=path+'/'+'b'.repeat(64);

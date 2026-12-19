@@ -80,6 +80,9 @@ try{
   assert.equal((await post(origin,'/correlation',{extra:'x'.repeat(1024)})).status,413);
   assert.equal((await post('https://example.invalid','/correlation',{})).status,403);
   assert.equal((await post(origin,'/correlation',{provider:'live'})).status,422);
+  assert.equal((await post(origin,'/direction',{extra:'x'.repeat(1024)})).status,413);
+  assert.equal((await post('https://example.invalid','/direction',{})).status,403);
+  assert.equal((await post(origin,'/direction',{window:'rolling',scenario:'live'})).status,422);
   assert.equal((await post(origin,'/variance',{extra:'x'.repeat(1024)})).status,413);
   assert.equal((await post('https://example.invalid','/variance',{})).status,403);
   assert.equal((await post(origin,'/variance',{window:'rolling',scenario:'live'})).status,422);
@@ -204,6 +207,97 @@ try{
     assert.equal(breadthID(),null);
     assert.equal(id(),original);
     const {correlation_ms,verifiedCorrelation}=await verifyCorrelation();
+    const direction=await verifyDirection();
+    async function verifyDirection(){
+      const start=performance.now();
+      if(width===recoveryWidth)await page.route('**/monument/direction',
+        route=>route.fulfill({json:{classification:'invalid'}}),{times:1});
+      await button('Direction study').focus();
+      await page.keyboard.press('Enter');
+      const panel=page.getByRole('dialog',{name:'Direction study',exact:true});
+      const current=()=>new URL(page.url()).searchParams.get('direction');
+      if(width===recoveryWidth)await button('Retry direction study').click();
+      const table=panel.getByRole('table',{name:'Direction models'});
+      await table.waitFor();
+      const ms=performance.now()-start,key=current();
+      assert.match(key,/^[a-f0-9]{64}$/);
+      assert.equal(await table.locator('tbody tr').count(),8);
+      await panel.getByLabel('Direction sample').getByText('80 / 80').waitFor();
+      const shot=label=>page.screenshot({path:path.join(output,width+'-direction-'+label+'.png'),animations:'disabled'});
+      await shot('reserved');
+      assert.ok(await panel.evaluate(el=>el.scrollWidth<=el.clientWidth+1&&el.scrollHeight<=el.clientHeight+1),
+        'Direction study exceeds viewport');
+      const save=async(window,scenario)=>{
+        const event=page.waitForEvent('download');
+        await panel.getByRole('link',{name:'Export direction',exact:true}).click();
+        const download=await event;
+        assert.equal(download.suggestedFilename(),'monument-direction-'+current()+'.json');
+        const dest=path.join(output,width+'-direction-'+window+'-'+scenario+'.json');
+        await download.saveAs(dest);
+        const raw=await readFile(dest);
+        assert.ok(!raw.includes(engine.token));
+        const item=JSON.parse(raw);
+        assert.equal(item.id,current());
+        assert.deepEqual(item.body.study.request,{window,scenario});
+        assert.equal(item.body.study.matches.length,160);
+        assert.equal(item.body.study.execution,'disabled');
+        assert.equal(item.body.study.signal,'NO SIGNAL');
+        return dest;
+      };
+      const file=await save('rolling','complete');
+      if(width===1440){
+        const result=JSON.parse(execFileSync(python,['-B','-m','monument.direction',file],{cwd:engineDir,windowsHide:true}));
+        assert.equal(result.id,key);
+        assert.deepEqual(result.common,[80,80]);
+      }
+      await button('First option').click();
+      await panel.getByText(/Hypothetical (CE|PE)/).waitFor();
+      await button('Validation').click();
+      const slider=panel.getByLabel('Direction target');
+      await slider.press('Home');
+      assert.equal(await slider.inputValue(),'1');
+      const inputs=panel.getByText('Inputs and contributions to up versus down log odds');
+      await inputs.click();
+      const coefficients=panel.getByRole('table',{name:'Log odds contributions'});
+      await coefficients.waitFor();
+      assert.equal(await coefficients.locator('tbody tr').count(),14);
+      await inputs.click();
+      const stress=panel.getByText('Calibration, hypothetical options and cost stress');
+      await stress.click();
+      await panel.getByRole('table',{name:'Up calibration'}).waitFor();
+      await panel.getByRole('table',{name:'Hypothetical option prices'}).waitFor();
+      await stress.click();
+      await button('Benchmarks').click();
+      await button('Historical mean').click();
+      assert.equal(await table.locator('tbody tr').count(),7);
+      await button('Omissions').click();
+      await button('Omit stock options').click();
+      assert.equal(await table.locator('tbody tr').count(),6);
+      await select('Direction coverage','late');
+      await table.waitFor();
+      await button('First gap').click();
+      await panel.getByText(/Missing member data/).waitFor();
+      await panel.getByText(/Gaps in paired dates/).waitFor();
+      await shot('gap');
+      await save('rolling','late');
+      await select('Direction training','expanding');
+      await table.waitFor();
+      await save('expanding','late');
+      await select('Direction coverage','complete');
+      await table.waitFor();
+      await save('expanding','complete');
+      const latest=current();
+      assert.notEqual(latest,key);
+      await page.reload();
+      await table.waitFor();
+      assert.equal(current(),latest);
+      assert.equal(await panel.getByLabel('Direction training').inputValue(),'expanding');
+      await page.keyboard.press('Escape');
+      await panel.waitFor({state:'hidden'});
+      assert.equal(current(),null);
+      assert.equal(id(),original);
+      return {ms,key,latest};
+    }
     const variance=await verifyVariance();
     async function verifyVariance(){
       const start=performance.now();
@@ -824,7 +918,7 @@ try{
     assert.deepEqual(Buffer.from(restored),bytes);
     results.push({width,initial_ms:elapsed,original,replay,restored:expected,archived_reports:91,
       verifiedReports,verifiedTape,study_ms,verifiedStudy,forecast_ms,verifiedForecast,verifiedReview,
-      attribution_ms,verifiedAttribution,breadth_ms,verifiedBreadth,lateBreadth,correlation_ms,verifiedCorrelation,variance});
+      attribution_ms,verifiedAttribution,breadth_ms,verifiedBreadth,lateBreadth,correlation_ms,verifiedCorrelation,variance,direction});
   }
   const cli=['-m','monument.worker','--root',process.env.Q_FLAGSHIP_DATA];
   const capture=['-m','monument.supervisor','--root',process.env.Q_FLAGSHIP_DATA,'--synthetic','--interval-ms','1300'];

@@ -546,9 +546,23 @@
 .mn-v .mn-c-tools label{color:var(--muted)}
 .mn-v .mn-c-tools select{color:var(--text)}
 .mn-v .mn-v-panel table td,.mn-v .mn-v-panel table th{padding:5px}
+.mn-direction .mn-v-panel .mn-tabs{margin-left:0}
+.mn-direction .mn-v-panel .mn-tabs button{font-size:12px;padding:5px 9px}
+.mn-direction .mn-v-panel .mn-b-name{margin-bottom:7px}
+.mn-direction details p{overflow-wrap:anywhere}
+.mn-light .mn-direction{--ok:#00754d}
+@media(min-width:1050px) and (max-width:1530px){
+  .mn-toolbar{gap:7px;padding-inline:10px}
+  .mn-toolbar .mn-b-open{padding-inline:8px}
+  .mn-toolbar h1{margin-right:0}
+}
 .mn-v .mn-v-panel tr:nth-child(9){border-top:2px solid var(--line)}
 @media(max-height:820px){
   .mn-v .mn-v-panel table td,.mn-v .mn-v-panel table th{padding:3.5px}
+  .mn-direction .mn-v-panel table td,.mn-direction .mn-v-panel table th{padding:3px 5px}
+  .mn-direction .mn-c-tools{padding-block:6px}
+  .mn-direction .mn-v-panel .mn-b-name{margin-bottom:4px}
+  .mn-direction .mn-v-panel p{margin-block:5px}
   .mn-v-panel .mn-b-name{margin-bottom:4px}
   .mn-v .mn-v-panel svg:not(.lucide){max-height:132px}
   .mn-v .mn-v-panel .mn-b-check b{font-size:14px}

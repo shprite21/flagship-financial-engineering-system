@@ -16,14 +16,15 @@ ENGINE = ROOT / "apps/engine"
 # Explicit allowlist. No browser files, credentials, profile databases, native binaries or raw reports.
 FILES = {
     "data": ("__init__.py", "features.py", "ingestion.py", "models.py", "validation.py",
-             "index_members.py", "synthetic_breadth.py", "correlation_panel.py", "variance_sessions.py",
+             "index_members.py", "synthetic_breadth.py", "correlation_panel.py", "variance_sessions.py", "direction_panel.py",
              "index_chain.py", "synthetic_chain.py", "chain_partitions.py", "nse_fo.py", "nse_identities.py"),
     "evidence": ("__init__.py", "storage.py"),
     "monument": ("__init__.py", "chain.py", "snapshots.py", "restore.py", "coverage.py", "receipts.py",
                  "nifty-reports-v1.json", "nifty-receipts-v1.json", "intraday.py", "tape.py",
                  "smile.py", "surface.py", "forecast.py", "forecasts.py", "attribution.py",
                  "breadth.py", "participation.py", "correlation.py", "dependence.py", "implied_dependence.py",
-                 "variance.py", "session_variance.py", "variance_scores.py", "variance-protocol-v1.json"),
+                 "variance.py", "session_variance.py", "variance_scores.py", "variance-protocol-v1.json",
+                 "direction.py", "direction_model.py", "direction_scores.py", "direction-protocol-v1.json"),
     "qresearch": ("__init__.py", "options.py", "index_options.py", "econometrics.py", "modeling.py",
                   "research_validation.py", "coverage.py", "risk_simulation.py"),
 }
@@ -81,7 +82,7 @@ def build(base):
 
 
 def verify(base, package, pinned, snapshot, reports, tape=None, surface=None, forecasts=None, review=None,
-           attribution=None, breadth=None, correlation=None, variance=None):
+           attribution=None, breadth=None, correlation=None, variance=None, direction=None):
     runtime = base / "runtime"
     with ZipFile(package) as bundle:
         check(json.loads(bundle.read("manifest.json")) == pinned, "Manifest mismatch")
@@ -159,6 +160,11 @@ def verify(base, package, pinned, snapshot, reports, tape=None, surface=None, fo
         check(study["verified"] and study["issues"] == 160 and study["signal"] == "NO SIGNAL",
               "Inconsistent independent variance experiment")
         proof["variance"] = study
+    if direction:
+        study = isolated("monument.direction", direction)
+        check(study["verified"] and study["issues"] == 160 and study["signal"] == "NO SIGNAL",
+              "Invalid direction study")
+        proof["direction"] = study
     return proof
 
 
@@ -173,6 +179,7 @@ def main():
     parser.add_argument("--attribution", type=Path, help="Signal breakdown linked to the frozen book")
     parser.add_argument("--breadth", type=Path, help="Paired synthetic breadth for this snapshot")
     parser.add_argument("--correlation", type=Path, help="Synthetic correlation study for this snapshot")
+    parser.add_argument("--direction", type=Path, help="Independent synthetic nested direction study")
     parser.add_argument("--variance", type=Path, help="Independent synthetic walk-forward study")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
@@ -187,7 +194,8 @@ def main():
                        args.attribution.resolve(strict=True) if args.attribution else None,
                        args.breadth.resolve(strict=True) if args.breadth else None,
                        args.correlation.resolve(strict=True) if args.correlation else None,
-                       args.variance.resolve(strict=True) if args.variance else None)
+                       args.variance.resolve(strict=True) if args.variance else None,
+                       args.direction.resolve(strict=True) if args.direction else None)
         raw = package.read_bytes()
         with args.out.open("xb") as output:
             output.write(raw)
