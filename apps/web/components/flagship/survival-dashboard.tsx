@@ -9,7 +9,7 @@ import { Input } from '@/components/ui/input';
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select';
 import { DataTable, Panel } from '@/components/flagship/research-primitives';
 import { researchApi, type ResearchJob } from '@/lib/flagship/research';
-import { diagnosticValue, survivalBase, validateSurvivalConfig, type LayerMethod, type SurvivalBookEntry, type SurvivalLayer, type SurvivalRun, type SurvivalStatus } from '@/lib/flagship/survival';
+import { addEconomicEvidenceGates, diagnosticValue, survivalBase, validateSurvivalConfig, type LayerMethod, type SurvivalBookEntry, type SurvivalLayer, type SurvivalRun, type SurvivalStatus } from '@/lib/flagship/survival';
 
 type Catalog = { layers: LayerMethod[]; defaults: Record<string, unknown> };
 type PaperRecord = { id: string; created_at: string; events?: Record<string, unknown>[]; observations?: number; strategy_version: string };
@@ -178,6 +178,16 @@ export default function SurvivalDashboard({ job, jobs, openExperiment }: { job: 
 
     <details className="rounded-lg border bg-card p-4"><summary className="cursor-pointer text-sm font-medium">Validation protocol & configurable research gates</summary><p className="my-3 text-xs leading-5 text-muted-foreground">Defaults are bounded research choices, not institutional standards. Missing evidence is N-A. Integrity failures cannot be waived. Gates use layer ID, metric path, operator, threshold and WARN/FAIL severity. Required N-A layers block gate satisfaction. Legacy mandate gates still apply to paper-candidate decisions.</p>
       <p className="mb-3 font-mono text-xs text-muted-foreground">Example gate: {JSON.stringify({ layer: 2, metric: 'test_sharpe', operator: '>=', threshold: job.request.min_oos_sharpe, severity: 'WARN' })}</p>
+      <div className="mb-3 flex flex-wrap items-center gap-2">
+        <Button type="button" variant="outline" onClick={() => {
+          try {
+            setConfigText(JSON.stringify(addEconomicEvidenceGates(configText), null, 2));
+            setError('');
+            setNotice('Added editable retrospective gates for sample size, drawdown, Sharpe degradation and 3× costs. No run started.');
+          } catch (cause) { setError((cause as Error).message); }
+        }}>Add economic evidence gates</Button>
+        <p className="text-xs text-muted-foreground">Example thresholds only. Review and set them before viewing results. These gates do not establish live or unseen performance.</p>
+      </div>
       <label className="block text-xs">Next-run configuration<textarea aria-label="Survival configuration JSON" className="mt-2 h-80 w-full rounded-md border bg-background p-3 font-mono text-xs" spellCheck={false} value={configText} onChange={e => setConfigText(e.target.value)} /></label>
       <p className="mt-2 text-xs text-muted-foreground">DSR needs effective_trials and a documented dsr_assumptions statement; its default is N-A. Parameters, seeds, folds, scope limits and gates are saved with every run.</p>
       <div className="mt-4"><p className="mb-2 text-xs font-medium">Existing strategies for portfolio interaction (up to 8)</p>{jobs.filter(other => other.run_id !== job.run_id && other.status === 'completed').slice(0, 40).map(other => <label key={other.run_id} className="mr-4 inline-flex items-center gap-2 text-xs"><input type="checkbox" checked={peers.includes(other.run_id)} disabled={!peers.includes(other.run_id) && peers.length >= 8} onChange={e => setPeers(current => e.target.checked ? [...current, other.run_id] : current.filter(id => id !== other.run_id))} />{other.name} · {other.run_id.slice(-8)}</label>)}</div>

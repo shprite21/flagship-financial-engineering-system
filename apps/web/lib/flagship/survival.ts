@@ -49,6 +49,24 @@ export function diagnosticValue(value: unknown): string {
   return typeof value === 'object' ? JSON.stringify(value) : String(value);
 }
 
+const economicEvidenceGates = [
+  { layer: 2, metric: 'test_effective_observations', operator: '>=', threshold: 60, severity: 'FAIL' },
+  { layer: 2, metric: 'test_drawdown_magnitude', operator: '<=', threshold: 0.20, severity: 'FAIL' },
+  { layer: 2, metric: 'test_sharpe_degradation', operator: '<=', threshold: 0.50, severity: 'FAIL' },
+  { layer: 5, metric: 'test_return_at_3x', operator: '>=', threshold: 0, severity: 'FAIL' },
+] as const;
+
+export function addEconomicEvidenceGates(text: string): Record<string, unknown> {
+  const config = validateSurvivalConfig(text);
+  const existing = config.gates === undefined ? [] : config.gates;
+  if (!Array.isArray(existing)) throw new Error('Configured gates must be a JSON array.');
+  const additions = economicEvidenceGates.filter(candidate => !existing.some(gate =>
+    gate && typeof gate === 'object' && gate.layer === candidate.layer && gate.metric === candidate.metric));
+  const gates = [...existing, ...additions];
+  if (gates.length > 60) throw new Error('This template would exceed the limit of 60 gates.');
+  return { ...config, gates };
+}
+
 export function validateSurvivalConfig(text: string): Record<string, unknown> {
   const parsed: unknown = JSON.parse(text);
   if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('Validation configuration must be a JSON object.');

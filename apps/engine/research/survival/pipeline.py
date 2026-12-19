@@ -19,7 +19,7 @@ from .execution import execution_stress
 from .methods import method
 from .models import LayerResult, SurvivalConfig, VERSION, apply_gates, summarize
 from .statistics import (NeedData, block_bootstrap, chronological_splits, deflated_sharpe,
-                         factor_fit, fdr, hac_mean, metrics, pbo, walk_folds)
+                         effective_observations, factor_fit, fdr, hac_mean, metrics, pbo, walk_folds)
 
 
 def strategy_key(request):
@@ -156,9 +156,30 @@ def segments(c):
         values = c.returns.iloc[start:stop]
         segment_rows.append({"segment": name, "start": str(values.index[0]), "end": str(values.index[-1]),
                              **c.stats(values), "meets_minimum": len(values) >= c.config.min_observations})
-    return c.result(2, {"segments": len(segment_rows), "test_sharpe": segment_rows[-1]['sharpe'], "true_oos_sharpe": None},
-                    {"segments": segment_rows, "true_oos": {"status": "N-A", "reason": "Dates were inspected in the underlying experiment"}},
-                    ["Frozen rules evaluated independently in each segment with prior position context. Final segment is retrospective, not true OOS."], "WARN")
+    validation, test = segment_rows[-2:]
+    start, stop = c.splits["chronological_test"]
+    try:
+        effective = effective_observations(c.returns.iloc[start:stop], lags=c.config.hac_lags,
+                                           minimum=c.config.min_observations)
+        sample_note = None
+    except NeedData as exc:
+        effective, sample_note = None, str(exc)
+    test_sharpe = test["sharpe"]
+    delta = (test_sharpe - validation["sharpe"]
+             if test["meets_minimum"] and validation["meets_minimum"]
+             and test_sharpe is not None and validation["sharpe"] is not None else None)
+    diagnostics = {"segments": segment_rows,
+                   "effective_observations": {"estimator": "n-capped Bartlett HAC mean-equivalent observations",
+                                              "lags": c.config.hac_lags, "unavailable_reason": sample_note},
+                   "sharpe_degradation": {"comparison": "validation versus chronological test",
+                                          "unavailable_reason": "Both segments need the configured minimum and nonzero volatility" if delta is None else None},
+                   "true_oos": {"status": "N-A", "reason": "Dates were inspected in the underlying experiment"}}
+    return c.result(2, {"segments": len(segment_rows), "test_sharpe": test_sharpe, "true_oos_sharpe": None,
+                        "test_effective_observations": effective, "test_drawdown_magnitude": abs(test["max_drawdown"]),
+                        "test_minus_validation_sharpe": delta,
+                        "test_sharpe_degradation": max(0., -delta) if delta is not None else None},
+                    diagnostics,
+                    ["Frozen rules with prior position context. Final segment is retrospective, not true OOS."], "WARN")
 
 
 def walkforward(c):
@@ -245,7 +266,12 @@ def costs(c):
                          slippage_bps=(base.slippage_bps + c.config.spread_bps / 2) * multiplier,
                          annual_borrow_bps=base.annual_borrow_bps * multiplier)
         return VectorizedBacktester(config).run(c.prices, c.base.weights).returns.loc[c.evaluation]
-    scenarios = [{"multiplier": multiplier, **c.stats(run(multiplier))} for multiplier in (1, 2, 3)]
+    start, stop = c.splits["chronological_test"]
+    scenarios, test_scenarios = [], []
+    for multiplier in (1, 2, 3):
+        series = run(multiplier)
+        scenarios.append({"multiplier": multiplier, **c.stats(series)})
+        test_scenarios.append({"multiplier": multiplier, **c.stats(series.iloc[start:stop])})
     break_even, reason = None, None
     baseline = scenarios[0]['total_return']
     if c.base.backtest.turnover.sum() <= 0:
@@ -270,8 +296,12 @@ def costs(c):
                 else:
                     hi = middle
             break_even = (lo + hi) / 2
-    return c.result(5, {"return_at_3x": scenarios[-1]['total_return'], "break_even_extra_bps": break_even},
-                    {"scenarios": scenarios, "break_even_note": reason, "spread_bps": c.config.spread_bps,
+    test_stressed = test_scenarios[-1]["total_return"]
+    return c.result(5, {"return_at_3x": scenarios[-1]['total_return'], "break_even_extra_bps": break_even,
+                        "test_return_at_3x": test_stressed,
+                        "test_cost_drag_at_3x": test_scenarios[0]["total_return"] - test_stressed},
+                    {"scenarios": scenarios, "chronological_test_scenarios": test_scenarios,
+                     "break_even_note": reason, "spread_bps": c.config.spread_bps,
                      "borrow_stressed": True}, ["Net return is nonpositive at 3x assumed costs"] if scenarios[-1]['total_return'] <= 0 else [],
                     "WARN" if scenarios[-1]['total_return'] <= 0 else "PASS")
 

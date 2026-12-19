@@ -16,6 +16,7 @@ from .risk_simulation import RiskConfig,simulate_risk
 from .modeling import FrontierConfig,ForecastConfig,frontier,forecast
 from .basket import BasketConfig,basket
 from .regimes import RegimeConfig,regimes
+from .entropy_regime import EntropyRegimeConfig, entropy_regime
 from .allocation_study import AllocationConfig, allocation_study
 from .coverage import CoverageConfig, coverage_study
 from .tail_forecasts import TailForecastConfig, tail_forecast_study
@@ -55,6 +56,7 @@ HISTORY_ACTIONS = {'tail-forecast-comparison','dated-allocation','kalman-forecas
                    'hmm-multi-strategy','allocation-study','var-coverage','factor-study','published-profitability','volatility-forecast'}
 
 ACTIONS = {'allocation-study': (AllocationConfig, allocation_study), 'var-coverage': (CoverageConfig, coverage_study),
+           'entropy-stoplight': (EntropyRegimeConfig, entropy_regime),
            'tail-forecast-comparison': (TailForecastConfig, tail_forecast_study),
            'dated-allocation': (DatedAllocationConfig, dated_allocation),
            'published-profitability': (ProfitabilityConfig, profitability_study),

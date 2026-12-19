@@ -100,6 +100,18 @@ def hac_mean(values, lags=5, confidence=.95, minimum=60):
             "ci_high": float(x.mean() + delta), "confidence": confidence, "hac_lags": lags}
 
 
+def effective_observations(values, lags=5, minimum=60):
+    """Conservative equivalent sample size for mean precision, not an IID claim.
+
+    Under the same Bartlett HAC estimator as the mean test, divide the
+    one-period variance by variance of the estimated mean. Cap at n so negative
+    serial dependence never increases the number credited to a research gate.
+    """
+    x = sample(values, max(minimum, 2 * lags + 3))
+    se = hac_mean(x, lags=lags, minimum=minimum)["standard_error"]
+    return float(min(len(x), x.var(ddof=0) / se**2))
+
+
 def fdr(pvalues):
     """Benjamini–Yekutieli adjusted p-values, valid under arbitrary test dependence.
 

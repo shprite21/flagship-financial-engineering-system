@@ -10,6 +10,7 @@ import {MacroDecisionInspector,type MacroDecision} from './macro-decision-inspec
 import {ExperimentIndex, ExperimentPlanFields} from './experiment-index';
 import {SurvivorshipExercise} from './survivorship-exercise';
 import {HmmForecastLesson} from './hmm-forecast-lesson';
+import {EntropyStoplightResult} from './entropy-stoplight-result';
 import {ProfitabilityInspector} from './profitability-inspector';
 import {MembershipInspector} from './membership-inspector';
 import {Button} from '@/components/ui/button';
@@ -72,6 +73,8 @@ function Result({record,privateStudy}:{record:Artifact;privateStudy?:string}){
   return <div className="space-y-4"><div className="flagship-toolbar"><h3>{String(a.name||record.kind)}</h3><a className="button secondary" href={privateStudy?`${privateBase}/workbenches/${privateStudy}`:`${base}/artifacts/${record.kind}/${record.id}/export`}><Download size={16}/>Export complete evidence</a></div>
     {Boolean(a.synthetic||(a.source as RecordValue)?.synthetic||(a.config as RecordValue)?.source==='synthetic')&&<p className="flagship-warning">SYNTHETIC SCENARIO · Artificial observations. Results test assumptions and mechanics.</p>}
     {!privateStudy&&<ReportEvidence artifact={a} id={record.id} kind={record.kind}/>}
+    {a.action==='entropy-stoplight'&&Array.isArray(results['Entropy stoplight']?.observations)&&
+      <EntropyStoplightResult rows={results['Entropy stoplight'].observations}/>}
     {a.action==='membership-audit'&&Array.isArray(results['Formation coverage']?.formations)&&Array.isArray(results['Security history']?.observations)&&
       <MembershipInspector key={record.id} formations={results['Formation coverage'].formations} observations={results['Security history'].observations}/>}
     {a.action==='published-profitability' && Array.isArray(results['Profitability test']?.formations) && Array.isArray(results['Filing evidence']?.issuer_ranks) &&
@@ -151,6 +154,7 @@ export default function EvidenceWorkspace({initial='Trading lab',initialAction}:
     'gamma-hedge':{label:'Compare delta and delta–gamma hedges',note:'Replay three policies against identical simulated paths. Compare cash-settled P&L, costs, residual exposures and rejected orders.'},
     'efficient-frontier':{label:'Construct an efficient frontier',note:'Long-only mean–variance portfolios from a frozen history. The maximum weight applies to every asset. The saved minimum-variance allocation can feed the risk simulator; returns are estimates, not realized performance.'},
     'arima-forecast':{label:'Validate ARIMA against a naive forecast',note:'Choose an asset, model order and final test window before running. Both models predict the same dates using prior observations only. Training ADF/ACF diagnostics and fit warnings are retained.'},
+    'entropy-stoplight':{label:'Run adaptive entropy stoplight',note:'Synthetic daily example. Inspect state occupancy, rolling entropy cutoffs and confirmed eligibility. Missing inputs restart warm-up. This diagnostic does not predict direction or place orders.'},
     'hmm-multi-strategy':{label:'Run HMM multi-strategy allocation',note:'Compare filtered states at this close with next-session forecasts. Score the probability of a negative equal-weight market log return against the training-frequency baseline. Compare dynamic and static strategy budgets after costs and inspect each refit.'},
     'basket-walk-forward':{label:'Optimize a cointegration basket',note:'Tune weights, lookback and entry/exit thresholds with seeded Optuna trials on inner validation windows. Compare the frozen selection with a fixed baseline on subsequent unseen dates. Each fold funds and liquidates its own account; improvement is measured, never assumed.'},
     'history-download':{label:'Load Yahoo / Massive / Synthetic multi-asset history',note:'Choose one provider for all assets. Massive supports US daily history up to two years. Synthetic uses fixed dates and seed 42. Provider errors never switch sources.'},

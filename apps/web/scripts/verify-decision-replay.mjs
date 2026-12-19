@@ -38,6 +38,15 @@ try {
   assert.match(frozen,/^[a-f0-9]{64}$/);
   assert.equal(await table.locator('tbody tr').count(),2);
   assert.equal(await modal.getByRole('table',{name:'Quote-side outcome'}).count(),0);
+  const timeline=modal.getByRole('table',{name:'Decision and quote timeline'});
+  await timeline.waitFor();
+  const marker=(kind,table=timeline)=>table.locator('[data-marker="'+kind+'"]');
+  await modal.getByText('Stop loss: not modeled.',{exact:true}).waitFor();
+  assert.equal(await timeline.getByText('Hidden until reveal',{exact:true}).count(),4);
+  assert.equal(await marker('issue').count(),2);
+  assert.equal(await marker('horizon').count(),2);
+  assert.equal(await marker('entry').count(),0);
+  assert.equal(await marker('exit').count(),0);
   async function download(id) {
     const saving=page.waitForEvent('download');
     await modal.getByRole('link',{name:'Export decision evidence'}).click();
@@ -62,15 +71,38 @@ try {
   assert.deepEqual(issue.issue,review.issue);
   assert.equal(review.review.issue_id,frozen);
   assert.ok(review.review.outcomes.every(x=>x.status==='matured'));
+  async function verifyMarkers(){
+    const rows=timeline.locator('tbody tr');
+    for(const [i,leg] of review.review.outcomes.entries()){
+      const row=rows.nth(i);
+      const times=kind=>marker(kind,row).locator('time').evaluateAll(xs=>xs.map(el=>el.dateTime));
+      assert.deepEqual(await times('issue'),[issue.issue.cutoff]);
+      assert.deepEqual(await times('horizon'),[issue.issue.horizon]);
+      assert.deepEqual(await times('entry'),[leg.entry.event,leg.entry.received]);
+      assert.deepEqual(await times('exit'),[leg.exit.event,leg.exit.received]);
+    }
+  }
+  await verifyMarkers();
   const restored=page.waitForResponse(r=>new URL(r.url()).pathname===route+'/'+revealed&&r.request().method()==='GET');
   await page.reload();
   assert.equal((await restored).status(),200);
   await outcomes.waitFor();
   assert.equal(decisionId(),revealed);
   assert.deepEqual(await download(revealed),review);
+  await verifyMarkers();
   await modal.getByRole('button',{name:'Close decision replay'}).click();
   await modal.waitFor({state:'hidden'});
   assert.equal(decisionId(),null);
+  await chart.getByRole('button',{name:'Restart replay'}).click();
+  await chart.getByRole('img',{name:/· 1 closed bars$/}).nth(1).waitFor();
+  await chart.getByRole('button',{name:title,exact:true}).click();
+  await marker('issue').first().waitFor();
+  assert.ok((await marker('issue').allTextContents()).every(text=>text.includes('Blocked at issue')));
+  await modal.getByRole('button',{name:'Reveal synthetic outcome'}).click();
+  await outcomes.waitFor();
+  assert.equal(await marker('entry').count(),0);
+  assert.equal(await marker('exit').count(),0);
+  assert.equal(await timeline.getByText('No entry to price',{exact:true}).count(),2);
   const post=(path,body,origin=app.origin)=>fetch(app.origin+route+path,{method:'POST',
     headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify(body)});
   assert.equal((await post('',{extra:'x'.repeat(1024)})).status,413);
@@ -78,7 +110,7 @@ try {
   assert.equal((await post('/'+frozen+'/orders',{})).status,404);
   assert.deepEqual(errors,[]);
   console.log(JSON.stringify({verified:true,build:app.build,issue:frozen,review:revealed,outcomes:2,
-    exportAndReload:true,signal:'NO SIGNAL',execution:'disabled'}));
+    exportAndReload:true,typedMarkersAndBlockedIssue:true,signal:'NO SIGNAL',execution:'disabled'}));
 } finally {
   await browser?.close();
   await app.close();

@@ -4,7 +4,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 Status = Literal["PASS", "WARN", "FAIL", "N-A"]
 
 

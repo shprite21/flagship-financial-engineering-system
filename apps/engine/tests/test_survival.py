@@ -131,6 +131,57 @@ def test_gate_logic_hard_failures_and_missing_metrics():
             SurvivalConfig(**value)
 
 
+def test_effective_observations_independent_bartlett_check():
+    from research.survival.statistics import effective_observations
+    series = np.tile(np.repeat([-.01, .01], 15), 6)
+    n = len(series)
+    centered = series - series.mean()
+    gamma0 = sum(x*x for x in centered) / n
+    lagged = sum(2 * (1-k/6) * sum(a*b for a,b in zip(centered[:-k], centered[k:])) / n for k in range(1,6))
+    assert effective_observations(series, lags=5) == pytest.approx(n * gamma0/(gamma0 + lagged))
+    assert effective_observations(series, lags=0) == pytest.approx(n)
+    assert effective_observations(np.tile([-.01, .01], 90), lags=5) == pytest.approx(n)
+    with pytest.raises(NeedData):
+        effective_observations(np.zeros(70))
+
+
+def test_retrospective_economic_metrics_and_gate_summary(context):
+    context.config = SurvivalConfig(layers=[1,2,5], min_observations=20, required_layers=[1,2,5], gates=[
+        Gate(layer=2, metric='test_drawdown_magnitude', operator='>=', threshold=0, severity='FAIL'),
+        Gate(layer=2, metric='test_effective_observations', operator='>=', threshold=10000, severity='FAIL'),
+        Gate(layer=2, metric='test_sharpe_degradation', operator='>=', threshold=0, severity='FAIL'),
+        Gate(layer=5, metric='test_return_at_3x', operator='>=', threshold=-1, severity='FAIL'),
+    ])
+    out = run_pipeline(context)
+    temporal, costs = out['layers'][1], out['layers'][4]
+    _, validation, test = temporal['diagnostics']['segments']
+    m = temporal['metrics']
+    assert m['true_oos_sharpe'] is None
+    assert m['test_drawdown_magnitude'] == -test['max_drawdown']
+    assert m['test_effective_observations'] <= test['observations']
+    assert m['test_sharpe_degradation'] == pytest.approx(max(0, validation['sharpe']-test['sharpe']))
+    assert temporal['status'] == 'FAIL'
+    a, _, b = costs['diagnostics']['chronological_test_scenarios']
+    assert a['observations'] == b['observations'] == test['observations']
+    assert costs['metrics']['test_return_at_3x'] == b['total_return']
+    assert costs['metrics']['test_cost_drag_at_3x'] == pytest.approx(a['total_return'] - b['total_return'])
+    assert costs['gate_results'][0]['status'] == 'PASS'
+    assert not out['summary']['research_gates_satisfied'] and not out['summary']['live_eligible']
+
+
+def test_low_sample_research_gate_is_unresolved_not_pass(context):
+    context.config = SurvivalConfig(layers=[1,2], min_observations=1000, required_layers=[1,2], gates=[
+        Gate(layer=2, metric='test_effective_observations', operator='>=', threshold=60, severity='FAIL'),
+        Gate(layer=2, metric='test_sharpe_degradation', operator='<=', threshold=.5, severity='FAIL'),
+    ])
+    out = run_pipeline(context)
+    temporal = out['layers'][1]
+    assert temporal['metrics']['test_effective_observations'] is None
+    assert temporal['metrics']['test_sharpe_degradation'] is None
+    assert all(g['status'] == 'N-A' for g in temporal['gate_results'])
+    assert not out['summary']['research_gates_satisfied']
+
+
 def test_raw_duplicates_and_missing_prices_are_hard_failures(context):
     frame = context.bundle.ohlcv['AAA']
     context.bundle.ohlcv['AAA'] = pd.concat([frame,frame.iloc[-1:]])
@@ -241,8 +292,9 @@ def test_api_persistence_cache_export_and_experiment_immutability(context,tmp_pa
     app.include_router(research_api.router)
     key,path = seed_experiment(workspace,context)
     original = (path/'result.json').read_bytes()
-    payload = {'experiment_id':key,'config':{'layers':[1,2,7,8,17,18], 'bootstrap_samples':100,
-        'gates':[{'layer':8,'metric':'p_one_sided','operator':'<=','threshold':-1,'severity':'FAIL'}]}}
+    payload = {'experiment_id':key,'config':{'layers':[1,2,5,7,8,17,18], 'bootstrap_samples':100,
+        'gates':[{'layer':8,'metric':'p_one_sided','operator':'<=','threshold':-1,'severity':'FAIL'},
+                 {'layer':5,'metric':'test_return_at_3x','operator':'>=','threshold':-1,'severity':'FAIL'}]}}
     try:
         with TestClient(app) as client:
             assert len(client.get('/api/research/survival/catalog').json()['layers']) == 18
@@ -251,6 +303,11 @@ def test_api_persistence_cache_export_and_experiment_immutability(context,tmp_pa
             assert submitted.status_code == 202,submitted.text
             run = wait_completed(client,submitted.json()['id'])
             assert run['result']['summary']['status'] == 'FAIL'
+            results = run['result']['layers']
+            assert results[1]['metrics']['true_oos_sharpe'] is None
+            assert 'test_effective_observations' in results[1]['metrics']
+            assert results[4]['gate_results'][0]['status'] == 'PASS'
+            assert results[4]['gate_results'][0]['value'] == results[4]['metrics']['test_return_at_3x']
             again = client.post('/api/research/survival/runs',json=payload).json()
             assert again['cached'] and again['id'] == run['id']
             assert (path/'result.json').read_bytes() == original

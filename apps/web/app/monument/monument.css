@@ -569,3 +569,19 @@
   .mn-breadth .mn-b-case{padding:8px 12px}
   .mn-b-detail dl{gap:6px}
 }
+
+
+/* Keep frozen decisions visually distinct from hypothetical replay pricing. */
+.mn-decision-evidence{margin:14px 0 10px;border-block:1px solid var(--line);padding:4px 0}
+.mn-decision-evidence h3{margin:8px 0}
+.mn-decision-scroll{max-width:100%;overflow-x:auto}
+.mn-decision-evidence table{min-width:650px}
+.mn-decision-evidence th,.mn-decision-evidence td{vertical-align:top;text-align:left}
+.mn-decision-marker,.mn-decision-reference{display:block}
+.mn-decision-marker>span,.mn-decision-marker>time,.mn-decision-reference{display:block;margin-top:3px;color:var(--muted)}
+.mn-decision-marker time,.mn-decision-reference time{white-space:nowrap;font-variant-numeric:tabular-nums}
+.mn-decision-marker strong{display:flex;align-items:baseline;gap:6px}
+.mn-decision-glyph{display:inline-block;min-width:11px;text-align:center;color:var(--gold)}
+.mn-decision-marker[data-marker=entry] .mn-decision-glyph{color:var(--ce)}
+.mn-decision-marker[data-marker=exit] .mn-decision-glyph{color:var(--pe)}
+.mn-decision-marker[data-marker=horizon] .mn-decision-glyph{color:var(--muted)}

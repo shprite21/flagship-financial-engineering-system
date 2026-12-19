@@ -752,3 +752,95 @@ Use this traceability index at review. The consolidation covers the 14 December 
 | Master vision, engineering backlog and learning boundary | B–E, G, N–S |
 
 Begin with C's first work packet. Keep the next decision auditable from source observation through dated evidence and independent replay. Continue every authorized, achievable part of this one goal across sessions.
+
+## T. Media brief expansion and current work map
+
+**Revision anchor:** production decision replay checkpoint
+`0ed0696ac660d0bc40e41e4ce3ee402be5280f13`. Implement this tranche on a
+separate Git branch. This audit covers the available repository and retained test
+evidence, not any unpushed Windows workspace or proprietary algorithms in media.
+The December 14 baseline above is historical; the implementation map below
+describes newer source. Preserve data and order prohibitions in §A. In
+particular, nothing here removes FYERS restrictions or authorizes live routing.
+
+### T1. Dependency-ordered release plan
+
+1. **P0: Explain and replay.** Retain the verified synthetic chain, event
+   clock, next-eligible quote-side outcomes, costs and immutable exports.
+   Extend to a bounded weekly/monthly strike comparison, explicit chart event
+   provenance and an isolated deterministic paper rehearsal. Require a
+   no-trade path, exact lots, cash and loss reservation, and no favorable
+   cash close when an exit is unpriced.
+2. **P1: Discover, reject and evaluate.** Extend the existing component
+   contracts and authoritative backtester with a bounded campaign CLI.
+   Make dependence, economic cost drag, drawdown and chronological test
+   degradation visible in the existing Survival pipeline. Evaluate entropy
+   causally as a regime/eligibility diagnostic, not a directional signal.
+   Choose neither deployment thresholds nor a winning model from a revealed
+   holdout. Scale evaluation only after measuring real, costed runs.
+3. **P2: Options research breadth.** Reuse the existing pricing kernel for
+   ratio/vertical/portfolio outcomes and explicitly settle the near leg of a
+   calendar while marking the survivor. Next, establish the permitted
+   timestamped two-sided data path and register the four-arm NIFTY study
+   (spot only; add volatility/skew; add regime; add breadth/flow one group at a
+   time). Validate after costs on common origins with purged splits, a sealed
+   test and then forward shadow. Do not substitute daily files or snapshots
+   lacking size/time for an executable quote record.
+4. **P3: Research and compute.** Keep the tested local CPU path bounded and
+   deterministic before adding optional remote workers, orchestration or GPU
+   inference. The first six-agent implementation pass is a development
+   workflow, not a six-agent runtime product. Review licenses and security of
+   each proposed outside component before adopting it. Do not transfer private
+   quotes, broker credentials or personal records to agents or remote compute.
+
+### T2. Requirements and evidence traceability
+
+Status applies to this tranche: **implemented** means the stated bounded
+capability exists with its listed tests, not that the broader requirement is
+closed. **Partial** means a reusable base or experimental tranche exists.
+No item has been promoted to a live strategy.
+
+| Requirement from expanded brief | State and owning implementation | Verification and unresolved boundary |
+| --- | --- | --- |
+| Audit, existing owners and reproducible release | **Implemented for this revision.** This map, §A–S, [architecture](implementation.md), retained checkpoints | Verify source and branch, test commands below, preserve existing ledgers. Unpushed local work not inspected. |
+| Point-in-time provider ingestion and option chain | **Partial / rights-blocked.** `data/index_chain.py`, `monument/{capture,snapshots,chain}.py`, `data/fyers_policy.py` | Existing chain fixtures and access tests. NSE coverage archives are not intraday books. No licensed live/expired quote path activated. |
+| Tradable-side CE/PE ranking and no-trade | **Implemented for synthetic ranking.** `monument/{decisions,candidate_rank}.py`, [rank guide](monument-candidate-rank.md) | Fixture, frozen prefix and ranked reveal tests. Bounded strikes/expiries; no real edge or lot eligibility claim. Not a continuous scanner. |
+| Explainable chart lifecycle and trade markers | **Partial.** `components/monument/decision-replay.tsx` displays issue, horizon and separately priced synthetic outcomes | `verify-decision-replay.mjs`: before/after reveal, outcome times, reload and export. No fabricated stops, fills, inference from LTP, broker acknowledgments or live markers. |
+| Paper execution and risk/reconciliation | **Implemented for one isolated synthetic rehearsal.** `monument/paper_rehearsal.py` registers a one-lot intent from a frozen issue, caps entry cash and premium loss, and replays the separate quote outcome as linked simulated cash events | `test_monument_paper_rehearsal.py`. No brokerage access, automatic routes, multi-leg execution, persistent account position, regulatory approval or live reconciliation. Unpriced exits stay open with no realized P&L. |
+| Shared strategy logic, costed backtest, DSL and factory | **Partial.** `research/{workspace,pipeline,strategy_factory}.py`, existing backtester and campaign receipts | `test_strategy_factory.py` and measured generation/run/restart. Registered component grid, not unrestricted DSL, evolutionary search, economic clustering, leaderboard or 1,000 costed runs in ten minutes. |
+| Four survival metrics and robustness | **Implemented for the retrospective report/template.** `research/survival/` and Survival dashboard | `test_survival.py`, `survival-economics.test.mjs`, API/export/replay. Existing HAC/bootstrap, CSCV/PBO, PSR/DSR and multiple-test machinery remains scoped to its assumptions. True holdout, capacity and evidence quality remain separate; no promotion. |
+| Adaptive entropy regimes and state display | **Implemented for a synthetic research diagnostic.** `qresearch/entropy_regime.py` through existing quantitative workbench | `test_entropy_regime.py`. Prior-only bins/reference and causal stoplight, no directional claim or fitted allocation improvement. Multi-source integration waits for aligned observations. |
+| Volatility, IV/RV, Greeks, model registry | **Partial.** `qresearch/index_options.py`, `monument/{variance,variance_scores,surface,smile}.py`, existing evidence registry | Retained variance/chain audits, including synthetic variance exports. No validated cross-source live VRP or custom model promotion; Heston/SABR and experimental pricing require stronger independent verification. |
+| Options flow, depth and reconstruction | **Partial / data-blocked.** Synthetic OI, prices, sizes and change fields in `monument/chain.py`; separately synthetic breadth and correlation labs | No observed aggressor, institutional identity, dealer positioning, trade clustering or multi-leg fill inference from aggregate OI. Require authorized event data and separately checked labels. |
+| Multi-expiry, ratio and payoff/scenario lab | **Implemented for synthetic offline valuations.** `qresearch/multileg_scenarios.py` uses shared pricing; signed whole lots, exact same-expiry payoff bounds and near-expiry intrinsic/survivor repricing | `test_multileg_scenarios.py`, replayable CLI examples. No measured fill, margin, simultaneous leg execution, multi-expiry terminal guarantee or calibrated probability of profit. |
+| Strategy portfolio and capital allocation | **Partial.** `qresearch/{portfolio_design,portfolio_research,allocation_study}.py`, existing paper accounting | Existing portfolio and controlled historical ledgers. Shared-capital options sizing, regime exposure approvals and true broker positions remain separate. |
+| Research/paper/shadow/live lifecycle | **Partial / live intentionally disabled.** `research/projects/`, `research/survival/forward.py`, existing equity paper services | Local research lifecycle and synthetic rehearsal are not NIFTY broker paper, shadow evidence or live readiness. Authorization, regulatory/broker review and reconciliation are separate gates. |
+| Multi-agent research and approval isolation | **Partial development process only.** Six independent workstreams, scoped ownership, deterministic computations and root verification | Durable local agent provider adapter, shared inference limits, validation/promotion roles and UI orchestration not integrated. Agents cannot submit live orders. |
+| Hybrid compute manager | **Implemented for one bounded local CPU benchmark.** `qresearch/compute_tasks.py` reuses the existing NumPy pricing study | `test_compute_tasks.py`, same result digest on 1 and 4 workers. Hard memory enforcement, GPU agreement, optional remote work and recovery are not this release. |
+| Workspaces and desktop | **Partial.** Existing Monument browser and research workspaces; options replay and Survival additions | Production-browser QA is distinct from native WebView2 launch. Factory/ranking/payoff/rehearsal and compute are CLI-first; no placeholder workspace shipped. |
+| Experiment identity, provenance and evidence book | **Partial.** Existing evidence registry/job/artifact export and new canonical frozen CLI outputs | Validate exact source/input identity on replay. No retroactive edit to observed/frozen records, no raw private data in Git. Existing historical thresholds are not default live rules. |
+| External architecture references | **Reference only.** Reuse FES's own queues, calculators, state, snapshots and controls | No ingestion of proprietary strategy logic, third-party agent frameworks or new paid integration. Similarity to a platform is not evidence of compatibility. |
+
+### T3. Shared release verification
+
+From `apps/engine`, run the focused suites for candidate rank, decisions, paper
+rehearsal, multi-leg scenarios, strategy factory, entropy, Survival and compute.
+From `apps/web`, run tests, TypeScript and the production build, then the
+decision replay browser verifier against a clean synthetic preview. Record
+counts, hashes and any blocked platform checks in the dated checkpoint.
+
+Useful offline entry points (from `apps/engine`):
+
+```text
+python -B -m qresearch.multileg_scenarios --example calendar
+python -B -m qresearch.multileg_scenarios --example ratio
+python -B -m qresearch.compute_tasks run --samples 1000000 --trials 8 --workers 4
+python -B -m monument.paper_rehearsal register <issue.json> --side CE --cash-paise 10000000 --risk-paise 10000000 --limit-inr <synthetic-quote-limit>
+python -B -m monument.paper_rehearsal run <registered.json> <review.json>
+```
+
+Redirect the registration output to a fresh file before review. The CLI
+registration hashes the issue and limits; it does not prove that anyone made
+the registration before seeing the synthetic outcome. Success proves cash and
+quote-label mechanics only. It is not evidence of a qualifying trade, funded
+account or live risk protection.

@@ -401,3 +401,49 @@ Local verification directory `outputs/verification/monument-4655bffc5f0944389a08
 - Verified disjoint engine test reports for 917 Windows and seven Linux passes. The Windows run deselected the seven Linux cases and reported four warnings. Gateway 49 passed. Web 96 passed including the 16 quant tests. TypeScript, targeted lint, ten desktop download routes and production build passed. Vinext left route classification unknown for `/` and `/monument`.
 - The initial replay failed because the wheel omitted the protocol. Added the JSON to the engine package data. Repeated the preceding replay command using the development profile above with `--variance "$dev/1440-variance-rolling-complete.json"`. All ten exports verified against 49 pinned files. Archive SHA-256 `87ca9ace27268656b470df87d9d6a979c30f93faed6aa896ba9ee8b42a8ee5d3`. To replay a single download from `apps/engine`, run `& ./.venv/Scripts/python.exe -B -m monument.variance $file`.
 - On resumption verify variance in the production browser and Windows desktop host. Native application launch, real observations and prospective validation remain unverified.
+
+## 19 December 2026 · Media-brief expansion, first offline tranche
+
+**Source:** branch derived from `0ed0696ac660d0bc40e41e4ce3ee402be5280f13`.
+Six workstreams reviewed candidate ranking, validation, factory, entropy, replay
+UI, and compute. The [master-spec crosswalk](FES-MONUMENT-MASTER-SPECIFICATION.md#t-media-brief-expansion-and-current-work-map)
+identifies what was already present, changed, or still blocked. No Windows user
+checkout, private provider session, order route or account was accessed.
+
+- Candidate ranking: bounded, frozen weekly/monthly CE/PE alternatives using
+  the existing synthetic quote-side replay; current minute-30 example abstains.
+  [CLI, evidence and limits](monument-candidate-rank.md).
+- Replay and paper: distinguish frozen issue, unpriced horizon and
+  synthetic quote outcomes, including event and receipt UTC clocks. A separate
+  one-lot CE rehearsal closed with two linked cash events and **−₹150** after
+  modeled fees, artifact
+  `78669cd1b039129ee7a04fe0fa5796333d0a72aea743c03a0c87d8c92ec9c670`.
+  This manually selected synthetic rehearsal did not imply eligibility for a
+  signal. Open/unpriced remains separate from realized P&L. An export produced
+  under a different test runtime failed exact issue verification; the rehearsal
+  was rerun from newly generated pinned-runtime evidence, not rewritten.
+- Multi-leg: same-expiry signed payoff and near-expiry calendar settlement with
+  remaining maturity repricing. The ratio fixture detects unbounded upside
+  loss; the calendar fixture leaves the far leg live only as a theoretical mark.
+- Factory: **1,008** registered plans in **0.317335 s**. Actual paired base/doubled
+  cost evaluation: **12 + 4** candidates in **18.000306 + 5.785089 s**; 992
+  remained unrun. No throughput extrapolation, empirical edge or promotion.
+  [Commands and measured scope](strategy-factory.md).
+- Survival: existing dashboard gate template exposes retrospective effective
+  observations, test costs, drawdown and degradation. Missing evidence remains
+  unresolved. Entropy workbench: causal synthetic stoplight with an exact
+  export/replay check and warm-up/missingness; no directional output.
+- Local compute: same digest for eight million payoffs with one and four CPU
+  workers; 1.23 s and 1.43 s respectively in the measured run. No parallel
+  speedup, hard memory limit, Windows or GPU claim.
+
+**Integrated checks:** 53 focused Python tests (decision, rank, paper, multi-leg,
+compute, entropy, factory and Survival); 105 web/Monument gateway tests; no-emit
+TypeScript and production build passed. The Python suite reported one dependency
+deprecation warning. Browser checks cover synthetic Decision Replay and the
+entropy Evidence workbench; evidence and activation remain separate. No
+authorized intraday two-sided source, sealed future evaluation, prospective
+NIFTY paper readiness, native installed host, or broker reconciliation was
+established. The next independent dependency is the authorized quote/clock
+manifest and a registered chronological test, while retaining synthetic
+operational regressions.

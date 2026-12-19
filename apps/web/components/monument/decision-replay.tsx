@@ -33,12 +33,25 @@ const record=z.object({id:hash,issue:z.object({
   selected_net_inr:amount,spot_only_net_inr:amount,no_trade_net_inr:z.literal(0),
 }).nullable()});
 type Result=z.infer<typeof record>;
+type Quote=z.infer<typeof quote>;
+type Outcome=z.infer<typeof outcome>;
 
 const money=(value:number|null)=>value===null?"—":new Intl.NumberFormat("en-IN",{
   style:"currency",currency:"INR",maximumFractionDigits:2,
 }).format(value);
 const time=(s:string)=>new Date(s).toLocaleTimeString("en-GB",{timeZone:"UTC"})+" UTC";
+const quoteTime=(s:string)=>new Date(s).toISOString().slice(11,23)+" UTC";
 const outcomeLabels={blocked_at_issue:"Blocked at issue",no_entry:"No eligible ask",unpriced_exit:"No eligible exit bid",matured:"Quote-priced"};
+const quoteClock=(q:Quote)=>Date.parse(q.event)<=Date.parse(q.received);
+function validOutcome(row:Outcome,c:z.infer<typeof candidate>,cutoff:number,horizon:number,through:number){
+  if ((row.status==="blocked_at_issue")!==!!c.reasons.length)return false;
+  if ((row.entry!==null)!==["matured","unpriced_exit"].includes(row.status)||
+      (row.exit!==null)!==(row.status==="matured"))return false;
+  const {entry,exit}=row;
+  return (!entry||(entry.ask!==null&&quoteClock(entry)&&Date.parse(entry.event)>cutoff&&
+      Date.parse(entry.received)<=horizon))&&
+    (!exit||(exit.bid!==null&&quoteClock(exit)&&Date.parse(exit.event)>horizon&&Date.parse(exit.received)<=through));
+}
 const describe=(s:string)=>s.replaceAll("_"," ");
 const choiceLabel=(c:z.infer<typeof choice>)=>c==="ABSTAIN"?"No trade":c;
 
@@ -51,15 +64,60 @@ async function read(frame:Frame,id:string,signal:AbortSignal,reveal=false){
   if(!response.ok)throw Error("Decision replay unavailable in this profile.");
   const value=record.parse(await response.json());
   const {issue,review}=value;
+  const cutoff=Date.parse(issue.cutoff),horizon=Date.parse(issue.horizon);
   if ((!reveal&&id&&id!==value.id)||(reveal&&review?.issue_id!==id)||(!id&&review)||
-      issue.minute!==frame.minute||Date.parse(issue.cutoff)!==Date.parse(frame.cutoff)||
-      Date.parse(issue.horizon)-Date.parse(issue.cutoff)!==15*60_000||
+      issue.minute!==frame.minute||cutoff!==Date.parse(frame.cutoff)||
+      horizon-cutoff!==15*60_000||
       issue.terms.legs[0].instrument.contract!==frame.model.call||
       issue.terms.legs[1].instrument.contract!==frame.model.put||
       issue.legs[0].side!=="CE"||issue.legs[1].side!=="PE"||
-      (review&&(review.outcomes[0].side!=="CE"||review.outcomes[1].side!=="PE"||
-        Date.parse(review.through)<=Date.parse(issue.horizon))))throw Error("The decision does not match this chart.");
+      issue.legs.some(c=>c.quote&&(!quoteClock(c.quote)||Date.parse(c.quote.received)>cutoff))||
+      (review&&(Date.parse(review.through)<=horizon||review.outcomes.some((row,i)=>
+        row.side!==issue.legs[i].side||!validOutcome(row,issue.legs[i],cutoff,horizon,Date.parse(review.through))))))
+    throw Error("The decision does not match this chart.");
   return value;
+}
+
+type MarkerKind="issue"|"entry"|"horizon"|"exit";
+const glyph:Record<MarkerKind,string>={issue:"◇",entry:"▲",horizon:"│",exit:"■"};
+
+function Marker({kind,label,clock,quote:q,price}:{kind:MarkerKind;label:string;clock?:string;quote?:Quote;price?:number}){
+  return <span className="mn-decision-marker" data-marker={kind}>
+    <strong><span aria-hidden="true" className="mn-decision-glyph">{glyph[kind]}</span>{label}</strong>
+    {price!==undefined&&<span>{money(price)} per unit</span>}
+    {clock&&<time dateTime={clock}>{quoteTime(clock)}</time>}
+    {q&&<><span>Event <time dateTime={q.event}>{quoteTime(q.event)}</time></span>
+      <span>Received <time dateTime={q.received}>{quoteTime(q.received)}</time></span></>}
+  </span>;
+}
+
+function DecisionTimeline({issue,review}:{issue:Result["issue"];review:Result["review"]}){
+  return <section className="mn-decision-evidence" aria-labelledby="mn-decision-timeline">
+    <h3 id="mn-decision-timeline">Decision and quote timeline</h3>
+    <p>Milestones are shown in order, not to time scale. The frozen ask is a decision input. Replay quotes are hypothetical pricing evidence, not fills.</p>
+    <div className="mn-decision-scroll"><table aria-label="Decision and quote timeline">
+      <thead><tr><th scope="col">Leg</th><th scope="col">Frozen decision</th><th scope="col">Replay entry</th>
+        <th scope="col">Time invalidation</th><th scope="col">Replay exit</th></tr></thead>
+      <tbody>{issue.legs.map((leg,i)=>{
+        const row=review?.outcomes[i];
+        const rejected=leg.reasons.length>0;
+        return <tr key={leg.side}><th scope="row">{leg.side}</th>
+          <td><Marker kind="issue" label={rejected?"Blocked at issue":issue.illustrative_choice===leg.side?
+            "Illustrative proposal":"Candidate not chosen"} clock={issue.cutoff}/>
+            {leg.quote?.ask!=null&&<span className="mn-decision-reference">Reference ask {money(leg.quote.ask)} per unit
+              <br/>Received <time dateTime={leg.quote.received}>{quoteTime(leg.quote.received)}</time></span>}</td>
+          <td>{row?.entry?.ask!=null?<Marker kind="entry" label="Replay entry ask" quote={row.entry} price={row.entry.ask}/>:
+            row?outcomeLabels[row.status]:"Hidden until reveal"}</td>
+          <td><Marker kind="horizon" label="15-minute exit target" clock={issue.horizon}/>
+            <span className="mn-decision-reference">No price implied</span></td>
+          <td>{row?.exit?.bid!=null?<Marker kind="exit" label="Replay exit bid" quote={row.exit} price={row.exit.bid}/>:
+            row?row.status==="unpriced_exit"?"Unpriced exit":"No entry to price":"Hidden until reveal"}</td>
+        </tr>;
+      })}</tbody>
+    </table></div>
+    <p><b>Stop loss: not modeled.</b> The replay only tests the scheduled exit after the 15-minute target.
+      No stop, trailing stop or profit target is inferred from the bars. If no eligible exit bid arrives, the outcome stays unpriced.</p>
+  </section>;
 }
 
 export function DecisionReplay({frame,restore,close}:{frame:Frame;restore:string;close:()=>void}){
@@ -135,6 +193,7 @@ export function DecisionReplay({frame,restore,close}:{frame:Frame;restore:string
           <td>{money(leg.worst_inr)}</td><td>{leg.reasons.length?leg.reasons.map(describe).join(", "):"Synthetic checks passed"}</td></tr>)}</tbody>
       </table></div>
       <p>Scenario means and worst cases summarize six hypothetical spot and volatility shocks. They are not calibrated odds or orders.</p>
+      <DecisionTimeline issue={issue} review={review??null}/>
       {!review&&<button disabled={busy} onClick={reveal}>{busy?"Reviewing future synthetic quotes…":"Reveal synthetic outcome"}</button>}
       {review&&<>
         <h3>Outcome through {time(review.through)}</h3>
