@@ -175,6 +175,13 @@ def test_cli_with_actual_normalized_archive_and_exact_replay(tmp_path):
     cmd = [sys.executable,'-B','-m','monument.eod_mark_quality',str(export),str(plan)]
     first = subprocess.check_output(cmd)
     assert first == subprocess.check_output(cmd)
+    windows_text_stream = [
+        sys.executable, '-B', '-c',
+        "import sys; sys.stdout.reconfigure(newline='\\r\\n'); "
+        "from monument.eod_mark_quality import main; raise SystemExit(main())",
+        str(export), str(plan),
+    ]
+    assert first == subprocess.check_output(windows_text_stream)
     out = json.loads(first)
     assert out['id'] == digest(out['result'])
     assert out['result']['normalized_export_sha256'] == digest(export.read_bytes())
@@ -187,7 +194,7 @@ def test_cli_with_actual_normalized_archive_and_exact_replay(tmp_path):
     assert rejected.returncode == 2 and not rejected.stdout
 
 
-def test_private_cli_reverifies_original_and_never_prints_marks(tmp_path):
+def test_private_cli_reverifies_original_and_never_prints_marks(private_nse_tmp_path):
     from data.nse_fo_daily import RightsRecord, fixture_files, inspect_archive, export_archive
 
     # Invent both the source and paperwork only for the machine gate test.
@@ -202,11 +209,11 @@ def test_private_cli_reverifies_original_and_never_prints_marks(tmp_path):
         purposes=('retrospective-research',), private_local_retention=True,
         private_local_normalization=True, share_or_redistribute=False)
     receipt = fixture.model_copy(update={'classification':'private-retrospective','rights':grant.id()})
-    source_path, receipt_path, rights_path = (tmp_path/n for n in ('file.zip','receipt.json','rights.json'))
+    source_path, receipt_path, rights_path = (private_nse_tmp_path/n for n in ('file.zip','receipt.json','rights.json'))
     source_path.write_bytes(mock_bytes)
     receipt_path.write_text(receipt.model_dump_json(), encoding='utf-8')
     rights_path.write_text(grant.model_dump_json(), encoding='utf-8')
-    normalized_path, plan, dest = (tmp_path/n for n in ('normalized.json','plan.json','private-result.json'))
+    normalized_path, plan, dest = (private_nse_tmp_path/n for n in ('normalized.json','plan.json','private-result.json'))
     normalized_path.write_bytes(export_archive(inspect_archive(
         source_path,receipt,rights_path,approved_rights_id=grant.id(),as_of=now)))
     plan.write_text(MarkQualityRequest(
@@ -219,6 +226,7 @@ def test_private_cli_reverifies_original_and_never_prints_marks(tmp_path):
             '--approved-rights-id',grant.id(),'--verification-as-of',now.isoformat(),'--private-result',str(dest)]
     proc = subprocess.run(cmd,check=True,capture_output=True)
     brief = json.loads(proc.stdout)
+    assert proc.stdout == (canonical(brief) + '\n').encode('utf-8')
     assert set(brief) == {'id','status','execution','private_result_written'}
     record = json.loads(dest.read_bytes())
     assert record['id'] == brief['id'] and record['result']['report']['totals']['option_rows'] > 0

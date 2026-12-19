@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import sys
 from collections import Counter, defaultdict
 from datetime import date, timedelta
 from math import exp
@@ -256,6 +257,11 @@ def _read(path, maximum):
     return data
 
 
+def _write_stdout(value):
+    # Canonical CLI receipts must not inherit the Windows text stream's CRLF translation.
+    sys.stdout.buffer.write((canonical(value) + "\n").encode("utf-8"))
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument('normalized_export', help='Private local independent normalized daily export')
@@ -302,10 +308,10 @@ def main(argv=None):
             fd = os.open(args.private_result, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
             with os.fdopen(fd, 'wb') as stream:
                 stream.write(out)
-            print(canonical(dict(id=package['id'], status=result['status'], execution='disabled',
-                                 private_result_written=True)))
+            _write_stdout(dict(id=package['id'], status=result['status'], execution='disabled',
+                               private_result_written=True))
         else:
-            print(canonical(package))
+            _write_stdout(package)
     except (ValueError, OSError, RecursionError):
         # Exceptions can contain input values or private local paths.
         parser.exit(2, 'Invalid, missing or incompatible local end-of-day study inputs.\n')

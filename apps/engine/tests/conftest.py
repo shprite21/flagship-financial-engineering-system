@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+import os
+from pathlib import Path
+from tempfile import TemporaryDirectory, gettempdir
+
 import numpy as np
 import pandas as pd
 import pytest
@@ -41,3 +45,36 @@ def synthetic_bundle(synthetic_prices: pd.DataFrame) -> MarketDataBundle:
     bundle.features["earnings_surprise"] = surprises
     return bundle
 
+@pytest.fixture()
+def private_nse_tmp_path(tmp_path):
+    """Stage only invented NSE private inputs outside the checked-out repository."""
+    checkout = Path(__file__).resolve().parents[3]
+    if not tmp_path.resolve().is_relative_to(checkout):
+        yield tmp_path
+        return
+
+    # verify-v2.ps1 makes TMP/TEMP and the pytest base checkout-local.
+    # GitHub exposes a separate writable runner root for these private fixtures.
+    parents = [os.environ.get("RUNNER_TEMP"), os.environ.get("FES_TEST_EXTERNAL_TEMP")]
+    try:
+        parents.append(gettempdir())
+    except OSError:
+        pass
+    try:
+        parents.append(Path.home())
+    except RuntimeError:
+        pass
+    for parent in parents:
+        if parent is None:
+            continue
+        try:
+            resolved = Path(parent).resolve(strict=True)
+            if not resolved.is_dir() or resolved.is_relative_to(checkout):
+                continue
+            directory = TemporaryDirectory(prefix="fes-private-nse-test-", dir=resolved)
+        except (OSError, RuntimeError):
+            continue
+        with directory as folder:
+            yield Path(folder)
+            return
+    pytest.fail("NSE private fixtures require a writable external FES_TEST_EXTERNAL_TEMP")

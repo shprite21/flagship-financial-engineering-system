@@ -72,15 +72,15 @@ def private_simulation_record(root, *, csv_bytes=None, rights_changes=None):
     return file, receipt, rights_path, {"approved_rights_id": review.id(), "as_of": now}
 
 
-def test_written_scope_required_before_opening_raw_and_limits_use(tmp_path):
-    file, receipt, rights, approval = private_simulation_record(tmp_path)
+def test_written_scope_required_before_opening_raw_and_limits_use(private_nse_tmp_path):
+    file, receipt, rights, approval = private_simulation_record(private_nse_tmp_path)
     with pytest.raises(daily.ImportDenied, match="written_use_retention_pin_required"):
-        daily.inspect_archive(tmp_path / "missing.csv", receipt)
+        daily.inspect_archive(private_nse_tmp_path / "missing.csv", receipt)
     with pytest.raises(daily.ImportDenied, match="authorized_bounds"):
-        daily.inspect_archive(tmp_path / "missing.csv", receipt, rights,
+        daily.inspect_archive(private_nse_tmp_path / "missing.csv", receipt, rights,
                               **dict(approval, approved_rights_id="9" * 64))
     with pytest.raises(daily.ImportDenied, match="authorized_bounds"):
-        daily.inspect_archive(tmp_path / "missing.csv", receipt, rights,
+        daily.inspect_archive(private_nse_tmp_path / "missing.csv", receipt, rights,
                               **dict(approval, as_of=receipt.received - timedelta(microseconds=1)))
     result = daily.inspect_archive(file, receipt, rights, **approval)
     assert result.allowed_purposes == ("retrospective-research",)
@@ -94,9 +94,18 @@ def test_written_scope_required_before_opening_raw_and_limits_use(tmp_path):
         daily.replay_export(daily.export_archive(altered), file, receipt, rights, **approval)
 
 
-def test_expired_retention_stops_even_a_request_for_an_earlier_cutoff(tmp_path):
+def test_repository_paths_still_blocked_for_private_import(private_nse_tmp_path):
+    _, receipt, rights, approval = private_simulation_record(private_nse_tmp_path)
+    embedded = daily.CHECKOUT / "outputs" / "no-file-needed.csv"
+    with pytest.raises(daily.ImportDenied, match="private_files_must_stay_outside_project_checkout"):
+        daily.inspect_archive(embedded, receipt, rights, **approval)
+    with pytest.raises(daily.ImportDenied, match="private_files_must_stay_outside_project_checkout"):
+        daily.inspect_archive(private_nse_tmp_path / "missing.csv", receipt, embedded, **approval)
+
+
+def test_expired_retention_stops_even_a_request_for_an_earlier_cutoff(private_nse_tmp_path):
     file, receipt, review, approval = private_simulation_record(
-        tmp_path, rights_changes={"retain_until_utc": datetime.now(timezone.utc) - timedelta(seconds=20)}
+        private_nse_tmp_path, rights_changes={"retain_until_utc": datetime.now(timezone.utc) - timedelta(seconds=20)}
     )
     with pytest.raises(daily.ImportDenied, match="authorized_bounds"):
         daily.inspect_archive(file, receipt, review, **dict(approval, as_of=receipt.received))
@@ -110,9 +119,9 @@ def test_expired_retention_stops_even_a_request_for_an_earlier_cutoff(tmp_path):
     (lambda raw: raw + raw.splitlines()[1] + b"\n", "invalid_udiff"),
     (lambda raw: raw.replace(b"FinInstrmId", b"FinInstrmXx"), "unsupported_udiff_header"),
 ])
-def test_rejects_bad_fields_header_days_and_duplicate_contracts(tmp_path, edit, reason):
+def test_rejects_bad_fields_header_days_and_duplicate_contracts(private_nse_tmp_path, edit, reason):
     fixture, _ = daily.fixture_files(file_kind="csv")
-    file, receipt, rights, approval = private_simulation_record(tmp_path, csv_bytes=edit(fixture))
+    file, receipt, rights, approval = private_simulation_record(private_nse_tmp_path, csv_bytes=edit(fixture))
     with pytest.raises(daily.ImportDenied, match=reason):
         daily.inspect_archive(file, receipt, rights, **approval)
 
@@ -134,9 +143,9 @@ def test_raw_archive_cannot_be_relabelled_synthetic_or_modified_after_receipt(tm
         daily.checked_export(daily.export_archive(forged))
 
 
-def test_zip_requires_exact_member_and_rejects_path_traversal(tmp_path):
-    original, receipt = write_fixture(tmp_path)
-    _, _, rights, approval = private_simulation_record(tmp_path)
+def test_zip_requires_exact_member_and_rejects_path_traversal(private_nse_tmp_path):
+    original, receipt = write_fixture(private_nse_tmp_path)
+    _, _, rights, approval = private_simulation_record(private_nse_tmp_path)
     changed = BytesIO()
     with ZipFile(changed, "w") as zipped:
         zipped.writestr("../" + daily.report_name(receipt.session), b"untrusted bytes")
