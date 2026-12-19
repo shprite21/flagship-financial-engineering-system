@@ -1,0 +1,57 @@
+# HMM turnover study: fixed controls and paired inference
+
+This is a separate exploratory robustness study. It does not replace or promote the original
+historical HMM evidence or change how the existing strategy UI generates its daily targets.
+The existing engine fits once and supplies read-only copies of its causal HMM and static
+target paths. The study verifies that the unchanged daily paths reconcile to the existing
+engine run before reporting alternatives.
+
+## Reproduce
+
+From `apps/engine` in the locked FES environment:
+
+```powershell
+python -m qresearch.regime_turnover --synthetic
+python -m qresearch.regime_turnover --french-zip $localFiveIndustryDailyZip `
+  --sha256 5c06d24b3212e57f38428a2abf2869fcf61f674026b76faeba5f3c8ac8c3afa9
+```
+
+The second mode requires the matching original ZIP, not its uncompressed CSV. Obtain it
+separately from the [Kenneth R. French Data Library](https://mba.tuck.dartmouth.edu/pages/faculty/Ken.French/data_library.html),
+which permits academic-style summaries but prohibits data redistribution. Do not put the raw
+archive or daily returns in the repository. The runner selects only the daily value-weighted
+five-industry block and the fixed calendar span 2019 through 2025; it rejects missing values
+and malformed or unordered dates. Industry total returns are compounded to hypothetical
+unit-price paths for the existing account simulator. These are revised research portfolios,
+not stock quotes, verified point-in-time holdings, or executable shares. The runner never
+contacts a provider, changes a strategy, or places an order.
+
+## Frozen comparison rules
+
+- An expanding three-state HMM starts after 252 sessions, refitting every 126 from known-close
+  observations. The target choices, evidence periods and fee stresses are fixed, not picked
+  from the best realized arm. Both budget arms receive the same causal signals.
+- Daily, 5% sleeve-weight L1 no-trade band, 5-session minimum interval between *decision*
+  closes, 25% causal smoothing, and the joint control are compared. They do not guarantee a
+  holding time per asset. A band compares to the previous accepted target, not a liquidity estimate
+  or the position's drifting market weights. Suppressed decisions do not submit a fresh resize.
+- Targets are sized from the prior decision close in whole proxy units and cannot fill before
+  the next observed close. Comparing 0×, 1× and 3× commission/slippage preserves constant annual
+  short borrow. The base assumptions are 2 bp commission, 3 bp adverse slippage, and 3% short
+  borrow; these are illustrative, not broker measurements.
+- Each arm uses the same initial funding and account rules. Report observed net P&L, net Sharpe,
+  drawdown, accepted/rejected rebalances, executed turnover and average gross exposure. Exposure
+  can change across controls and budget arms, so the difference is not an alpha estimate.
+
+## Inference
+
+The primary contrast is joint control minus daily HMM at 1× costs. It uses the annualized Sharpe
+difference on paired, identical net return dates. Resample joint date blocks, then recompute
+both Sharpes inside each draw. The 20-session circular-block percentile interval is primary;
+10 and 40 sessions are assumption sensitivities. Also report paired mean-return differences
+in bp/session. An interval crossing zero does not establish a benefit. Multiplying a Sharpe
+difference by `sqrt(T)` is not a significance test: the two returns share observations,
+correlated positions, time dependence and different volatility estimates. The intervals
+are conditional on fixed fitted paths, are not multiplicity adjusted, and can be sensitive
+to dependence and historical revisions. No claim of independent validation or deployment
+readiness follows from this experiment.

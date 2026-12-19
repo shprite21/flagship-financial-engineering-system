@@ -69,7 +69,7 @@ def score_downside_forecasts(issued, dates, realized_returns):
                 observations=scores)
 
 
-def regimes(config,history,frame,cancel=lambda:False,progress=lambda *_:None):
+def regimes(config,history,frame,cancel=lambda:False,progress=lambda *_:None,*,target_observer=None):
     if cancel():
         raise InterruptedError()
     # A host may support NumPy pricing but deny a native scikit-learn library.
@@ -150,6 +150,13 @@ def regimes(config,history,frame,cancel=lambda:False,progress=lambda *_:None):
                 training_negative_frequency=training_frequency,
                 **{STRATEGIES[s]+'_budget':float(allocation[s]) for s in range(3)}))
         progress(fit_number+1,len(refits))
+    if target_observer is not None:
+        # The study observer receives independent, immutable raw target copies;
+        # existing registered controls and account output stay unchanged.
+        a, b = targets.copy(), static.copy()
+        a.setflags(write=False)
+        b.setflags(write=False)
+        target_observer(a, b)
     # Causal target smoothing/no-trade bands apply equally to both allocation arms.
     # Convex combinations preserve the original gross bound. Decision scheduling
     # suppresses whole-share retargeting between rebalance dates.
