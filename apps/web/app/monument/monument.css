@@ -585,3 +585,15 @@
 .mn-decision-marker[data-marker=entry] .mn-decision-glyph{color:var(--ce)}
 .mn-decision-marker[data-marker=exit] .mn-decision-glyph{color:var(--pe)}
 .mn-decision-marker[data-marker=horizon] .mn-decision-glyph{color:var(--muted)}
+
+
+/* Candidate ranking keeps abstention pinned and non-executable. */
+.mn-rank td small,.mn-rank th small{display:block;color:var(--muted);margin-top:2px;font-weight:normal}
+.mn-rank table.mn-rank-table{min-width:835px}
+.mn-rank-table td,.mn-rank-table th{vertical-align:top;text-align:left}
+.mn-rank-table [data-selected=true]{background:color-mix(in srgb,var(--gold),transparent 92%)}
+.mn-rank-table [data-pnl=up]{color:var(--ok)}
+.mn-rank-table [data-pnl=down]{color:var(--down)}
+.mn-rank-proof code{overflow-wrap:anywhere}
+.mn-rank-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:8px 0}
+.mn-rank-actions a{display:inline-flex;align-items:center;gap:6px;color:var(--gold)}

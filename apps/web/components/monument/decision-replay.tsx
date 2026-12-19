@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Download, X } from "lucide-react";
 import { z } from "zod";
 import type { Frame } from "@/lib/monument-tape";
+import { RankedCandidates } from "./ranked-candidates";
 
 const base="/integrations/engine/api/research/monument/decisions";
 const hash=z.string().regex(/^[0-9a-f]{64}$/);
@@ -123,6 +124,8 @@ function DecisionTimeline({issue,review}:{issue:Result["issue"];review:Result["r
 export function DecisionReplay({frame,restore,close}:{frame:Frame;restore:string;close:()=>void}){
   const dialog=useRef<HTMLDialogElement>(null);
   const [result,setResult]=useState<Result>();
+  const [ranking,openRanking]=useState<string|null>(()=>restore?
+    new URL(window.location.href).searchParams.get("candidateRank"):null);
   const [attempt,retry]=useState(0);
   const [busy,working]=useState(true);
   const [problem,fail]=useState("");
@@ -182,6 +185,16 @@ export function DecisionReplay({frame,restore,close}:{frame:Frame;restore:string
     {problem&&<p role="alert">{problem} {!issue&&<button onClick={()=>{working(true);fail("");retry(attempt+1);}}>Retry</button>}</p>}
     {busy&&!issue&&<p role="status">Freezing the decision at the current virtual close…</p>}
     {issue&&<>
+      <p><button aria-expanded={ranking!==null} aria-controls="mn-ranked-alternatives" onClick={()=>{
+        if(ranking===null)openRanking("");
+        else{
+          const url=new URL(window.location.href);
+          url.searchParams.delete("candidateRank");
+          window.history.replaceState(window.history.state,"",url);
+          openRanking(null);
+        }
+      }}>{ranking===null?"Compare ranked alternatives":"Hide ranked alternatives"}</button></p>
+      {ranking!==null&&<RankedCandidates frame={frame} restore={ranking||null}/>}
       <p>Frozen {time(issue.cutoff)} · 15-minute exit target {time(issue.horizon)}.
         One lot per leg; illustrative {money(issue.fee_paise_per_side/100)} per side and {issue.stress_ticks_per_side} adverse tick per side in stress.</p>
       <p>Illustrative scenario choice: <b>{choiceLabel(issue.illustrative_choice)}</b>.

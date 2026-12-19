@@ -14,7 +14,7 @@ from data.nse_fo import Coverage
 from data.nse_identities import Timeline
 from data.synthetic_chain import EXPIRIES, SyntheticChain
 from evidence.storage import Store, canonical
-from monument import attribution, capture_log, channel, correlation, coverage, decisions, forecasts, participation, receipts, surface, tape, variance
+from monument import attribution, candidate_rank, candidate_rank_store, capture_log, channel, correlation, coverage, decisions, forecasts, participation, receipts, surface, tape, variance
 from monument.intraday import Request as TapeRequest
 from monument.schedule import Status, inspect
 from monument.restore import Restore, restore
@@ -157,6 +157,28 @@ def routes(get_store):
         value = retrieve(db, key, decisions.export)
         return Response(value, media_type="application/json",
                         headers={"Content-Disposition": f'attachment; filename="monument-decision-{key}.json"'})
+
+    @router.post("/candidate-rank", response_model=candidate_rank.Package)
+    def issue_candidate_rank(selection: candidate_rank_store.Request, db: registry):
+        return retrieve(db, selection, candidate_rank_store.create)
+
+    @router.post("/candidate-rank/restore", response_model=candidate_rank.Package)
+    def restore_candidate_rank(selection: candidate_rank_store.Restore, db: registry):
+        return retrieve(db, selection, candidate_rank_store.restore)
+
+    @router.post("/candidate-rank/{key}/review", response_model=candidate_rank.Package)
+    def review_candidate_rank(key: Digest, selection: candidate_rank_store.Reveal, db: registry):
+        return retrieve(db, key, lambda registry, value: candidate_rank_store.review(registry, value, selection))
+
+    @router.get("/candidate-rank/{key}", response_model=candidate_rank.Package)
+    def read_candidate_rank(key: Digest, db: registry):
+        return retrieve(db, key, candidate_rank_store.read)
+
+    @router.get("/candidate-rank/{key}/export", response_class=Response)
+    def export_candidate_rank(key: Digest, db: registry):
+        value = retrieve(db, key, candidate_rank_store.export)
+        return Response(value, media_type="application/json",
+                        headers={"Content-Disposition": f'attachment; filename="monument-candidate-rank-{key}.json"'})
 
     @router.post("/variance", response_model=variance.View)
     def study_variance(selection: variance.Request, db: registry):

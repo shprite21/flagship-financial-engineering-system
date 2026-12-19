@@ -15,6 +15,7 @@ $routes = [ordered]@{
     "correlation/$key/export" = 'correlation-'
     "variance/$key/export" = 'variance-'
     "decisions/$key/export" = 'decision-'
+    "candidate-rank/$key/export" = 'candidate-rank-'
     "monitor/export/$key" = 'capture-'
     'coverage/as-of/2026-12-14T05:00:00Z' = 'reports-'
 }

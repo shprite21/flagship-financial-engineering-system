@@ -82,15 +82,17 @@ export class EngineBridge {
     const metadataOnly=['/api/research/monument/discovery','/api/research/monument/restore',
       '/api/research/monument/tapes','/api/research/monument/surfaces','/api/research/monument/forecasts',
       '/api/research/monument/attributions','/api/research/monument/breadth','/api/research/monument/correlation',
-      '/api/research/monument/variance','/api/research/monument/decisions'].includes(route)
-      || /^\/api\/research\/monument\/(forecasts|decisions)\/[0-9a-f]{64}\/reviews$/.test(route);
+      '/api/research/monument/variance','/api/research/monument/decisions',
+      '/api/research/monument/candidate-rank','/api/research/monument/candidate-rank/restore'].includes(route)
+      || /^\/api\/research\/monument\/(forecasts|decisions)\/[0-9a-f]{64}\/reviews$/.test(route)
+      || /^\/api\/research\/monument\/candidate-rank\/[0-9a-f]{64}\/review$/.test(route);
     if (route.startsWith('/api/research/monument')) {
       const prefix = '/api/research/monument/snapshots';
       const create = req.method === 'POST' && (route === prefix || metadataOnly);
       const read = req.method === 'GET' && (route === '/api/research/monument/profile' ||
         /^\/api\/research\/monument\/tapes\/[0-9a-f]{64}\/(export|frames\/([1-9]|[1-5][0-9]|60))$/.test(route) ||
         /^\/api\/research\/monument\/(surfaces|attributions)\/[0-9a-f]{64}\/export$/.test(route) ||
-        /^\/api\/research\/monument\/(forecasts|breadth|correlation|variance|decisions)\/[0-9a-f]{64}(\/export)?$/.test(route) ||
+        /^\/api\/research\/monument\/(forecasts|breadth|correlation|variance|decisions|candidate-rank)\/[0-9a-f]{64}(\/export)?$/.test(route) ||
         route === '/api/research/monument/schedule' || route === '/api/research/monument/coverage' ||
         route === '/api/research/monument/coverage/receipts' ||
         /^\/api\/research\/monument\/coverage\/as-of\/\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d{1,6})?Z$/.test(route) ||

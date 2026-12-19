@@ -230,6 +230,7 @@ export function ChartReplay({anchor, initial, close}:{
       {decision!==null && <DecisionReplay frame={visible} restore={decision} close={()=>{
         const url=new URL(window.location.href);
         url.searchParams.delete("decision");
+        url.searchParams.delete("candidateRank");
         window.history.replaceState(window.history.state,"",url);
         openDecision(null);
       }}/>}

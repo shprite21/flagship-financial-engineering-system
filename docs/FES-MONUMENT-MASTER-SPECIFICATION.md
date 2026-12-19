@@ -844,3 +844,61 @@ registration hashes the issue and limits; it does not prove that anyone made
 the registration before seeing the synthetic outcome. Success proves cash and
 quote-label mechanics only. It is not evidence of a qualifying trade, funded
 account or live risk protection.
+
+## U. Finalized development goal and second offline tranche
+
+**Adopt the final 26-section media brief as the current goal.** The objective is
+better-calibrated, executable-side NIFTY option research and explicit abstention,
+not a higher feature or trade count. FES owns computation and evidence;
+Monument owns the operational review interface. This does not supersede the
+permissions in §A or imply a finished live system. Work was audited against
+pushed commit `6d9a5f0d4149827a37b95b1ae4b476de311a5e9b` and its available
+repository, not an unknown local Windows tree. Keep this branch and add
+fast-forward commits.
+
+### U1. Consolidated requirements and acceptance
+
+| Final brief | Prior work to reuse | Current gap, implementation or next proof |
+| --- | --- | --- |
+| 1, 4, 24–26: Objective, architecture, priority and acceptance | §A–D, §R–T; frozen issues, reviews, account boundaries | P0 first: verify quote eligibility → rank or no trade → paper failure drills. Register and measure P1 statistical models before advancing. No local market or execution readiness inferred from a branch push. |
+| 2–3: Audit and external references | §B, §T and engineering evidence | [Reference matrix and regulatory/data boundary](monument-media-reference-map.md). Sources reviewed for design principles, not copied strategies or unverified claims. Existing tested tools are retained; media-only claims remain unverified. |
+| 5: Market data | Versioned chain, clocks, storage, coverage and FYERS deny gates | Offline [quote admission](monument-quote-admission.md) adds exact-fixture admission, freshness, skew and rights diagnosis. No candidate real source accepted. Select an authorized dataset with exchange and receipt times, depth, venue calendar, valid lot/tick and verified rights before historical option replay. |
+| 6: Six macro pillars | Existing FRED vintage and WDI views, rate curves and macro models | [Point-in-time economic context](macro-event-context.md) aligns **monetary policy, inflation, yield curve, growth, FX/capital flows, and business cycle**. Introduce scheduled release, pre-release consensus, first release, revisions and corrections as separate facts; do not allow macro to directly select intraday CE/PE. Dated CPI, rate expectations, RBI/Fed policy surprises, live FII/DII and other official inputs still need approved coverage. |
+| 7: Feature engines and momentum | §H; existing HMM, entropy, spot/futures, breadth, variance/correlation and cointegration research | Retain immutable examples; register incremental tests for momentum, breadth, volatility, positioning, correlation, regimes, microstructure, relative value and alternatives. [Momentum research references](monument-media-reference-map.md#momentum-and-the-nifty-paper-design) are distinct from an intraday rule. Do not use NIFTY spot as a traded volume series or infer dealer sign from OI. |
+| 8, 22: Probabilistic aggregation and paper hypothesis | Terminal spot distribution replay and prior variance study | Offline [probability audit](../research/validation/monument-probability-quality.md) reports matched Brier/log loss, warmup-only controls, reliability and unavailable/overlapping windows. It does not calibrate new models or establish edge. Register momentum, locked ATM, volatility, regime and full contract arms before a fresh real test. Add breadth/positioning/liquidity/macro/microstructure one at a time; report negative outcomes. |
+| 9–10: Pricing, Greeks, option attribution and surfaces | BSM/Black-76, inversion, option/volatility books and synthetic skew/correlation | [Exact P&L bridge](option-pnl-bridge.md) separates symmetric five-factor model repricing, signed elasticity, market residual, spread and costs. Greek residual is explicit. Advanced models, higher derivatives, synchronized real surfaces, option no-arbitrage execution and structural margin not inferred. |
+| 11: Optimal contract selection | Previously CLI-only 12-candidate synthetic rank and no-trade control | Move the existing bounded weekly/monthly strike rank into the research desk with typed same-origin evidence routes. Do not call the synthetic score calibrated expected shortfall or a recommendation. Scan all eligible real contracts only once source, coverage and constraints pass. |
+| 12: Strategy Lab | Exact same-expiry payoff, ratio unbounded tail and separate calendar survivor pricing in prior tranche | Greek/valuation bridge complements, not replaces, strategy construction. Resizable UI, risk-equivalent multi-strategy comparison, live margin and atomic multi-leg execution remain open. |
+| 13–14, 19, 21: Trade Hunt, replay, execution, controls and UI | Frozen CE/PE decision, synthetic quote-side replay, explicit paper caps, timeline and browser QA | Expose ranked alternatives in the existing modal; register issue before separately revealing outcomes. Extend offline paper failure/restart behavior. No continuous real signal, guaranteed stop, broker lifecycle, inferred order acknowledgment, actual position reconciliation or live permission. |
+| 15–17, 23: Research roles, discovery, registry and AI | Existing projects, Survival, append-only exports, local factory/compute; six workstreams | Reuse recorded research owners and rejected runs. External orchestration or arbitrary runtime code is not part of this release. Separate calibration, chronology, outcome and promotion. Record which benchmark ran, not how many candidates were merely enumerated. |
+| 18: Multi-strategy capital | Portfolio allocation, equity paper ledgers and retained backtest studies | Shared options capital/Greeks and actual margin, correlation and live books remain separate. No change to production defaults. |
+| 20: Broader FES equity | Portfolio, fundamentals, cross-sectional research and filing-date records | Preserve optional cash-equity multiples of five where applicable, not exchange options lots. Do not prioritize this over options data and risk validation. |
+
+### U2. Delivery sequence and stop conditions
+
+1. **P0, synthetic mechanics:** fail closed on stale or altered fixtures;
+   explicit quote provenance, rank and no-trade; immutable reveal; missing or
+   recovered exits; deterministic cap and accounting with no broker connection.
+   Verify typed API, browser and canonical offline exports before shipping.
+2. **P0, actual source and paper readiness:** obtain current written permitted
+   purpose, retention, and the rights to derive and use the data. Verify a
+   small authorized quote/receipt sample, clock offset, contract/lot/history
+   and coverage. Current FYERS restrictions remain; static IP alone neither
+   establishes rights nor enables submission. Missing data, closed sessions
+   and rejected quantities must fail closed. Then test idempotence, partial
+   fills, rejected orders, session restarts and deterministic reconciliation
+   in a properly authorized paper environment. The synthetic rehearsal is not
+   that environment.
+3. **P1, market validation:** predeclare paired net INR per eligible
+   opportunity (count abstentions), missing/no-entry/unpriced rates and lower
+   bounds, calibrated probabilities, costs/latency stress and uncertainty.
+   Use genuinely uninspected chronological data and an independent forward
+   shadow. No signal if insufficient or unstable. This gate precedes adding
+   unvalidated indicator mixes and any promotion discussion.
+4. **P2–P4:** scale the strike/expiry and structure universe only after
+   verifying quotes, margin and execution assumptions. Model registry,
+   advanced volatility, macro and wider equity context should earn their place
+   through independent comparisons. No AI role can approve or issue orders.
+
+These additions supplement the dated tranche in §T; exact verification,
+remaining work and source limitations are recorded in the progress checkpoint.

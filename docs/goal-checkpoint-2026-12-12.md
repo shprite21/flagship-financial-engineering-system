@@ -447,3 +447,55 @@ NIFTY paper readiness, native installed host, or broker reconciliation was
 established. The next independent dependency is the authorized quote/clock
 manifest and a registered chronological test, while retaining synthetic
 operational regressions.
+
+## 19 December 2026 · Final brief, quote/evidence workflow tranche
+
+**Baseline:** `6d9a5f0d4149827a37b95b1ae4b476de311a5e9b`, continuation on
+`dot/fes-monument-master-expansion-20261219`. The [master goal and current
+crosswalk](FES-MONUMENT-MASTER-SPECIFICATION.md#u-finalized-development-goal-and-second-offline-tranche)
+include the final 26-section brief. This audit is of the published repository
+and owner-supplied consolidated media; a local Windows checkout and original
+media were not independently inspected.
+
+- **Quote-to-rank:** research-only routes make existing 12-candidate
+  weekly/monthly ranking visible from Decision Replay. Issue and review remain
+  separate; restored exports must match stored synthetic source and digest.
+  Every unavailable candidate retains its reason. No trade (zero) remains
+  visible, including when no candidate passes the fixture gates. Browser
+  state/disclosure and native download naming are separate checks.
+- **Quote admission:** exact synthetic fixture identity, causal clocks,
+  receipt delay, book skew and individual eligibility. A canonical but
+  altered/rehashed fixture is rejected. The stale reference contained 42
+  received quotes, 41 eligible and a blocked full set. No audited source
+  qualified as a real-market capture. [Source matrix](monument-quote-admission.md).
+- **Paper rehearsal:** content-addressed staged checkpoints and simulated
+  entry outage, stale/lost bid and in-window recovery. No entry releases risk;
+  stale/missing exits retain the one lot with no realized P&L; recovery uses
+  the next eligible bid. A fresh process replays exactly and rejects tampered,
+  cross-plan and rollback checkpoints. [Scenarios and scope](../research/engine-improvements/paper-rehearsal/README.md).
+- **Macro:** [six-pillar offline context](macro-event-context.md) separates
+  first publication, receipt, consensus and later revisions/cancellation.
+  Synthetic fixture reproduced byte-for-byte. No signal coupling or provider.
+- **Probability:** [offline audit](../research/validation/monument-probability-quality.md)
+  records matched Brier and log loss, reliability bins and availability, with
+  uniform and pre-evaluation controls. The default synthetic replay had only
+  one or two nonoverlapping return windows per horizon, insufficient for
+  calibration or an economic conclusion.
+- **Pricing:** [exact five-factor P&L bridge](option-pnl-bridge.md)
+  reconciles model effects, quote residuals, bid/ask and fees. The synthetic
+  arithmetic fixture is ₹715 gross, ₹675 net and ₹668.50 after tick stress.
+  Signed market/model elasticity and local Greek approximation are distinct.
+
+Verification at handoff: the focused integration run covered engine modules
+and the active API, web/Monument gateway tests (107), TypeScript, production
+build and 12 desktop route/filename cases. Chromium checked both Decision
+Replay and the ranked alternatives flow on build
+`08ab6cfe-fc9b-48db-9eac-6cbe388217ce`. The latter compared 12
+synthetic alternatives, ranked none above its preset gates, and verified
+freeze, separate review, canonical export, bookmark reload, 12 warm-up
+rejections, and a refused order route. Ranked issue
+`cd114218966407afa97c3611a868dcd1b3ffa6ea7370ea6c0cbe3170747c7eae`,
+review `246df566cf31417ecb791b53b4e205225a22a734cad2b6fd55b267655b6c6822`.
+Source rights, genuine out-of-sample signal quality, broker reconciliation and
+native installed launch are not established by these tests. Execution is
+disabled; the no-trade outcome is intentional.
