@@ -82,3 +82,45 @@ available locally and match the original fingerprints. The
 retained filenames. No substitute price panel, fresh vendor download,
 public proxy, or historical receipt can certify the exact run. Keep
 both source files and detailed execution/account outputs out of Git.
+
+## Run the frozen study
+
+From the repository root with the original locked engine environment, inspect the
+protocol and the already published archival comparison without opening any
+private inputs:
+
+```sh
+python research/validation/hmm_exact/run.py inspect
+python research/validation/hmm_exact/archive_check.py
+```
+
+For the new study, keep the two original private files and the supplied
+publication attestation outside this checkout. Fetch the exact branch so
+Git recognizes the immutable publication commit. Invoke the locked engine
+Python from the repository root, substituting your private local paths:
+
+```powershell
+& 'apps/engine/.venv/Scripts/python.exe' research/validation/hmm_exact/run.py score `
+  --snapshot 'C:/path/to/private/adj_close.csv' `
+  --manifest 'C:/path/to/private/manifest.json' `
+  --freeze 'research/validation/hmm_exact/study-freeze.json' `
+  --publication-receipt 'C:/path/to/private/FES-HMM-Factorial-Publication-Receipt.json' `
+  --output 'C:/path/to/private/hmm-factorial-aggregates.json'
+```
+
+Don't generate a new freeze to bypass a mismatch. The freeze pins the policy
+grid, formal accounting, inference, dependency lock, and archived controls.
+The attestation gives the exact GitHub commit containing that freeze and the
+observed publication clock. The runner checks the Git object locally; a
+self-written time or unpublished commit is not independent publication proof.
+The scorer validates hashes and matches the old daily return paths (0, 5, 10 bp)
+and 5 bp turnover before evaluating new cells. It writes a new aggregate file
+only, with no private price rows, position paths, or daily returns. Expect an
+offline batch, not an interactive request: all 27 configurations, distinct fee
+re-executions, and 64 placebo pairs are retained. Re-executed fees can alter
+whole-share quantities. Report break-even as exact tested zeroes or adjacent
+tested fee brackets, not an interpolated root.
+
+The new factorial remains unscored until both original inputs are matched.
+The archival comparator is useful immediately and is already separate from the
+new experiment.

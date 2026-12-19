@@ -288,6 +288,8 @@ def exact_replay(snapshot, manifest, publication, freeze_digest):
                 "max_drawdown_percent": metric["max_drawdown_percent"],
                 "total_execution_cost": metric["commission"] + metric["slippage"],
                 "total_borrow_cost": metric["borrow"],
+                "annual_execution_cost_drag_bps": float(ledger.execution_cost_fraction.mean() * 252 * 10000),
+                "annual_borrow_cost_drag_bps": float(ledger.borrow_cost_fraction.mean() * 252 * 10000),
                 "accepted_rebalances": metric["accepted_rebalances"],
                 "rejected_rebalances": metric["rejected_rebalances"],
                 "executed_fee_bps": fee,
@@ -475,6 +477,8 @@ def main(argv=None):
                              "registered_specs": list(map(trial_key, settings(study))),
                              "primary": study["grid"]["primary"], "economic_hurdles": study["success"]}).decode(), end="")
         else:
+            if flags.output.resolve().is_relative_to(ROOT):
+                raise ValueError("Keep the run output outside the repository.")
             if flags.output.exists() or flags.output.is_symlink():
                 raise ValueError("Choose a new aggregate output file; existing results are not overwritten.")
             publication = check_frozen(flags.freeze, flags.publication_receipt)
