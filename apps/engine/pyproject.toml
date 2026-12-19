@@ -72,7 +72,7 @@ include = [
 ]
 
 [tool.setuptools.package-data]
-monument = ["nifty-reports-v1.json", "nifty-receipts-v1.json"]
+monument = ["nifty-reports-v1.json", "nifty-receipts-v1.json", "variance-protocol-v1.json"]
 qresearch = ["source-manifest.json", "cpp/*.cpp", "cpp/*.hpp"]
 qmodules = ["native/source-manifest.json", "native/CMakeLists.txt", "native/simulation/core/*.hpp", "native/simulation/cpu/*.cpp", "native/simulation/cuda/*.cu", "native/simulation/experiments/*.cpp", "native/tests/*.cpp", "native/research/*.py"]
 

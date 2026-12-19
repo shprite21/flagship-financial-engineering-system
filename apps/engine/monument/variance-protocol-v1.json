@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "name": "monument-variance-study-v1",
+  "scope": "Synthetic only. The daily index is an independent experiment with 50 fictional constituents, separate from any selected option chain. NO SIGNAL. No strategy, orders, capital, trading costs, deployment, calibration or profitability conclusions.",
+  "questions": [
+    "Does HAR with index IV, member dispersion and a prior-only high-variance state reduce next-session QLIKE against EWMA?",
+    "Do matched implied correlation, implied minus realized correlation and constituent IV divergence reduce QLIKE beyond HAR and index IV?"
+  ],
+  "source": "320 fictional Monday to Friday sessions from 2025-09-01, 03:45–10:00 UTC. No holidays. Seed 41972. Fixed membership SIM-01 through SIM-50. Frozen synthetic breadth float weights, daily reset. Correlated shocks to constituent prices with persistent variance and correlation, noisy forward ATM option proxies. 64-week scenario, no provider data.",
+  "target": "From the prior 10:00 UTC close through the next scheduled close, sum squared log returns across one overnight interval and 25 fifteen-minute intervals. Report overnight separately. Compare total variance without annualization. Only information received through prior close. No forward fill.",
+  "options": "Synchronous normalized forward-ATM call premium per spot, zero rates and dividends. 1% either side, size 50. Exact T to next close, also linear total variance from 0.5T and 1.5T. ACT/365F. Maximum quote age 3 s, receipt by cutoff. No partial basket recomputation. Realized pairs over last 20 close returns using implied exposures. Dated results and counts including missing arms.",
+  "selections": {
+    "window": [
+      "rolling",
+      "expanding"
+    ],
+    "scenario": [
+      "complete",
+      "late"
+    ]
+  },
+  "stress": "SIM-01 option received after cutoff every eighth origin including session 160. Drop unavailable derived features. Retain index IV. No imputation. Report maximal eligible and common samples. No inference across missing dates.",
+  "split": "160 formation sessions. Sessions 161–240 validation and 241–320 reserved synthetic walk-forward. Refit after every 20 observations. Trailing 160 sessions or expanding. Train labels must close by issue. No overlapping targets. Fixed parameters and arms, no tuning, no deletion of trials.",
+  "models": [
+    "last",
+    "historical",
+    "ewma",
+    "garch",
+    "har",
+    "iv",
+    "har_iv",
+    "regime",
+    "correlation",
+    "spread",
+    "divergence",
+    "joint",
+    "bracket"
+  ],
+  "estimation": "Last RV, trailing 22-session mean RV, EWMA on squared close log returns with decay 0.94 and initial first five mean, variance-target GARCH(1,1) from the existing econometrics fitter. HAR levels regression uses trailing 1/5/22 RV. Compare exact IV total variance directly and as a HAR covariate. Add current weighted return dispersion and above prior 60-day RV median indicator for regime. Separately add implied correlation, implied minus realized, weighted member minus index IV on the total sigma scale, all three jointly, or all three with bracketed marks. Normalize regressors using training rows only. Suppress nonpositive or nonfinite variance, invalid fit or rank failure, fewer than 60 eligible regressions. Keep failures. No fallback.",
+  "loss": "log(forecast variance) + observed RV / forecast variance. Lower is better. Report common MAE, bias, individual counts, mean paired QLIKE differences vs EWMA except correlation, spread, divergence, joint and bracket vs HAR + direct index IV. Include matched means by current regime. Do not use validation for selection.",
+  "uncertainty": "Descriptive 95% Bartlett HAC with lag 5 and circular block mean percentile intervals at 5 and 10 sessions using seed 41973 and 1000 draws, only for contiguous nonconstant samples of at least 60. Two-sided p-values BY adjusted over all 96 nonbenchmark comparisons (12 contrasts x 2 windows x 2 scenarios x 2 splits), conservative padding with ones. Weak dependence needed, low power. No promotion rule.",
+  "evidence": "Freeze before first outcome. Verify by independent reconstruction and negative cases including future perturbations, overlap, invalid HAR/GARCH, quote gaps, mismatched exports, browser recovery and fresh-process replay."
+}

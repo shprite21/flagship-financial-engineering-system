@@ -34,6 +34,8 @@ In Deployments, order-level transaction costs are derived from the verified pape
 
 Flagship Financial Engineering System is the single active system. Open Research evidence for the four module workbenches and the retained study results. Historical `q21`, `flagship` and `evidence` identifiers preserve compatibility with stored data, imports and scripts. The earlier standalone projects remain references; new capabilities belong here.
 
+The desktop [correlation lab](monument-chain.md#correlation-lab) uses the same two fictional membership cases. [Panel generation](../apps/engine/data/correlation_panel.py) keeps synthesized minute marks and option quotes separate from published chain history. Python owns [realized covariance and simulation](../apps/engine/monument/dependence.py), [matched maturity analysis](../apps/engine/monument/implied_dependence.py) and [reconstruction](../apps/engine/monument/correlation.py). The local evidence store accepts a new immutable `monument_correlation_v1` type without a schema migration. Each record embeds its chain, inputs, calculation identity and outputs. The desktop request selects parameters only. The client validates clocks, dimensions, coverage and matched identity before plotting. No strategy or account reads this study.
+
 ## Service boundaries
 
 | Component | Responsibility |

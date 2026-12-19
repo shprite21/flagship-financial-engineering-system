@@ -14,6 +14,8 @@ Select a call or put and choose **Replay charts** to [compare a synthetic hour](
 
 Choose **Market breadth** on a complete chain to [compare two fictional +0.5% index moves](docs/monument-chain.md#market-breadth). In one, 42 stocks rise. In the other, only eight do. Select a heatmap cell to inspect the trades behind a contribution or delay the largest member’s closing trade to see what remains unexplained.
 
+Open **Correlation lab** to [compare implied and realized correlation](docs/monument-chain.md#correlation-lab) in those synthetic baskets. Inspect individual pairs, switch maturities, delay a member or simulate how much diversification 50 equal stocks provide. All calculations are descriptive and execution stays disabled.
+
 At minute 30 choose **Spot forecast** to [compare three distribution forecasts](docs/monument-chain.md#spot-forecast) for the synthetic index. Reveal later closes to see which predictions matured. The chart stays at the original forecast time. You can save the forecasts and the scored review separately.
 
 Choose **Signal breakdown** inside the forecast to [inspect five-minute momentum](docs/monument-chain.md#signal-breakdown) and see why the replay abstains. In the separate manual example, changing the component weights shows how much opposing inputs cancel.

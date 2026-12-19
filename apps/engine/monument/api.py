@@ -14,7 +14,7 @@ from data.nse_fo import Coverage
 from data.nse_identities import Timeline
 from data.synthetic_chain import EXPIRIES, SyntheticChain
 from evidence.storage import Store, canonical
-from monument import attribution, capture_log, channel, coverage, forecasts, participation, receipts, surface, tape
+from monument import attribution, capture_log, channel, correlation, coverage, forecasts, participation, receipts, surface, tape, variance
 from monument.intraday import Request as TapeRequest
 from monument.schedule import Status, inspect
 from monument.restore import Restore, restore
@@ -139,6 +139,34 @@ def routes(get_store):
             if str(exc) == "Artifact unavailable or wrong type":
                 raise HTTPException(404, "Snapshot unavailable in this profile.") from None
             raise HTTPException(409, "Snapshot integrity check failed.") from None
+
+    @router.post("/variance", response_model=variance.View)
+    def study_variance(selection: variance.Request, db: registry):
+        return retrieve(db, selection, variance.create)
+
+    @router.get("/variance/{key}", response_model=variance.View)
+    def read_variance(key: Digest, db: registry):
+        return retrieve(db, key, variance.read)
+
+    @router.get("/variance/{key}/export", response_class=Response)
+    def export_variance(key: Digest, db: registry):
+        value = retrieve(db, key, variance.export)
+        return Response(value, media_type="application/json",
+                        headers={"Content-Disposition": f'attachment; filename="monument-variance-{key}.json"'})
+
+    @router.post("/correlation", response_model=correlation.View)
+    def study_correlation(selection: correlation.Request, db: registry):
+        return retrieve(db, selection, correlation.create)
+
+    @router.get("/correlation/{key}", response_model=correlation.View)
+    def read_correlation(key: Digest, db: registry):
+        return retrieve(db, key, correlation.read)
+
+    @router.get("/correlation/{key}/export", response_class=Response)
+    def export_correlation(key: Digest, db: registry):
+        value = retrieve(db, key, correlation.export)
+        return Response(value, media_type="application/json",
+                        headers={"Content-Disposition": f'attachment; filename="monument-correlation-{key}.json"'})
 
     @router.post("/breadth", response_model=participation.View)
     def study_breadth(selection: participation.Request, db: registry):

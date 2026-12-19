@@ -96,10 +96,10 @@ test('Monument exposes no orders, mutations of retained chains or unknown paths'
   }
 });
 
-test('Breadth accepts only bounded study selections and scoped reads',async()=>{
+for(const study of ['breadth','correlation','variance'])test(study+' accepts only bounded study selections and scoped reads',async()=>{
   const bridge=new EngineBridge();
   bridge.start=()=>assert.fail('unexpected engine request');
-  const path='/api/research/monument/breadth', stored=path+'/'+'b'.repeat(64);
+  const path='/api/research/monument/'+study, stored=path+'/'+'b'.repeat(64);
   const response={once(){},writeHead(status){this.status=status;},end(){}};
   for(const [method,url] of [['GET',path],['POST',stored],['GET',stored+'/orders'],
     ['GET',stored+'?raw=1'],['GET',stored+'/export?live=true'],['POST',path+'/import']]){

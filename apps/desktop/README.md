@@ -33,6 +33,8 @@ Each output is under `outputs/verification/<name>`. Keep its DLLs, license and m
 
 ## Independent checks
 
+At the repository root run `& ./research/validation/verify_monument_downloads.ps1` in a fresh PowerShell process. It compiles the standalone [filename check](MonumentDownload.cs) and tests the ten local JSON download routes, including attribution, breadth, correlation and variance exports. The host separately requires the active loopback origin. A digest in a route must match the suggested filename. Dated report URLs carry a timestamp, so only the report filename format can be checked before download.
+
 From `apps/web` use the existing local Playwright module and Edge for the browser steps. The tests never need an account.
 
 ```powershell
@@ -41,7 +43,7 @@ node scripts/verify-desktop-session.mjs
 node scripts/verify-desktop-session.mjs --fes-first
 ```
 
-The browser commands print a fresh profile's `browser` directory. Its parent contains the readiness and shutdown receipts. Use those two parent paths as `$one` and `$two`. From the checkout root run the independent reader against both builds.
+The browser commands print a fresh profile's `browser` directory. Each run downloads the synthetic correlation study, checks its suggested name and verifies its link to the snapshot. Its parent directory contains the readiness and shutdown receipts. Use those two parent paths as `$one` and `$two`. From the checkout root run the independent reader against both builds.
 
 ```powershell
 & apps/engine/.venv/Scripts/python.exe -B research/validation/verify_desktop_build.py "outputs/verification/$first" "outputs/verification/$second" --sessions $one $two

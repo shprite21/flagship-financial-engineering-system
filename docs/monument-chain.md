@@ -34,6 +34,36 @@ Each member has two simulated trade prints per minute. VWAP equals total traded 
 
 Choose **Export both cases** with and without the delay. Each export includes the original synthetic snapshot. From `apps/engine` run `& ./.venv/Scripts/python.exe -B -m monument.participation $file` with either absolute download path. The verifier requires matching sources and checks canonical bytes after recomputing both panels. Add `--breadth $file` to the [offline package command](#offline-replay-package) with the corresponding snapshot. After the development and production browser runs, use `& $py -B research/validation/audit_monument_breadth.py $developmentProfile $builtProfile` at the repository root. This separate NumPy calculation reads the individual trade records and verifies coverage, clocks, weights, sector reconciliation, the paired perturbation and time series with absolute numeric tolerance 10⁻⁹.
 
+## Correlation lab
+
+On a complete synthetic chain, open **Correlation lab** in the desktop toolbar. The selected weekly or monthly expiry sets the initial term. The experiment reuses the snapshot’s UTC cutoff, terminal spot and rate. It generates a separate set of hypothetical forward-ATM calls on the index and the 50 fictional [breadth](#market-breadth) members. It does not infer exchange quotes from the chain, estimate a model-free variance strip or authorize trading.
+
+1. Select **Weekly**, **12 days** or **Monthly**. Compare implied correlation with the realized correlations of the same pairs, using the same weights. Click a chart minute or use the UTC selector. Choose a stock tile for its weight and bid, mid and ask IVs. Each sector row shows the cap-weighted mean IV and weighted standard deviations of annual IV, 20-minute price returns and one-minute sample volatility.
+2. Change **Broad move** to **Concentrated move**. The index still gains 0.5% over the last five minutes. The two cases have the same simulated IV inputs at the final cutoff and different return histories. A change in the spread need not originate in the options.
+3. Under **Pair matrix**, inspect a cell or select a row and column. Expand the row for all 50 values. Sample correlation is singular with only 20 returns. Switch to **25% shrinkage** and compare the rank, eigenvalue and pair correlations. This is a fixed sensitivity exercise with no fitted shrinkage intensity.
+4. Choose **Stale SIM-01 call**, **Late SIM-01 close** or **Excess index IV**. Return to the preceding minute to compare the original window. A stale call leaves the realized matrix available. A missing close also removes the matrix. Both leave 49 eligible names and 90% of weight for the final implied calculation, so no basket estimate is displayed. An excessive index IV preserves the raw result and diagnostics. **Complete** restores the original quote scenario.
+5. Open **Equal-stock simulator** and run a case. Use 1–200 stocks, 0–100% annual volatility in whole percentage points and a common correlation with up to four decimal places. The exact negative bound has a separate control. The plot and export reflect the last applied values.
+
+### Correlation calculation
+
+Fictional weights are opening price times free float shares divided by total opening float capitalization. Membership and floats must already be known throughout the lookback. Weights are fixed from the beginning of the five-minute demonstration. A deterministic prehistory around nominal prices precedes the ten minutes of synthetic trade records. The second print in each minute supplies that minute’s mark. The earlier observations never use subsequent returns. The experiment uses 26 consecutive UTC marks for six overlapping windows of 20 simple returns in one fictional session. Prices must be positive, received by the minute end and at most three seconds old.
+
+Let Σ be the sample covariance with divisor 19. Shrinkage replaces it by 0.75Σ + 0.25 diag(Σ). For the unshrunk calculation, wᵀΣw must also equal sample variance of the 20 one-minute fixed-weight portfolio returns. This convention differs from a buy-and-hold index over the entire lookback. Realized quantities are per minute. The 20-minute dispersion uses endpoint price returns. Sector statistics normalize only within a fully eligible sector. No full-index estimate uses redistributed missing weight.
+
+For each quote the forward is S exp(rT), with zero dividend yield and ACT/365F time measured at the observation cutoff. Strike equals forward. Require a positive uncrossed bid and ask, positive displayed size, spread at most 10% of mid, event no later than receipt, receipt by cutoff and age at most three seconds. For each price C, solve σ = 2Φ⁻¹((1+C/S)/2)/√T. At 12 days interpolate σ²T linearly between the two expiries, then divide by target maturity and take the square root. Reject missing brackets or decreasing total variance. The quote age range includes rejected quotes.
+
+For exposures xᵢ = wᵢ σᵢ, diagonal variance D = Σ xᵢ² and pair denominator B = 2 Σ_{i<j} xᵢ xⱼ over distinct unordered pairs. The displayed proxy is (σ² index − D)/B. For the comparison, average realized pair correlations with weights 2 xᵢ xⱼ / B using those same IV exposures. The separate historical average uses sample standard deviations. A denominator ≤10⁻¹⁴ for IV or ≤10⁻¹⁶ for historical risk suppresses the estimate. A member sample variance ≤10⁻¹⁶ prevents correlation estimation. A correlation matrix eigenvalue below −10⁻¹⁰ fails the PSD check. Rank counts eigenvalues above 10⁻¹⁰.
+
+The index volatility must fit between max(0, 2 max xᵢ − Σ xᵢ) and Σ xᵢ. The common-correlation interpretation additionally requires −1/(N−1) ≤ ρ ≤ 1 for N > 1. A failure retains the diagnostic and withholds the estimate and spread. The equal-weight recalculation holds index IV fixed. Opposite bid and ask scenarios assess price sensitivity without assigning probabilities or claiming attainable fills.
+
+For equal exposures σ/N, summing N diagonal and N(N−1) off-diagonal entries gives σ index = σ √((1 + (N−1)ρ)/N). Before running the simulator, predict the effects of changing correlation to 0 and 1. With 50 stocks at 25%, these give 3.5355% and 25%. At 0.40 the result is 16.0468%. The exact singular lower bound gives zero. One stock retains its own volatility with no correlation parameter.
+
+### Replay a correlation study
+
+Use **Export study**. From `apps/engine`, run `& ./.venv/Scripts/python.exe -B -m monument.correlation $file` with the absolute download path. The verifier checks canonical bytes and rebuilds the evidence, including each input window, from the recorded selection and synthetic snapshot with matching Python, NumPy and source versions. A bookmark with `snapshot` and `correlation` IDs reopens the stored study in the same profile. If evidence is missing, retry or rebuild the default selection from the snapshot. Preserve exported inputs for other profiles.
+
+Add `--correlation $file` to the [offline replay command](#offline-replay-package) with its matching snapshot. After running the development and built browser checks, run `& $py -B research/validation/audit_monument_correlation.py $developmentProfile $builtProfile` from the repository root. This independent reader solves discounted call prices by root finding and checks the matrices, interpolated IVs, coverage, stresses and simulator against the exported inputs. The forward IV proxy and the trailing return window have different horizons. No claim of predictive skill follows from this comparison.
+
 ## Linked chart replay
 
 Select a contract in a complete synthetic expiry and choose **Replay charts**. For a blocked book, use **Restore quotes** first. The chart opens at minute 30 of a simulated hour. The original chain stays frozen at its own cutoff. No authenticated feed, historical intraday series or execution is involved.
@@ -193,6 +223,9 @@ The browser uses the same-origin prefix `/integrations/engine/api/research/monum
 | POST `/breadth` | Save paired cases from `{"anchor":"<snapshot ID>","late":false}`. Set late to true for the missing closing trade |
 | GET `/breadth/{id}` | Recompute and reopen a saved pair in this profile |
 | GET `/breadth/{id}/export` | Canonical study including original chain, version, synthetic inputs and results |
+| POST `/correlation` | Save an ATM study with `{"anchor":"<snapshot ID>","shape":"broad","stress":"base","shrink":false,"simulation":{"names":50,"volatility_pct":25,"rho_bp":4000}}`. Alternate shape `concentrated`. Alternate stresses `stale`, `late`, `high_index`. Use null for the exact negative bound or the single-stock case |
+| GET `/correlation/{id}` | Verify and reopen an immutable study |
+| GET `/correlation/{id}/export` | Download the canonical study with the original chain, members and experimental books |
 | POST `/surfaces` | JSON with only `anchor` set to a complete synthetic snapshot ID. Returns the study ID, quoted nodes, fit diagnostics and nine term slices |
 | GET `/surfaces/{id}/export` | Canonical study, complete weekly and monthly packages and calculation identity |
 

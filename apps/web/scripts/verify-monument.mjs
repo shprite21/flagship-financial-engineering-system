@@ -77,6 +77,12 @@ try{
   assert.equal((await post(origin,'/tapes',{extra:'x'.repeat(1024)})).status,413);
   assert.equal((await post('https://example.invalid','/tapes',{})).status,403);
   assert.equal((await post(origin,'/surfaces',{extra:'x'.repeat(1024)})).status,413);
+  assert.equal((await post(origin,'/correlation',{extra:'x'.repeat(1024)})).status,413);
+  assert.equal((await post('https://example.invalid','/correlation',{})).status,403);
+  assert.equal((await post(origin,'/correlation',{provider:'live'})).status,422);
+  assert.equal((await post(origin,'/variance',{extra:'x'.repeat(1024)})).status,413);
+  assert.equal((await post('https://example.invalid','/variance',{})).status,403);
+  assert.equal((await post(origin,'/variance',{window:'rolling',scenario:'live'})).status,422);
   assert.equal((await post('https://example.invalid','/surfaces',{})).status,403);
   assert.equal((await post(origin,'/surfaces',{anchor:'0'.repeat(64),provider:'live'})).status,422);
   assert.equal((await post('https://example.invalid','/forecasts',{})).status,403);
@@ -197,6 +203,202 @@ try{
     await paired.waitFor({state:'hidden'});
     assert.equal(breadthID(),null);
     assert.equal(id(),original);
+    const {correlation_ms,verifiedCorrelation}=await verifyCorrelation();
+    const variance=await verifyVariance();
+    async function verifyVariance(){
+      const start=performance.now();
+      if(width===recoveryWidth)await page.route('**/monument/variance',
+        route=>route.fulfill({json:{classification:'invalid'}}),{times:1});
+      await button('Variance study').focus();
+      await page.keyboard.press('Enter');
+      const panel=page.getByRole('dialog',{name:'Variance study',exact:true});
+      const current=()=>new URL(page.url()).searchParams.get('variance');
+      if(width===recoveryWidth)await button('Retry variance study').click();
+      const table=panel.getByRole('table',{name:'Forecast comparison'});
+      await table.waitFor();
+      const ms=performance.now()-start;
+      const key=current();
+      assert.match(key,/^[0-9a-f]{64}$/);
+      assert.equal(await table.locator('tbody tr').count(),13);
+      await panel.getByLabel('Evaluation sample').getByText('77 / 80').waitFor();
+      const screenshot=async label=>page.screenshot({path:path.join(output,width+'-variance-'+label+'.png'),animations:'disabled'});
+      await screenshot('reserved');
+      assert.ok(await panel.evaluate(el=>el.scrollWidth<=el.clientWidth+1&&el.scrollHeight<=el.clientHeight+1),
+        'Variance study exceeds viewport');
+      const save=async(window,scenario)=>{
+        const event=page.waitForEvent('download');
+        await panel.getByRole('link',{name:'Export forecasts',exact:true}).click();
+        const download=await event;
+        assert.equal(download.suggestedFilename(),'monument-variance-'+current()+'.json');
+        const dest=path.join(output,width+'-variance-'+window+'-'+scenario+'.json');
+        await download.saveAs(dest);
+        const bytes=await readFile(dest);
+        assert.ok(!bytes.includes(engine.token));
+        const item=JSON.parse(bytes);
+        assert.equal(item.id,current());
+        assert.deepEqual(item.body.study.request,{window,scenario});
+        assert.equal(item.body.study.matches.length,160);
+        assert.equal(item.body.study.execution,'disabled');
+        return dest;
+      };
+      const file=await save('rolling','complete');
+      if(width===1440){
+        const result=JSON.parse(execFileSync(python,['-B','-m','monument.variance',file],
+          {cwd:engineDir,windowsHide:true}));
+        assert.equal(result.id,key);
+        assert.deepEqual(result.common,[80,77]);
+      }
+      await button('Joint model').click();
+      await button('First gap').click();
+      await panel.getByText(/Variance outside model range/).waitFor();
+      await panel.getByText(/Gaps between eligible dates/).waitFor();
+      await screenshot('gap');
+      await button('Validation').click();
+      await panel.getByLabel('Evaluation sample').getByText('80 / 80').waitFor();
+      const slider=panel.getByLabel('Target observation');
+      await slider.press('Home');
+      assert.equal(await slider.inputValue(),'1');
+      await panel.getByText('Training window, inputs and calculation record').click();
+      await panel.getByRole('table',{name:'Training coefficients'}).waitFor();
+      await panel.getByText(/Training sessions 1–160/).waitFor();
+      await panel.getByText('Training window, inputs and calculation record').click();
+      await panel.getByText('Protocol, limitations and all target dates').click();
+      assert.equal(await panel.getByRole('table',{name:'All target dates'}).locator('tbody tr').count(),80);
+      await panel.getByText('Protocol, limitations and all target dates').click();
+      await select('Variance coverage','late');
+      await table.waitFor();
+      await button('Implied correlation').click();
+      await button('First gap').click();
+      await panel.getByText(/Missing member IV/).waitFor();
+      await panel.getByText(/90% stock weight/).waitFor();
+      await save('rolling','late');
+      await select('Variance training','expanding');
+      await table.waitFor();
+      await save('expanding','late');
+      await select('Variance coverage','complete');
+      await table.waitFor();
+      await save('expanding','complete');
+      const latest=current();
+      assert.notEqual(latest,key);
+      await page.reload();
+      await table.waitFor();
+      assert.equal(current(),latest);
+      assert.equal(await panel.getByLabel('Variance training').inputValue(),'expanding');
+      await page.keyboard.press('Escape');
+      await panel.waitFor({state:'hidden'});
+      assert.equal(current(),null);
+      assert.equal(id(),original);
+      return {ms,key,latest};
+    }
+    async function verifyCorrelation(){
+      const studyStart=performance.now();
+      if(width===recoveryWidth)await page.route('**/monument/correlation',
+        route=>route.fulfill({json:{classification:'unexpected'}}),{times:1});
+      await button('Correlation lab').focus();
+      await page.keyboard.press('Enter');
+      const lab=page.getByRole('dialog',{name:'Correlation lab',exact:true});
+      const corrID=()=>new URL(page.url()).searchParams.get('correlation');
+      if(width===recoveryWidth)await button('Retry study').click();
+      const rates=lab.getByLabel('Correlation estimates');
+      await rates.getByText('0.4071',{exact:true}).waitFor();
+      const correlation_ms=performance.now()-studyStart;
+      const full=corrID();
+      assert.match(full,/^[a-f0-9]{64}$/);
+      const dimensions=async()=>assert.ok(await lab.evaluate(el=>el.scrollWidth<=el.clientWidth+1&&
+        el.scrollHeight<=el.clientHeight+1),'Correlation view exceeds desktop viewport');
+      const captureLab=async name=>page.screenshot({path:path.join(output,width+'-correlation-'+name+'.png'),animations:'disabled'});
+      await captureLab('overview');
+      await dimensions();
+      const saveLab=async name=>{
+        const event=page.waitForEvent('download');
+        await lab.getByRole('link',{name:'Export study',exact:true}).click();
+        const dest=path.join(output,width+'-correlation-'+name+'.json');
+        await (await event).saveAs(dest);
+        const raw=await readFile(dest);
+        assert.ok(!raw.includes(engine.token));
+        const obj=JSON.parse(raw);
+        assert.equal(obj.id,corrID());
+        assert.equal(obj.body.snapshot.id,original);
+        assert.equal(obj.body.study.execution,'disabled');
+        return dest;
+      };
+      const dest=await saveLab('base');
+      const verifiedCorrelation=JSON.parse(execFileSync(python,['-B','-m','monument.correlation',dest],
+        {cwd:engineDir,windowsHide:true}));
+      assert.equal(verifiedCorrelation.id,full);
+      assert.ok(verifiedCorrelation.verified);
+      await button('12 days').click();
+      await rates.getByText('0.4172',{exact:true}).waitFor();
+      await button('SIM-08').click();
+      await lab.getByText(/SIM-08 · INDUSTRY/).waitFor();
+      await lab.getByText('Variance, quote sensitivity and calculation record').click();
+      await lab.getByRole('table',{name:'Variance decomposition'}).waitFor();
+      await lab.getByText('Variance, quote sensitivity and calculation record').click();
+      await button('Pair matrix').click();
+      await select('Row','2');
+      await select('Column','6');
+      await lab.getByText('19 / 50',{exact:true}).waitFor();
+      await dimensions();
+      await captureLab('matrix');
+      await lab.getByText('View all pairs for SIM-03').click();
+      assert.equal(await lab.getByRole('table',{name:'Selected row'}).locator('tbody tr').count(),50);
+      await select('Covariance method','shrink');
+      await lab.getByText('50 / 50',{exact:true}).waitFor();
+      await saveLab('shrink');
+      await button('Overview').click();
+      await select('Member scenario','concentrated');
+      await rates.getByText('0.4172',{exact:true}).waitFor();
+      await saveLab('concentrated');
+      for(const [mode,reason] of [['stale',/SIM-01 stale/],['late',/SIM-01 missing/],['high_index',/Raw ρ .*impossible variance/]]){
+        await select('Quote stress',mode);
+        await lab.getByText(reason).waitFor();
+        await saveLab(mode);
+        if(mode!=='high_index')await rates.getByText('49 / 50 · 90.0%').waitFor();
+        if(mode==='late'){
+          await button('Pair matrix').click();
+          await lab.getByText(/Matrix unavailable/).waitFor();
+          await button('Overview').click();
+        }
+        await select('Observation UTC','4');
+        await rates.getByText('50 / 50 · 100.0%').waitFor();
+        assert.equal(await lab.getByText(reason).count(),0);
+        await select('Observation UTC','5');
+        await lab.getByText(reason).waitFor();
+      }
+      await captureLab('rejected');
+      const failedID=corrID();
+      await page.reload();
+      await lab.getByText(/Raw ρ .*impossible variance/).waitFor();
+      assert.equal(corrID(),failedID);
+      await select('Quote stress','base');
+      await button('Equal-stock simulator').click();
+      await lab.getByText('Index volatility · 16.0468%').waitFor();
+      await dimensions();
+      await captureLab('simulator');
+      const simulate=button('Run simulation'),rhoField=lab.getByRole('spinbutton',{name:'Common correlation',exact:true});
+      await rhoField.fill('0');
+      await simulate.click();
+      await lab.getByText('Index volatility · 3.5355%').waitFor();
+      await rhoField.fill('1');
+      await simulate.click();
+      await lab.getByText('Index volatility · 25.0000%').waitFor();
+      await rhoField.fill('-0.0205');
+      assert.ok(await simulate.isDisabled());
+      await lab.getByLabel('Exact negative bound').check();
+      await simulate.click();
+      await lab.getByText('Index volatility · 0.0000%').waitFor();
+      await saveLab('bound');
+      await lab.getByLabel('Stock count').fill('1');
+      await simulate.click();
+      await lab.getByText('Index volatility · 25.0000%').waitFor();
+      assert.ok(await rhoField.isDisabled());
+      await saveLab('single');
+      await page.keyboard.press('Escape');
+      await lab.waitFor({state:'hidden'});
+      assert.equal(corrID(),null);
+      assert.equal(id(),original);
+      return {correlation_ms,verifiedCorrelation};
+    }
     if(width===recoveryWidth)await page.route('**/monument/tapes',
       route=>route.fulfill({json:{classification:'invalid'}}),{times:1});
     await button('Replay charts').click();
@@ -542,6 +744,7 @@ try{
     assert.equal(await page.locator('.mn-inspector h2').innerText(),'25,050 Put');
     await select('Replay scenario','stale');await status('Analysis blocked');
     assert.ok(await button('Market breadth').isDisabled());
+    assert.ok(await button('Correlation lab').isDisabled());
     assert.ok(await button('Replay charts').isDisabled());
     assert.ok(await button('Volatility lab').isDisabled());
     await status('41/42 usable · 42 received');
@@ -621,7 +824,7 @@ try{
     assert.deepEqual(Buffer.from(restored),bytes);
     results.push({width,initial_ms:elapsed,original,replay,restored:expected,archived_reports:91,
       verifiedReports,verifiedTape,study_ms,verifiedStudy,forecast_ms,verifiedForecast,verifiedReview,
-      attribution_ms,verifiedAttribution,breadth_ms,verifiedBreadth,lateBreadth});
+      attribution_ms,verifiedAttribution,breadth_ms,verifiedBreadth,lateBreadth,correlation_ms,verifiedCorrelation,variance});
   }
   const cli=['-m','monument.worker','--root',process.env.Q_FLAGSHIP_DATA];
   const capture=['-m','monument.supervisor','--root',process.env.Q_FLAGSHIP_DATA,'--synthetic','--interval-ms','1300'];

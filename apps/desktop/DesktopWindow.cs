@@ -1,7 +1,6 @@
 using System;
 using System.Drawing;
 using System.IO;
-using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using Microsoft.Web.WebView2.Core;
@@ -59,13 +58,9 @@ internal sealed class DesktopWindow : Form
 
     private void Download(object sender, CoreWebView2DownloadStartingEventArgs args)
     {
-        // Only the three known local JSON export routes can show the runtime's save UI.
         string path = args.DownloadOperation.Uri;
         bool accepted = Uri.TryCreate(path, UriKind.Absolute, out var url) && service.Local(url)
-            && url.Query.Length == 0 && url.Fragment.Length == 0
-            && Regex.IsMatch(url.AbsolutePath, @"\A/integrations/engine/api/research/monument/((snapshots|tapes|surfaces|forecasts|attributions|breadth)/[0-9a-f]{64}/export|monitor/export/[0-9a-f]{64}|coverage/as-of/[0-9T:.-]+Z)\z")
-            && args.DownloadOperation.MimeType == "application/json"
-            && Regex.IsMatch(Path.GetFileName(args.ResultFilePath), @"\Amonument-(reports-|capture-|tape-|surface-|forecast-)?[0-9a-f]{64}\.json\z");
+            && MonumentDownload.Matches(url, args.DownloadOperation.MimeType, Path.GetFileName(args.ResultFilePath));
         args.Cancel = !accepted;
     }
 

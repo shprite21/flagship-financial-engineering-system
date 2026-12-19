@@ -498,6 +498,69 @@
 .mn-breadth td:first-child,.mn-breadth th:first-child{text-align:left}
 .mn-b-detail tr[data-start=true]{border-top:2px solid var(--gold)}
 .mn-b-detail table{font-size:11px}
+.mn-c{width:min(1310px,96vw);background:var(--bg)}
+.mn-c .mn-log-title{background:var(--bg)}
+.mn-c .mn-log-title a,.mn-c summary,.mn-c tr button{color:var(--gold)}
+.mn-c .mn-b-check b{font-size:18px;letter-spacing:-.3px}
+.mn-c-tools,.mn-c-tools label,.mn-c-scale,.mn-c-sim label{display:flex;align-items:center;gap:9px}
+.mn-c-tools{padding:10px 0;border-top:1px solid var(--line)}
+.mn-c-tools .mn-tabs{margin:0 auto 0 0}
+.mn-c select,.mn-c input[type=number]{padding:6px 10px;background:var(--raised);color:var(--text);
+  border:1px solid var(--line);border-radius:5px;font-variant-numeric:tabular-nums}
+.mn-c select:hover,.mn-c input:hover{border-color:var(--muted)}
+.mn-c input:disabled{opacity:.4}
+.mn-c input[type=checkbox]{accent-color:var(--gold)}
+.mn-c-columns,.mn-c-map,.mn-c-sim{display:grid;gap:32px;grid-template-columns:1fr 1fr;
+  padding:14px 0;border-bottom:1px solid var(--line)}
+.mn-c-columns section:nth-child(2){padding-left:20px;border-left:1px solid var(--line)}
+.mn-c svg:not(.lucide){width:100%;display:block;max-height:193px}
+.mn-c svg text{font:11px "Segoe UI",sans-serif;fill:var(--muted)}
+.mn-c table td,.mn-c table th{padding:6px}
+.mn-c tr[data-active=true]{background:var(--raised)}
+.mn-c tr button{border-bottom:1px dotted currentColor}
+.mn-c .mn-b-tiles{margin-top:10px}
+.mn-c .mn-b-tiles button{height:36px;font-size:11px}
+.mn-c-map{grid-template-columns:min(43vw,53dvh) 1fr;gap:40px}
+.mn-c canvas{width:100%;cursor:crosshair}
+.mn-c-scale{max-width:320px;padding:16px 0;color:var(--muted)}
+.mn-c-scale i{flex:1;background:linear-gradient(to right,#c2a2fa,var(--bg),#68c4ef);height:6px}
+.mn-c-sim{grid-template-columns:315px 1fr;padding:20px 0}
+.mn-c-sim form{border-right:1px solid var(--line);padding-right:24px}
+.mn-c-sim label{justify-content:space-between;margin:15px 0}
+.mn-c-sim label:has(input[type=checkbox]){justify-content:flex-start}
+.mn-c-sim input[type=number]{width:112px}
+.mn-c-sim button{margin-top:14px}
+.mn-c-sim svg:not(.lucide){max-height:310px;margin:8px 0}
+.mn-v .mn-b-check b{font-size:15px}
+.mn-v .mn-v-panel{grid-template-columns:minmax(0,1.03fr) minmax(0,1fr);gap:20px}
+.mn-v-panel .mn-b-name{margin-bottom:8px}
+.mn-v-legend,.mn-v-scrub{display:flex;align-items:center;gap:14px;font-size:12px}
+.mn-v-panel svg:not(.lucide){margin-block:5px}
+.mn-v-scrub{padding:4px 0 9px;color:var(--muted)}
+.mn-v-scrub input{flex:1;accent-color:var(--gold);cursor:pointer}
+.mn-v-scrub button,.mn-v-panel .mn-v-pairs b{color:var(--gold)}
+.mn-v-panel .mn-v-pairs{margin-top:10px;border-top:1px solid var(--line);padding-top:9px}
+.mn-v-panel tr[data-active=true]{background:color-mix(in srgb,var(--gold) 12%,var(--bg))}
+.mn-v-panel tr button{border-bottom:0;color:var(--text)}
+.mn-v-panel tr button:hover,.mn-v-panel tr button[aria-pressed=true]{color:var(--gold)}
+.mn-v .mn-c-tools label{color:var(--muted)}
+.mn-v .mn-c-tools select{color:var(--text)}
+.mn-v .mn-v-panel table td,.mn-v .mn-v-panel table th{padding:5px}
+.mn-v .mn-v-panel tr:nth-child(9){border-top:2px solid var(--line)}
+@media(max-height:820px){
+  .mn-v .mn-v-panel table td,.mn-v .mn-v-panel table th{padding:3.5px}
+  .mn-v-panel .mn-b-name{margin-bottom:4px}
+  .mn-v .mn-v-panel svg:not(.lucide){max-height:132px}
+  .mn-v .mn-v-panel .mn-b-check b{font-size:14px}
+}
+@media(max-height:820px){
+  .mn-c .mn-b-tiles button{height:32px}
+  .mn-c-columns{padding:9px 0}
+  .mn-c-columns svg:not(.lucide){max-height:157px}
+  .mn-c table td,.mn-c table th{padding:4px}
+  .mn-c .mn-b-check{padding-block:6px}
+  .mn-c .mn-b-check b{font-size:16px}
+}
 @media(min-width:1050px) and (max-height:820px){
   .mn-breadth{padding-block:9px}
   .mn-breadth .mn-log-title{top:-9px}
