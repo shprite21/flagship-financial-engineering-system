@@ -450,7 +450,9 @@ def exact_replay(snapshot, manifest, publication, freeze_digest):
         return {
             "schema": "fes-hmm-exact-retrospective-result-v1",
             "classification": study["status"], "observations": len(observed_dates),
-            "published_freeze": publication, "original_source": {
+            "freeze_publication_attestation": publication,
+            "publication_verification": "operator-attested remote publication; verified local Git object and frozen source hashes",
+            "original_source": {
                 "snapshot_sha256": provenance["panel_sha256"], "manifest_sha256": provenance["manifest_sha256"],
                 "retrieved_utc": provenance["retrieved_utc"], "is_point_in_time": provenance["is_point_in_time"],
             },

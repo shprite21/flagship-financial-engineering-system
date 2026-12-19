@@ -39,6 +39,11 @@ There are four main cells for each controlled configuration:
 | Equal | Equal budget across the same three sleeves at eligible closes | Equal budget using the **same confirmation clock** and same trade buffer as the controlled HMM |
 | HMM | Filtered posterior sizes the same three sleeves | Causally smoothed posterior supplies sizing; confirmation and buffer control actual submissions |
 
+Both controlled books first test the gross marked size of the full desired
+trade against the band. Once admitted, they trade **50% of each signed
+whole-share change**, rounded toward zero. Raw cells target the full
+change. The interaction compares this joint intervention, not any one lever.
+
 The equal-controlled arm does **not** become a label-blind control: it
 gets the HMM's opportunity clock but not its sizing. This choice matches
 the timing opportunity and tests the incremental benefit of sizing
@@ -112,8 +117,10 @@ Python from the repository root, substituting your private local paths:
 Don't generate a new freeze to bypass a mismatch. The freeze pins the policy
 grid, formal accounting, inference, dependency lock, and archived controls.
 The attestation gives the exact GitHub commit containing that freeze and the
-observed publication clock. The runner checks the Git object locally; a
-self-written time or unpublished commit is not independent publication proof.
+observed publication clock. The offline runner checks the Git object and every frozen source at that
+commit, but it cannot independently establish GitHub publication from a
+local object. Use the attestation created after verified remote publication;
+a self-written time or unpublished commit is not independent proof.
 The scorer validates hashes and matches the old daily return paths (0, 5, 10 bp)
 and 5 bp turnover before evaluating new cells. It writes a new aggregate file
 only, with no private price rows, position paths, or daily returns. Expect an

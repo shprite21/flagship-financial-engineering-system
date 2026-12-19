@@ -60,7 +60,7 @@ verify-public-tools:
 verify-review-research: check-linux-engine
 	"$(ENGINE_PYTHON)" -B -m unittest discover -v -s research/engine-improvements/risk
 	"$(ENGINE_PYTHON)" -B -m unittest discover -v -s research/engine-improvements/hedge-frontier
-	"$(ENGINE_PYTHON)" -B -m unittest discover -v -s research/validation/hmm_exact
+	"$(ENGINE_PYTHON)" -B -m pytest -q -p no:cacheprovider research/validation/hmm_exact
 
 test-linux-engine:
 	cd apps/engine && "$(ENGINE_PYTHON)" -B -m pytest --tb=short
