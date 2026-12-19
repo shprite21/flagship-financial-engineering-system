@@ -18,6 +18,7 @@
     "desired_gross_marked_trade_fraction_nav": [0.01,0.025,0.05],
     "hysteresis_consecutive_strict_argmax_sessions": [5,10,20],
     "hysteresis_strict_probability": 0.65,
+    "fraction_of_desired_share_delta_when_submitted": 0.5,
     "full_factorial_trials": 27,
     "primary": {"ema":5,"fraction":0.025,"confirm":10}
   },
@@ -48,7 +49,7 @@
     "This protocol cannot retroactively blind the original public period; a new prospective holdout is required for confirmation.",
     "EMA starts on first recorded posterior; labels are train-fit semantic state mappings, not unchanging latent truth.",
     "Controlled masks trade only at a newly confirmed semantic state, including the first. Before the first state confirmation both controlled books are cash. Equal controlled shares that HMM timing clock but uses no HMM sizing.",
-    "Weights at a controlled decision are current causal signals times EMA-posterior budgets or fixed equal budgets. Whole-book trigger is the marked absolute whole-share trade before fees at the decision close over then-current equity. No same-close execution.",
+    "Weights at a controlled decision are current causal signals times EMA-posterior budgets or fixed equal budgets. Whole-book trigger is the marked absolute FULL whole-share trade before fees at the decision close over then-current equity. On passing, controlled arms submit 50 percent of each signed rounded desired change, truncating the partial increment toward zero. No same-close execution.",
     "Gross path is reexecuted without commission, slippage or borrow. Net zero-fee path retains the 3 percent short borrow. Gross and net share trade proposals but not necessarily positions because costs affect NAV. Fee break-even never assumes monotonic fills.",
     "No paper-ready independent result or live activation follows from this protocol."
   ]

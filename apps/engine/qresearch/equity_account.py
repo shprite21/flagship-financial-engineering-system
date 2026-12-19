@@ -38,11 +38,13 @@ def performance(equity,annualization=252):
         observations=len(daily),insolvent=bool((equity<=0).any()))
 
 
-def simulate_account(prices,dates,targets,strategies,assets,config,start=0,stop=None,*,liquidate=False,cancel=lambda:False,decision_mask=None,minimum_trade_fraction=0.):
+def simulate_account(prices,dates,targets,strategies,assets,config,start=0,stop=None,*,liquidate=False,cancel=lambda:False,decision_mask=None,minimum_trade_fraction=0.,target_trade_fraction=1.):
     prices=np.asarray(prices,float);targets=np.asarray(targets,float)
     stop=len(prices)-1 if stop is None else stop
     if (not np.isfinite(minimum_trade_fraction) or not 0 <= minimum_trade_fraction <= 1):
         raise ValueError('Minimum trade fraction must be finite and between zero and one')
+    if not np.isfinite(target_trade_fraction) or not 0 < target_trade_fraction <= 1:
+        raise ValueError('Target trade fraction must be finite and in (0,1]')
     if decision_mask is not None:
         decision_mask=np.asarray(decision_mask)
         if decision_mask.shape!=(len(dates),) or decision_mask.dtype!=np.bool_:
@@ -106,6 +108,9 @@ def simulate_account(prices,dates,targets,strategies,assets,config,start=0,stop=
         elif minimum_trade_fraction and (float((np.abs(pending-holdings)*px).sum())
                                         < minimum_trade_fraction*max(nav,0)):
             pending=None  # Decision-close marked request, never future fill-price information.
+        elif target_trade_fraction != 1.:
+            # Gate on FULL desired signed shares above; execute only the frozen partial move.
+            pending=holdings+np.trunc((pending-holdings)*target_trade_fraction).astype(np.int64)
     return dict(metrics={**performance([r['equity'] for r in rows],config.annualization),
                          'commission':total_fees,'slippage':total_slippage,'borrow':total_borrow,
                          'accepted_rebalances':accepted_count,'rejected_rebalances':rejected_count},

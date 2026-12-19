@@ -282,8 +282,9 @@ def exact_replay(snapshot, manifest, publication, freeze_digest):
             execution_counts[category] += 1
             config = cfg.model_copy(update={"commission_bps": .4 * fee, "slippage_bps": .6 * fee,
                                             "annual_borrow_rate": 0. if gross else cfg.annual_borrow_rate})
+            partial = study["grid"]["fraction_of_desired_share_delta_when_submitted"] if mask is not None else 1.
             account = simulate_account(prices, dates, target, STRATEGIES, assets, config, launch,
-                                       decision_mask=mask, minimum_trade_fraction=band)
+                                       decision_mask=mask, minimum_trade_fraction=band, target_trade_fraction=partial)
             ledger = original_runner.ledger(account, 0, .6 * fee)
             if ledger.index.tolist() != observed_dates:
                 raise ValueError("Replay dates differ from the exact locked session list.")

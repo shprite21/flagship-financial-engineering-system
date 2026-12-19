@@ -117,3 +117,19 @@ def test_publication_object_must_contain_each_frozen_source(tmp_path, monkeypatc
     fixture[study.FREEZE_INPUTS[0]] += b"changed"
     with pytest.raises(ValueError, match="published source differs"):
         study.check_frozen(p, att)
+
+
+def test_partial_signed_move_uses_full_band_and_scheduled_liquidation_is_not_partial():
+    from qresearch.equity_account import AccountConfig, simulate_account
+
+    # Gross desired order is 6%, so a 5% gate passes even though the first
+    # partial order is only 2%; both signs truncate 1.5 shares toward zero.
+    target = np.array([[[.03,-.03]]] * 4)
+    price = np.full((4,2), 100.)
+    kwargs = (price, ["a","b","c","d"], target, ["s"], ["long", "short"],
+              AccountConfig(initial_cash=10000, commission_bps=0, slippage_bps=0, annual_borrow_rate=0))
+    account = simulate_account(*kwargs, minimum_trade_fraction=.05, target_trade_fraction=.5, liquidate=True)
+    trade_summary = [(t["signal_date"], t["date"], t["quantity"]) for t in account["trades"]]
+    assert trade_summary == [("a","b",1), ("a","b",-1), ("c","d",-1), ("c","d",1)]
+    with pytest.raises(ValueError):
+        simulate_account(*kwargs, target_trade_fraction=0.)
