@@ -1,0 +1,55 @@
+{
+  "schema": "fes-hmm-exact-prereg-v1",
+  "status": "exploratory-post-publication; freeze before this grid; historical sample already seen",
+  "study": "historical-us-equities-2021-2025-v1",
+  "panel": {
+    "name": "adj_close.csv",
+    "sha256": "926918978e27f3c8b5d661f926718a5234a51bb2051e404ac8e8ce19d5452262",
+    "manifest_sha256": "911646f24dd2b93908f8dc344c9316cf3febaef1244dba40e0b316cccb1dd27c",
+    "retrieved_utc": "2026-11-07T13:59:23.116609+00:00",
+    "revised_adj_close": true,
+    "assets": ["KO","XOM","JPM","MSFT","JNJ","WMT"],
+    "formation": ["2019-01-03","2020-12-31",504],
+    "evaluation": ["2021-01-04","2025-12-31",1255],
+    "refit_at_decision_closes": ["2020-12-31","2021-07-02","2021-12-31","2022-07-05","2023-01-03","2023-07-06","2024-01-04","2024-07-08","2025-01-06","2025-07-10"]
+  },
+  "grid": {
+    "posterior_ema_half_life_sessions": [3,5,10],
+    "desired_gross_marked_trade_fraction_nav": [0.01,0.025,0.05],
+    "hysteresis_consecutive_strict_argmax_sessions": [5,10,20],
+    "hysteresis_strict_probability": 0.65,
+    "full_factorial_trials": 27,
+    "primary": {"ema":5,"fraction":0.025,"confirm":10}
+  },
+  "account": {
+    "ordinary_one_way_execution_bps":5,
+    "fee_grid_one_way_bps":[0,2,5,10,15,20,30,50],
+    "commission_fraction":0.4,
+    "slippage_fraction":0.6,
+    "short_borrow_annual_net":0.03,
+    "short_borrow_annual_gross":0,
+    "initial_cash":100000,
+    "maximum_gross":1,
+    "initial_short_collateral":1.5,
+    "annualization":252,
+    "next_observed_close":true,
+    "execution_netting":false
+  },
+  "success": {
+    "annual_gross_traded_notional_over_equity_strictly_below":5,
+    "gross_sharpe_hmm_controlled_minus_hmm_daily_no_less_than":-0.1,
+    "primary_turnover_cost_bps":5,
+    "interpretation":"Both observed primary pre-registered hurdles must pass. These are economic thresholds, not a claim of statistical significance, noninferiority, profit or deployment readiness. Failed/undefined => not passed. The controlled matched contrast tests sizing conditional on HMM-derived eligibility; difference-in-differences is a descriptive historical comparison, not a causal treatment effect."
+  },
+  "placebo":{"replications":64,"seed_base":48190,"method":"At each real refit, simulate the training-fitted transition and Gaussian emissions with no evaluation-period market emissions; forward filter synthetic observations; use placebo-derived clock shared by placebo HMM and fixed equal arms. Compare within-clock 5bp Sharpe spreads. Report add-one exceedance as descriptive only."},
+  "inference":{"circular_paired_block_sessions":[10,20,40],"primary_block_sessions":20,"iid_dsr":"diagnostic only; not a dependence-aware confidence claim","selection":"no winner promoted; all 27 new specifications retained, historical attempts acknowledged but not claimed exhaustively known"},
+  "limitations":[
+    "Data remain in the owner's authorized environment; never download revisions or substitute a proxy.",
+    "This protocol cannot retroactively blind the original public period; a new prospective holdout is required for confirmation.",
+    "EMA starts on first recorded posterior; labels are train-fit semantic state mappings, not unchanging latent truth.",
+    "Controlled masks trade only at a newly confirmed semantic state, including the first. Before the first state confirmation both controlled books are cash. Equal controlled shares that HMM timing clock but uses no HMM sizing.",
+    "Weights at a controlled decision are current causal signals times EMA-posterior budgets or fixed equal budgets. Whole-book trigger is the marked absolute whole-share trade before fees at the decision close over then-current equity. No same-close execution.",
+    "Gross path is reexecuted without commission, slippage or borrow. Net zero-fee path retains the 3 percent short borrow. Gross and net share trade proposals but not necessarily positions because costs affect NAV. Fee break-even never assumes monotonic fills.",
+    "No paper-ready independent result or live activation follows from this protocol."
+  ]
+}
