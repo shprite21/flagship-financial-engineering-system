@@ -12,8 +12,8 @@ improved when they traded every 21 sessions rather than daily.
 | Equal budgets | −0.500 | +0.516 | 26.96× | 7.65× |
 | Filtered HMM | −0.140 | +0.592 | 25.99× | 8.06× |
 
-The matched HMM advantage shrank from +0.360 to +0.077 Sharpe. The archived
-slow-cadence paired 95% interval was [−0.458, +0.620]. The difference-in-
+The matched HMM advantage shrank from +0.360 to +0.077 Sharpe. Recomputed from
+the archived paths, the slow-cadence paired 95% interval was [−0.458, +0.620]. The difference-in-
 differences was −0.283, with a joint paired 20-session block 95% interval
 of [−0.792, +0.221]. These are pointwise, not simultaneous intervals. The 21-session arms missed the proposed 5×
 turnover objective. This is evidence that the rebalance cadence mattered

@@ -90,7 +90,7 @@ def check_frozen(freeze_path, receipt_path):
         raise ValueError("Publication timestamp cannot be in the future.")
     def tracked(path):
         return subprocess.run(
-            ["git", "show", receipt["commit"] + ":" + path], cwd=ROOT,
+            ["git", "--no-replace-objects", "show", receipt["commit"] + ":" + path], cwd=ROOT,
             check=True, capture_output=True, timeout=15,
         ).stdout.replace(b"\r\n", b"\n")
 

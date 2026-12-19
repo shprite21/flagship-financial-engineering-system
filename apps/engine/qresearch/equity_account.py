@@ -106,7 +106,7 @@ def simulate_account(prices,dates,targets,strategies,assets,config,start=0,stop=
         pending=np.trunc(desired).astype(np.int64)
         if liquidate and i==stop-1:pending[:]=0  # Fold end was scheduled before the run.
         elif minimum_trade_fraction and (float((np.abs(pending-holdings)*px).sum())
-                                        < minimum_trade_fraction*max(nav,0)):
+                                        <= minimum_trade_fraction*max(nav,0)):
             pending=None  # Decision-close marked request, never future fill-price information.
         elif target_trade_fraction != 1.:
             # Gate on FULL desired signed shares above; execute only the frozen partial move.

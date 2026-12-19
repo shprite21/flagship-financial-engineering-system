@@ -1,0 +1,27 @@
+{
+  "frozen_text_sha256": {
+    "apps/engine/qresearch/basket.py": "d5458922d85b6a4f660e4b4a62f2f03da388abd729cc5d21b19e029b472d8744",
+    "apps/engine/qresearch/cointegration.py": "160f8496b9bf829b162e9e74ab189a523c269d09b68fc68cffce3e99b675a01c",
+    "apps/engine/qresearch/equity_account.py": "7c3c2d26eccaf51cc61952ed4fe3ac573e4504e3d9c6d3e13554786b40b1b2f1",
+    "apps/engine/qresearch/origins/arbitrage/signals.py": "8f697532510b5fdecfb81b5f8ba0133974f8b15fd5ae8032a883f10a170b0db6",
+    "apps/engine/qresearch/origins/arbitrage/spread_builder.py": "8c3ddb09522ffa754143789cf701d349486885cfe5a6b6debe7982ab66568c0b",
+    "apps/engine/qresearch/origins/regime/strategies/base.py": "1c75f491132ee51940b98bc7e4509e1aced586e8d7878422f00adaee97e1e61e",
+    "apps/engine/qresearch/origins/regime/strategies/mean_reversion.py": "7a3732d4814e54d2883ea3bb6a607c58855808f96b461f81c7e04436c48f7571",
+    "apps/engine/qresearch/origins/regime/strategies/momentum.py": "814846905d891a28a06ee910399401fe149379eb4dbc6cc31619dad5b0cc1d96",
+    "apps/engine/qresearch/regimes.py": "f68a69ba77ebb4456505ba69031d3a077add4c1724a7a2c7aea9267dfe9ff7be",
+    "apps/engine/qresearch/research_validation.py": "7396c3e04ef0ee92181567928f24a6219a73b1888b44e7a4d8d8efab23c42053",
+    "apps/engine/requirements.lock.txt": "10ff0eca069839a0582dfe43072359dfdaf7124fa5339467e2db6f383ff3118f",
+    "research/validation/hmm_exact/frontier.py": "f7576c1ab15dd4849055290ff8dc7ee877517264b986d997c28e5fceb4200642",
+    "research/validation/hmm_exact/inference.py": "112aaf7a50f779e70599d486e799ab0f17725e52bf4031c401f0704eb944a1e3",
+    "research/validation/hmm_exact/protocol.json": "e97b8b321f20225dbdf2a3665bd154532eec9901d753cac868986ef00b7d766c",
+    "research/validation/hmm_exact/run.py": "2a8ae6e12eb8953646f11c7398e4a99f2334d8725545a22032ec8b05938543fe",
+    "research/validation/protocol.json": "c8940a2f0bb04ab885138bfdc09d453ad9c1c712224ae580e399d42f933b6220",
+    "research/validation/results/daily.csv": "201f831e5c4c5b22b3741d4e0f1bc8c501ecca34d75a5940eea95e84b1e56cbd",
+    "research/validation/results/folds.json": "e034714d9e49910ed4ad2cdc9fc3f277d02724e5213b874847e7f5dffe2de5a7",
+    "research/validation/results/summary.json": "6a792601dc50393a549473e01199ca69cdde43dfbc2aee211edf3d1ad091af4c",
+    "research/validation/run.py": "4074c598a947ea725fd4de36395dbe1dc8326a2180f1afd7bca1afbe26c86536"
+  },
+  "notice": "Local deterministic source/assumptions record; by itself not publication or timestamp proof.",
+  "protocol": "fes-hmm-exact-prereg-v1",
+  "schema": "fes-hmm-exact-source-freeze-v1"
+}

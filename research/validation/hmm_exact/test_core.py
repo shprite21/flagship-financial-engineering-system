@@ -33,15 +33,15 @@ def test_clock_is_prefix_strict_and_does_not_switch_if_confidence_lapses():
         np.testing.assert_array_equal(previous, mask[:n])
 
 
-def test_whole_share_band_is_decision_close_and_strictly_less_than_threshold():
+def test_whole_share_band_is_decision_close_and_trade_must_exceed_threshold():
     from qresearch.equity_account import AccountConfig, simulate_account
 
     target = np.array([.02, 0., 0.])[:, None, None]
     prices = np.array([[100.], [300.], [300.]])
     kwargs = (prices, ["a","b","c"], target, ["s"], ["t"],
               AccountConfig(initial_cash=10000, commission_bps=0, slippage_bps=0))
-    kept = simulate_account(*kwargs, minimum_trade_fraction=.02)
-    blocked = simulate_account(*kwargs, minimum_trade_fraction=.020001)
+    kept = simulate_account(*kwargs, minimum_trade_fraction=.019999)
+    blocked = simulate_account(*kwargs, minimum_trade_fraction=.02)
     assert kept["trades"][0]["signal_date"] == "a" and kept["trades"][0]["date"] == "b"
     assert kept["trades"][0]["quantity"] == 2
     assert blocked["trades"] == []
@@ -109,8 +109,8 @@ def test_publication_object_must_contain_each_frozen_source(tmp_path, monkeypatc
     fixture[study.FREEZE_LOCATION] = p.read_bytes()
 
     def cat(args, **_):
-        assert args[:2] == ["git","show"]
-        return SimpleNamespace(stdout=fixture[args[2].split(":", 1)[1]])
+        assert args[:3] == ["git","--no-replace-objects","show"]
+        return SimpleNamespace(stdout=fixture[args[3].split(":", 1)[1]])
 
     monkeypatch.setattr(study.subprocess, "run", cat)
     assert study.check_frozen(p, att)["commit"] == commit
