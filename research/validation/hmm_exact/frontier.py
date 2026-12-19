@@ -148,7 +148,7 @@ def _break_even(fees, estimates, turnover, objective):
 def analyze_fee_grid(arm_key: str, fees_bps: Sequence[Real],
                      replay: Callable[[str, float], Mapping[str, Any]],
                      *, baseline_key: str | None = None):
-    """Execute each registered fee separately and report observed CAGR brackets.
+    """Execute each registered fee separately and report observed net Sharpe and CAGR brackets.
 
     callback(arm_key, fee_bps) returns direct net_cagr, net_sharpe, annual_turnover,
     consumed chronological dates and a fee-neutral contract_id. The optional
@@ -169,7 +169,7 @@ def analyze_fee_grid(arm_key: str, fees_bps: Sequence[Real],
     rows = []
     used_ids = set()
     for fee in fees:
-        row = dict(fee_bps=fee, net_cagr_gap=None)
+        row = dict(fee_bps=fee, net_cagr_gap=None, net_sharpe_gap=None)
         for key in ((arm_key,) if baseline_key is None else (arm_key,baseline_key)):
             actual_dates, economic_contract, net = _snapshot(replay(key,fee),fee)
             if contract is None:
@@ -189,18 +189,23 @@ def analyze_fee_grid(arm_key: str, fees_bps: Sequence[Real],
                 a, b = row['net_cagr'], net['net_cagr']
                 if a is not None and b is not None:
                     row['net_cagr_gap'] = a-b
+                x, y = row['net_sharpe'], net['net_sharpe']
+                if x is not None and y is not None:
+                    row['net_sharpe_gap'] = x-y
         rows.append(row)
 
     turns = [r['annual_turnover'] for r in rows]
     absolute = _break_even(fees,[r['net_cagr'] for r in rows],turns,'candidate_net_cagr_zero')
-    relative = None
+    sharpes = _break_even(fees,[r['net_sharpe'] for r in rows],turns,'candidate_net_sharpe_zero')
+    relative = relative_sharpe = None
     if baseline_key is not None:
-        relative = _break_even(
-            fees,[r['net_cagr_gap'] for r in rows],
-            [None if c is None or b['annual_turnover'] is None else c+b['annual_turnover']
-             for c,b in zip(turns,(r['baseline'] for r in rows))],
-            'candidate_net_cagr_minus_matched_baseline_zero',
-        )
+        both_turns = [None if c is None or b['annual_turnover'] is None else c+b['annual_turnover']
+                      for c,b in zip(turns,(r['baseline'] for r in rows))]
+        relative = _break_even(fees,[r['net_cagr_gap'] for r in rows],both_turns,
+                               'candidate_net_cagr_minus_matched_baseline_zero')
+        relative_sharpe = _break_even(fees,[r['net_sharpe_gap'] for r in rows],both_turns,
+                                      'candidate_net_sharpe_minus_matched_baseline_zero')
     return dict(arm_key=arm_key, baseline_key=baseline_key, contract_id=contract,
                 dates=list(sessions), fee_rows=rows, absolute_break_even=absolute,
-                relative_break_even=relative)
+                relative_break_even=relative, sharpe_break_even=sharpes,
+                relative_sharpe_break_even=relative_sharpe)

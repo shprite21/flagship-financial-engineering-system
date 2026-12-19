@@ -81,6 +81,18 @@ class FeeGridTests(unittest.TestCase):
         self.assertEqual(run([-.05,.03])['adjacent_sign_change_brackets'][0]['direction'],'below_to_above')
         self.assertTrue(all(v['interpolated_root_bps'] is None for v in (run([.02,.01]),run([-.02,.1]))))
 
+    def test_sharpe_break_even_is_not_the_cagr_break_even(self):
+        scores = {0: .2, 5: -.1, 10: -.2}
+        out = analyze_fee_grid('active', list(scores), lambda arm, fee:
+            _fixture(.02) | {'net_sharpe': scores[fee] if arm == 'active' else -.05},
+            baseline_key='equal')
+        self.assertEqual(out['absolute_break_even']['status'], 'above_zero_on_registered_grid')
+        self.assertEqual(out['sharpe_break_even']['objective'], 'candidate_net_sharpe_zero')
+        self.assertEqual(out['sharpe_break_even']['adjacent_sign_change_brackets'][0]['upper_bps'], 5)
+        self.assertEqual(out['relative_sharpe_break_even']['objective'],
+                         'candidate_net_sharpe_minus_matched_baseline_zero')
+        self.assertIsNone(out['sharpe_break_even']['interpolated_root_bps'])
+
     def test_bad_registration_or_account_receipt_rejected(self):
         for fees in ([0],[2,0],[0,0],[0,-1],[0,math.nan],[False,5]):
             with self.assertRaises(ValueError):
