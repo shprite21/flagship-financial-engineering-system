@@ -434,3 +434,49 @@ For the integration checks build first and then run `node --test scripts/verify-
 ## Windows developer entry
 
 The [WebView2 developer host](../apps/desktop/README.md) uses the built preview with fresh synthetic storage. The isolated Node service has been tested in Edge with direct FES and Monument entry. Application Control blocked the first unsigned host launch. Native windows, taskbar behavior, installed shortcuts and persistent profiles remain unverified. The browser commands above work independently of the native build.
+
+## Quote-aware CE / PE decision replay
+
+From **Replay charts**, pause at minute 44 or earlier and open **CE / PE decision replay**.
+The selected strike defines the paired CE and PE. The engine freezes the current
+minute close, the exact paired contract versions, on-time synthetic books and
+the causal 15-minute spot forecast. Up to 20 prior one-minute returns are used;
+the forecast needs 21 complete closes. No future sample or simulated path seed
+enters the issue ID. If the expected book is late then that leg is unavailable;
+an older displayed value is not substituted.
+
+Books here are simulated, not exchange quotes. The paired anchor mid IV, tick,
+half-spread and displayed size seed a separate quote model. Each quote is
+repriced from that event's synthetic spot, rounded outward and carries the
+original observation's delivery clock. No chart LTP or theoretical premium is
+interpreted as a fill. A versioned six-scenario grid shocks terminal spot and IV
+jointly and includes decay, one-lot costs and a stressed exit bid. The arithmetic
+scenario mean and worst case are descriptive, not calibrated probability or
+expected market P&L. An illustrative candidate must have positive mean and must
+not lose more than 25% of its visible entry premium in any grid scenario. A
+spot-drift comparator and a zero-cash no-trade control are separate. The product
+always reports **NO SIGNAL**, including when a synthetic candidate passes.
+
+**Reveal synthetic outcome** advances the scoring clock, not the frozen issue.
+The scorer uses the first eligible ask after the decision plus 250 ms and the
+first eligible bid after its 15-minute target plus 250 ms, each within 30 seconds.
+It rejects crossed, locked, stale, off-tick, expired, wrong-contract and undersized
+books. Sizes are underlying units; P&L uses the contract's lot and multiplier
+exactly once. Both sides incur an illustrative ₹20 fee per lot; stress adds one
+adverse tick per side. These are research assumptions, not broker or statutory
+charges. No entry is flat; an unpriced exit remains unknown, with full-premium
+loss plus modeled costs disclosed separately. Midpoint P&L is diagnostic only.
+No historical book, fill, provider access or trade path is introduced.
+
+Both issue and review are separately content-addressed. Reload the same local
+profile to reopen the result, or use **Export decision evidence** for canonical
+JSON. Verify offline from `apps/engine` with
+`python -B -m monument.decisions <download.json>`. After building the web app,
+run `node scripts/verify-decision-replay.mjs` from `apps/web` with the standard
+engine environment, Playwright and Edge. The test checks the isolated production
+preview, downloads, independent processes, reload and denied order routes.
+
+This does not validate a real NIFTY edge. An authorized timestamped two-sided
+archive, a locked chronological holdout, paired session-level uncertainty and
+forward shadow evidence are separate gates. Breadth, correlation, volume, and IV
+skew do not become execution evidence merely because another lab displays them.

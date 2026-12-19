@@ -30,6 +30,7 @@ public static class MonumentDownload
             case "breadth": prefix = "breadth-"; break;
             case "correlation": prefix = "correlation-"; break;
             case "variance": prefix = "variance-"; break;
+            case "decisions": prefix = "decision-"; break;
             default: return false;
         }
         return name == "monument-" + prefix + parts[1] + ".json";

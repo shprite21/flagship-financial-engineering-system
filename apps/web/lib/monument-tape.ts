@@ -45,7 +45,7 @@ export function bookmark(url:URL):View | undefined {
 
 export function chartLink(url:URL, view?:View) {
   const q=url.searchParams;
-  if(!view?.cursor){q.delete("forecast");q.delete("attribution");}
+  if(!view?.cursor){q.delete("forecast");q.delete("attribution");q.delete("decision");}
   for (const key of ["tape","leg","minute","bar","zoom","ref","side","inspect"]) q.delete(key);
   if (view?.cursor) {
     if(view.focus)q.set("inspect",String(view.focus));

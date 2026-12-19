@@ -6,6 +6,7 @@ import { chartLink, fetchFrame, tapeExport, type Bar, type Cursor, type Frame,
   type Latency, type Stream, type View } from "@/lib/monument-tape";
 import type { Snapshot } from "@/lib/monument";
 import { ForecastLab } from "./forecast-lab";
+import { DecisionReplay } from "./decision-replay";
 
 const value = (n?:number|null) => n == null ? "—" : n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
 const clock = (s:string) => s.slice(11,16);
@@ -96,6 +97,8 @@ export function ChartReplay({anchor, initial, close}:{
   const [focus,selectMinute]=useState(initial.focus);
   const [forecast,openForecast]=useState<string|null>(()=>initial.cursor?
     new URL(window.location.href).searchParams.get("forecast"):null);
+  const [decision,openDecision]=useState<string|null>(()=>initial.cursor?
+    new URL(window.location.href).searchParams.get("decision"):null);
   useEffect(()=>{
     const modal=dialog.current!;
     modal.showModal();
@@ -160,6 +163,9 @@ export function ChartReplay({anchor, initial, close}:{
         play(false);
         openForecast("");
       }}>Spot forecast</button>
+      <button disabled={busy||!visible||visible.minute>44}
+        title={visible&&visible.minute>44?"Choose minute 44 or earlier for a complete outcome.":undefined}
+        onClick={()=>{play(false);openDecision("");}}>CE / PE decision replay</button>
       <button aria-label="Close charts" onClick={close}><X size={17}/></button>
     </div>
     {problem && <p role="alert">{problem} <button onClick={()=>go(pending.target)}>Retry chart</button>
@@ -221,6 +227,12 @@ export function ChartReplay({anchor, initial, close}:{
         </details>
         <a href={tapeExport(visible.id)} download><Download size={15}/> Export full simulation</a>
       </div>
+      {decision!==null && <DecisionReplay frame={visible} restore={decision} close={()=>{
+        const url=new URL(window.location.href);
+        url.searchParams.delete("decision");
+        window.history.replaceState(window.history.state,"",url);
+        openDecision(null);
+      }}/>}
       {forecast!==null && <ForecastLab frame={visible} restore={forecast} close={()=>{
         const url=new URL(window.location.href);
         url.searchParams.delete("forecast");
