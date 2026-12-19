@@ -9,6 +9,7 @@ import { VolatilityLab } from "./volatility-lab";
 import { BreadthLab } from "./breadth-lab";
 import { CorrelationLab } from "./correlation-lab";
 import { VarianceStudy } from "./variance-study";
+import { RehearsalLedger } from "./rehearsal-ledger";
 import { downloadCaptureLog, exportUrl, loadChain, loadHistory, loadCoverage, reportsThrough, reportUrl,
   previewAccess, restoreExport, watching, type Access, type Coverage,
   type Schedule, type Observation, type Chain, type Cycle, type Leg, type Profile, type Request,
@@ -494,7 +495,7 @@ export default function Monument() {
   const [breadth,setBreadth] = useState<string|null>(null);
   const [correlation,setCorrelation] = useState<string|null>(null);
   const [variance,setVariance] = useState<string|null>(null);
-  const [panel, setPanel] = useState<"archive" | "log" | "access" | "surface" | null>(null);
+  const [panel, setPanel] = useState<"archive" | "log" | "access" | "surface" | "rehearsal" | null>(null);
   const [data, setData] = useState<{ snapshot: Snapshot; profile: Profile }>();
   const [entries, setEntries] = useState<Entry[]>([]);
   const [busy, setBusy] = useState(true);
@@ -646,6 +647,7 @@ export default function Monument() {
         </select><ChevronDown size={14}/>
       </label>
       <button className="mn-log-open" onClick={() => setPanel("log")}>Capture log</button>
+      <button className="mn-log-open" onClick={() => setPanel("rehearsal")}>Rehearsal ledger</button>
       <button className="mn-log-open" onClick={() => setPanel("archive")}>NSE reports</button>
       <button className="mn-log-open" onClick={() => setPanel("access")}>Data access</button>
       <span>Max age {c.max_age_ms/1000} s · FYERS {data.profile.fyers}</span>
@@ -678,6 +680,7 @@ export default function Monument() {
     {panel === "surface" && data && chosen && !blocked &&
       <VolatilityLab anchor={data.snapshot} selected={chosen} close={() => setPanel(null)}/>}
     {panel === "log" && <CaptureLog close={() => setPanel(null)}/>}
+    {panel === "rehearsal" && <RehearsalLedger close={() => setPanel(null)}/>}
     {panel === "archive" && <Reports close={() => setPanel(null)}/>}
     {panel === "access" && data && <AccessPanel profile={data.profile} cycle={data.snapshot.chain.cycle}
       close={() => setPanel(null)} restored={id => { setPanel(null); load({id}); }}/>}

@@ -203,3 +203,47 @@ def test_unpriced_exit_survives_reopen_without_invented_cash_or_fill(tmp_path, a
     assert body["events"] == then["body"]["events"] and body["open_lots"] == 1
     assert body["reserved_paise"] == d.FEE_PAISE and body["gross_capital_at_risk_paise"] == 906_000
     assert j.verify_bundle(j.Journal(file).export("stale-exit")) == terminal
+
+
+def test_browser_view_replays_bundle_and_keeps_unpriced_proceeds_unknown(tmp_path, artifacts):
+    from monument import rehearsal_view
+
+    recovered, review = artifacts
+    plan = p.plan_drill(recovered.body.registration, recovered.body.issue, "exit_bid_lost")
+    journal = j.Journal(tmp_path / "viewer.sqlite")
+    journal.register("viewer", plan)
+    issued = rehearsal_view.verify_view(canonical(journal.export("viewer")).encode())
+    assert issued.execution == "disabled" and issued.signal == "NO SIGNAL"
+    assert issued.phases[0].status == "entry_pending" and not issued.phases[0].events
+    journal.advance("viewer", "entry", review)
+    journal.advance("viewer", "exit", review)
+    bundle = journal.export("viewer")
+    viewed = rehearsal_view.verify_view(canonical(bundle).encode() + b"\r\n")
+    assert [v.status for v in viewed.phases] == ["entry_pending", "exit_pending", "open_unpriced"]
+    assert viewed.phases[-1].open_lots == 1 and viewed.phases[-1].realized_pnl_paise is None
+    assert viewed.phases[-1].events[0].type == "paper-entry"
+    assert all(q.source_received <= viewed.phases[1].cutoff for q in viewed.phases[1].receipts)
+    bundle["body"]["steps"][-1]["checkpoint"]["body"]["realized_pnl_paise"] = 0
+    bundle["id"] = digest(bundle["body"])
+    with pytest.raises(ValueError):
+        rehearsal_view.verify_view(canonical(bundle).encode())
+    with pytest.raises(ValueError):
+        rehearsal_view.verify_view(b" " * (j.MAX_BUNDLE_BYTES + 1))
+
+
+def test_browser_view_keeps_limit_decline_without_a_fill(tmp_path, artifacts):
+    from monument import rehearsal_view
+
+    recovered, review = artifacts
+    issue = recovered.body.issue
+    ask = issue.issue.legs[1].quote.ask
+    assert review.review.outcomes[1].entry.ask > ask
+    registration = p.register(issue, "PE", 10_000_000, 10_000_000, ask)
+    plan = p.plan_drill(registration, issue, "baseline")
+    journal = j.Journal(tmp_path / "limit-viewer.sqlite")
+    journal.register("limit", plan)
+    journal.advance("limit", "entry", review)
+    viewed = rehearsal_view.verify_view(canonical(journal.export("limit")).encode())
+    end = viewed.phases[-1]
+    assert end.status == "entry_limit_exceeded" and end.open_lots == 0 and end.events == []
+    assert end.reserved_paise == 0 and end.ending_cash_paise == viewed.starting_cash_paise

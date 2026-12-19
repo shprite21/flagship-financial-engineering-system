@@ -5,6 +5,7 @@ import {useEvidenceJob} from '@/lib/flagship/use-evidence-job';
 import {PricingMethods} from './pricing-methods';
 import {McPricingBenchmark} from './mc-pricing-benchmark';
 import {CurveLesson} from './curve-lesson';
+import {DynamicReplicationLab} from './dynamic-replication-lab';
 import {HmmForecastLesson} from './hmm-forecast-lesson';
 import forecastReference from '@/lib/flagship/hmm-forecast-reference.json';
 import reference from '@/lib/flagship/replication-reference.json';
@@ -30,7 +31,7 @@ const artifactUrl=(id:string)=>evidenceBase+'/artifacts/quant_result/'+encodeURI
 function errorText(e:unknown){return e instanceof Error?e.message:'The request failed. Try again.';}
 
 export default function LearningLab({navigate}:{navigate:(page:string)=>void}) {
-  const [lesson,setLesson]=useState<'parity'|'curve'|'hmm'>('parity');
+  const [lesson,setLesson]=useState<'parity'|'curve'|'hmm'|'dynamic'>('parity');
   const [view,setView]=useState<View>('Experiment'),[concept,setConcept]=useState('put-call-parity');
   const [draft,setDraft]=useState(()=>draftFrom(reference.configuration)),[hypothesis,setHypothesis]=useState('');
   const [study,setStudy]=useState<Experiment>(reference),[artifact,setArtifact]=useState('');
@@ -83,6 +84,7 @@ export default function LearningLab({navigate}:{navigate:(page:string)=>void}) {
     const url=URL.createObjectURL(new Blob([JSON.stringify({schema:'parity-notebook.v1',entries},null,2)],{type:'application/json'}));
     const a=document.createElement('a');a.href=url;a.download='replication-notebook.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
+  if(lesson==='dynamic')return <DynamicReplicationLab back={()=>setLesson('parity')}/>;
   if(lesson==='curve')return <CurveLesson back={()=>setLesson('parity')} entries={entries} record={record} storageError={storageError}/>;
   if(lesson==='hmm')return <article className="learning-lab">
     <button className="learn-link" onClick={()=>setLesson('parity')}>Return to put–call parity</button>
@@ -103,6 +105,7 @@ export default function LearningLab({navigate}:{navigate:(page:string)=>void}) {
   </article>;
   return <article className="learning-lab">
     <nav className="flex flex-wrap gap-4" aria-label="Other learning topics">
+      <button className="learn-link" onClick={()=>setLesson('dynamic')}>Study dynamic replication</button>
       <button className="learn-link" onClick={()=>setLesson('curve')}>Study bond bootstrapping</button>
       <button className="learn-link" onClick={()=>setLesson('hmm')}>Study hidden Markov forecasts</button></nav>
     <header className="learn-head"><div><div className="learn-kicker"><span/>Learning lab <b>/</b> Derivatives</div>

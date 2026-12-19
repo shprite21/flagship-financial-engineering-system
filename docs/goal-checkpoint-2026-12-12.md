@@ -499,3 +499,12 @@ review `246df566cf31417ecb791b53b4e205225a22a734cad2b6fd55b267655b6c6822`.
 Source rights, genuine out-of-sample signal quality, broker reconciliation and
 native installed launch are not established by these tests. Execution is
 disabled; the no-trade outcome is intentional.
+
+## 19 December 2026 · Uploaded Windows goal, A–S source reconciliation
+
+The 754-line uploaded specification matched A–S at published base
+`8c8f7787a7f4d9f80c199607ba6b1647d2b497b7`. This isolated checkout cannot
+verify unpushed user Windows sources, ignored files or installed profiles.
+See [the phase and S4 checkpoint](monument-windows-goal-verification.md) for
+the new branch's source owners, executed checks and outstanding independent
+F/O/R acceptance evidence. The prior revision and private data were not changed.

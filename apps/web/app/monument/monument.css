@@ -615,3 +615,22 @@
 .mn-rank-receipts time,.mn-rank-quote-times time{white-space:nowrap;font-variant-numeric:tabular-nums}
 .mn-rank-inspect [data-pnl=up]{color:var(--ok)}
 .mn-rank-inspect [data-pnl=down]{color:var(--down)}
+
+
+/* Read-only synthetic ledger uses the same dialog and tabular tokens as quote evidence. */
+.mn-rehearsal{width:min(1040px,96vw)}
+.mn-rehearsal-file{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-block:8px;color:var(--gold)}
+.mn-rehearsal-file input{max-width:100%;color:var(--text)}
+.mn-rehearsal-phases{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+.mn-rehearsal-phases button{padding:5px 9px;border:1px solid var(--line);border-radius:4px}
+.mn-rehearsal-phases button[aria-pressed=true]{border-color:var(--gold);background:var(--raised)}
+.mn-rehearsal-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(125px,100%),1fr));gap:5px;margin:4px 0}
+.mn-rehearsal-metrics>div{padding:6px;background:var(--raised)}
+.mn-rehearsal-metrics dt,.mn-rehearsal small{color:var(--muted)}
+.mn-rehearsal-metrics dd{margin:3px 0 0;font-weight:600}
+.mn-rehearsal table{min-width:650px}
+.mn-rehearsal small{display:block}
+.mn-rehearsal time{font-variant-numeric:tabular-nums;white-space:nowrap}
+.mn-rehearsal code{overflow-wrap:anywhere}
+.mn-rehearsal [data-pnl=up]{color:var(--ok)}
+.mn-rehearsal [data-pnl=down]{color:var(--down)}

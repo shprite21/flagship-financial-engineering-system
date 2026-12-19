@@ -19,7 +19,7 @@ await mkdir(screenshots,{recursive:true});
 for(const key of Object.keys(process.env)){
   if(/GROWW|ANGEL|SMARTAPI|IBKR|ALPACA|MASSIVE|TOKEN|API_KEY|API_SECRET|PASSWORD/i.test(key))delete process.env[key];
 }
-Object.assign(process.env,{Q_ENGINE_PYTHON:path.join(root,'apps/engine/.venv/Scripts/python.exe'),
+Object.assign(process.env,{Q_ENGINE_PYTHON:process.env.Q_ENGINE_PYTHON||path.join(root,'apps/engine/.venv/Scripts/python.exe'),
   Q_PERSONAL_DATA:path.join(output,'personal'),Q_FLAGSHIP_DATA:path.join(output,'engine'),Q_PAPER_DATA:path.join(output,'paper'),
   CLOUDFLARE_CF_FETCH_ENABLED:'false',WRANGLER_SEND_METRICS:'false'});
 const probe=createServer().listen(0,'127.0.0.1');await once(probe,'listening');
@@ -44,13 +44,90 @@ async function verify(){
     if(!ready)await delay(500);
   }
   assert.ok(ready,'Vite failed readiness');
-  browser=await chromium.launch({channel:process.env.Q_E2E_BROWSER_CHANNEL||'msedge',headless:true});
+  browser=await chromium.launch(process.env.Q_E2E_BROWSER_EXECUTABLE
+    ?{executablePath:process.env.Q_E2E_BROWSER_EXECUTABLE,headless:true}
+    :{channel:process.env.Q_E2E_BROWSER_CHANNEL||'msedge',headless:true});
   page=await browser.newPage({viewport:{width:1440,height:1024}});
   page.setDefaultTimeout(45000);
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
   const button=name=>page.getByRole('button',{name,exact:true});
   const shot=name=>page.screenshot({path:path.join(screenshots,name+'.png'),animations:'disabled'});
+  if(process.argv.includes('--dynamic-only')){
+    await page.goto(origin+'/?page=Learning%20lab',{waitUntil:'commit'});
+    await button('Study dynamic replication').click();
+    await page.getByRole('heading',{name:'Dynamic replication',exact:true}).waitFor();
+    const predict='More trades may reduce RMSE before costs, but raise hedge costs.';
+    await page.getByLabel('Prediction before you run').fill(predict);
+    await page.route('**/actions/dynamic-replication-lab',r=>r.fulfill({status:503,json:{detail:'Injected engine outage'}}));
+    await button('Run hedge experiment').click();
+    await page.getByRole('alert').filter({hasText:'Injected engine outage'}).waitFor();
+    await page.unroute('**/actions/dynamic-replication-lab');
+    await button('Run hedge experiment').click();
+    await page.getByText('Saved computation loaded',{exact:true}).waitFor();
+    const table=page.getByRole('table',{name:'Terminal errors and stock hedge costs per unit'});
+    assert.equal(await table.locator('tbody tr').count(),4);
+    await page.getByText('Model limits and source',{exact:true}).click();
+    const link=page.getByRole('link',{name:'Download replayable hedge result'});
+    const url=new URL(await link.getAttribute('href'),origin);
+    const response=await page.request.get(url.href);
+    assert.equal(response.status(),200);
+    const bytes=await response.body(), record=JSON.parse(bytes);
+    assert.equal(record.action,'dynamic-replication-lab');
+    assert.equal(record.execution_authorized,false);
+    assert.equal(record.market_validation,false);
+    assert.equal(record.configuration.hedge_cost_bps,10);
+    const cadence=record.results['Discrete hedge'].cadence;
+    assert.deepEqual(cadence.map(r=>r.hedges_before_expiry),[1,4,16,64]);
+    assert.ok(cadence.at(-1).no_cost_rmse<cadence[0].no_cost_rmse);
+    assert.ok(cadence.at(-1).mean_drag_at_expiry>cadence[0].mean_drag_at_expiry);
+    const file=path.join(output,'dynamic-replication.json');
+    await writeFile(file,bytes);
+    const replay=JSON.parse(execFileSync(process.env.Q_ENGINE_PYTHON,['-B','-m','qresearch.replay',file],
+      {cwd:path.join(root,'apps/engine'),windowsHide:true,encoding:'utf8'}));
+    assert.equal(replay.exact,true);
+    await page.getByLabel('Shares Δ').fill('0');
+    await page.getByLabel('Starting cash B').fill('0');
+    await button('Check hedge answer').click();
+    await page.getByText(/At least one answer differs/).waitFor();
+    await button('Show hint').click();
+    await page.getByLabel('Shares Δ').fill('0.375');
+    await page.getByLabel('Starting cash B').fill((-30*Math.exp(-.05)).toFixed(4));
+    await button('Check hedge answer').click();
+    await page.getByText(/Both answers agree/).waitFor();
+    const note='The 64-node hedge had higher cost than opening and holding the hedge.';
+    await page.getByLabel('Observation').fill(note);
+    await button('Save observation').click();
+    await page.getByText(note,{exact:true}).waitFor();
+    const first=await page.getByLabel('Open saved experiment').inputValue();
+    await page.getByLabel('Scenario preset').selectOption('mismatch');
+    await page.getByText(/Inputs changed/).waitFor();
+    await button('Run hedge experiment').click();
+    await page.getByText('Saved computation loaded',{exact:true}).waitFor();
+    assert.notEqual(await page.getByLabel('Open saved experiment').inputValue(),first);
+    await page.reload({waitUntil:'commit'});
+    await button('Study dynamic replication').click();
+    await page.getByText('Saved computation loaded',{exact:true}).waitFor();
+    await page.getByLabel('Open saved experiment').selectOption(first);
+    await page.getByText(note,{exact:true}).waitFor();
+    await page.getByText('Model limits and source',{exact:true}).click();
+    assert.equal(await page.getByRole('link',{name:'Download replayable hedge result'}).getAttribute('href'),url.pathname);
+    const downloadEvent=page.waitForEvent('download');
+    await button('Export dynamic replication notebook').click();
+    const journal=JSON.parse(await readFile(await (await downloadEvent).path(),'utf8'));
+    assert.equal(journal.schema,'dynamic-replication-v1');
+    assert.equal(journal.runs.length,2);
+    assert.equal(journal.runs.find(r=>r.id===first).prediction,predict);
+    assert.deepEqual(journal.attempts.map(r=>[r.correct,r.hint,r.solutionVisible]),[[true,true,false],[false,false,false]]);
+    assert.equal(journal.notes[0].text,note);
+    await page.setViewportSize({width:390,height:844});
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await shot('dynamic-replication-mobile');
+    assert.deepEqual(errors,[]);
+    console.log(JSON.stringify({output,replay,paths:record.configuration.paths,cadence,desktopAndMobile:true,errors}));
+    return;
+  }
+
   await page.goto(origin,{waitUntil:'commit'});await page.getByText('Reference experiment',{exact:true}).waitFor();
   await page.locator('.recharts-line-curve').first().waitFor();
   await page.screenshot({path:path.join(screenshots,'experiment.png'),animations:'disabled'});

@@ -3,7 +3,8 @@ from datetime import datetime
 import sqlite3
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Response
+from fastapi import APIRouter, Depends, HTTPException, Request, Response
+from starlette.concurrency import run_in_threadpool
 from pydantic import Field, ValidationError
 
 from data.chain_partitions import Point, contract_history
@@ -15,6 +16,7 @@ from data.nse_identities import Timeline
 from data.synthetic_chain import EXPIRIES, SyntheticChain
 from evidence.storage import Store, canonical
 from monument import attribution, candidate_rank, candidate_rank_store, capture_log, channel, correlation, coverage, decisions, forecasts, participation, receipts, surface, tape, variance
+from monument import paper_rehearsal_journal, rehearsal_view
 from monument.intraday import Request as TapeRequest
 from monument.schedule import Status, inspect
 from monument.restore import Restore, restore
@@ -139,6 +141,20 @@ def routes(get_store):
             if str(exc) == "Artifact unavailable or wrong type":
                 raise HTTPException(404, "Snapshot unavailable in this profile.") from None
             raise HTTPException(409, "Snapshot integrity check failed.") from None
+
+    @router.post("/rehearsal/verify", response_model=rehearsal_view.View)
+    async def view_rehearsal(request: Request):
+        if request.headers.get("content-type", "").split(";", 1)[0].strip().lower() != "application/json":
+            raise HTTPException(415, "Choose a synthetic journal JSON export.")
+        raw = bytearray()
+        async for chunk in request.stream():
+            if len(raw) + len(chunk) > paper_rehearsal_journal.MAX_BUNDLE_BYTES:
+                raise HTTPException(413, "Rehearsal export exceeds 512,000 bytes.")
+            raw.extend(chunk)
+        try:
+            return await run_in_threadpool(rehearsal_view.verify_view, bytes(raw))
+        except (ValueError, KeyError, TypeError, AttributeError, RecursionError, OverflowError):
+            raise HTTPException(409, "The synthetic journal could not be replayed and reconciled.") from None
 
     @router.post("/decisions", response_model=decisions.Package)
     def issue_decision(selection: decisions.Request, db: registry):

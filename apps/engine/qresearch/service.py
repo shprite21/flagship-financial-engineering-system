@@ -9,6 +9,7 @@ from threadpoolctl import threadpool_limits
 from evidence.storage import digest
 from .options import PricingConfig, pricing
 from .replication import EuropeanTerms, replication
+from .dynamic_replication import DynamicReplicationConfig, dynamic_replication
 from .option_simulation import SimulationConfig, simulate
 from .option_benchmark import BenchmarkConfig, benchmark
 from .history import ImportConfig,ScenarioConfig,LabHistoryConfig,DownloadConfig,download_history,import_history,scenario,from_lab,load_history
@@ -72,6 +73,7 @@ ACTIONS = {'allocation-study': (AllocationConfig, allocation_study), 'var-covera
            'bond-curve': (CurveConfig, curve_study), 'option-methods': (MethodsConfig, option_methods),
            'mc-pricing-benchmark': (MCBenchmarkConfig, mc_benchmark),
            'replication-lab': (EuropeanTerms, replication),
+           'dynamic-replication-lab': (DynamicReplicationConfig, dynamic_replication),
            'options-pricing': (PricingConfig, pricing), 'options-simulation': (SimulationConfig, simulate),
            'options-benchmark': (BenchmarkConfig, benchmark),
            'history-import': (ImportConfig,import_history), 'history-scenario': (ScenarioConfig,scenario),

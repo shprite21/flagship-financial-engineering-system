@@ -52,3 +52,28 @@ The browser commands print a fresh profile's `browser` directory. Each run downl
 The reader compares the binaries, checks PE headers and manifest binding, rehashes the local inputs and compares browser receipts. It never runs an executable. The service measurements cover process start through the stated event and a separate shutdown duration. Node peak resident memory excludes Python and Edge.
 
 When a trusted build is available, the host accepts `--verify=<32 lowercase hexadecimal characters>` for two hidden preview windows with a unique test identity. Inspect the exit code, `outputs/verification/desktop-run-<id>/result.json`, both screen captures and the matching service shutdown receipt. Missing evidence or a blocked process cannot count as a successful launch. Interactive activation, accessibility, high DPI, taskbar grouping, install, upgrade and uninstall must still be verified separately.
+
+### Verify an approved native preview
+
+On an authorized Windows machine with the pinned build and WebView2 runtime,
+obtain the signed build, expected publisher thumbprint and post-signing
+executable hash through your normal trusted channel. Do not disable Application
+Control, install certificates through this workflow, share a private signing
+key, or assume an unsigned checkout build is approved.
+
+Run from the matching repository checkout:
+
+```powershell
+& ./research/validation/run_trusted_desktop_native.ps1 -Executable $exe -ExpectedSignerThumbprint $publisher -ExpectedExecutableSha256 $signedHash
+```
+
+The wrapper checks the executable hash, its signer, and the adjacent Microsoft SDK
+library signatures before launching only the
+synthetic two-window verification mode with a six-minute ceiling. Use the stable
+Evergreen WebView2 channel; prerelease version strings do not satisfy this gate.
+The reader checks the exit code, distinct structurally valid PNG byte streams
+(not their visual contents), and matching server startup/shutdown receipts. Keep the complete run folders private; the output is compact
+and contains no market data, secrets or credentials. The standalone receipt
+reader does not establish signer trust, process attestation or interactive
+installed-platform behavior. Accessibility, DPI, taskbar and signed
+installation/upgrade/recovery need their own acceptance evidence.

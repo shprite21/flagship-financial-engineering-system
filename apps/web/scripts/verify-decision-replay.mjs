@@ -149,6 +149,40 @@ try {
   assert.equal(await marker('entry').count(),0);
   assert.equal(await marker('exit').count(),0);
   assert.equal(await timeline.getByText('No entry to price',{exact:true}).count(),2);
+  await modal.getByRole('button',{name:'Close decision replay',exact:true}).click();
+  await chart.getByRole('button',{name:'Close charts',exact:true}).click();
+
+  // Reopen the actual CLI export in the browser and inspect only verified ledger facts.
+  await page.getByRole('button',{name:'Rehearsal ledger',exact:true}).click();
+  const viewer=page.getByRole('dialog',{name:'Rehearsal ledger',exact:true});
+  const verifyRoute='/integrations/engine/api/research/monument/rehearsal/verify';
+  const chooser=viewer.getByLabel('Journal JSON',{exact:true});
+  const localProof=page.waitForResponse(r=>new URL(r.url()).pathname===verifyRoute&&r.request().method()==='POST');
+  await chooser.setInputFiles(bundle);
+  assert.equal((await localProof).status(),200);
+  await viewer.getByText('Verified by the local synthetic replay and accounting checks.',{exact:true}).waitFor();
+  const events=viewer.getByRole('table',{name:'Ledger-backed simulated events',exact:true});
+  assert.equal(await viewer.locator('[data-rehearsal-status=closed]').count(),1);
+  assert.deepEqual(await events.locator('tbody time').evaluateAll(nodes=>nodes.map(node=>node.dateTime)),
+    final.body.events.map(e=>e.clock));
+  await viewer.getByRole('button',{name:'Entry window',exact:true}).click();
+  assert.equal(await viewer.locator('[data-rehearsal-status=exit_pending]').count(),1);
+  assert.equal(await events.locator('[data-ledger-event=paper-entry]').count(),1);
+  assert.equal(await events.locator('[data-ledger-event=paper-exit]').count(),0);
+  await viewer.getByRole('button',{name:'Frozen issue',exact:true}).click();
+  assert.equal(await viewer.locator('[data-rehearsal-status=entry_pending]').count(),1);
+  await viewer.getByText('No simulated fills recorded through this cutoff.',{exact:true}).waitFor();
+  assert.equal(await events.count(),0);
+  await chooser.setInputFiles({name:'unverified.json',mimeType:'application/json',buffer:Buffer.from('{"id":"wrong"}')});
+  await viewer.getByRole('alert').getByText('Couldn’t verify this journal.',{exact:false}).waitFor();
+  assert.equal(await events.count(),0);
+  await viewer.getByRole('button',{name:'Close rehearsal ledger',exact:true}).click();
+  await viewer.waitFor({state:'hidden'});
+  const verifyPost=(body,origin=app.origin)=>fetch(app.origin+verifyRoute,{method:'POST',body,
+    headers:{Origin:origin,'Content-Type':'application/json'}});
+  assert.equal((await verifyPost('x'.repeat(512001))).status,413);
+  assert.equal((await verifyPost('{}','https://example.invalid')).status,403);
+  assert.equal((await fetch(app.origin+verifyRoute)).status,404);
   const post=(path,body,origin=app.origin)=>fetch(app.origin+route+path,{method:'POST',
     headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify(body)});
   assert.equal((await post('',{extra:'x'.repeat(1024)})).status,413);
@@ -156,7 +190,7 @@ try {
   assert.equal((await post('/'+frozen+'/orders',{})).status,404);
   assert.deepEqual(errors,[]);
   console.log(JSON.stringify({verified:true,build:app.build,issue:frozen,review:revealed,outcomes:2,
-    exportAndReload:true,offlinePaperRestartAndVerify:true,typedMarkersAndBlockedIssue:true,signal:'NO SIGNAL',execution:'disabled'}));
+    exportAndReload:true,offlinePaperRestartAndVerify:true,browserRehearsalEvidenceViewer:true,typedMarkersAndBlockedIssue:true,signal:'NO SIGNAL',execution:'disabled'}));
 } finally {
   await browser?.close();
   await app.close();

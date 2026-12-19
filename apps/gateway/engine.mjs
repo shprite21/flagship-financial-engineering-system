@@ -78,6 +78,7 @@ export class EngineBridge {
     try{return await this.pending;}finally{this.pending=null;}
   }
   async forward(req,res,route){
+    const rehearsalProof=req.method==='POST' && route==='/api/research/monument/rehearsal/verify';
     const subscription=req.method==='POST' && route==='/api/research/monument/monitor/subscription';
     const metadataOnly=['/api/research/monument/discovery','/api/research/monument/restore',
       '/api/research/monument/tapes','/api/research/monument/surfaces','/api/research/monument/forecasts',
@@ -88,7 +89,7 @@ export class EngineBridge {
       || /^\/api\/research\/monument\/candidate-rank\/[0-9a-f]{64}\/review$/.test(route);
     if (route.startsWith('/api/research/monument')) {
       const prefix = '/api/research/monument/snapshots';
-      const create = req.method === 'POST' && (route === prefix || metadataOnly);
+      const create = req.method === 'POST' && (route === prefix || metadataOnly || rehearsalProof);
       const read = req.method === 'GET' && (route === '/api/research/monument/profile' ||
         /^\/api\/research\/monument\/tapes\/[0-9a-f]{64}\/(export|frames\/([1-9]|[1-5][0-9]|60))$/.test(route) ||
         /^\/api\/research\/monument\/(surfaces|attributions)\/[0-9a-f]{64}\/export$/.test(route) ||
@@ -113,11 +114,12 @@ export class EngineBridge {
       const chunks=[];let bytes=0;
       const tooLarge=()=>{
         const error=metadataOnly?'Monument selection exceeds 1024 bytes.':subscription?'Capture subscription exceeds 1024 bytes.':
+          rehearsalProof?'Rehearsal export exceeds 512,000 bytes.':
           'Request exceeds 5 MB. Split the statement by period and upload files up to 3.5 MB.';
         res.writeHead(413,{'Content-Type':'application/json','Cache-Control':'no-store'});
         res.end(JSON.stringify({error}));
       };
-      const limit=subscription||metadataOnly?1024:5_000_000;
+      const limit=subscription||metadataOnly?1024:rehearsalProof?512_000:5_000_000;
       if(Number(req.headers['content-length'])>limit)return tooLarge();
       for await(const chunk of req){bytes+=chunk.length;if(bytes>limit)return tooLarge();chunks.push(chunk);}
       const url=await this.start();
