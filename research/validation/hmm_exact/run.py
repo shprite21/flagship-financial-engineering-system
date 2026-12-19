@@ -81,17 +81,24 @@ def check_frozen(freeze_path, receipt_path):
             "https://github.com/shprite21/flagship-financial-engineering-system/blob/"
             + receipt["commit"] + "/" + FREEZE_LOCATION):
         raise ValueError("Publication attestation does not identify the exact frozen GitHub file.")
-    if not isinstance(receipt["published_at_utc"], str) or not receipt["published_at_utc"].endswith("Z"):
+    if (not isinstance(receipt["published_at_utc"], str) or not re.fullmatch(
+            r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]{1,6})?Z",
+            receipt["published_at_utc"])):
         raise ValueError("An explicit UTC publication timestamp is required.")
     published = datetime.fromisoformat(receipt["published_at_utc"].replace("Z", "+00:00"))
     if published > datetime.now(timezone.utc):
         raise ValueError("Publication timestamp cannot be in the future.")
-    observed = subprocess.run(
-        ["git", "show", receipt["commit"] + ":" + FREEZE_LOCATION], cwd=ROOT,
-        check=True, capture_output=True, timeout=15,
-    ).stdout.replace(b"\r\n", b"\n")
-    if observed != raw:
+    def tracked(path):
+        return subprocess.run(
+            ["git", "show", receipt["commit"] + ":" + path], cwd=ROOT,
+            check=True, capture_output=True, timeout=15,
+        ).stdout.replace(b"\r\n", b"\n")
+
+    if tracked(FREEZE_LOCATION) != raw:
         raise ValueError("The named commit does not contain this freeze.")
+    for path, fingerprint in json.loads(raw)["frozen_text_sha256"].items():
+        if sha256(tracked(path)).hexdigest() != fingerprint:
+            raise ValueError("A published source differs from its frozen fingerprint: " + path)
     return receipt
 
 

@@ -89,3 +89,31 @@ def test_private_input_wrong_bytes_are_rejected(tmp_path):
     false_manifest.write_text("{}", encoding="utf-8")
     with pytest.raises(ValueError, match="Byte fingerprint failed"):
         study.check_private_inputs(false_panel, false_manifest, study.protocol())
+
+
+def test_publication_object_must_contain_each_frozen_source(tmp_path, monkeypatch):
+    from hashlib import sha256
+    from types import SimpleNamespace
+
+    p = tmp_path / "freeze.json"
+    p.write_bytes(study.canonical(study.local_freeze()))
+    att = tmp_path / "att.json"
+    commit = "a" * 40
+    att.write_bytes(study.canonical({
+        "schema": "fes-hmm-exact-publication-attestation-v1", "commit": commit,
+        "published_at_utc": "2026-01-01T00:00:00Z", "freeze_sha256": sha256(p.read_bytes()).hexdigest(),
+        "publication_url": "https://github.com/shprite21/flagship-financial-engineering-system/blob/"
+        + commit + "/" + study.FREEZE_LOCATION,
+    }))
+    fixture = {k: (study.ROOT / k).read_bytes() for k in study.FREEZE_INPUTS}
+    fixture[study.FREEZE_LOCATION] = p.read_bytes()
+
+    def cat(args, **_):
+        assert args[:2] == ["git","show"]
+        return SimpleNamespace(stdout=fixture[args[2].split(":", 1)[1]])
+
+    monkeypatch.setattr(study.subprocess, "run", cat)
+    assert study.check_frozen(p, att)["commit"] == commit
+    fixture[study.FREEZE_INPUTS[0]] += b"changed"
+    with pytest.raises(ValueError, match="published source differs"):
+        study.check_frozen(p, att)
